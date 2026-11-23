@@ -51,7 +51,7 @@ simulations and hours of simulation time (\code{runs}, \code{errors},
 }
 \source{
 simulated and built with the scripts in the folder
-\code{PhyloSim/data-raw/model-behavior} of the package repository
+\code{EcoPhyloSim/data-raw/model-behavior} of the package repository
 (\url{https://github.com/TheoreticalEcology/EcoPhyloSim}), from the run of the
 current release (archive named in \code{info$archive}); its \code{README.md} describes how to regenerate the data.
 }

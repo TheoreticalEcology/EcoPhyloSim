@@ -8,6 +8,8 @@
 
 * `runs` in `createCompletePar()` and `NeutralMod()` was renamed to `generations` (also in the parameter list and in `simu$Model`), `rac(plot = )` to `rac(type = )`, and the class "PhylosimList" and `createPhylosimList()` to "PhyloSimList" and `createPhyloSimList()`; the old names still work with a deprecation warning, and old parameter lists and simulation objects keep working. The elements of `simu$Output` are named after their generation, e.g. `simu$Output$gen1000` (#92, #199).
 
+* The package folder in the repository was renamed from `PhyloSim/` to `EcoPhyloSim/`; install the development version with `remotes::install_github("TheoreticalEcology/EcoPhyloSim", subdir = "EcoPhyloSim")` (#164).
+
 * `runSimulation()` is faster: about 5 to 60 times with local dispersal (more with larger `dispersal`; less with fitness acting on reproduction), 5 to 25 times with density dependence, about 2 times in global neutral runs and up to 7 times with global dispersal and fitness on recruitment. Results for a given seed are unchanged, except with global dispersal and the environment acting on recruitment, where parents are now proposed from bins of their environmental trait: each parent is drawn with the same probability as before, but with other random numbers (#207).
 
 ## Bug fixes

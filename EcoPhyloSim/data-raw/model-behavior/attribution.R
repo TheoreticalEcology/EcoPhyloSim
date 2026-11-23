@@ -9,14 +9,14 @@
 # seeds in both runs (false discovery rate per change).
 #
 # Run from the repository root:
-#   Rscript PhyloSim/data-raw/model-behavior/attribution.R run <stage> <cores> [<commit> ...]
-#   Rscript PhyloSim/data-raw/model-behavior/attribution.R compare <stage>
+#   Rscript EcoPhyloSim/data-raw/model-behavior/attribution.R run <stage> <cores> [<commit> ...]
+#   Rscript EcoPhyloSim/data-raw/model-behavior/attribution.R compare <stage>
 # run runs run.R for each change and its parent (installed into lib/ if missing;
 # caches in cache/, see README.md); finished simulations are skipped. compare
 # writes cache/attribution-stage<stage>.csv; enter the results in the column
 # evidence of changes.csv.
 
-source("PhyloSim/data-raw/model-behavior/common.R")
+source("EcoPhyloSim/data-raw/model-behavior/common.R")
 args <- commandArgs(trailingOnly = TRUE)
 a <- read.csv(file.path(mb, "changes.csv"), colClasses = "character")
 a <- a[a$parent != "", ]

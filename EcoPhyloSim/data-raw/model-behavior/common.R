@@ -1,6 +1,6 @@
 # Helpers of the scripts in this folder (sourced from the repository root).
 
-mb <- file.path("PhyloSim", "data-raw", "model-behavior")
+mb <- file.path("EcoPhyloSim", "data-raw", "model-behavior")
 if (!file.exists(file.path(mb, "design.R"))) stop("run the scripts from the repository root")
 Rscript <- file.path(R.home("bin"), "Rscript")
 

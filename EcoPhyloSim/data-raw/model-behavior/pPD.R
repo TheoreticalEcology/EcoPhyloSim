@@ -5,11 +5,11 @@
 #
 # Run at each release from the repository root, with the release commit checked
 # out (its package is installed into lib/ if missing):
-#   Rscript PhyloSim/data-raw/model-behavior/pPD.R [cores] [generations]
+#   Rscript EcoPhyloSim/data-raw/model-behavior/pPD.R [cores] [generations]
 # The results are illustrative only (one run per scenario). The attribute
 # "provenance" of pPD.pvalues records the run (#180).
 
-source("PhyloSim/data-raw/model-behavior/common.R")
+source("EcoPhyloSim/data-raw/model-behavior/common.R")
 # the package of the checked-out commit (installed into lib/ if missing), also for the
 # parallel workers (R_LIBS before they start, #190)
 lib <- libraryOf("HEAD")
@@ -77,5 +77,5 @@ pPD.positions <- list(x = 1:7, y = c(4, 1, 2, 3),
                       zname = c("neutral", "1", "0.75", "0.5", "0.25", "0", "both"),
                       yname = c("global", "0.5", "2", "4"),
                       xname = c("neutral", "0", "0.25", "0.5", "0.75", "1", "both"))
-save(pPD.pvalues, file = "PhyloSim/data/pPD.pvalues.rda", compress = "xz")
-save(pPD.positions, file = "PhyloSim/data/pPD.positions.rda", compress = "xz")
+save(pPD.pvalues, file = "EcoPhyloSim/data/pPD.pvalues.rda", compress = "xz")
+save(pPD.positions, file = "EcoPhyloSim/data/pPD.positions.rda", compress = "xz")

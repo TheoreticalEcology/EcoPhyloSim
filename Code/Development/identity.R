@@ -1,6 +1,6 @@
 # Checks that a change of the C++ model keeps its results: runs short simulations covering the main code paths with
 # two builds and compares their complete output with identical() (bit-identical results for the same seed). This
-# covers more settings and longer runs than the hash test in PhyloSim/tests/testthat/test-reproducibility.R.
+# covers more settings and longer runs than the hash test in EcoPhyloSim/tests/testthat/test-reproducibility.R.
 # usage: Rscript identity.R run <library folder> <output.rds> [long]
 #        Rscript identity.R compare <reference.rds> <new.rds>
 # Default: 16 settings x 2 seeds, censuses at 150 and 300 generations; "long": 7 density-dependence settings,

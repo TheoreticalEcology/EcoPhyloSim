@@ -8,11 +8,11 @@
 # Writes <library>/INSTALLINFO.txt with the commit, the fixes and the R session.
 #
 # Run from the repository root:
-#   Rscript PhyloSim/data-raw/model-behavior/installVersion.R <commit> <library> [<library of old dependencies>]
+#   Rscript EcoPhyloSim/data-raw/model-behavior/installVersion.R <commit> <library> [<library of old dependencies>]
 # The old versions (package PhyloSim) need the library of installOldDeps.R.
 
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) < 2) stop("usage: Rscript PhyloSim/data-raw/model-behavior/installVersion.R <commit> <library> [<library>]")
+if (length(args) < 2) stop("usage: Rscript EcoPhyloSim/data-raw/model-behavior/installVersion.R <commit> <library> [<library>]")
 commit <- system2("git", c("rev-parse", "--verify", paste0(args[1], "^{commit}")), stdout = TRUE)
 lib <- args[2]
 if (length(args) > 2) .libPaths(c(args[3], .libPaths()))
@@ -20,9 +20,11 @@ dir.create(lib, showWarnings = FALSE, recursive = TRUE)
 src <- tempfile("src")
 dir.create(src)
 tarFile <- file.path(src, "src.tar")
-if (system2("git", c("archive", "-o", shQuote(tarFile), commit, "PhyloSim")) != 0) stop("git archive failed")
+# package folder: PhyloSim/ in commits before it was renamed to EcoPhyloSim/
+sub <- if (system2("git", c("cat-file", "-e", paste0(commit, ":EcoPhyloSim")), stderr = FALSE) == 0) "EcoPhyloSim" else "PhyloSim"
+if (system2("git", c("archive", "-o", shQuote(tarFile), commit, sub)) != 0) stop("git archive failed")
 untar(tarFile, exdir = src)
-pkg <- file.path(src, "PhyloSim")
+pkg <- file.path(src, sub)
 name <- read.dcf(file.path(pkg, "DESCRIPTION"), "Package")[1, 1]
 fixes <- character(0)
 rcpp <- file.path(pkg, "src", "RcppExports.cpp")

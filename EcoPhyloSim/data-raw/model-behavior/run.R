@@ -6,7 +6,7 @@
 # is archived with archive.R. See README.md.
 #
 # Run from the repository root:
-#   Rscript PhyloSim/data-raw/model-behavior/run.R <mode> <cores> <version> <commit or tag> [<blocks>] [part=i/n]
+#   Rscript EcoPhyloSim/data-raw/model-behavior/run.R <mode> <cores> <version> <commit or tag> [<blocks>] [part=i/n]
 # <mode>: main or test (design.R); <version>: a name in `versions` of adapters.R.
 # The commit and the EcoPhyloSim that computes the indicators (`indicatorCommit` of
 # design.R) are installed into lib/ if missing; the cache is
@@ -15,7 +15,7 @@
 # Environment variable MB_MIN_FREE_GB (default 16): free memory to wait for
 # before each simulation (checked on Windows only).
 
-source("PhyloSim/data-raw/model-behavior/common.R")
+source("EcoPhyloSim/data-raw/model-behavior/common.R")
 sources <- file.path(mb, c("common.R", "design.R", "adapters.R"))
 for (f in sources) source(f)
 args <- commandArgs(trailingOnly = TRUE)

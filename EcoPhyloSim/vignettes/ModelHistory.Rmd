@@ -14,11 +14,11 @@ vignette: >
 ---
 
 ```{r data, echo = FALSE, results = "asis"}
-# the data set is built with PhyloSim/data-raw/model-behavior/makeData.R and committed with new runs of releases
+# the data set is built with EcoPhyloSim/data-raw/model-behavior/makeData.R and committed with new runs of releases
 if (!exists("modelHistory") &&
     !"modelHistory" %in% utils::data(package = "EcoPhyloSim")$results[, "Item"]) {
   cat("The data set `modelHistory` is not available in this installation; it is",
-      "built with `PhyloSim/data-raw/model-behavior/makeData.R` of the package repository.\n")
+      "built with `EcoPhyloSim/data-raw/model-behavior/makeData.R` of the package repository.\n")
   knitr::knit_exit()
 }
 ```
@@ -289,7 +289,7 @@ the outputs. Releases from 0.3.1 on can be installed directly, e.g.
 install them into a separate library (argument `lib` of `install.packages()` or
 `remotes::install_github()`), so that the current version stays installed.
 Releases 0.2 and 0.3 (package name PhyloSim) need build fixes and archived
-dependencies; the script `installVersion.R` in `PhyloSim/data-raw/model-behavior` of the
+dependencies; the script `installVersion.R` in `EcoPhyloSim/data-raw/model-behavior` of the
 package repository installs any
 release or commit with them. Check the changes of type S and S+B listed above before comparing.
 
@@ -526,7 +526,7 @@ Table: Indicators computed for each simulation of the design.
 ## Reproducing the data
 
 The simulations are run with the scripts in the folder
-`PhyloSim/data-raw/model-behavior` of the package repository
+`EcoPhyloSim/data-raw/model-behavior` of the package repository
 (<https://github.com/TheoreticalEcology/EcoPhyloSim>); its `README.md` describes
 every step. Each simulation has its own seed, which depends only on the mode (main or test), the block,
 the parameters that differ from the reference setting and the replicate, so

@@ -1,4 +1,4 @@
-# Builds the data sets of the package from the runs of PhyloSim/data-raw/model-behavior/:
+# Builds the data sets of the package from the runs of EcoPhyloSim/data-raw/model-behavior/:
 # - modelHistory (vignette "Model history"): the summaries in runs/ (archive.R) of
 #   all versions and the table of changes, changes.csv; all runs must have computed
 #   the indicators with `indicatorCommit` of design.R, one run per version;
@@ -8,9 +8,9 @@
 #   censuses, of the curves and of the CNDD coefficient, and the runtime.
 #
 # Run from the repository root:
-#   Rscript PhyloSim/data-raw/model-behavior/makeData.R [packageBehavior <archive>]
+#   Rscript EcoPhyloSim/data-raw/model-behavior/makeData.R [packageBehavior <archive>]
 
-source("PhyloSim/data-raw/model-behavior/common.R")
+source("EcoPhyloSim/data-raw/model-behavior/common.R")
 source(file.path(mb, "design.R"))
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) && (args[1] != "packageBehavior" || length(args) != 2))
@@ -38,7 +38,7 @@ modelHistory <- list(summary = summary[names(summary) != "indicators"],
                                          "type", "change", "outputs", "evidence")],
                      info = list(runs = basename(files), indicators = unique(summary$indicators),
                                  scripts = scripts, R = R.version.string))
-save(modelHistory, file = "PhyloSim/data/modelHistory.rda", compress = "xz")
+save(modelHistory, file = "EcoPhyloSim/data/modelHistory.rda", compress = "xz")
 message("modelHistory: ", nrow(summary), " rows")
 
 archive <- args[2]
@@ -77,6 +77,6 @@ if (!is.na(archive)) {
                 run = readLines(file.path(archive, "RUNINFO.txt")),
                 runs = nrow(sims), errors = sum(sims$status == "error"),
                 simulationHours = sum(sims$runtime, na.rm = TRUE) / 3600))
-  save(packageBehavior, file = "PhyloSim/data/packageBehavior.rda", compress = "xz")
+  save(packageBehavior, file = "EcoPhyloSim/data/packageBehavior.rda", compress = "xz")
   message("packageBehavior: ", nrow(sims), " simulations of ", basename(normalizePath(archive)))
 }

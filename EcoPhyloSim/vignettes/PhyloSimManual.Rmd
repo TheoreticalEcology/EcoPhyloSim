@@ -83,7 +83,7 @@ version, e.g.
 
 ```{r install, eval = FALSE}
 remotes::install_github(repo = "TheoreticalEcology/EcoPhyloSim",
-                        subdir = "PhyloSim",
+                        subdir = "EcoPhyloSim",
                         dependencies = TRUE,
                         build_vignettes = TRUE)
 

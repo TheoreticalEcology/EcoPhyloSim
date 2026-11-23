@@ -9,12 +9,12 @@
 # run of mode main without failed simulations.
 #
 # Run from the repository root:
-#   Rscript PhyloSim/data-raw/model-behavior/archive.R <cache folder> [partial]
+#   Rscript EcoPhyloSim/data-raw/model-behavior/archive.R <cache folder> [partial]
 # The archive of a run of mode test is named test-<version>_<commit>.
 # It stops if simulations of the design are missing in the cache, unless `partial`
 # is given (e.g. for runs of some blocks).
 
-source("PhyloSim/data-raw/model-behavior/common.R")
+source("EcoPhyloSim/data-raw/model-behavior/common.R")
 args <- commandArgs(trailingOnly = TRUE)
 if (!length(args) %in% 1:2 || (length(args) == 2 && args[2] != "partial"))
   stop("usage: archive.R <cache folder> [partial]")
@@ -89,7 +89,7 @@ writeLines(c(
   paste0("# Model behavior of EcoPhyloSim ", sub("_", " (commit ", name), ")"), "",
   "Per-replicate results of the simulations that document the behavior of the model (vignettes",
   "\"EcoPhyloSim model\" and \"Model history\"), created with",
-  "`PhyloSim/data-raw/model-behavior/run.R` and `archive.R` of the package repository, whose README.md",
+  "`EcoPhyloSim/data-raw/model-behavior/run.R` and `archive.R` of the package repository, whose README.md",
   "describes how to regenerate it. `RUNINFO.txt`, `NOTE.txt` (if present: manual interventions during the run) and the copies of the scripts (`*.R`) record the",
   "versions used; the indicators are defined in `indicators.R`. `SESSION-*.txt` record the command,",
   "the platform, the installations of the simulated version and of the indicators, and the versions",

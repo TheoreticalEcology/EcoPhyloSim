@@ -44,17 +44,17 @@ Scripts that document how the behavior of EcoPhyloSim changes between versions
 |---|---|---|
 | `changes.csv`: releases and the changes of the model code that change results (type N: results per seed change, but no change of their distributions was detected; B: patterns change; S: parameters renamed or redefined; S+B: both), with their effects, the evidence and the settings for `attribution.R` | by hand | yes |
 | `runs/<version>_<commit>.csv`: summary of a run (mean, sd and n per setting and indicator at the last census, runtime, share of failed simulations) | `archive.R` | releases only (`*.9000_*.csv` ignored) |
-| `PhyloSim/data/`: `modelHistory.rda`, `packageBehavior.rda`; `pPD.pvalues.rda`, `pPD.positions.rda` | `makeData.R`; `pPD.R` | yes |
+| `EcoPhyloSim/data/`: `modelHistory.rda`, `packageBehavior.rda`; `pPD.pvalues.rda`, `pPD.positions.rda` | `makeData.R`; `pPD.R` | yes |
 | `archives/<version>_<commit>/`: per-replicate tables, copies of the scripts, provenance and raw outputs (`raw/`: all maps of the last six censuses and the last phylogeny of each simulation, enough to recompute the indicators at the end) | `archive.R` | no; release archives are attached to the GitHub release without `raw/` (about 10 MB, see Release), other runs stay local; `raw/` (about 0.9 GB per run) is kept only in the main checkout of the maintainer, without a backup |
 | `cache/<mode>_<adapter>_<commit>/`: cache of a run | `run.R` | no; can be deleted once archived |
 | `lib/<commit>/`, `lib/olddeps/`: libraries of the installed versions and of the archived dependencies | `installVersion.R`, `installOldDeps.R` | no |
 
 `<adapter>` is the name in `versions` (e.g. `current`), `<version>` the release,
-or for `current` the version in `PhyloSim/DESCRIPTION` (e.g. `0.3.1.9000`; at a
+or for `current` the version in `EcoPhyloSim/DESCRIPTION` (e.g. `0.3.1.9000`; at a
 release, the release version). `archives/`,
 `cache/` and `lib/` (ignored in `.gitignore`) are in the main checkout also when
 a script runs in a git worktree, so that they are kept when the worktree is
-removed; `git clean -x` deletes them. `runs/` and `PhyloSim/data/` are written
+removed; `git clean -x` deletes them. `runs/` and `EcoPhyloSim/data/` are written
 in the checkout the script runs in.
 
 ## Requirements
@@ -87,15 +87,15 @@ release, the maintainer runs the attribution below and fills in `evidence`.
 
 ## Running a version
 
-    Rscript PhyloSim/data-raw/model-behavior/run.R main <cores> current HEAD
-    Rscript PhyloSim/data-raw/model-behavior/makeData.R
+    Rscript EcoPhyloSim/data-raw/model-behavior/run.R main <cores> current HEAD
+    Rscript EcoPhyloSim/data-raw/model-behavior/makeData.R
 
 `run.R <mode> <cores> <adapter> <commit or tag>` runs the design with a commit
 on `<cores>` worker processes. Interrupted runs resume when the same command is
 run again, and failed simulations are run again. A run of mode `main` of all
 blocks (no `part=`) without failed simulations is archived automatically.
 Otherwise (e.g. v0.2, where some simulations always crash, see Older versions)
-archive it with `Rscript PhyloSim/data-raw/model-behavior/archive.R <cache folder>`,
+archive it with `Rscript EcoPhyloSim/data-raw/model-behavior/archive.R <cache folder>`,
 which keeps failed simulations as such; `archive.R <cache folder> partial` also
 archives runs of some blocks. Runs of mode `test` are not archived
 automatically; `archive.R` names their archive `test-<version>_<commit>`.
@@ -120,14 +120,14 @@ automatically; `archive.R` names their archive `test-<version>_<commit>`.
 
 ## Regenerating all runs
 
-    Rscript PhyloSim/data-raw/model-behavior/run.R main <cores> 0.2 v0.2
-    Rscript PhyloSim/data-raw/model-behavior/archive.R PhyloSim/data-raw/model-behavior/cache/main_0.2_2742f3a
-    Rscript PhyloSim/data-raw/model-behavior/run.R main <cores> 0.3 v0.3
-    Rscript PhyloSim/data-raw/model-behavior/archive.R PhyloSim/data-raw/model-behavior/cache/main_0.3_73ebaa3
-    Rscript PhyloSim/data-raw/model-behavior/run.R main <cores> 0.3.1 v0.3.1
-    Rscript PhyloSim/data-raw/model-behavior/run.R main <cores> 0.3.2 v0.3.2
-    Rscript PhyloSim/data-raw/model-behavior/pPD.R <cores>
-    Rscript PhyloSim/data-raw/model-behavior/makeData.R packageBehavior 0.3.2_<commit of v0.3.2>
+    Rscript EcoPhyloSim/data-raw/model-behavior/run.R main <cores> 0.2 v0.2
+    Rscript EcoPhyloSim/data-raw/model-behavior/archive.R EcoPhyloSim/data-raw/model-behavior/cache/main_0.2_2742f3a
+    Rscript EcoPhyloSim/data-raw/model-behavior/run.R main <cores> 0.3 v0.3
+    Rscript EcoPhyloSim/data-raw/model-behavior/archive.R EcoPhyloSim/data-raw/model-behavior/cache/main_0.3_73ebaa3
+    Rscript EcoPhyloSim/data-raw/model-behavior/run.R main <cores> 0.3.1 v0.3.1
+    Rscript EcoPhyloSim/data-raw/model-behavior/run.R main <cores> 0.3.2 v0.3.2
+    Rscript EcoPhyloSim/data-raw/model-behavior/pPD.R <cores>
+    Rscript EcoPhyloSim/data-raw/model-behavior/makeData.R packageBehavior 0.3.2_<commit of v0.3.2>
 
 Runs with failed simulations (0.2, 0.3) are not archived automatically, hence
 the `archive.R` lines. The run of record of
@@ -157,19 +157,19 @@ results of the others in `cache/pPD-partial.rds`.
 
 1. Freeze the model code of the release (all changes in `changes.csv` with
    their attribution, see "When a pull request changes the model") and set the
-   release version in `PhyloSim/DESCRIPTION`, after which the archive is named
+   release version in `EcoPhyloSim/DESCRIPTION`, after which the archive is named
    (e.g. `0.3.2_<commit>`); commit. The run is made with this commit; the tag
    follows in step 5, on a commit with the same model code.
 2. Run the design with this commit (`run.R main <cores> current HEAD`), and
-   `pPD.R` (`Rscript PhyloSim/data-raw/model-behavior/pPD.R <cores>`).
+   `pPD.R` (`Rscript EcoPhyloSim/data-raw/model-behavior/pPD.R <cores>`).
 3. Delete the summaries of development runs from `runs/` (`makeData.R` reads all
    files there). Fill in `date` (release date) and `commit` (the commit of step
    1) of the release row in `changes.csv`, so that the vignette does not show
    the release as planned, and the same date in `Date` of
-   `PhyloSim/DESCRIPTION`. Commit, then run `makeData.R packageBehavior <archive>`.
-4. Update `notes` and `inShort` per release in `PhyloSim/vignettes/ModelHistory.Rmd` and the
+   `EcoPhyloSim/DESCRIPTION`. Commit, then run `makeData.R packageBehavior <archive>`.
+4. Update `notes` and `inShort` per release in `EcoPhyloSim/vignettes/ModelHistory.Rmd` and the
    description of the runs in the section Simulation design of
-   `PhyloSim/vignettes/ModelDescription.Rmd`.
+   `EcoPhyloSim/vignettes/ModelDescription.Rmd`.
 5. Commit `runs/` and the data sets, tag the release, add the release to
    `versions` in `adapters.R` (a copy of `current`) and a row for the next
    release to `changes.csv`, and attach the archive to the GitHub release (in
@@ -177,10 +177,10 @@ results of the others in `cache/pPD-partial.rds`.
 
 ## Attribution of single changes
 
-    Rscript PhyloSim/data-raw/model-behavior/attribution.R run 1 6
-    Rscript PhyloSim/data-raw/model-behavior/attribution.R compare 1
-    Rscript PhyloSim/data-raw/model-behavior/attribution.R run 2 6
-    Rscript PhyloSim/data-raw/model-behavior/attribution.R compare 2
+    Rscript EcoPhyloSim/data-raw/model-behavior/attribution.R run 1 6
+    Rscript EcoPhyloSim/data-raw/model-behavior/attribution.R compare 1
+    Rscript EcoPhyloSim/data-raw/model-behavior/attribution.R run 2 6
+    Rscript EcoPhyloSim/data-raw/model-behavior/attribution.R compare 2
 
 For each change in `changes.csv` with a `parent`, stage 1 runs mode `test` for
 the change and its parent with the same seeds and reports per block how many
@@ -230,8 +230,8 @@ these changes.
   the end; the name of a single value also goes into the list with `mpdLocal`
   and `cndd` in `archive.R`, which adds them to the last census) in
   `indicators.R`, describe it in the help of `packageBehavior`
-  (`PhyloSim/R/data-documentation.R`) and, to show it in the key figure, add it
-  to `indicators` in `PhyloSim/vignettes/ModelHistory.Rmd`. Rerun: see What to
+  (`EcoPhyloSim/R/data-documentation.R`) and, to show it in the key figure, add it
+  to `indicators` in `EcoPhyloSim/vignettes/ModelHistory.Rmd`. Rerun: see What to
   rerun after a change.
 - New block: add it to `design` and, if it needs another run length, to
   `generations` in `modes`; rerun as above. The vignettes select
