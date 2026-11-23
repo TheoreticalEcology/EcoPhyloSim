@@ -27,12 +27,12 @@ versions <- list(
                             "positiveDD", "positiveDDCut"),
                  rename = c(density = "negativeDD", densityCut = "negativeDDCut"),
                  fitnessActsOn = c("mortality", "reproduction", "both", "recruitment")),
-  # since #199: runs is the argument generations
+  # since #114: trait jump at speciation; since #199: runs is the argument generations
   current = list(
                  params = c("x", "y", "dispersal", "specRate", "density", "densityCut", "environment",
                             "nicheWidth", "fitnessActsOn", "fitnessBaseMortalityRatio", "fission",
                             "protracted", "redQueen", "redQueenStrength", "negativeDDKernel",
-                            "positiveDD", "positiveDDCut"),
+                            "positiveDD", "positiveDDCut", "speciationTraitJump"),
                  rename = c(density = "negativeDD", densityCut = "negativeDDCut", runs = "generations"),
                  fitnessActsOn = c("mortality", "reproduction", "both", "recruitment"))
 )

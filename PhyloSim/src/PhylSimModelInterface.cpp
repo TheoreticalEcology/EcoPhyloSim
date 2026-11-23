@@ -85,7 +85,8 @@ using namespace Rcpp;
 //'   to \code{negativeDD} in \code{\link{createCompletePar}}.
 //' @param fission Integer, which fission (speciation) type to use: 0 = none (default),
 //'   1 = every second individual of a species becomes part of a new species, 2 = the
-//'   population is geographically split into two parts, one of which becomes a new species.
+//'   species is geographically split into two halves, one of which becomes a new species
+//'   (see \code{\link{createCompletePar}}).
 //' @param redQueen Numeric, strength of the fitness decline of an aging species.
 //' @param redQueenStrength Numeric, strength of the Red Queen effect; values > 0 give a
 //'   newly formed species a fitness boost due to its novelty, which vanishes over time.
@@ -125,6 +126,9 @@ using namespace Rcpp;
 //'   \code{2 * positiveCutoff + 1} must not exceed \code{min(x, y)} if \code{positiveStrength > 0}.
 //' @param positiveKernel Integer, similarity measure for positive density dependence, coded as \code{densityKernel}.
 //' @param positiveWidth Numeric > 0, width of the Gaussian kernel for positive density dependence.
+//' @param speciationTraitJump Numeric vector of length 3 with values between 0 and 1, half-widths of the
+//'   uniform trait jump of a new species (environment, competition, neutral); 0 = no jump.
+//'   Corresponds to \code{speciationTraitJump} in \code{\link{createCompletePar}}.
 //'
 //' @return A list with one element per entry in \code{runs}, each containing the raw
 //'   simulation output for that generation: \code{Species} (species identity per grid
@@ -142,7 +146,8 @@ List callModel(int x, int y, int dispersal, IntegerVector runs, double specRate,
                int protracted, NumericVector airmatR, NumericVector soilmatR, bool prunePhylogeny, double nicheWidth,
                bool recruit = false, int densityKernel = 1, double densityWidth = 0.1,
                NumericVector densityTable = NumericVector::create(), double positiveStrength = 0,
-               int positiveCutoff = 1, int positiveKernel = 3, double positiveWidth = 0.1) {
+               int positiveCutoff = 1, int positiveKernel = 3, double positiveWidth = 0.1,
+               NumericVector speciationTraitJump = NumericVector::create(0, 0, 0)) {
 #ifdef DEBUG
     std::ofstream debugFile;
     debugFile.open("debug.txt");
@@ -193,6 +198,8 @@ List callModel(int x, int y, int dispersal, IntegerVector runs, double specRate,
     if (!(positiveWidth > 0 && std::isfinite(positiveWidth))) Rcpp::stop("callModel(): positiveWidth must be finite and > 0");
     if (positiveCutoff < 1 || (positiveStrength > 0 && positiveCutoff > (std::min(x, y) - 1) / 2))
         Rcpp::stop("callModel(): positiveCutoff must be >= 1, and 2 * positiveCutoff + 1 must not exceed min(x, y) if positiveStrength > 0");
+    if (speciationTraitJump.length() != 3) Rcpp::stop("callModel(): speciationTraitJump must have length 3");
+    for (double a : speciationTraitJump) if (!(a >= 0 && a <= 1)) Rcpp::stop("callModel(): speciationTraitJump values must be between 0 and 1");
     if (runs.length() < 1 || runs[0] < 0) Rcpp::stop("callModel(): runs must have at least one value >= 0");
     for (int i = 1; i < runs.length(); i++) {
         if (runs[i] < runs[i - 1]) Rcpp::stop("callModel(): runs must not decrease");
@@ -206,6 +213,7 @@ List callModel(int x, int y, int dispersal, IntegerVector runs, double specRate,
         Rcpp::stop("callModel(): soilmatR must have length 1, or length x * y if airmatR has length x * y");
 
 
+    RNGSync rngSync; // random numbers from the copy of R's generator until the end of this function
     int nRuns = runs.length(); // number of consecutive simulations that are executed sequentially
     int prevNGen = 0;
 
@@ -229,6 +237,8 @@ List callModel(int x, int y, int dispersal, IntegerVector runs, double specRate,
                               redQueenStrength, protracted, airmat, soilmat, nicheWidth, ddOptions);
     if (dispersal == 1) phylSimModel.m_Global->m_Phylogeny.m_PruneDuringRun = prunePhylogeny;
     else phylSimModel.m_Local->m_Phylogeny.m_PruneDuringRun = prunePhylogeny;
+    Landscape *landscape = dispersal == 1 ? static_cast<Landscape *>(phylSimModel.m_Global) : phylSimModel.m_Local;
+    for (int t = 0; t < 3; t++) landscape->m_specJump[t] = speciationTraitJump[t];
 
 
     for (int step = 0; step < nRuns; step++) {
@@ -323,10 +333,43 @@ List callModel(int x, int y, int dispersal, IntegerVector runs, double specRate,
 // Internal, for tests only: counts how often multinomialDraw() returns each index of weights.
 // [[Rcpp::export]]
 IntegerVector multinomialDrawCounts(NumericVector weights, int nDraws) {
+    RNGSync rngSync;
     RandomGen ran;
     std::vector<double> cumWeights(weights.size());
     std::partial_sum(weights.begin(), weights.end(), cumWeights.begin());
     IntegerVector counts(weights.size());
     for (int i = 0; i < nDraws; i++) counts[ran.multinomialDraw(cumWeights, weights.size())]++;
     return counts;
+}
+
+// Internal, for tests only: on an x * y grid with the given environment, environmental traits and competition
+// markers of the individuals, draws the parent for the target cell (0-based index x_i * y + y_i) nDraws times
+// with GlobalEnvironment::binnedParent() and returns the counts per cell, the number of failed draws, and
+// recruitFitness() of each cell for the target cell (0 for the target), to which the counts are proportional.
+// [[Rcpp::export]]
+List binnedParentCounts(int x, int y, NumericVector environment, NumericVector traits, NumericVector markers,
+                        double envStrength, double compStrength, double nicheWidth, int target, int nDraws) {
+    DensityOptions ddOptions;
+    ddOptions.recruitment = true;
+    GlobalEnvironment grid(x, y, 1, false, compStrength > 0, true, false, false, 1, 0.0, 1, 1, 10, envStrength,
+                           compStrength, 0, 0, 0, 0, std::vector<double>(environment.begin(), environment.end()),
+                           std::vector<double>(1, 1.0), nicheWidth, ddOptions);
+    for (int i = 0; i < x * y; i++) {
+        grid.m_Individuals[i / y][i % y].m_Mean = traits[i];
+        grid.m_Individuals[i / y][i % y].m_CompetitionMarker = markers[i];
+    }
+    grid.binAllCells();
+    RNGSync rngSync;
+    IntegerVector counts(x * y);
+    int failed = 0;
+    for (int i = 0; i < nDraws; i++) {
+        int p = grid.binnedParent(target);
+        if (p < 0) failed++;
+        else counts[p]++;
+    }
+    NumericVector fitness(x * y);
+    for (int i = 0; i < x * y; i++) {
+        if (i != target) fitness[i] = grid.recruitFitness(i / y, i % y, target / y, target % y);
+    }
+    return List::create(Named("counts") = counts, Named("failed") = failed, Named("fitness") = fitness);
 }

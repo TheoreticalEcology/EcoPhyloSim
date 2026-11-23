@@ -28,7 +28,7 @@ scen <- merge(fit, data.frame(dispersal = dispersal), sort = FALSE)
 scen <- scen[order(match(scen$dispersal, dispersal)), ]
 
 pars <- lapply(seq_len(nrow(scen)), function(i)
-  createCompletePar(x = 50, y = 50, runs = generations, specRate = 2,
+  createCompletePar(x = 50, y = 50, generations = generations, specRate = 2,
                     dispersal = if (scen$dispersal[i] == "global") "global"
                                 else as.numeric(scen$dispersal[i]),
                     negativeDD = scen$density[i], environment = scen$environment[i],

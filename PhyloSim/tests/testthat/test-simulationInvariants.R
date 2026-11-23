@@ -47,3 +47,31 @@ test_that("environmental filtering correlates traits with the environment, less 
   r01 <- corTraitEnv(0.1)
   expect_true(r0 < r01 && r01 < r)
 })
+
+test_that("every fission event creates a new species, also for narrow species and repeated hits (#208)", {
+  # with global dispersal, the same seed draws the same speciation events for all fission types
+  tips <- function(fission) {
+    out <- quietSimulation(x = 10, y = 10, generations = 100, specRate = 5, fission = fission, seed = 1, prunePhylogeny = FALSE)
+    ape::Ntip(out$Output[[1]]$phylogeny)
+  }
+  expect_equal(tips(2), tips(1))
+  expect_gt(tips(1), tips(0)) # without fission, two events on the same cell create only one species
+  # on a single column, the part west of the mean x coordinate used to be empty
+  out <- quietSimulation(x = 1, y = 50, generations = 500, fission = 2, seed = 1)$Output[[1]]
+  expect_gt(length(unique(c(out$specMat))), 1)
+})
+
+test_that("trait jumps at speciation act per trait, are shared under fission and stay between 0 and 1 (#114)", {
+  run <- function(...) quietSimulation(x = 20, y = 20, generations = 300, specRate = 2, seed = 1, ...)$Output[[1]]
+  speciesMeans <- function(out, mat) tapply(c(out[[mat]]), c(out$specMat), mean)
+  out <- run(speciationTraitJump = c(0, 1, 0))
+  for (mat in c("traitMat", "compMat", "neutMat")) expect_true(all(out[[mat]] >= 0 & out[[mat]] <= 1))
+  expect_gt(sd(speciesMeans(out, "compMat")), 0.15)
+  expect_gt(sd(speciesMeans(out, "compMat")), 5 * sd(speciesMeans(run(), "compMat")))
+  expect_lt(sd(speciesMeans(out, "neutMat")), 0.1)
+  # with fission, a jump per individual would spread the traits within the newest species
+  out <- run(speciationTraitJump = c(0, 0, 1), fission = 1)
+  withinSd <- tapply(c(out$neutMat), c(out$specMat), function(v) if (length(v) > 1) sd(v) else 0)
+  expect_lt(max(withinSd), 0.05)
+  expect_gt(sd(speciesMeans(out, "neutMat")), 0.15)
+})

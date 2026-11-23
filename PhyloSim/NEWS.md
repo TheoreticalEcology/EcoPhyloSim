@@ -1,8 +1,22 @@
 # EcoPhyloSim (development version)
 
+## New features
+
+* `createCompletePar()`: new argument `speciationTraitJump` (one value or one per trait, default 0) changes the traits of a new species by a random jump at speciation, shared by all its individuals (#114).
+
 ## Changes
 
 * `runs` in `createCompletePar()` and `NeutralMod()` was renamed to `generations` (also in the parameter list and in `simu$Model`), `rac(plot = )` to `rac(type = )`, and the class "PhylosimList" and `createPhylosimList()` to "PhyloSimList" and `createPhyloSimList()`; the old names still work with a deprecation warning, and old parameter lists and simulation objects keep working. The elements of `simu$Output` are named after their generation, e.g. `simu$Output$gen1000` (#92, #199).
+
+* `runSimulation()` is faster: about 5 to 60 times with local dispersal (more with larger `dispersal`; less with fitness acting on reproduction), 5 to 25 times with density dependence, about 2 times in global neutral runs and up to 7 times with global dispersal and fitness on recruitment. Results for a given seed are unchanged, except with global dispersal and the environment acting on recruitment, where parents are now proposed from bins of their environmental trait: each parent is drawn with the same probability as before, but with other random numbers (#207).
+
+## Bug fixes
+
+* `getAverageTraits(orderPhylo = FALSE)` returns one row per species instead of repeating species, usually once per grid cell (#200).
+* `plotSpatialPhylo()`, `plotTraitDistribution(type = "all")` and `localPlots(plot = TRUE)` draw the maps with the x-axis of the grid horizontally and in the aspect ratio of the grid; before, x and y were swapped and the maps were stretched to a square or to the plot panel (#211).
+* `plotSpatialPhylo(plotTraits = FALSE)` shows the panel titles, which were drawn above the top edge of the plot (#217).
+* `rejectionSample()` and `rejectionSamplePhylosimAnalysis()` work with a single parameter or a single summary statistic instead of stopping with an error (#201).
+* `runSimulation()` with `fission = 1` or `2`: without protracted speciation, each speciation event creates a new species. Before, two events on the same species in one generation created only one, and with `fission = 2`, events on species within one or two adjacent columns created none. `fission = 2` now splits a species by rank along the axis on which it extends farther, measured on the torus, instead of at its mean x coordinate. With `protracted > 0`, a new event no longer restarts the incipient stage of individuals marked by an earlier event. Results with fission change (#208).
 
 # EcoPhyloSim 0.3.2
 

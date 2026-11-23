@@ -5,7 +5,7 @@ par <- createCompletePar(x = 20, y = 15, dispersal = 1, generations = c(10, 11, 
                          negativeDD = 1, negativeDDCut = 2, scenario = "test")
 simu <- runSimulation(par)
 
-# conspecific neighbors as in Landscape::densityUpdate (Grid.cpp), cell (x, y) = mat[y + 1, x + 1]
+# conspecific neighbors as in Landscape::localDissimilarity() (Grid.cpp), cell (x, y) = mat[y + 1, x + 1]
 bruteCon <- function(sp, r) {
   X <- ncol(sp); Y <- nrow(sp); con <- matrix(0, Y, X)
   for (x in 0:(X - 1)) for (y in 0:(Y - 1)) for (dx in -r:r) {
@@ -38,7 +38,7 @@ test_that("getMortalityData counts conspecific neighbors on the torus", {
   # many species on a 7 x 4 grid; radius 4 wraps onto the focal cell, which is not counted, as in C++
   set.seed(2)
   mat <- function() matrix(sample(1:3, 28, replace = TRUE), nrow = 4, ncol = 7)
-  fake <- structure(list(Model = list(runs = c(1, 2), negativeDDCut = 2),
+  fake <- structure(list(Model = list(generations = c(1, 2), negativeDDCut = 2),
                          Output = lapply(1:2, function(i) list(specMat = mat(), traitMat = mat(), compMat = mat(), envMat = mat()))),
                     class = "PhyloSim")
   for (r in 1:4) expect_equal(getMortalityData(fake, radius = r)$con, bruteCon(fake$Output[[1]]$specMat, r))
@@ -65,4 +65,13 @@ test_that("getMortalityData works with lists and needs two recorded generations"
   expect_error(getMortalityData(one), "two recorded generations")
   expect_error(getMortalityData(5), "PhyloSim object")
   expect_error(getMortalityData(list()), "PhyloSim object")
+})
+
+test_that("getAverageTraits gives one row per species for both orderings (#200)", {
+  s <- quietSimulation(x = 20, y = 20, dispersal = 1, generations = c(100, 200), specRate = 2, seed = 1)
+  species <- unique(as.vector(s$Output[[2]]$specMat))
+  tr <- getAverageTraits(s, orderPhylo = FALSE)
+  expect_equal(rownames(tr), as.character(species))
+  expect_equal(unname(tr[, "env trait"]), sapply(species, function(sp) mean(s$Output[[2]]$traitMat[s$Output[[2]]$specMat == sp])))
+  expect_equal(sort(rownames(getAverageTraits(s))), sort(rownames(tr)))
 })

@@ -64,7 +64,8 @@
 #'   to \code{negativeDD} in \code{\link{createCompletePar}}.
 #' @param fission Integer, which fission (speciation) type to use: 0 = none (default),
 #'   1 = every second individual of a species becomes part of a new species, 2 = the
-#'   population is geographically split into two parts, one of which becomes a new species.
+#'   species is geographically split into two halves, one of which becomes a new species
+#'   (see \code{\link{createCompletePar}}).
 #' @param redQueen Numeric, strength of the fitness decline of an aging species.
 #' @param redQueenStrength Numeric, strength of the Red Queen effect; values > 0 give a
 #'   newly formed species a fitness boost due to its novelty, which vanishes over time.
@@ -104,6 +105,9 @@
 #'   \code{2 * positiveCutoff + 1} must not exceed \code{min(x, y)} if \code{positiveStrength > 0}.
 #' @param positiveKernel Integer, similarity measure for positive density dependence, coded as \code{densityKernel}.
 #' @param positiveWidth Numeric > 0, width of the Gaussian kernel for positive density dependence.
+#' @param speciationTraitJump Numeric vector of length 3 with values between 0 and 1, half-widths of the
+#'   uniform trait jump of a new species (environment, competition, neutral); 0 = no jump.
+#'   Corresponds to \code{speciationTraitJump} in \code{\link{createCompletePar}}.
 #'
 #' @return A list with one element per entry in \code{runs}, each containing the raw
 #'   simulation output for that generation: \code{Species} (species identity per grid
@@ -114,11 +118,15 @@
 #'   these into the final \code{PhyloSim} object (\code{specMat}, \code{traitMat},
 #'   \code{neutMat}, \code{compMat}, \code{envMat}, \code{phylogeny}, \code{phyloTXT}).
 #' @keywords internal
-callModel <- function(x, y, dispersal, runs, specRate, dens, env, neutral, mort, mortStrength, repro, dispersalCutoff, densityCutoff, envStrength, compStrength, fission, redQueen, redQueenStrength, protracted, airmatR, soilmatR, prunePhylogeny, nicheWidth, recruit = FALSE, densityKernel = 1L, densityWidth = 0.1, densityTable = as.numeric( c()), positiveStrength = 0, positiveCutoff = 1L, positiveKernel = 3L, positiveWidth = 0.1) {
-    .Call(`_EcoPhyloSim_callModel`, x, y, dispersal, runs, specRate, dens, env, neutral, mort, mortStrength, repro, dispersalCutoff, densityCutoff, envStrength, compStrength, fission, redQueen, redQueenStrength, protracted, airmatR, soilmatR, prunePhylogeny, nicheWidth, recruit, densityKernel, densityWidth, densityTable, positiveStrength, positiveCutoff, positiveKernel, positiveWidth)
+callModel <- function(x, y, dispersal, runs, specRate, dens, env, neutral, mort, mortStrength, repro, dispersalCutoff, densityCutoff, envStrength, compStrength, fission, redQueen, redQueenStrength, protracted, airmatR, soilmatR, prunePhylogeny, nicheWidth, recruit = FALSE, densityKernel = 1L, densityWidth = 0.1, densityTable = as.numeric( c()), positiveStrength = 0, positiveCutoff = 1L, positiveKernel = 3L, positiveWidth = 0.1, speciationTraitJump = as.numeric( c(0, 0, 0))) {
+    .Call(`_EcoPhyloSim_callModel`, x, y, dispersal, runs, specRate, dens, env, neutral, mort, mortStrength, repro, dispersalCutoff, densityCutoff, envStrength, compStrength, fission, redQueen, redQueenStrength, protracted, airmatR, soilmatR, prunePhylogeny, nicheWidth, recruit, densityKernel, densityWidth, densityTable, positiveStrength, positiveCutoff, positiveKernel, positiveWidth, speciationTraitJump)
 }
 
 multinomialDrawCounts <- function(weights, nDraws) {
     .Call(`_EcoPhyloSim_multinomialDrawCounts`, weights, nDraws)
+}
+
+binnedParentCounts <- function(x, y, environment, traits, markers, envStrength, compStrength, nicheWidth, target, nDraws) {
+    .Call(`_EcoPhyloSim_binnedParentCounts`, x, y, environment, traits, markers, envStrength, compStrength, nicheWidth, target, nDraws)
 }
 
