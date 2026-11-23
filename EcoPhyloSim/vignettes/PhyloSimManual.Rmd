@@ -114,7 +114,7 @@ effect only in steps of 0.5). Besides the model parameters,
 
 | Argument | Meaning | Default |
 |---|---|---|
-| `runs` | generation(s) at which the state is recorded; values must not decrease | 100 |
+| `generations` | generation(s) at which the state is recorded; values must not decrease | 100 |
 | `seed` | random seed; if `NULL`, a seed is drawn and stored in `$Model$seed` of the result | `NULL` |
 | `prunePhylogeny` | if `TRUE`, the phylogeny contains only the extant species; if `FALSE`, also all extinct species as tips | `TRUE` |
 | `convertToBinaryTree` | resolve polytomies of the phylogeny (deterministically, with `ape::multi2di(random = FALSE)`) | `TRUE` |
@@ -136,7 +136,7 @@ reach equilibrium (see Time to equilibrium in the vignette "EcoPhyloSim model").
 
 The result is an object of class `PhyloSim` with two lists: `$Model` contains
 the parameters of the run, and `$Output` contains one element per generation
-in `runs`, here two. Each of them contains:
+in `generations`, here two. Each of them contains:
 
 | Element | Content |
 |---|---|

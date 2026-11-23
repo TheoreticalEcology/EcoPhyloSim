@@ -12,7 +12,7 @@ plot(simu)
 # Look at the phylogeny (requires package 'ape')
 require(ape)
 
-# Get the phylogeny of the last run. In this example this is after 1000 runs.
+# Get the phylogeny of the last run. In this example this is after 1000 generations.
 phylogeny <- simu$Output[[2]]$phylogeny
 
 # Display the results (with the default prunePhylogeny = TRUE, only extant species)

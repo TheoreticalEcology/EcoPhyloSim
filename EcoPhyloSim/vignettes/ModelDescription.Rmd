@@ -111,9 +111,9 @@ processes act at these steps; the next chapter describes them in this order:
 - **Speciation:** at the end of each generation, new species arise.
 
 The state of the community is recorded if the generation is one of those given
-in `runs`.
+in `generations`.
 
-```{r schema, echo = FALSE, fig.width = 6.5, fig.height = 4.2, fig.cap = "One generation of the model. Deaths and replacements are repeated until x · y individuals have died; then new species arise, and the state is recorded at the generations given in runs."}
+```{r schema, echo = FALSE, fig.width = 6.5, fig.height = 4.2, fig.cap = "One generation of the model. Deaths and replacements are repeated until x · y individuals have died; then new species arise, and the state is recorded at the generations given in the argument generations."}
 op <- par(mar = c(0, 0, 0, 0))
 plot(NULL, xlim = c(-0.5, 10.3), ylim = c(0.3, 7), axes = FALSE, xlab = "", ylab = "")
 box3 <- function(x, y, label, w = 4.2, h = 0.75, col = "#e8f0f7") {
@@ -127,7 +127,7 @@ box3(2.6, ys[3], "Choose a parent\nglobal or dispersal kernel (and fitness)")
 box3(2.6, ys[4], "Offspring inherits species and traits;\ntraits evolve")
 box3(2.6, ys[5], "Update the similarities\nof the neighbors")
 box3(7.6, 3.9, "Speciation:\nPoisson(specRate) new species", col = "#fbeee6")
-box3(7.6, 2.7, "Record the state\n(generations in runs)", col = "#fbeee6")
+box3(7.6, 2.7, "Record the state\n(at the generations given)", col = "#fbeee6")
 arrows(2.6, ys[-5] - 0.38, 2.6, ys[-1] + 0.38, length = 0.07)
 # survives: draw the next cell
 segments(0.5, ys[2], 0.2, ys[2]); segments(0.2, ys[2], 0.2, ys[1])
