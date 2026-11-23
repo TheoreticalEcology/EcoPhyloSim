@@ -40,7 +40,7 @@ print.PhyloSimList <- function(x, ...){
   for(i in 1:length(x)){
     cat("#",i," ",x[[i]]$Model$x,"", x[[i]]$Model$y," ",x[[i]]$Model$dispersal,"     ",
         as.numeric(c(x[[i]]$Model$negativeDD, x[[i]]$Model$density)[1]),"      ", 
-        as.numeric(x[[i]]$Model$environment),"      ", specRich(x[[i]]),"   ", tail(modelGenerations(x[[i]]$Model), 1), "\n")
+        as.numeric(x[[i]]$Model$environment),"      ", specRich(x[[i]]),"   ", utils::tail(modelGenerations(x[[i]]$Model), 1), "\n")
   }
 }
 
@@ -61,7 +61,7 @@ summary.PhyloSimList <- function(object, ...){
     cat("#",i," ",object[[i]]$Model$x,"", object[[i]]$Model$y," ",object[[i]]$Model$dispersal,"     ",
         as.numeric(c(object[[i]]$Model$negativeDD, object[[i]]$Model$density)[1]),"      ", 
         as.numeric(object[[i]]$Model$environment),"      ", specRich(object[[i]]),"   ", 
-        tail(modelGenerations(object[[i]]$Model), 1),
+        utils::tail(modelGenerations(object[[i]]$Model), 1),
         "  ", round(collessImbalance(object[[i]]),3), "  ",
         round(.gammaStat(object[[i]]$Output[[length(object[[i]]$Output)]]$phylogeny),3),"\n")
   }
