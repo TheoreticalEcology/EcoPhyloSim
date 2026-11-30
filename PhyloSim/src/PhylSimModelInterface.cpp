@@ -188,7 +188,7 @@ List callModel(int x, int y, int dispersal, IntegerVector runs, double specRate,
     if (x < 1 || y < 1 || (x == 1 && y == 1)) Rcpp::stop("callModel(): x and y must be >= 1 and x * y >= 2");
     if (dispersal != 1 && dispersal != 3) Rcpp::stop("callModel(): dispersal must be 1 (global) or 3 (local)");
     if (dispersal == 3 && (!(dispersalCutoff >= 1) || std::floor(dispersalCutoff + 1e-9) > (std::min(x, y) - 1) / 2))
-        Rcpp::stop("callModel(): dispersalCutoff must be >= 1, and 2 * floor(dispersalCutoff) + 1 must not exceed min(x, y)");
+        Rcpp::stop("callModel(): dispersalCutoff must be >= 1, and 2 * floor(dispersalCutoff) + 1 must not exceed min(x, y) (rounding errors below 1e-9 are ignored)");
     if (densityCutoff < 1 || densityCutoff > (dens ? (std::min(x, y) - 1) / 2 : std::min(x, y)))
         Rcpp::stop("callModel(): densityCutoff must be >= 1 and <= min(x, y), and 2 * densityCutoff + 1 must not exceed min(x, y) if dens is true");
     if (mort && mortStrength < 1) Rcpp::stop("callModel(): mortStrength must be >= 1");

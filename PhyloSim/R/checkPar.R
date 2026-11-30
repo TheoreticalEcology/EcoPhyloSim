@@ -79,7 +79,7 @@ checkPar <- function(par) {
   local <- is.numeric(par[["dispersal"]]) && par[["dispersal"]] > 0
   if (local && 2 * floor(2 * par[["dispersal"]] + 1e-9) + 1 > min(x, y)) {
     stop("dispersal = ", par[["dispersal"]], " is too large for a grid of ", x, " x ", y,
-         ": 2 * floor(2 * dispersal) + 1 must not exceed min(x, y).", call. = FALSE)
+         ": 2 * floor(2 * dispersal) + 1 must not exceed min(x, y) (rounding errors below 1e-9 are ignored).", call. = FALSE)
   }
   for (dd in c("negativeDD", "positiveDD")) {
     cut <- par[[paste0(dd, "Cut")]]

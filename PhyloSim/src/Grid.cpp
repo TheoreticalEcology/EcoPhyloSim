@@ -550,7 +550,7 @@ void LocalEnvironment::reproduce(unsigned int generation) {
         ////////////////////////////////////////////
         // DISPERSAL
 
-        // parent cells; callModel() and checkPar() guarantee 2 * floor(m_Cutoff) + 1 <= min(x, y), so that no offset reaches
+        // parent cells; callModel() and checkPar() guarantee 2 * floor(m_Cutoff + 1e-9) + 1 <= min(x, y), so that no offset reaches
         // the target cell again
         auto parentX = [&](int i) { return wrapX(x_coordinate + m_dispersalOffsets[i].first); };
         auto parentY = [&](int i) { return wrapY(y_coordinate + m_dispersalOffsets[i].second); };
@@ -636,9 +636,10 @@ void Landscape::ensureDensity(int x, int y) {
 // exactly this distance for inputs with rounding errors such as 2 * 0.3 / 0.2 = 2.9999999999999996
 std::vector<std::pair<int, int> > Landscape::circleOffsets(double cutoff, bool withCenter) {
     std::vector<std::pair<int, int> > offsets;
-    int iMax = floor(cutoff + 1e-9);
+    cutoff += 1e-9;
+    int iMax = floor(cutoff);
     for (int i = -iMax; i <= iMax; i++) {
-        int yLim = floor(sqrt(std::max(0.0, cutoff * cutoff - i * i)) + 1e-9); // avoid diagonal bias
+        int yLim = floor(sqrt(cutoff * cutoff - i * i)); // avoid diagonal bias
         for (int j = -yLim; j <= yLim; j++) {
             if (withCenter || i != 0 || j != 0) offsets.push_back(std::make_pair(i, j));
         }
