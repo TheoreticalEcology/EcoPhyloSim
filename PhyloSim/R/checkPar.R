@@ -49,12 +49,14 @@ checkPar <- function(par) {
   checkmate::assert_choice(par[["fission"]], 0:2, .var.name = "fission", add = coll)
   checkmate::assert_count(par[["protracted"]], .var.name = "protracted", add = coll)
   b <- par[["burnIn"]]
+  if (identical(b, "NULL")) { b <- NULL; par["burnIn"] <- list(NULL) } # parameter lists stored by runPhylosimAnalysis()
   if (is.list(b)) b <- par[["burnIn"]] <- Filter(Negate(is.null), b) # NULL means the target value
   burnInPars <- c("traitSpeciationJump", "traitEvolution", "traitPull")
-  if (!is.null(b) && !(is.list(b) && checkmate::test_names(names(b), "unique", subset.of = c("generations", burnInPars)) &&
-                       checkmate::test_count(b[["generations"]], positive = TRUE))) {
-    coll$push(paste0("Variable 'burnIn': Must be NULL or a list with 'generations' (an integer >= 1) and optionally ",
-                     paste0("'", burnInPars, "'", collapse = ", "), "."))
+  checkmate::assert_list(b, null.ok = TRUE, .var.name = "burnIn", add = coll)
+  if (is.list(b)) {
+    checkmate::assert_names(names(b), "unique", subset.of = c("generations", burnInPars),
+                            .var.name = "names(burnIn)", add = coll)
+    checkmate::assert_count(b[["generations"]], positive = TRUE, .var.name = "burnIn$generations", add = coll)
   }
   # target values and burn-in values of the trait parameters
   traitPars <- par[burnInPars]

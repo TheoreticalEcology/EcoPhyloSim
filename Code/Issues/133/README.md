@@ -70,7 +70,7 @@ SD of the competition trait (species richness):
 - A jump of the competition trait at speciation shortens this: with `traitSpeciationJump = c(0, 0.3, 0)`, about 70% of the final strength after 300 and nearly all after 1,000 generations; with 0.1, about 3,000 generations. Faster trait evolution, `traitEvolution = c(0.01, 0.05, 0.01)`, gave a similar shortening (about 75% after 300 generations, all after 1,000).
 - The Gaussian kernel (width 0.1) develops faster than the absolute kernel (final strength by about 3,000 generations without a jump, by about 300 with a jump of 0.3).
 - The species kernel acts fully from generation 100 on, as expected.
-- The final strength differs between settings (e.g. 0.08 without and 0.11 with a jump of 0.3), so the shortcuts do not reach the same end state as the default; with the absolute kernel and a jump of 0.3, richness was lower (7-10 instead of about 15 species).
+- The final strength differs between settings (e.g. 0.08 without and 0.11 with a jump of 0.3), so the shortcuts do not reach the same end state as the default; with the absolute kernel and a jump of 0.3, richness was lower (7-9 instead of about 15 species with `negativeDD = 1`).
 - A burn-in phase (`createCompletePar(burnIn = ...)`) applies such values only at the start; its pilot is in `burnInPilot/`.
 
 Not checked: other grid sizes, dispersal distances and speciation rates; `fitnessActsOn` other than mortality; whether phylogenetic indicators reach equilibrium (they can still change after 50,000 generations, see the comments on #133).

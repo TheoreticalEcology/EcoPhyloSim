@@ -662,6 +662,12 @@ drift apart; with $\alpha = 1$, the offspring gets the species mean plus $r$,
 independent of its parent. At speciation, the traits of a new species can also
 change by a larger jump (`traitSpeciationJump`, see Speciation).
 
+With `burnIn`, other values of `traitSpeciationJump`, `traitEvolution` and
+`traitPull` apply during the first generations, e.g. to let the traits diverge
+faster before the target values apply. `runs` counts generations from the start,
+including the burn-in, and species that arose during the burn-in stay in the
+phylogeny.
+
 | Argument | Meaning | Default | Range |
 |---|---|---|---|
 | `traitEvolution` | half-width $w$ of the random trait change at each birth, one value or one per trait (environment, competition, neutral) | 0.01 | between 0 and 1 |
@@ -1474,7 +1480,8 @@ discussed in the issues of the package repository:
   (`traitSpeciationJump = c(0, 0.3, 0)`) or faster trait evolution
   (`traitEvolution = c(0.01, 0.05, 0.01)`) makes the absolute kernel act
   within about 1,000 generations; with `burnIn`, these values apply only at
-  the start ([#133](https://github.com/TheoreticalEcology/EcoPhyloSim/issues/133)).
+  the start. Phylogenetic statistics such as gamma are not sped up by these
+  settings ([#133](https://github.com/TheoreticalEcology/EcoPhyloSim/issues/133)).
 :::
 
 # Community patterns

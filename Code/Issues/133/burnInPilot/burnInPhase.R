@@ -16,17 +16,18 @@
 # Per census block: logit slope of mortality per conspecific neighbor (radius 2, getMortalityData(), "dd" only),
 # sd of the competition and environmental trait, richness, gamma statistic and root time of the extant tree
 # (generation of the root node; > 1000 means no extant lineage split during the burn-in).
-# Run with the EcoPhyloSim prototype (local commit b53d418, 0.3.2.9000; the variants spec and spec_evol need it,
-# as the released burnIn does not include specRate), R 4.6.2, Windows 11,
-# 6 parallel workers, about 15-30 minutes. Run from this folder, with the prototype installed in the library given
-# by R_LIBS:  Rscript burnInPhase.R
+# Run with R 4.6.2, Windows 11, 6 parallel workers, about 15-30 minutes, from this folder:  Rscript burnInPhase.R
+# The variants none, evol and jump run with the current package; without spec and spec_evol, the summary
+# goes to summary-noSpec.csv, so that the committed summary.csv is kept. The variants spec and spec_evol need the
+# prototype that could also switch specRate (prototype-specRate.patch applied to commit 1c778ea, 0.3.2.9000,
+# installed in the library given by R_LIBS); summary.csv was computed with it for all variants.
 # Raw per-run tables go to results/ (not committed); summary.csv is committed.
 library(parallel)
 
 gens <- c(1000, 2000, 3000, 5000, 10000, 20000, 50000, 100000)
 seeds <- 1:20
 burnInGen <- 1000
-variants <- c("none", "evol", "jump", "spec", "spec_evol")
+variants <- c("none", "evol", "jump") # add "spec", "spec_evol" with the prototype (see header)
 jobs <- expand.grid(variant = variants, scenario = c("dd", "env"), seed = seeds, stringsAsFactors = FALSE)
 
 makePar <- function(scenario, variant, seed) {
@@ -103,5 +104,5 @@ agg <- do.call(rbind, lapply(split(res, list(res$scenario, res$variant, res$gene
 agg <- agg[order(agg$scenario, match(agg$variant, variants), agg$generation), ]
 num <- sapply(agg, is.numeric) & names(agg) != "generation"
 agg[num] <- signif(agg[num], 3)
-write.csv(agg, "summary.csv", row.names = FALSE)
+write.csv(agg, if (all(c("spec", "spec_evol") %in% variants)) "summary.csv" else "summary-noSpec.csv", row.names = FALSE)
 print(agg[, c("scenario", "variant", "generation", vars)], row.names = FALSE)
