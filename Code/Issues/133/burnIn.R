@@ -9,7 +9,8 @@
 # neighbors (radius 2, getMortalityData()), logit slope of mortality per
 # conspecific neighbor, sd of the competition trait, species richness.
 # Results: see README.md; raw per-run tables go to results/ (not committed),
-# the summary table summary.csv is committed.
+# the summary table summary.csv is committed. Existing runs in results/ are
+# reused; delete results/ to rerun with another package version.
 # Run with EcoPhyloSim at commit 1c778ea (0.3.2.9000), R 4.6.2, Windows 11;
 # 6 parallel workers, about 12 minutes. Run from this folder:
 #   Rscript burnIn.R

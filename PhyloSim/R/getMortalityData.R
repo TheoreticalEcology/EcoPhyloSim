@@ -21,7 +21,8 @@
 #'   next recorded generation. This is detected by a change of \code{traitMat}, as
 #'   the traits change at every birth. On average, a cell is replaced about once
 #'   per generation, so the recorded generations should be consecutive, e.g.,
-#'   \code{runs = 1000:1010} after a burn-in.
+#'   \code{runs = 10000:10010} after a burn-in (for its length, see
+#'   \code{negativeDDKernel} in \code{\link{createCompletePar}}).
 #'
 #'   With the default \code{negativeDDKernel = "absolute"} (see
 #'   \code{\link{createCompletePar}}), density dependence acts through the
