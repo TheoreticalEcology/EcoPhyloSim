@@ -48,9 +48,21 @@ checkPar <- function(par) {
   checkmate::assert_int(par[["seed"]], .var.name = "seed", add = coll)
   checkmate::assert_choice(par[["fission"]], 0:2, .var.name = "fission", add = coll)
   checkmate::assert_count(par[["protracted"]], .var.name = "protracted", add = coll)
-  for (n in c("traitSpeciationJump", "traitEvolution", "traitPull")) {
-    if (!checkmate::test_numeric(par[[n]], lower = 0, upper = 1, any.missing = FALSE) ||
-        !length(par[[n]]) %in% c(1, 3) || !is.null(names(par[[n]]))) { # names would be ignored (order counts)
+  b <- par[["burnIn"]]
+  if (is.list(b)) b <- par[["burnIn"]] <- Filter(Negate(is.null), b) # NULL means the target value
+  burnInPars <- c("traitSpeciationJump", "traitEvolution", "traitPull")
+  if (!is.null(b) && !(is.list(b) && checkmate::test_names(names(b), "unique", subset.of = c("generations", burnInPars)) &&
+                       checkmate::test_count(b[["generations"]], positive = TRUE))) {
+    coll$push(paste0("Variable 'burnIn': Must be NULL or a list with 'generations' (an integer >= 1) and optionally ",
+                     paste0("'", burnInPars, "'", collapse = ", "), "."))
+  }
+  # target values and burn-in values of the trait parameters
+  traitPars <- par[burnInPars]
+  if (is.list(b)) for (n in intersect(names(b), burnInPars)) traitPars[[paste0("burnIn$", n)]] <- b[[n]]
+  for (n in names(traitPars)) {
+    v <- traitPars[[n]]
+    if (!checkmate::test_numeric(v, lower = 0, upper = 1, any.missing = FALSE) ||
+        !length(v) %in% c(1, 3) || !is.null(names(v))) { # names would be ignored (order counts)
       coll$push(paste0("Variable '", n, "': Must be 1 or 3 unnamed values between 0 and 1."))
     }
   }
@@ -64,6 +76,11 @@ checkPar <- function(par) {
   checkmate::assert_flag(par[["convertToBinaryTree"]], .var.name = "convertToBinaryTree", add = coll)
   checkmate::assert_flag(par[["prunePhylogeny"]], .var.name = "prunePhylogeny", add = coll)
   checkmate::reportAssertions(coll)
+  if (!is.null(b)) {
+    if (length(b) == 1) message("burnIn changes no parameter, so it has no effect.")
+    else if (b[["generations"]] >= max(par[["runs"]])) message("burnIn: generations >= max(runs), so the target values ",
+                                                              "are never used.")
+  }
 
   # Conditions that connect several parameters
   x <- par[["x"]]; y <- par[["y"]]

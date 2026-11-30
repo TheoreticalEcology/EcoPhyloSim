@@ -4,6 +4,7 @@
 
 * `createCompletePar()`: new argument `traitSpeciationJump` (one value or one per trait, default 0) changes the traits of a new species by a random jump at speciation, shared by all its individuals (#114).
 * `createCompletePar()`: new arguments `traitEvolution` and `traitPull` (one value or one per trait) set the half-width of the random trait change at each birth and the weight of the pull to the species mean; the defaults 0.01 and 0.2 are the values fixed so far (#220).
+* `createCompletePar()`: new argument `burnIn` sets other values of `traitSpeciationJump`, `traitEvolution` and `traitPull` for the first generations, e.g. faster trait evolution, so that trait-based density dependence acts sooner (in the setting of #133 after about 1,000 instead of 5,000 to 10,000 generations; see `negativeDDKernel`) (#133, #229).
 * `es()`: `dimensions` also accepts the grid dimensions `c(x, y)` of a non-square grid (#124).
 * `runSimulation()`: new argument `progress` (default `TRUE`) shows a progress bar with the estimated remaining time in interactive sessions; runs can be interrupted with Esc or Ctrl+C or stopped by a time limit set with `setTimeLimit()`, and the end messages are no longer printed (#221).
 
@@ -21,10 +22,6 @@
 * `rejectionSample()` and `rejectionSamplePhylosimAnalysis()` work with a single parameter or a single summary statistic instead of stopping with an error (#201).
 * `runSimulation()` with `protracted > 0`: the offspring of an incipient individual inherit its incipient state; before, only the founding individual could complete speciation, which reduced the speciation rate by a factor of about `exp(-protracted)`. In the phylogeny, a new species now splits off when its speciation starts. Results with the default `protracted = 0` are unchanged (#143).
 * `runSimulation()` with `fission = 1` or `2`: without protracted speciation, each speciation event creates a new species. Before, two events on the same species in one generation created only one, and with `fission = 2`, events on species within one or two adjacent columns created none. `fission = 2` now splits a species by rank along the axis on which it extends farther, measured on the torus, instead of at its mean x coordinate. With `protracted > 0`, a new event no longer restarts the incipient stage of individuals marked by an earlier event. Results with fission change (#208).
-
-## Documentation
-
-* The help of `negativeDDKernel` in `createCompletePar()` and the vignette "EcoPhyloSim model" state how many generations trait-based density dependence needs to act, and how `traitSpeciationJump` and `traitEvolution` shorten this (#133).
 
 # EcoPhyloSim 0.3.2
 

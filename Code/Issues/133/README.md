@@ -71,5 +71,6 @@ SD of the competition trait (species richness):
 - The Gaussian kernel (width 0.1) develops faster than the absolute kernel (final strength by about 3,000 generations without a jump, by about 300 with a jump of 0.3).
 - The species kernel acts fully from generation 100 on, as expected.
 - The final strength differs between settings (e.g. 0.08 without and 0.11 with a jump of 0.3), so the shortcuts do not reach the same end state as the default; with the absolute kernel and a jump of 0.3, richness was lower (7-10 instead of about 15 species).
+- A burn-in phase (`createCompletePar(burnIn = ...)`) applies such values only at the start; its pilot is in `burnInPilot/`.
 
 Not checked: other grid sizes, dispersal distances and speciation rates; `fitnessActsOn` other than mortality; whether phylogenetic indicators reach equilibrium (they can still change after 50,000 generations, see the comments on #133).

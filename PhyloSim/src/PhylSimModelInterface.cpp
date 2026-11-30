@@ -130,6 +130,10 @@ using namespace Rcpp;
 //'   neutral trait) with values between 0 and 1: half-widths of the uniform trait jump of a new species (0 = no
 //'   jump), half-widths of the uniform trait change at birth and weights of the pull to the species mean at birth.
 //'   They correspond to the arguments of the same names in \code{\link{createCompletePar}}.
+//' @param burnIn Integer >= 0, number of generations at the start during which the \code{burnIn} trait parameters
+//'   are used instead of the trait parameters (0 = no burn-in).
+//' @param burnInTraitSpeciationJump,burnInTraitEvolution,burnInTraitPull Values during the burn-in, in the format
+//'   of the trait parameters; by default the target values.
 //' @param progress Logical, whether a progress bar with the estimated remaining time is printed.
 //'   In either case, the run can be interrupted (e.g. with Esc or Ctrl+C) or stopped by a time limit.
 //'
@@ -152,7 +156,10 @@ List callModel(int x, int y, int dispersal, IntegerVector runs, double specRate,
                int positiveCutoff = 1, int positiveKernel = 3, double positiveWidth = 0.1,
                NumericVector traitSpeciationJump = NumericVector::create(0, 0, 0),
                NumericVector traitEvolution = NumericVector::create(0.01, 0.01, 0.01),
-               NumericVector traitPull = NumericVector::create(0.2, 0.2, 0.2), bool progress = false) {
+               NumericVector traitPull = NumericVector::create(0.2, 0.2, 0.2), int burnIn = 0,
+               NumericVector burnInTraitSpeciationJump = NumericVector::create(),
+               NumericVector burnInTraitEvolution = NumericVector::create(),
+               NumericVector burnInTraitPull = NumericVector::create(), bool progress = false) {
 #ifdef DEBUG
     std::ofstream debugFile;
     debugFile.open("debug.txt");
@@ -216,6 +223,14 @@ List callModel(int x, int y, int dispersal, IntegerVector runs, double specRate,
     }
     R_xlen_t nCells = (R_xlen_t) x * y;
     if (specRate > nCells) Rcpp::stop("callModel(): specRate must not exceed x * y");
+    if (burnIn < 0) Rcpp::stop("callModel(): burnIn must be >= 0");
+    // without burn-in values, the burn-in uses the target values
+    if (burnInTraitSpeciationJump.length() == 0) burnInTraitSpeciationJump = traitSpeciationJump;
+    if (burnInTraitEvolution.length() == 0) burnInTraitEvolution = traitEvolution;
+    if (burnInTraitPull.length() == 0) burnInTraitPull = traitPull;
+    checkTraitPar(burnInTraitSpeciationJump, "burnInTraitSpeciationJump");
+    checkTraitPar(burnInTraitEvolution, "burnInTraitEvolution");
+    checkTraitPar(burnInTraitPull, "burnInTraitPull");
     if (airmatR.length() != 1 && airmatR.length() != nCells)
         Rcpp::stop("callModel(): airmatR must have length 1 or x * y");
     for (double a : airmatR) if (!(a >= 0 && a <= 1)) Rcpp::stop("callModel(): airmatR values must be between 0 and 1");
@@ -248,11 +263,17 @@ List callModel(int x, int y, int dispersal, IntegerVector runs, double specRate,
     if (dispersal == 1) phylSimModel.m_Global->m_Phylogeny.m_PruneDuringRun = prunePhylogeny;
     else phylSimModel.m_Local->m_Phylogeny.m_PruneDuringRun = prunePhylogeny;
     Landscape *landscape = dispersal == 1 ? static_cast<Landscape *>(phylSimModel.m_Global) : phylSimModel.m_Local;
-    for (int t = 0; t < 3; t++) {
-        landscape->m_specJump[t] = traitSpeciationJump[t];
-        landscape->m_traitEvolution[t] = traitEvolution[t];
-        landscape->m_traitPull[t] = traitPull[t];
-    }
+    // the trait parameters are read at each use and nothing is derived from them, so that they can be switched
+    // between generations (burn-in, #133)
+    auto setRates = [landscape](NumericVector jump, NumericVector evolution, NumericVector pull) {
+        for (int t = 0; t < 3; t++) {
+            landscape->m_specJump[t] = jump[t];
+            landscape->m_traitEvolution[t] = evolution[t];
+            landscape->m_traitPull[t] = pull[t];
+        }
+    };
+    if (burnIn > 0) setRates(burnInTraitSpeciationJump, burnInTraitEvolution, burnInTraitPull);
+    else setRates(traitSpeciationJump, traitEvolution, traitPull);
     phylSimModel.m_Progress = progress;
 
 
@@ -271,7 +292,11 @@ List callModel(int x, int y, int dispersal, IntegerVector runs, double specRate,
 #ifdef DEBUG
         Rcpp::Rcout << "Run model for " << curNGen << " generations\n";
 #endif
-        phylSimModel.update(curNGen);
+        if (burnIn > 0 && burnIn >= prevNGen && burnIn < runs[step]) { // the burn-in ends in this step (once, as runs[step] > burnIn)
+            phylSimModel.update(burnIn - prevNGen);
+            setRates(traitSpeciationJump, traitEvolution, traitPull);
+            phylSimModel.update(runs[step] - burnIn);
+        } else phylSimModel.update(curNGen);
 
         prevNGen = runs[step];
 
