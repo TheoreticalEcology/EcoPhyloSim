@@ -49,8 +49,6 @@ PhylSimModel::PhylSimModel(int X, int Y, int dispersal, int simulationEnd, doubl
 
     timeStep = 0;
     m_Dispersal = dispersal;
-    m_X_coordinate = X;
-    m_Y_coordinate = Y;
     m_SimulationEnd = simulationEnd;
     m_CheckEvery = std::max(1, 10000 / (X * Y));
     m_Start = m_NextInterrupt = m_NextPrint = std::chrono::steady_clock::now();
@@ -73,12 +71,10 @@ void PhylSimModel::update(unsigned int runs) {
 #endif
 
         if (m_Dispersal == 1) {
-            m_Global->increaseAge(timeStep + generation);
             m_Global->reproduce(timeStep + generation);
             m_Global->speciation(timeStep + generation);
             m_Global->m_Phylogeny.pruneIfLarge();
         } else if (m_Dispersal == 3) {
-            m_Local->increaseAge(timeStep + generation);
             m_Local->reproduce(timeStep + generation);
             m_Local->speciation(timeStep + generation);
             m_Local->m_Phylogeny.pruneIfLarge();

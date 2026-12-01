@@ -53,12 +53,7 @@ public:
     // The species to which this individual belongs.
     Species *m_Species;
 
-    // The position of this individual.
-    int m_X_coordinate;
-    int m_Y_coordinate;
-
     double m_LocalDensity;
-    unsigned long long m_Age;
     unsigned long long m_incipTag; // innermost incipient lineage (Landscape::m_incipient), 0 if none
 
     double m_nicheWidth;

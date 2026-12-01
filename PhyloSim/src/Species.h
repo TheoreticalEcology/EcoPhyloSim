@@ -11,7 +11,6 @@
 
 #define _USE_MATH_DEFINES
 
-#include <utility>
 #include  <vector>
 
 
@@ -20,21 +19,17 @@ private:
     double m_MeanSum;
     double m_NeutralSum;
     double m_CompetitionSum;
-    double m_Variance;
 
     void updateMean();
 
 public:
     unsigned long long m_Count;
-    unsigned long long m_Ancestor;
-    std::pair<int, int> m_Origin;
 
     unsigned long long m_ID;
     unsigned long long m_Date_of_Emergence;
     unsigned long long m_Date_of_Split; // start of speciation, before m_Date_of_Emergence with protracted speciation
     unsigned int m_Date_of_Extinction;
     double m_Mean;
-    double m_FirstMean, m_FirstNeutral, m_FirstComp;
     double m_NeutralMean;
     double m_CompetitionMean;
     std::vector<unsigned long long> m_Children;
@@ -47,8 +42,7 @@ public:
     void operator=(const Species &spec);
 
 
-    Species(unsigned long long id, unsigned long long father,
-            unsigned long long date, std::pair<int, int> birthplace, unsigned int runs);
+    Species(unsigned long long id, unsigned long long date, unsigned int runs);
 
     ~Species();
 
@@ -56,7 +50,6 @@ public:
 
     void removeIndividual(double env, double comp, double neutral, int generation);
 
-    unsigned long long get_species_ID();
 };
 
 
