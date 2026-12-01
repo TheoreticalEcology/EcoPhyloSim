@@ -21,7 +21,7 @@ The chosen rule cuts the kernel always at `2 * delta`, as before. Results at mul
 
 ## Checks
 
-- `identity.R`: with global dispersal and with `dispersal` at multiples of 0.5, results for a given seed are identical before and after the fix (14 settings with environment, density dependence, fitness on reproduction and recruitment, fission, positive density dependence, two or three censuses each; R 4.6.2, master 1c778ea against the fix 4a08c0e, rerun after simplifying the tolerance in `circleOffsets()`). The snapshots in `test-reproducibility.R` are unchanged.
+- `identity.R`: with global dispersal and with `dispersal` at multiples of 0.5, results for a given seed are identical before and after the fix (14 settings with environment, density dependence, fitness on reproduction and recruitment, fission, positive density dependence, two or three censuses each; R 4.6.2, master 1c778ea against the fix 49b13b1). The snapshots in `test-reproducibility.R` are unchanged.
 - `richness.R`: species richness against `dispersal` (neutral, 30 x 30 cells, `specRate = 2`, 1000 generations, 10 seeds). Mean (sd) of selected values:
 
 | dispersal | before | after |

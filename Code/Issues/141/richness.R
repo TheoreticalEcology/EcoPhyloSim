@@ -4,7 +4,7 @@
 # between multiples of 0.5 give the same result as the next lower multiple.
 #   Rscript richness.R <libraryBefore> before.csv
 #   Rscript richness.R <libraryAfter> after.csv
-# Results: see README.md. Run with R 4.6.2, master 1c778ea (before) and the fix 4a08c0e
+# Results: see README.md. Run with R 4.6.2, master 1c778ea (before) and the fix 49b13b1 (identical neighbourhoods to the run version)
 # (after); 3 parallel workers, a few minutes each.
 args <- commandArgs(TRUE)
 lib <- args[1]

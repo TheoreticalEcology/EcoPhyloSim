@@ -6,7 +6,7 @@
 #   Rscript identity.R <libraryBefore> before.rds
 #   Rscript identity.R <libraryAfter> after.rds
 #   Rscript -e 'mapply(identical, readRDS("before.rds"), readRDS("after.rds"))'
-# Checked with R 4.6.2, master 1c778ea against the fix 4a08c0e: all TRUE
+# Checked with R 4.6.2, master 1c778ea against the fix 49b13b1: all TRUE
 # (rerun after simplifying the tolerance in circleOffsets()).
 # Single thread, about a minute.
 args <- commandArgs(TRUE)

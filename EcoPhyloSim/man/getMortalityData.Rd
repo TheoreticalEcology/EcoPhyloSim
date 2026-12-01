@@ -46,7 +46,8 @@ An individual counts as dead if its cell was replaced at least once until the
 next recorded generation. This is detected by a change of \code{traitMat}, as
 the traits change at every birth. On average, a cell is replaced about once
 per generation, so the recorded generations should be consecutive, e.g.,
-\code{generations = 1000:1010} after a burn-in.
+\code{generations = 10000:10010} (for the number of generations needed, see
+\code{negativeDDKernel} and \code{burnIn} in \code{\link{createCompletePar}}).
 
 With the default \code{negativeDDKernel = "absolute"} (see
 \code{\link{createCompletePar}}), density dependence acts through the

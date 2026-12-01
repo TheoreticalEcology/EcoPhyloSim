@@ -41,6 +41,9 @@ runSimulation <- function(par, progress = TRUE)
     par$envStrength <- if (par$environment == 0) 1 else par$environment
     neutral <- par$negativeDD == 0 && par$positiveDD == 0 && par$environment == 0
     
+    # value during the burn-in: the target value unless given in par$burnIn
+    burnInValue <- function(n) if (is.null(par$burnIn[[n]])) par[[n]] else par$burnIn[[n]]
+
     ptm <- proc.time()
     
     out <- callModel( x = par$x, 
@@ -77,6 +80,10 @@ runSimulation <- function(par, progress = TRUE)
                       traitSpeciationJump = rep_len(par$traitSpeciationJump, 3),
                       traitEvolution = rep_len(par$traitEvolution, 3),
                       traitPull = rep_len(par$traitPull, 3),
+                      burnIn = if (is.null(par$burnIn)) 0L else as.integer(par$burnIn$generations),
+                      burnInTraitSpeciationJump = rep_len(burnInValue("traitSpeciationJump"), 3),
+                      burnInTraitEvolution = rep_len(burnInValue("traitEvolution"), 3),
+                      burnInTraitPull = rep_len(burnInValue("traitPull"), 3),
                       progress = progress && interactive() && !isTRUE(getOption("knitr.in.progress")))
     
     runtime <- as.numeric((proc.time() - ptm)[3])
