@@ -662,10 +662,17 @@ drift apart; with $\alpha = 1$, the offspring gets the species mean plus $r$,
 independent of its parent. At speciation, the traits of a new species can also
 change by a larger jump (`traitSpeciationJump`, see Speciation).
 
+With `burnIn`, other values of `traitSpeciationJump`, `traitEvolution` and
+`traitPull` apply during the first generations, e.g. to let the traits diverge
+faster before the target values apply. The burn-in lasts up to generation `burnIn$runs`;
+like `runs`, it counts from the start. Species that arose during the burn-in stay in the
+phylogeny.
+
 | Argument | Meaning | Default | Range |
 |---|---|---|---|
 | `traitEvolution` | half-width $w$ of the random trait change at each birth, one value or one per trait (environment, competition, neutral) | 0.01 | between 0 and 1 |
 | `traitPull` | weight $\alpha$ of the species mean in the trait of an offspring, one value or one per trait | 0.2 | between 0 and 1 |
+| `burnIn` | other values of `traitSpeciationJump`, `traitEvolution` and `traitPull` during the first generations, e.g. `list(runs = 1000, traitEvolution = c(0.01, 0.05, 0.01))` | `NULL` | |
 
 Table: Arguments of `createCompletePar()` for trait evolution.
 
@@ -1469,10 +1476,12 @@ discussed in the issues of the package repository:
 - With the trait kernels (`negativeDDKernel = "absolute"` or `"gaussian"`),
   density dependence develops only after thousands of generations, so short
   runs show little of its effect; the `"species"` kernel acts from the first
-  speciation on, and a large enough jump of the competition trait at
-  speciation (e.g. `traitSpeciationJump = c(0, 0.3, 0)`) makes the absolute
-  kernel act within a few hundred generations
-  ([#133](https://github.com/TheoreticalEcology/EcoPhyloSim/issues/133)).
+  speciation on, and a jump of the competition trait at speciation
+  (`traitSpeciationJump = c(0, 0.3, 0)`) or faster trait evolution
+  (`traitEvolution = c(0.01, 0.05, 0.01)`) makes the absolute kernel act
+  within about 1,000 generations; with `burnIn`, these values apply only at
+  the start. Phylogenetic statistics such as gamma are not sped up by these
+  settings ([#133](https://github.com/TheoreticalEcology/EcoPhyloSim/issues/133)).
 :::
 
 # Community patterns
