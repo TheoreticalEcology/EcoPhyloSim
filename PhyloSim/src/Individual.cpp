@@ -17,11 +17,8 @@
 
 Individual::Individual() {
     this->m_Species = NULL;
-    this->m_X_coordinate = -999;
-    this->m_Y_coordinate = -999;
 
     this->m_LocalDensity = 0.0; // density experienced around itself; Grid recomputes it before it is read (ensureDensity)
-    this->m_Age = 0;
     this->m_incipTag = 0;
 
     this->m_nicheWidth = 0.03659906; // environmental niche width (standard deviation), see getFitness
@@ -44,10 +41,7 @@ Individual::Individual(const Individual &ind) {
 
 
     this->m_Species = ind.m_Species;
-    this->m_X_coordinate = ind.m_X_coordinate;
-    this->m_Y_coordinate = ind.m_Y_coordinate;
     this->m_LocalDensity = ind.m_LocalDensity;
-    this->m_Age = 0;
     this->m_incipTag = ind.m_incipTag; // fixes #143 (offspring inherit the incipient state)
     this->m_nicheWidth = ind.m_nicheWidth;
     this->m_Mean = ind.m_Mean;
@@ -73,10 +67,7 @@ Individual::~Individual() {
 // that would be far more logical
 void Individual::operator=(const Individual &ind) {
     this->m_Species = ind.m_Species;
-    this->m_X_coordinate = -999;
-    this->m_Y_coordinate = -999;
     this->m_LocalDensity = ind.m_LocalDensity;
-    this->m_Age = 0;
     this->m_incipTag = ind.m_incipTag;
 
     this->m_nicheWidth = ind.m_nicheWidth;
@@ -234,8 +225,6 @@ void Individual::evolve(const double change[3], const double pull[3]) {
 // and is 0 for traits without a jump; the result is reflected at 0 and 1 as in evolve()
 void Individual::evolveDuringSpeciation(const double jump[3]) {
 
-    m_Age = 0;
-
     double *traits[3] = {&m_Mean, &m_CompetitionMarker, &m_NeutralMarker};
     for (int t = 0; t < 3; t++) {
         double &trait = *traits[t];
@@ -243,14 +232,6 @@ void Individual::evolveDuringSpeciation(const double jump[3]) {
         if (trait > 1.0) trait = 1.0 - (trait - 1.0);
         else if (trait < 0.0) trait = std::abs(trait);
     }
-
-    m_Species->m_Mean = m_Mean;
-    m_Species->m_CompetitionMean = m_CompetitionMarker;
-    m_Species->m_NeutralMean = m_NeutralMarker;
-
-    m_Species->m_FirstMean = m_Mean;
-    m_Species->m_FirstComp = m_CompetitionMarker;
-    m_Species->m_FirstNeutral = m_NeutralMarker;
 
     reportBirth(); // ATTENTION: reportBirth is called here!
 
