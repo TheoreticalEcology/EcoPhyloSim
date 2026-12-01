@@ -1,7 +1,6 @@
-# Pilot for the burn-in of #133 (createCompletePar(burnIn = ...)), run with a prototype that could also switch specRate:
-# does a run with a short burn-in (faster trait evolution, a trait jump at speciation and/or a higher speciation
-# rate during the first 1000 generations, then the default values) reach the same state as a long run with the
-# default values throughout?
+# Pilot for the burn-in of #133 (createCompletePar(burnIn = ...)): does a run with a short burn-in (faster trait
+# evolution or a trait jump at speciation during the first 1000 generations, then the default values) reach the
+# same state as a long run with the default values throughout?
 #
 # Scenario "dd" (setting of #133): 50 x 50 cells, dispersal = 1, negativeDD = 1, negativeDDCut = 2, absolute
 # kernel, specRate = 1, other arguments at their defaults. Scenario "env": 50 x 50, dispersal = 1, environment = 1,
@@ -10,24 +9,19 @@
 #   none       no burn-in (reference)
 #   evol       traitEvolution 0.05 for the trait under selection (competition in "dd", environment in "env")
 #   jump       traitSpeciationJump 0.3 for that trait
-#   spec       specRate 5 (dd) or 10 (env)
-#   spec_evol  spec and evol together
 # 20 seeds per variant; 6 consecutive censuses (g + 0:5) at g = 1000, 2000, 3000, 5000, 10000, 20000, 50000, 100000.
 # Per census block: logit slope of mortality per conspecific neighbor (radius 2, getMortalityData(), "dd" only),
 # sd of the competition and environmental trait, richness, gamma statistic and root time of the extant tree
 # (generation of the root node; > 1000 means no extant lineage split during the burn-in).
-# Run with R 4.6.2, Windows 11, 6 parallel workers, about 15-30 minutes, from this folder:  Rscript burnInPhase.R
-# The variants none, evol and jump run with the current package; without spec and spec_evol, the summary
-# goes to summary-noSpec.csv, so that the committed summary.csv is kept. The variants spec and spec_evol need the
-# prototype that could also switch specRate (prototype-specRate.patch applied to commit 1c778ea, 0.3.2.9000,
-# installed in the library given by R_LIBS); summary.csv was computed with it for all variants.
-# Raw per-run tables go to results/ (not committed); summary.csv is committed.
+# Run with EcoPhyloSim 0.3.2.9000 with burnIn (PR #231), R 4.6.2, Windows 11, 6 parallel workers, less than
+# 30 minutes, from this folder:  Rscript burnInPhase.R
+# Raw per-run tables go to results/, the summary to summary-burnInPhase.csv (both not committed).
 library(parallel)
 
 gens <- c(1000, 2000, 3000, 5000, 10000, 20000, 50000, 100000)
 seeds <- 1:20
 burnInGen <- 1000
-variants <- c("none", "evol", "jump") # add "spec", "spec_evol" with the prototype (see header)
+variants <- c("none", "evol", "jump")
 jobs <- expand.grid(variant = variants, scenario = c("dd", "env"), seed = seeds, stringsAsFactors = FALSE)
 
 makePar <- function(scenario, variant, seed) {
@@ -35,10 +29,8 @@ makePar <- function(scenario, variant, seed) {
   boost <- function(value) { v <- c(0.01, 0.01, 0.01); v[t] <- value; v }
   b <- switch(variant, none = NULL,
               evol = list(traitEvolution = boost(0.05)),
-              jump = list(traitSpeciationJump = { v <- c(0, 0, 0); v[t] <- 0.3; v }),
-              spec = list(specRate = if (scenario == "dd") 5 else 10),
-              spec_evol = list(specRate = if (scenario == "dd") 5 else 10, traitEvolution = boost(0.05)))
-  if (!is.null(b)) b <- c(setNames(list(burnInGen), if (any(grepl("spec", variants))) "generations" else "runs"), b) # prototype: generations
+              jump = list(traitSpeciationJump = { v <- c(0, 0, 0); v[t] <- 0.3; v }))
+  if (!is.null(b)) b <- c(list(runs = burnInGen), b)
   runs <- c(outer(0:5, gens, "+"))
   if (scenario == "dd") {
     EcoPhyloSim::createCompletePar(x = 50, y = 50, dispersal = 1, negativeDD = 1, negativeDDCut = 2,
@@ -104,5 +96,5 @@ agg <- do.call(rbind, lapply(split(res, list(res$scenario, res$variant, res$gene
 agg <- agg[order(agg$scenario, match(agg$variant, variants), agg$generation), ]
 num <- sapply(agg, is.numeric) & names(agg) != "generation"
 agg[num] <- signif(agg[num], 3)
-write.csv(agg, if (all(c("spec", "spec_evol") %in% variants)) "summary.csv" else "summary-noSpec.csv", row.names = FALSE)
+write.csv(agg, "summary-burnInPhase.csv", row.names = FALSE)
 print(agg[, c("scenario", "variant", "generation", vars)], row.names = FALSE)

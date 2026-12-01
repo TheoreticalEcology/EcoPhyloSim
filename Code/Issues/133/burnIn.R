@@ -8,8 +8,8 @@
 # Per census block: mortality of individuals with 0-3 and 9-12 conspecific
 # neighbors (radius 2, getMortalityData()), logit slope of mortality per
 # conspecific neighbor, sd of the competition trait, species richness.
-# Results: see README.md; raw per-run tables go to results/ (not committed),
-# the summary table summary.csv is committed. Existing runs in results/ are
+# Results: see README.md; raw per-run tables go to results/, the summary to
+# summary-burnIn.csv (both not committed). Existing runs in results/ are
 # reused; delete results/ to rerun with another package version.
 # Run with EcoPhyloSim at commit 1c778ea (0.3.2.9000), R 4.6.2, Windows 11;
 # 6 parallel workers, about 12 minutes. Run from this folder:
@@ -69,5 +69,5 @@ agg$slopeSd <- sdSlope$slope[match(paste(agg$setting, agg$generation),
                                    paste(sdSlope$setting, sdSlope$generation))]
 agg <- agg[order(match(agg$setting, settings$name), agg$generation), ]
 agg[, -(1:2)] <- signif(agg[, -(1:2)], 3)
-write.csv(agg, "summary.csv", row.names = FALSE)
+write.csv(agg, "summary-burnIn.csv", row.names = FALSE)
 print(agg, row.names = FALSE)

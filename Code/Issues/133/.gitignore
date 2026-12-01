@@ -1,3 +1,4 @@
 results/
-burnIn.log
-burnIn.err
+*.csv
+*.log
+*.err
