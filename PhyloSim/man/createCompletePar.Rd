@@ -78,7 +78,7 @@ createCompletePar(x = 50, y = 50, dispersal = "global", runs = 100,
 
 \item{traitPull}{Numeric, one value for all traits or three values, each between 0 and 1: weight of the current species mean in the trait of an offspring (see \code{traitEvolution}). With 0, there is no pull, so that the traits of the lineages within a species drift apart; with 1, the trait of the parent is ignored and the offspring gets the species mean plus the random change.}
 
-\item{burnIn}{NULL (default) or a list with \code{generations} (number of generations of the burn-in) and values of some of \code{traitSpeciationJump}, \code{traitEvolution} and \code{traitPull} (in the same format as these arguments), which apply during the first \code{generations} generations; afterwards, the arguments of the same names apply. \code{runs} counts generations from the start, including the burn-in. Faster trait evolution or a trait jump at speciation during the burn-in shortens the time until trait-based density dependence acts (see \code{negativeDDKernel}): in the setting described there, \code{burnIn = list(generations = 1000, traitEvolution = c(0.01, 0.05, 0.01))} gave the final effect on mortality at generation 1,000, and from generation 10,000 on, the community did not differ detectably from long runs without burn-in. Phylogenetic statistics, e.g. gamma, still needed about 10,000 generations or longer, with or without burn-in. Species that arose during the burn-in stay in the phylogeny, so the burn-in is meant for analyses of the community, not of its evolutionary history. With \code{protracted > 0}, speciation started during the burn-in completes afterwards, with the target \code{traitSpeciationJump}.}
+\item{burnIn}{NULL (default) or a list with \code{runs} (the generation at which the burn-in ends) and values of some of \code{traitSpeciationJump}, \code{traitEvolution} and \code{traitPull} (in the same format as these arguments), which apply up to generation \code{burnIn$runs}; afterwards, the arguments of the same names apply. Both \code{runs} and \code{burnIn$runs} count generations from the start, so the burn-in is part of the run. Faster trait evolution or a trait jump at speciation during the burn-in shortens the time until trait-based density dependence acts (see \code{negativeDDKernel}): in the setting described there, \code{burnIn = list(runs = 1000, traitEvolution = c(0.01, 0.05, 0.01))} gave the final effect on mortality at generation 1,000, and from generation 10,000 on, the community did not differ detectably from long runs without burn-in. Phylogenetic statistics, e.g. gamma, still needed about 10,000 generations or longer, with or without burn-in. Species that arose during the burn-in stay in the phylogeny, so the burn-in is meant for analyses of the community, not of its evolutionary history. With \code{protracted > 0}, speciation started during the burn-in completes afterwards, with the target \code{traitSpeciationJump}.}
 
 \item{density, densityCut}{Deprecated names of \code{negativeDD} and \code{negativeDDCut}.}
 }
@@ -103,7 +103,7 @@ simu <- runSimulation(par)
 
 ## Faster evolution of the competition trait during the first 1000 generations
 par <- createCompletePar(x = 50, y = 50, dispersal = 1, runs = c(1000, 2000), negativeDD = 1,
-        burnIn = list(generations = 1000, traitEvolution = c(0.01, 0.05, 0.01)))
+        burnIn = list(runs = 1000, traitEvolution = c(0.01, 0.05, 0.01)))
 }
 \seealso{
 \code{\link{getMortalityData}} for analyses of density dependence in mortality

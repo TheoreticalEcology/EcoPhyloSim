@@ -54,9 +54,9 @@ checkPar <- function(par) {
   burnInPars <- c("traitSpeciationJump", "traitEvolution", "traitPull")
   checkmate::assert_list(b, null.ok = TRUE, .var.name = "burnIn", add = coll)
   if (is.list(b)) {
-    checkmate::assert_names(names(b), "unique", subset.of = c("generations", burnInPars),
+    checkmate::assert_names(names(b), "unique", subset.of = c("runs", burnInPars),
                             .var.name = "names(burnIn)", add = coll)
-    checkmate::assert_count(b[["generations"]], positive = TRUE, .var.name = "burnIn$generations", add = coll)
+    checkmate::assert_count(b[["runs"]], positive = TRUE, .var.name = "burnIn$runs", add = coll)
   }
   # target values and burn-in values of the trait parameters
   traitPars <- par[burnInPars]
@@ -80,7 +80,7 @@ checkPar <- function(par) {
   checkmate::reportAssertions(coll)
   if (!is.null(b)) {
     if (length(b) == 1) message("burnIn changes no parameter, so it has no effect.")
-    else if (b[["generations"]] >= max(par[["runs"]])) message("burnIn: generations >= max(runs), so the target values ",
+    else if (b[["runs"]] >= max(par[["runs"]])) message("burnIn$runs >= max(runs), so the target values ",
                                                               "are never used.")
   }
 

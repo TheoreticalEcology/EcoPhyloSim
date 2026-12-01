@@ -38,7 +38,7 @@ makePar <- function(scenario, variant, seed) {
               jump = list(traitSpeciationJump = { v <- c(0, 0, 0); v[t] <- 0.3; v }),
               spec = list(specRate = if (scenario == "dd") 5 else 10),
               spec_evol = list(specRate = if (scenario == "dd") 5 else 10, traitEvolution = boost(0.05)))
-  if (!is.null(b)) b <- c(list(generations = burnInGen), b)
+  if (!is.null(b)) b <- c(setNames(list(burnInGen), if (any(grepl("spec", variants))) "generations" else "runs"), b) # prototype: generations
   runs <- c(outer(0:5, gens, "+"))
   if (scenario == "dd") {
     EcoPhyloSim::createCompletePar(x = 50, y = 50, dispersal = 1, negativeDD = 1, negativeDDCut = 2,
