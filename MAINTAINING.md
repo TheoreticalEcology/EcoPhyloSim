@@ -6,12 +6,12 @@ This page is for the EcoPhyloSim team (maintainers and collaborators with write 
 
 - Set the target release as the milestone of the issue or pull request.
 - Team members may merge their own pull requests. If in doubt, request a review from another team member first.
-- As an exception to the pull request workflow, trivial changes and changes outside the package folder `PhyloSim/` (e.g., `.github/`; in `PhyloSim/` only `NEWS.md` and the version bump after a release) can be committed directly to `master`.
+- As an exception to the pull request workflow, trivial changes and changes outside the package folder `EcoPhyloSim/` (e.g., `.github/`; in `EcoPhyloSim/` only `NEWS.md` and the version bump after a release) can be committed directly to `master`.
 
 ## Releases
 
-- Before tagging a release, run the model-behavior design with the commit that freezes the release and rebuild the data sets as described in "Release" of [PhyloSim/data-raw/model-behavior/README.md](PhyloSim/data-raw/model-behavior/README.md) (days of computing); after tagging, attach the archive of the run to the GitHub release.
-- With every version change in `PhyloSim/DESCRIPTION`, also set its `Date` field to the current date: `citation("EcoPhyloSim")`, also in the user guide vignette, takes the year from it unless the package is installed from CRAN, and `R CMD check --as-cran` notes a `Date` older than a month.
+- Before tagging a release, run the model-behavior design with the commit that freezes the release and rebuild the data sets as described in "Release" of [EcoPhyloSim/data-raw/model-behavior/README.md](EcoPhyloSim/data-raw/model-behavior/README.md) (days of computing); after tagging, attach the archive of the run to the GitHub release.
+- With every version change in `EcoPhyloSim/DESCRIPTION`, also set its `Date` field to the current date: `citation("EcoPhyloSim")`, also in the user guide vignette, takes the year from it unless the package is installed from CRAN, and `R CMD check --as-cran` notes a `Date` older than a month.
 
 ## Branches
 

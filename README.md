@@ -6,8 +6,9 @@ explicit biogeographical and phylogenetic data.
 ### Installation
 
 You can install directly from gh, using the ‘remotes’ package;
-`ref = "v0.3.2"` installs the release 0.3.2, without it you get the
-development version:
+this installs the release 0.3.2; for the development version, drop
+`ref` and use `subdir = "EcoPhyloSim"` (the package folder was renamed
+after 0.3.2):
 
     remotes::install_github(repo = "TheoreticalEcology/EcoPhyloSim", 
                              subdir = "PhyloSim",  
@@ -20,11 +21,13 @@ development version:
 
 ### Example
 
+The example uses the names of the development version; with release 0.3.2, use `runs` instead of `generations` and `rep` instead of `nPlots`.
+
     set.seed(123)
     library(EcoPhyloSim)
 
     # Define a parameter set
-    par <- createCompletePar(x = 50, y = 50, dispersal = 1 , runs = 1000)
+    par <- createCompletePar(x = 50, y = 50, dispersal = 1 , generations = 1000)
 
     # Run the model
     simu <- runSimulation(par)
@@ -34,7 +37,7 @@ development version:
 ![](Readme_files/figure-markdown_strict/unnamed-chunk-2-1.png)
 
     #Look at the species area relation
-    sac(simu, rep = 100, plot= TRUE)
+    sac(simu, nPlots = 100, plot= TRUE)
 
 ![](Readme_files/figure-markdown_strict/unnamed-chunk-2-2.png)
 

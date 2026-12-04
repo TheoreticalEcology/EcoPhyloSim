@@ -4,7 +4,7 @@ args <- commandArgs(TRUE)
 library(EcoPhyloSim, lib.loc = args[3])
 source(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE))), "settings.R"))
 gens <- if (length(args) >= 4) as.integer(args[4]) else 2000
-par <- settingPar(args[1], runs = gens, seed = 1)
+par <- settingPar(args[1], runs = gens, seed = 1) # runs: also builds before #199
 writeLines(as.character(Sys.getpid()), args[2])
 Sys.sleep(4)  # time for the profiler to attach
 t <- system.time(sim <- runSimulation(par))

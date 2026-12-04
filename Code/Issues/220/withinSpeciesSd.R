@@ -10,7 +10,7 @@ library(EcoPhyloSim)
 set <- list(c(0.01, 0.2), c(0.05, 0.5), c(0.05, 0.1), c(0.1, 1))
 for (s in set) {
   sds <- sapply(1:3, function(seed) {
-    par <- createCompletePar(x = 50, y = 50, runs = 2000, specRate = 2, seed = seed,
+    par <- createCompletePar(x = 50, y = 50, generations = 2000, specRate = 2, seed = seed,
                              traitEvolution = s[1], traitPull = s[2])
     invisible(capture.output(simu <- runSimulation(par)))
     o <- simu$Output[[1]]

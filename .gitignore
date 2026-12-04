@@ -10,13 +10,13 @@
 00check.log
 
 *.so
-PhyloSim/vignettes/Vignette_bib.bib.bak
-PhyloSim/inst/doc/PhyloSimManual.R
-PhyloSim/vignettes/PhyloSimManual.R
-PhyloSim/inst/doc/ModelDescription.R
-PhyloSim/vignettes/ModelDescription.R
-PhyloSim/inst/doc/ModelHistory.R
-PhyloSim/vignettes/ModelHistory.R
+EcoPhyloSim/vignettes/Vignette_bib.bib.bak
+EcoPhyloSim/inst/doc/PhyloSimManual.R
+EcoPhyloSim/vignettes/PhyloSimManual.R
+EcoPhyloSim/inst/doc/ModelDescription.R
+EcoPhyloSim/vignettes/ModelDescription.R
+EcoPhyloSim/inst/doc/ModelHistory.R
+EcoPhyloSim/vignettes/ModelHistory.R
 
 
 *.aux
@@ -26,5 +26,5 @@ PhyloSim/vignettes/ModelHistory.R
 .Rhistory
 Rplots.pdf
 .claude/
-PhyloSim/data-raw/cache/
+EcoPhyloSim/data-raw/cache/
 

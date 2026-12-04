@@ -1,6 +1,6 @@
 # Checks that a change of the C++ model keeps its results: runs short simulations covering the main code paths with
 # two builds and compares their complete output with identical() (bit-identical results for the same seed). This
-# covers more settings and longer runs than the hash test in PhyloSim/tests/testthat/test-reproducibility.R.
+# covers more settings and longer runs than the hash test in EcoPhyloSim/tests/testthat/test-reproducibility.R.
 # usage: Rscript identity.R run <library folder> <output.rds> [long]
 #        Rscript identity.R compare <reference.rds> <new.rds>
 # Default: 16 settings x 2 seeds, censuses at 150 and 300 generations; "long": 7 density-dependence settings,
@@ -46,7 +46,7 @@ sel <- if (long) c("dd2", "dd2species", "posDD", "dd2recruit", "envDDGlobal", "f
 out <- list()
 for (n in sel) for (seed in if (long) 3 else 1:2) {
   par <- do.call(createCompletePar, modifyList(list(x = 50, y = 50, specRate = 2, seed = seed,
-                                                    runs = if (long) c(1000, 2000) else c(150, 300)), settings[[n]]))
+                                                    runs = if (long) c(1000, 2000) else c(150, 300)), settings[[n]])) # runs: also builds before #199
   sim <- suppressWarnings(runSimulation(par))
   out[[paste(n, seed)]] <- lapply(sim$Output, function(o) o[setdiff(names(o), "runtime")])
 }

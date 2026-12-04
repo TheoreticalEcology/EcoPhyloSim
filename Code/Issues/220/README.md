@@ -25,7 +25,7 @@ Question: which small simulation shows how `traitEvolution` and `traitSpeciation
 - Clustering measure: `picante::ses.mpd()` with `null.model = "taxa.labels"` on the unweighted community matrix of 30 plots of 5 x 5 cells, share of plots with p <= 0.05 (99 repetitions). `nullModel()` was not used: its abundance-weighted MPD includes pairs of conspecific individuals, so it mostly measures spatial aggregation of species rather than phylogenetic relatedness. No numbers were recorded for this comparison.
 - Niche conservatism: Blomberg's K of the species means of the environmental trait (`picante::Kcalc()`).
 
-The code is the chunk `nicheConservatism` in `PhyloSim/vignettes/ModelDescription.Rmd`; it runs when the vignette is built (about 4 minutes on one thread). Means of 3 seeds (K / share of clustered plots):
+The code is the chunk `nicheConservatism` in `EcoPhyloSim/vignettes/ModelDescription.Rmd`; it runs when the vignette is built (about 4 minutes on one thread). Means of 3 seeds (K / share of clustered plots):
 
 | traitEvolution | jump 0 | jump 0.3 | jump 1 |
 |---|---|---|---|
