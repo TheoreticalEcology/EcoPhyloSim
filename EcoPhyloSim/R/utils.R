@@ -1,7 +1,7 @@
 #' @title Get Recent Species
-#' @description Function to extract the recent species of a PhyloSim object
-#' @param sim PhyloSim object
-#' @details The function extracts the IDs of the recent species of the grid in the PhyloSim object.
+#' @description Function to extract the recent species of an EcoPhyloSim object
+#' @param sim EcoPhyloSim object
+#' @details The function extracts the IDs of the recent species of the grid in the EcoPhyloSim object.
 #' @return List of vectors containing the species IDs.
 #' @author Tankred Ott
 #' @examples 
@@ -27,12 +27,12 @@ getSpecies <- function (sim) {
 }
 
 #' @title Get Species Trait
-#' @description Function to extract the traits of a species from a PhyloSim object.
-#' @param sim PhyloSim object
+#' @description Function to extract the traits of a species from an EcoPhyloSim object.
+#' @param sim EcoPhyloSim object
 #' @param speciesID Integer, species ID
 #' @param trait String, determining which trait should be returned ("environment", "competition", "neutral"). Default is "neutral".
 #' @param whichRun Integer, specifying from which run the data should be collected.
-#' @details The function extracts the environmental, competition or neutral trait of the species with speciesID from the PhyloSim object. If there are multiple runs, whichRun determines which run should be used.
+#' @details The function extracts the environmental, competition or neutral trait of the species with speciesID from the EcoPhyloSim object. If there are multiple runs, whichRun determines which run should be used.
 
 #' @return Vector, containing the trait values
 #' @author Tankred Ott
@@ -71,11 +71,11 @@ getSpeciesTrait <- function (sim, speciesID, trait="neutral", whichRun = 1) {
 }
 
 #' @title Get Species Traits
-#' @description Function to extract the traits of a species from a PhyloSim object.
-#' @param sim PhyloSim object
+#' @description Function to extract the traits of a species from an EcoPhyloSim object.
+#' @param sim EcoPhyloSim object
 #' @param speciesID Integer, species ID
 #' @param whichRun Integer, specifying from which run the data should be collected.
-#' @details The function extracts the environmental, competition and neutral trait of the species with speciesID from the PhyloSim object. If there are multiple runs, whichRun determines which run should be used.
+#' @details The function extracts the environmental, competition and neutral trait of the species with speciesID from the EcoPhyloSim object. If there are multiple runs, whichRun determines which run should be used.
 #' @return List of trait types containing vectors with trait values.
 #' @author Tankred Ott
 #' @examples 
@@ -110,8 +110,8 @@ getSpeciesTraits <- function (sim, speciesID, whichRun = 1) {
 
 
 #' @title Get Species Indices
-#' @description Function to get the indices (positions) of a species on the PhyloSim grid
-#' @param sim PhyloSim object
+#' @description Function to get the indices (positions) of a species on the grid of an EcoPhyloSim object
+#' @param sim EcoPhyloSim object
 #' @param speciesID Integer, species ID
 #' @param whichRun Integer, specifying from which run the data should be collected.
 #' @details The function returns the positions of all individuals of the species with speciesID in the species matrix of the run selected by whichRun.

@@ -4,23 +4,25 @@
 \alias{localPlots}
 \title{Create Subplots}
 \usage{
-localPlots(simu, which.result = NULL, size, n, community = FALSE,
-  plot = FALSE, nested = FALSE)
+localPlots(simu, which.result = NULL, plotSize, nPlots, community = FALSE,
+  plot = FALSE, nested = FALSE, size, n)
 }
 \arguments{
-\item{simu}{Simulation output of the class "PhyloSim", usually consisting of several lists. Needs to contain at least a species matrix ($specMat)}
+\item{simu}{Simulation output of the class "EcoPhyloSim", usually consisting of several lists. Needs to contain at least a species matrix ($specMat)}
 
 \item{which.result}{Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default, the last result is used.}
 
-\item{size}{A single value (or a vector) determining the edge length(s) of the generated subplots. Must not exceed the shorter side of the grid.}
+\item{plotSize}{Integer or integer vector, edge length(s) of the subplots in grid cells (not their area). Must not exceed the shorter side of the grid.}
 
-\item{n}{The number of subplots to be generated for each element of size}
+\item{nPlots}{Integer, number of subplots for each element of \code{plotSize}.}
 
 \item{community}{Logical, determining whether to generate a community table or not. default is FALSE}
 
 \item{plot}{Logical, determining whether the results should be shown graphically. Default is FALSE.}
 
 \item{nested}{Logical, determining whether the subplots should be nested (see Details).}
+
+\item{size, n}{Deprecated names of \code{plotSize} and \code{nPlots}.}
 }
 \value{
 A list with the species matrices of the subplots (subPlots), the corresponding environment (envPlots) and competition trait (compPlots) matrices, the subplot centers (positions) and, if community = TRUE, a community table (communityTable) with plots in rows and species in columns.
@@ -29,7 +31,7 @@ A list with the species matrices of the subplots (subPlots), the corresponding e
 Generates subplots from a metacommunity, simulating field conditions
 }
 \details{
-If nested == TRUE the subplots are produced in a sequential order. That means if your 'size' argument has the length 5 and your 'n' argument is 2 you will get ten subplots. The first five will be one group of nested plots and the last five the second group of nested plots.
+If nested == TRUE the subplots are produced in a sequential order. That means if your 'plotSize' argument has the length 5 and your 'nPlots' argument is 2 you will get ten subplots. The first five will be one group of nested plots and the last five the second group of nested plots.
 }
 \examples{
 library(EcoPhyloSim)
@@ -43,6 +45,6 @@ par <- createCompletePar(x = xSize,
 
 sim <- runSimulation(par = par)
 
-localPlots(simu = sim, size = 2, n = 3, plot = TRUE)
+localPlots(simu = sim, plotSize = 2, nPlots = 3, plot = TRUE)
 
 }

@@ -4,26 +4,28 @@
 \alias{sac}
 \title{Species Area Curve}
 \usage{
-sac(simu, which.result = NULL, size = NULL, rep = 50, plot = T,
-  title = "SAC", nested = FALSE)
+sac(simu, which.result = NULL, plotSize = NULL, nPlots = 50, plot = T,
+  title = "SAC", nested = FALSE, size, rep)
 }
 \arguments{
-\item{simu}{Simulation output of the class "PhyloSim", usually consisting of several lists. Needs at least the spatial distribution of the species stored in a matrix ($specMat)}
+\item{simu}{Simulation output of the class "EcoPhyloSim", usually consisting of several lists. Needs at least the spatial distribution of the species stored in a matrix ($specMat)}
 
 \item{which.result}{Integer or integer vector, determines which results should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used. With several results, e.g. \code{c(18, 19, 20)}, or "all", these results are shown in one plot (see 'Details').}
 
-\item{size}{a single value or a vector determining the edge length of the subplots. If not provided, up to 10 logarithmically spaced plot sizes between 2 and the shorter side of the grid will be used.}
+\item{plotSize}{Integer or integer vector, edge length(s) of the subplots in grid cells (not their area). If not provided, up to 10 logarithmically spaced plot sizes between 2 and the shorter side of the grid will be used.}
 
-\item{rep}{The number of repetitions per size to calculate the mean}
+\item{nPlots}{Integer, number of subplots per size from which the mean species richness is calculated.}
 
 \item{plot}{Logical determining whether to plot the SAC or not}
 
 \item{title}{String, determining the title of the plot}
 
 \item{nested}{Logical, determining whether nested subplots should be used.}
+
+\item{size, rep}{Deprecated names of \code{plotSize} and \code{nPlots}.}
 }
 \value{
-A data frame with the plot area (size^2), the mean species richness and its 5\% and 95\% quantiles. If which.result = "all" or contains several results, the plot is drawn and NULL is returned.
+A data frame with the plot area (plotSize^2), the mean species richness and its 5\% and 95\% quantiles. If which.result = "all" or contains several results, the plot is drawn and NULL is returned.
 }
 \description{
 Plots the species area curve for a given community.
@@ -60,14 +62,14 @@ sac(simu = simu.envcom.local)
 
 #Plot SAC curve with random plot size
 
-sac(simu=simu.envcom.local, size = sort(sample(c(10:100), size = 10)))
+sac(simu=simu.envcom.local, plotSize = sort(sample(c(10:100), size = 10)))
 
 
 
 #Plot SAC curve with repetitions
 simu <- simu.envcom.local
 par(mfrow=c(3,1))
-sac(simu=simu.envcom.local, rep = 3)
-sac(simu=simu.envcom.local, rep = 30)
-sac(simu=simu.envcom.local, rep = 30)
+sac(simu=simu.envcom.local, nPlots = 3)
+sac(simu=simu.envcom.local, nPlots = 30)
+sac(simu=simu.envcom.local, nPlots = 30)
 }

@@ -63,13 +63,13 @@ test_that("runSimulationBatch(onError = \"NA\") keeps the other simulations if o
   expect_error(run(), "Must be >= 1")
   expect_warning(out <- run(onError = "NA"), "1 of 3 simulations failed")
   expect_length(out, 3)
-  expect_s3_class(out[[1]], "PhyloSim")
+  expect_s3_class(out[[1]], "EcoPhyloSim")
   expect_true(is.na(out[[2]]))
   expect_match(attr(out[[2]], "error"), "Must be >= 1")
   skip_on_cran() # starts a cluster
   expect_warning(out <- run(parallel = 1, onError = "NA"), "1 of 3 simulations failed")
   expect_true(is.na(out[[2]]))
-  expect_s3_class(out[[3]], "PhyloSim")
+  expect_s3_class(out[[3]], "EcoPhyloSim")
 })
 
 test_that("runPhylosimAnalysis and chunkwiseCleanup drop only the failed simulations (#158)", {

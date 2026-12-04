@@ -19,4 +19,4 @@ phylogeny <- simu$Output[[2]]$phylogeny
 plot(phylogeny)
 
 #Look at the species area relation
-sac(simu, size = c(1,10,30,50), rep = 100, plot= TRUE)
+sac(simu, plotSize = c(1,10,30,50), nPlots = 100, plot= TRUE)

@@ -1,21 +1,24 @@
 
 #' @title Species Area Curve
 #' @description Plots the species area curve for a given community. 
-#' @param simu Simulation output of the class "PhyloSim", usually consisting of several lists. Needs at least the spatial distribution of the species stored in a matrix ($specMat)
+#' @param simu Simulation output of the class "EcoPhyloSim", usually consisting of several lists. Needs at least the spatial distribution of the species stored in a matrix ($specMat)
 #' @param which.result Integer or integer vector, determines which results should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used. With several results, e.g. \code{c(18, 19, 20)}, or "all", these results are shown in one plot (see 'Details').
-#' @param size a single value or a vector determining the edge length of the subplots. If not provided, up to 10 logarithmically spaced plot sizes between 2 and the shorter side of the grid will be used.
-#' @param rep The number of repetitions per size to calculate the mean 
+#' @param plotSize Integer or integer vector, edge length(s) of the subplots in grid cells (not their area). If not provided, up to 10 logarithmically spaced plot sizes between 2 and the shorter side of the grid will be used.
+#' @param nPlots Integer, number of subplots per size from which the mean species richness is calculated.
 #' @param plot Logical determining whether to plot the SAC or not
 #' @param title String, determining the title of the plot
 #' @param nested Logical, determining whether nested subplots should be used.
+#' @param size,rep Deprecated names of \code{plotSize} and \code{nPlots}.
 #' @details Displays the accumulated species richness as a function of plot size. It serves as an indicator for the clustering of a species community. A positively bent curve usually indicates clustering since an increase in plot size leads to an increase in species richness while a negatively bent curve indicates a more neutral distribution of species within the community. \cr\cr If which.result = "all" or contains several results, these results are shown in one plot. The colors of the lines are plotted as a gradient from blue (first results) to red (end result).
-#' @return A data frame with the plot area (size^2), the mean species richness and its 5% and 95% quantiles. If which.result = "all" or contains several results, the plot is drawn and NULL is returned.
+#' @return A data frame with the plot area (plotSize^2), the mean species richness and its 5% and 95% quantiles. If which.result = "all" or contains several results, the plot is drawn and NULL is returned.
 #' @example /inst/examples/plotSAC-help.R
 
 #' @export
 #' 
 ## Modification of the SAC function to plot all recorded time steps
-sac <- function(simu, which.result = NULL, size = NULL, rep=50, plot=T, title="SAC" , nested = FALSE){
+sac <- function(simu, which.result = NULL, plotSize = NULL, nPlots = 50, plot = T, title = "SAC", nested = FALSE, size, rep){
+  size <- renamedArg(plotSize, size, missing(plotSize), missing(size), "plotSize", "size")
+  n <- renamedArg(nPlots, rep, missing(nPlots), missing(rep), "nPlots", "rep")
   
   meanSpeciesRichnessUpperCI <- numeric()
   meanSpeciesRichnessLowerCI <- numeric()
@@ -47,12 +50,12 @@ sac <- function(simu, which.result = NULL, size = NULL, rep=50, plot=T, title="S
     
      meanSpeciesRichness <- numeric()
 
-      subPlots <- localPlots(size=size, n = rep, simu=simu, which.result = res, nested = nested)$subPlots
+      subPlots <- localPlots(plotSize = size, nPlots = n, simu = simu, which.result = res, nested = nested)$subPlots
 
       speciesRichness <- sapply(subPlots, SR)
       speciesRichnesslist <-list()
       
-      f <- rep(1:length(size), length(speciesRichness)/length(size))
+      f <- base::rep(1:length(size), length(speciesRichness)/length(size)) # base::, as the argument rep may be missing
       
       for(i in 1: length(speciesRichness)){
         if(i <= length(size)){

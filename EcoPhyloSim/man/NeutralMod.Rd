@@ -6,8 +6,8 @@
 \usage{
 NeutralMod(x = 50, y = 50, dispersal = "global", generations = 100,
   specRate = 1, negativeDD = 0, negativeDDCut = 1, seed = NULL,
-  verbose = TRUE, positiveDD = 0, positiveDDCut = 1, density, densityCut,
-  runs)
+  progress = TRUE, positiveDD = 0, positiveDDCut = 1, density,
+  densityCut, runs, verbose)
 }
 \arguments{
 \item{x}{Integer, dimension of the landscape in x-direction; the grid must have at least 2 cells (x * y >= 2)}
@@ -26,17 +26,17 @@ NeutralMod(x = 50, y = 50, dispersal = "global", generations = 100,
 
 \item{seed}{Integer, random seed. If NULL (default), a seed is drawn. Apart from this draw, the random number stream of the R session is not changed.}
 
-\item{verbose}{Logical, if TRUE, reports progress every 100 generations and the runtime}
+\item{progress}{Logical, if TRUE (default), reports progress every 100 generations and the runtime as messages; FALSE prints nothing.}
 
 \item{positiveDD, positiveDDCut}{Experimental. Strength (between 0 and 1) and radius of conspecific positive density dependence, as \code{negativeDD} and \code{negativeDDCut}.}
 
-\item{density, densityCut, runs}{Deprecated names of \code{negativeDD}, \code{negativeDDCut} and \code{generations}.}
+\item{density, densityCut, runs, verbose}{Deprecated names of \code{negativeDD}, \code{negativeDDCut}, \code{generations} and \code{progress}.}
 }
 \value{
-An object of class \code{PhyloSim}, see \code{\link{runSimulation}}. Each element of \code{Output} contains only \code{specMat}, a matrix of species IDs with \code{y} rows and \code{x} columns.
+An object of class \code{EcoPhyloSim}, see \code{\link{runSimulation}}. Each element of \code{Output} contains only \code{specMat}, a matrix of species IDs with \code{y} rows and \code{x} columns.
 }
 \description{
-A simple neutral model of community assembly (Hubbell 2001), written in R, for teaching and testing. It is a separate implementation that follows the rules of the C++ model of \code{\link{runSimulation}}, with the differences listed in Details, and returns an object of class \code{PhyloSim} with a species matrix only.
+A simple neutral model of community assembly (Hubbell 2001), written in R, for teaching and testing. It is a separate implementation that follows the rules of the C++ model of \code{\link{runSimulation}}, with the differences listed in Details, and returns an object of class \code{EcoPhyloSim} with a species matrix only.
 }
 \details{
 The landscape is a torus of \code{x} times \code{y} cells, initially occupied by a single species. One generation consists of \code{x * y} events. In each event, a random cell dies and is replaced by a recruit. With probability \code{specRate / (x * y)}, the recruit is a new species; otherwise it is the offspring of a parent cell. As in \code{\link{runSimulation}}, the parent is never the dead cell itself: it is a random other cell (\code{dispersal = "global"}), or the cell at a distance drawn from \code{dispersal} in a random direction, rounded to the grid, where draws that land on the dead cell are repeated. With global dispersal, the equilibrium species richness follows the Ewens sampling formula with \eqn{\theta = specRate (x y - 1) / (x y - specRate)}{theta = specRate * (x * y - 1) / (x * y - specRate)} (from the coalescent of this model), which is approximately \code{specRate} if \code{specRate} is much smaller than \code{x * y}.

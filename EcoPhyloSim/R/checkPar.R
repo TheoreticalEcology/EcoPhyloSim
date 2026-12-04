@@ -3,13 +3,14 @@
 # also checked before they reach the C++ code (#118).
 checkPar <- function(par) {
   # parameter lists created before negative and positive density dependence were separated,
-  # before runs was renamed to generations (#92) or before #220
+  # before runs was renamed to generations (#92), before #220 or before airmat was renamed (#111)
   for (old in names(renamedParams)) {
     new <- renamedParams[[old]]
     if (is.null(par[[new]])) par[[new]] <- par[[old]]
     else if (!is.null(par[[old]])) warning("'", old, "' is ignored, as '", new, "' is also given.", call. = FALSE)
     par[[old]] <- NULL
   }
+  par$soilmatR <- NULL # never used, removed in version 0.3.3 (#111)
   defaults <- formals(createCompletePar)[c("negativeDDKernel", "negativeDDWidth", "negativeDDResponse", "positiveDD",
                                            "positiveDDCut", "positiveDDKernel", "positiveDDWidth", "traitSpeciationJump",
                                            "traitEvolution", "traitPull")]
@@ -51,6 +52,11 @@ checkPar <- function(par) {
   b <- par[["burnIn"]]
   if (identical(b, "NULL")) { b <- NULL; par["burnIn"] <- list(NULL) } # parameter lists stored by runPhylosimAnalysis()
   if (is.list(b)) b <- par[["burnIn"]] <- Filter(Negate(is.null), b) # NULL means the target value
+  if (is.list(b) && !is.null(b$runs) && is.null(b$generations)) {
+    warning("'burnIn$runs' is deprecated; use 'burnIn$generations' instead.", call. = FALSE)
+    names(b)[names(b) == "runs"] <- "generations"
+    par[["burnIn"]] <- b
+  }
   burnInPars <- c("traitSpeciationJump", "traitEvolution", "traitPull")
   checkmate::assert_list(b, null.ok = TRUE, .var.name = "burnIn", add = coll)
   if (is.list(b)) {
@@ -71,8 +77,8 @@ checkPar <- function(par) {
   checkmate::assert_number(par[["redQueen"]], lower = 0, finite = TRUE, .var.name = "redQueen", add = coll)
   checkmate::assert_number(par[["redQueenStrength"]], lower = 0, finite = TRUE,
                            .var.name = "redQueenStrength", add = coll)
-  checkmate::assert_numeric(par[["airmatR"]], lower = 0, upper = 1, any.missing = FALSE, min.len = 1,
-                            .var.name = "airmat", add = coll)
+  checkmate::assert_numeric(par[["envLayers"]], lower = 0, upper = 1, any.missing = FALSE, min.len = 1,
+                            .var.name = "envLayers", add = coll)
   checkmate::assert_string(par[["scenario"]], null.ok = TRUE, .var.name = "scenario", add = coll)
   checkmate::assert_flag(par[["calculateSummaries"]], .var.name = "calculateSummaries", add = coll)
   checkmate::assert_flag(par[["convertToBinaryTree"]], .var.name = "convertToBinaryTree", add = coll)
@@ -87,9 +93,9 @@ checkPar <- function(par) {
   # Conditions that connect several parameters
   x <- par[["x"]]; y <- par[["y"]]
   if (x * y < 2) stop("The grid must have at least 2 cells (x * y >= 2).", call. = FALSE)
-  if (!length(par[["airmatR"]]) %in% c(1, x * y)) {
-    stop("airmat must be a single value or have x * y = ", x * y, " values, not ",
-         length(par[["airmatR"]]), ".", call. = FALSE)
+  if (!length(par[["envLayers"]]) %in% c(1, x * y)) {
+    stop("envLayers must be a single value or have x * y = ", x * y, " values, not ",
+         length(par[["envLayers"]]), ".", call. = FALSE)
   }
   if (par[["specRate"]] > x * y) {
     stop("specRate = ", par[["specRate"]], " must not exceed x * y = ", x * y, ".", call. = FALSE)
@@ -166,7 +172,7 @@ checkPar <- function(par) {
 
 # Old and new names of renamed parameters
 renamedParams <- c(density = "negativeDD", densityCut = "negativeDDCut", runs = "generations",
-                   speciationTraitJump = "traitSpeciationJump")
+                   speciationTraitJump = "traitSpeciationJump", airmatR = "envLayers")
 
 # Recorded generations of a simulation; objects created before #92 have runs instead
 modelGenerations <- function(model) if (is.null(model$generations)) model$runs else model$generations

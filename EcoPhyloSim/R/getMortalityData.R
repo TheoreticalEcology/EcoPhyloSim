@@ -6,7 +6,7 @@
 #'   to analyze conspecific negative density dependence (CNDD), e.g., with a
 #'   binomial GLM or GLMM.
 #'
-#' @param simu simulation result of class \code{PhyloSim} from \code{\link{runSimulation}},
+#' @param simu simulation result of class \code{EcoPhyloSim} from \code{\link{runSimulation}},
 #'   or a list of them, e.g., from \code{\link{runSimulationBatch}}. At least two
 #'   generations must be recorded (see \code{generations} in \code{\link{createCompletePar}}).
 #' @param radius radius of the neighborhood, a non-negative integer. If \code{NULL},
@@ -58,8 +58,8 @@
 #' @example inst/examples/getMortalityData-help.R
 #' @export
 getMortalityData <- function(simu, radius = NULL) {
-  if (!inherits(simu, "PhyloSim")) { # list of simulations, e.g. from runSimulationBatch
-    if (!is.list(simu) || !length(simu) || !all(sapply(simu, inherits, "PhyloSim"))) stop("simu must be a PhyloSim object or a list of them")
+  if (!.isSimu(simu)) { # list of simulations, e.g. from runSimulationBatch
+    if (!is.list(simu) || !length(simu) || !all(sapply(simu, .isSimu))) stop("simu must be an EcoPhyloSim object or a list of them")
     tabs <- lapply(simu, getMortalityData, radius = radius)
     run <- if (is.null(names(simu))) seq_along(simu) else names(simu)
     out <- cbind(run = rep(run, sapply(tabs, nrow)), do.call(rbind, tabs))

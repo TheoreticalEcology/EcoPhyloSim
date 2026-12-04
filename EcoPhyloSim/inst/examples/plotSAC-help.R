@@ -26,13 +26,13 @@ sac(simu = simu.envcom.local)
 
 #Plot SAC curve with random plot size
 
-sac(simu=simu.envcom.local, size = sort(sample(c(10:100), size = 10)))
+sac(simu=simu.envcom.local, plotSize = sort(sample(c(10:100), size = 10)))
 
 
 
 #Plot SAC curve with repetitions
 simu <- simu.envcom.local
 par(mfrow=c(3,1))
-sac(simu=simu.envcom.local, rep = 3)
-sac(simu=simu.envcom.local, rep = 30)
-sac(simu=simu.envcom.local, rep = 30)
+sac(simu=simu.envcom.local, nPlots = 3)
+sac(simu=simu.envcom.local, nPlots = 30)
+sac(simu=simu.envcom.local, nPlots = 30)

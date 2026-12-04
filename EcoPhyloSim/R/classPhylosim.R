@@ -1,9 +1,9 @@
-## Class functions for class Phylosim
+## Class functions for class EcoPhyloSim
 
 
 #plot.phylosim
 
-#' @title Plot objects of class PhyloSim
+#' @title Plot objects of class EcoPhyloSim
 #' @description Plots the phylogeny tree, the spatial abundance of the evolved species and their traits.
 #' @param x Simulation output of \code{\link{runSimulation}}
 #' @param ... further arguments, currently not used
@@ -12,20 +12,20 @@
 
 #' @export
 
-plot.PhyloSim <- function(x, ...){
+plot.EcoPhyloSim <- function(x, ...){
   plotSpatialPhylo(x)
 }
 
 
 #summary.phylosim
 
-#' @title Summary for objects of class PhyloSim
+#' @title Summary for objects of class EcoPhyloSim
 #' @description Gives a summary of parameter settings, runtime and species richness.
 #' @param object Simulation output of \code{\link{runSimulation}}
 #' @param ... further arguments, currently not used
 #' @export
 
-summary.PhyloSim <- function(object, ...){
+summary.EcoPhyloSim <- function(object, ...){
   
   gens <- modelGenerations(object$Model)
   if(length(gens)==1){
@@ -38,7 +38,7 @@ summary.PhyloSim <- function(object, ...){
     runsarg<- paste(runsarg, gens[[length(gens)]], ")" )
   }
   
-  cat("Summary for class PhyloSim",  "\n")
+  cat("Summary for class EcoPhyloSim",  "\n")
   cat("# Call: runSimulation(x = ", object$Model$x, ", y = ", object$Model$y, ", dispersal = '", 
       object$Model$dispersal,"'", ", generations = ", runsarg, ", negativeDD = ", c(object$Model$negativeDD, object$Model$density)[1], 
       ", environment = ", object$Model$environment, ", specRate = ",object$Model$specRate,")", "\n", sep="")
@@ -52,13 +52,13 @@ summary.PhyloSim <- function(object, ...){
 
 
 #print.phylosim 
-#' @title Prints summary for objects of class PhyloSim
+#' @title Prints summary for objects of class EcoPhyloSim
 #' @description Prints parameter settings and runtime.
 #' @param x Simulation output of \code{\link{runSimulation}}
 #' @param ... further arguments, currently not used
 #' @export
 
-print.PhyloSim <- function(x, ...){
+print.EcoPhyloSim <- function(x, ...){
   
   gens <- modelGenerations(x$Model)
   if(length(gens)==1){
@@ -71,7 +71,7 @@ print.PhyloSim <- function(x, ...){
     runsarg<- paste(runsarg, gens[[length(gens)]], ")" )
   }
   
-  cat("Summary for class PhyloSim",  "\n")
+  cat("Summary for class EcoPhyloSim",  "\n")
   cat("# Call: runSimulation(x = ", x$Model$x, ", y = ", x$Model$y, ", dispersal = '", 
       x$Model$dispersal,"'", ", generations =", runsarg, ", negativeDD = ", c(x$Model$negativeDD, x$Model$density)[1], 
       ", environment = ", x$Model$environment, ", specRate = ",x$Model$specRate,")", "\n", sep="")
@@ -79,3 +79,12 @@ print.PhyloSim <- function(x, ...){
   cat("Time elapsed: ", x$Model$runtime,"seconds", "\n", sep="")
   
 }
+
+# objects created before version 0.3.3 have only the class PhyloSim (#212)
+#' @rawNamespace S3method(plot, PhyloSim, plot.EcoPhyloSim)
+#' @rawNamespace S3method(print, PhyloSim, print.EcoPhyloSim)
+#' @rawNamespace S3method(summary, PhyloSim, summary.EcoPhyloSim)
+NULL
+
+# TRUE for a simulation, also one created before version 0.3.3 (class PhyloSim)
+.isSimu <- function(x) inherits(x, c("EcoPhyloSim", "PhyloSim"))

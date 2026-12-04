@@ -4,17 +4,19 @@
 \alias{plotSpatialPhylo}
 \title{Phylogeny And Spatial Abundance Plot}
 \usage{
-plotSpatialPhylo(simu, plot = "both", plotTraits = T,
-  which.result = NULL)
+plotSpatialPhylo(simu, type = "both", plotTraits = T,
+  which.result = NULL, plot)
 }
 \arguments{
-\item{simu}{Simulation output of the class "PhyloSim", usually consisting of several lists. Needs to contain at least the spatial species matrix ($specMat) and the phylogeny ($phylogeny)}
+\item{simu}{Simulation output of the class "EcoPhyloSim", usually consisting of several lists. Needs to contain at least the spatial species matrix ($specMat) and the phylogeny ($phylogeny)}
 
-\item{plot}{defines what to plot. "spatial" plots the spatial abundance, "phylogeny" the phylogeny tree. "both" plots both of them side by side}
+\item{type}{defines what to plot. "spatial" plots the spatial abundance, "phylogeny" the phylogeny tree. "both" plots both of them side by side}
 
 \item{plotTraits}{logical, defines if the traits should be plotted}
 
 \item{which.result}{Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.}
+
+\item{plot}{Deprecated name of \code{type}.}
 }
 \description{
 Plots the phylogeny tree, the spatial abundance of the evolved species and their traits.
@@ -33,37 +35,37 @@ data(simu.envcom.local)
 #neutral model with global dispersal
 simu <- simu.neutral.global
    #phylogeny and traits
-   plotSpatialPhylo(simu, plot = "phylogeny")
+   plotSpatialPhylo(simu, type = "phylogeny")
 
    #phylogeny and spatial distribution
-   plotSpatialPhylo(simu, plot = "both", plotTraits = FALSE)
+   plotSpatialPhylo(simu, type = "both", plotTraits = FALSE)
 
    #all three
-   plotSpatialPhylo(simu, plot = "both", plotTraits = TRUE)
+   plotSpatialPhylo(simu, type = "both", plotTraits = TRUE)
 
 
  #neutral model with local dispersal
  simu <- simu.neutral.local
    #phylogeny and traits
-   plotSpatialPhylo(simu, plot = "phylogeny")
+   plotSpatialPhylo(simu, type = "phylogeny")
 
    #phylogeny and spatial distribution
-   plotSpatialPhylo(simu, plot = "both", plotTraits = FALSE)
+   plotSpatialPhylo(simu, type = "both", plotTraits = FALSE)
 
    #all three
-   plotSpatialPhylo(simu, plot = "both", plotTraits = TRUE)
+   plotSpatialPhylo(simu, type = "both", plotTraits = TRUE)
 
 
  #environment and competition model with local dispersal
  simu <- simu.envcom.local
    #phylogeny and traits
-   plotSpatialPhylo(simu, plot = "phylogeny")
+   plotSpatialPhylo(simu, type = "phylogeny")
 
    #phylogeny and spatial distribution
-   plotSpatialPhylo(simu, plot = "both", plotTraits = FALSE)
+   plotSpatialPhylo(simu, type = "both", plotTraits = FALSE)
 
    #all three
-   plotSpatialPhylo(simu, plot = "both", plotTraits = TRUE)
+   plotSpatialPhylo(simu, type = "both", plotTraits = TRUE)
 
 #Set simulation run with which.result
 #Here, two simulation runs are stored in simu (one with 500 timesteps, one with 1000)

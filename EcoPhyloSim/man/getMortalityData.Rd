@@ -7,7 +7,7 @@
 getMortalityData(simu, radius = NULL)
 }
 \arguments{
-\item{simu}{simulation result of class \code{PhyloSim} from \code{\link{runSimulation}},
+\item{simu}{simulation result of class \code{EcoPhyloSim} from \code{\link{runSimulation}},
 or a list of them, e.g., from \code{\link{runSimulationBatch}}. At least two
 generations must be recorded (see \code{generations} in \code{\link{createCompletePar}}).}
 

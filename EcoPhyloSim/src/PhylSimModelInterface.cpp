@@ -94,14 +94,8 @@ using namespace Rcpp;
 //'   turning into a 'good' species (protracted speciation). Default is 0 (point speciation).
 //' @param airmatR Numeric vector, the environmental values of the grid, flattened
 //'   column-major (length x*y), scaled between 0 and 1, or a single value for the default
-//'   gradient. Corresponds to \code{airmat} in
+//'   gradient. Corresponds to \code{envLayers} in
 //'   \code{\link{createCompletePar}}.
-//' @param soilmatR Numeric vector, a second, optional environmental grid, flattened
-//'   column-major (length x * y if \code{airmatR} has this length, or a single value),
-//'   analogous to \code{airmatR}. Stored internally per grid
-//'   cell but not currently read by any fitness or dispersal calculation, so it has no
-//'   effect on simulation output. Retained for potential future use; not currently
-//'   exposed as a separate argument in \code{createCompletePar}.
 //' @param prunePhylogeny Logical, whether extinct lineages without living descendants are removed from the
 //'   phylogeny during the run, which keeps the tree and memory use small; the result contains only the
 //'   extant species as tips. If FALSE, the full phylogeny with all species (extinct species as tips) is
@@ -143,14 +137,14 @@ using namespace Rcpp;
 //'   (neutral trait per individual), \code{CompetitionTrait} (competition trait per
 //'   individual), \code{Environment} (environmental value per grid cell) and
 //'   \code{Phylogeny} (Newick string). \code{\link{runSimulation}} reshapes and renames
-//'   these into the final \code{PhyloSim} object (\code{specMat}, \code{traitMat},
+//'   these into the final \code{EcoPhyloSim} object (\code{specMat}, \code{traitMat},
 //'   \code{neutMat}, \code{compMat}, \code{envMat}, \code{phylogeny}, \code{phyloTXT}).
 //' @keywords internal
 // [[Rcpp::export]]
 List callModel(int x, int y, int dispersal, IntegerVector runs, double specRate, bool dens, bool env, bool neutral,
                bool mort, int mortStrength, bool repro, double dispersalCutoff, int densityCutoff,
                double envStrength, double compStrength, int fission, double redQueen, double redQueenStrength,
-               int protracted, NumericVector airmatR, NumericVector soilmatR, bool prunePhylogeny, double nicheWidth,
+               int protracted, NumericVector airmatR, bool prunePhylogeny, double nicheWidth,
                bool recruit = false, int densityKernel = 1, double densityWidth = 0.1,
                NumericVector densityTable = NumericVector::create(), double positiveStrength = 0,
                int positiveCutoff = 1, int positiveKernel = 3, double positiveWidth = 0.1,
@@ -185,8 +179,6 @@ List callModel(int x, int y, int dispersal, IntegerVector runs, double specRate,
     debugFile << "int protracted = " << protracted << ";" << std::endl;
     debugFile << "NumericVector airmatR = " << airmatR << ";" << std::endl;
     debugFile << "airmatR = " << airmatR.begin() <<", " << airmatR.end() << ";" << std::endl;
-    debugFile << "NumericVector soilmatR = " << soilmatR << ";" << std::endl;
-    debugFile << "soilmatR = " << soilmatR.begin() <<", " << soilmatR.end() << ";" << std::endl;
     debugFile << "double nicheWidth = " << nicheWidth << ";" << std::endl;
     debugFile.close();
 #endif
@@ -234,8 +226,6 @@ List callModel(int x, int y, int dispersal, IntegerVector runs, double specRate,
     if (airmatR.length() != 1 && airmatR.length() != nCells)
         Rcpp::stop("callModel(): airmatR must have length 1 or x * y");
     for (double a : airmatR) if (!(a >= 0 && a <= 1)) Rcpp::stop("callModel(): airmatR values must be between 0 and 1");
-    if (soilmatR.length() != 1 && (soilmatR.length() != nCells || airmatR.length() == 1))
-        Rcpp::stop("callModel(): soilmatR must have length 1, or length x * y if airmatR has length x * y");
 
 
     RNGSync rngSync; // random numbers from the copy of R's generator until the end of this function
@@ -243,7 +233,6 @@ List callModel(int x, int y, int dispersal, IntegerVector runs, double specRate,
     int prevNGen = 0;
 
     std::vector<double> airmat(airmatR.begin(), airmatR.end());
-    std::vector<double> soilmat(soilmatR.begin(), soilmatR.end());
 
     DensityOptions ddOptions;
     ddOptions.recruitment = recruit;
@@ -259,7 +248,7 @@ List callModel(int x, int y, int dispersal, IntegerVector runs, double specRate,
 
     PhylSimModel phylSimModel(x, y, dispersal, runs[nRuns - 1], specRate, dens, env, neutral, mort, mortStrength, repro,
                               dispersalCutoff, densityCutoff, envStrength, compStrength, fission, redQueen,
-                              redQueenStrength, protracted, airmat, soilmat, nicheWidth, ddOptions);
+                              redQueenStrength, protracted, airmat, nicheWidth, ddOptions);
     if (dispersal == 1) phylSimModel.m_Global->m_Phylogeny.m_PruneDuringRun = prunePhylogeny;
     else phylSimModel.m_Local->m_Phylogeny.m_PruneDuringRun = prunePhylogeny;
     Landscape *landscape = dispersal == 1 ? static_cast<Landscape *>(phylSimModel.m_Global) : phylSimModel.m_Local;
@@ -307,7 +296,7 @@ List callModel(int x, int y, int dispersal, IntegerVector runs, double specRate,
                 for (int j = 0; j < y; j++) {
                     specOut[indCounter] = phylSimModel.m_Global->m_Individuals[i][j].m_Species->m_ID;
                     traitOut[indCounter] = phylSimModel.m_Global->m_Individuals[i][j].m_Mean;
-                    envOut[indCounter] = phylSimModel.m_Global->m_Environment[i * y + j].first;
+                    envOut[indCounter] = phylSimModel.m_Global->m_Environment[i * y + j];
                     neutralOut[indCounter] = phylSimModel.m_Global->m_Individuals[i][j].m_NeutralMarker;
                     compOut[indCounter] = phylSimModel.m_Global->m_Individuals[i][j].m_CompetitionMarker;
                     indCounter++;
@@ -336,7 +325,7 @@ List callModel(int x, int y, int dispersal, IntegerVector runs, double specRate,
                 for (int j = 0; j < y; j++) {
                     specOut[indCounter] = phylSimModel.m_Local->m_Individuals[i][j].m_Species->m_ID;
                     traitOut[indCounter] = phylSimModel.m_Local->m_Individuals[i][j].m_Mean;
-                    envOut[indCounter] = phylSimModel.m_Local->m_Environment[i * y + j].first;
+                    envOut[indCounter] = phylSimModel.m_Local->m_Environment[i * y + j];
                     neutralOut[indCounter] = phylSimModel.m_Local->m_Individuals[i][j].m_NeutralMarker;
                     compOut[indCounter] = phylSimModel.m_Local->m_Individuals[i][j].m_CompetitionMarker;
                     indCounter++;
@@ -393,7 +382,7 @@ List binnedParentCounts(int x, int y, NumericVector environment, NumericVector t
     ddOptions.recruitment = true;
     GlobalEnvironment grid(x, y, 1, false, compStrength > 0, true, false, false, 1, 0.0, 1, 1, 10, envStrength,
                            compStrength, 0, 0, 0, 0, std::vector<double>(environment.begin(), environment.end()),
-                           std::vector<double>(1, 1.0), nicheWidth, ddOptions);
+                           nicheWidth, ddOptions);
     for (int i = 0; i < x * y; i++) {
         grid.m_Individuals[i / y][i % y].m_Mean = traits[i];
         grid.m_Individuals[i / y][i % y].m_CompetitionMarker = markers[i];

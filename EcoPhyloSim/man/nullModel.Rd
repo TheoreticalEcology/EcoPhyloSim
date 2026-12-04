@@ -8,7 +8,7 @@ nullModel(simu, which.result = NULL, abundance = FALSE, localPlotSize,
   numberOfPlots, repetitions, fun = "mpd")
 }
 \arguments{
-\item{simu}{an object of class "PhyloSim" as created by \code{\link{runSimulation}} or \code{\link{runSimulationBatch}}}
+\item{simu}{an object of class "EcoPhyloSim" as created by \code{\link{runSimulation}} or \code{\link{runSimulationBatch}}}
 
 \item{which.result}{Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.}
 

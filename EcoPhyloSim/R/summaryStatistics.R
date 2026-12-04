@@ -1,7 +1,7 @@
 
 #' @title Summary Statistics
-#' @description Calculates the summary statistics for a simulation of class PhyloSim.
-#' @param simulation Simulation output of the class "PhyloSim"
+#' @description Calculates the summary statistics for a simulation of class "EcoPhyloSim".
+#' @param simulation Simulation output of the class "EcoPhyloSim"
 #' @param strict Logical. If TRUE, the output of the function is NA if at least one summary statistic could not be calculated. Default is FALSE.
 #' @param which.result Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.
 #' @details Computes the following summary statistics from one result of a simulation run. If calculateSummaries = TRUE in \code{\link{createCompletePar}}, \code{\link{runSimulation}} stores the summary statistics of the last result in `Output[[1]]$summaries`:
@@ -61,7 +61,7 @@ calculateSummaryStatistics <- function(simulation, strict=FALSE, which.result=NU
   }
 
   # RAC
-  rac <- rac(simulation, which.result = which.result, type = FALSE)
+  rac <- rac(simulation, which.result = which.result, plot = FALSE)
   summaryStatistics$racAuc <- auc(x = rac$Rank,
                                   y = rac$Abundance)
   
@@ -72,7 +72,7 @@ calculateSummaryStatistics <- function(simulation, strict=FALSE, which.result=NU
 
   if (plotStats) {
     # SAC
-    sac <- sac(simulation, which.result = which.result, size = seq(1,15), plot = F)
+    sac <- sac(simulation, which.result = which.result, plotSize = seq(1,15), plot = F)
     summaryStatistics$sacAuc <- auc(x = sac$size,
                                     y = sac$sr.Mean)
   
@@ -86,8 +86,8 @@ calculateSummaryStatistics <- function(simulation, strict=FALSE, which.result=NU
   
     plots <- localPlots(simulation,
                         which.result = which.result,
-                        n = nSubPlots,
-                        size = sizeSubPlots,
+                        nPlots = nSubPlots,
+                        plotSize = sizeSubPlots,
                         plot = F,
                         community = T)
   

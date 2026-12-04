@@ -4,9 +4,9 @@ smallPar <- function(...) {
 
 test_that("valid settings pass", {
   expect_silent(smallPar())
-  expect_silent(smallPar(airmat = matrix(0.5, 10, 10), dispersal = 1, negativeDD = 1,
+  expect_silent(smallPar(envLayers = matrix(0.5, 10, 10), dispersal = 1, negativeDD = 1,
                          environment = 0.5, generations = c(1, 1, 2)))
-  expect_silent(createCompletePar(x = 20, y = 30, airmat = matrix(0.5, 30, 20)))
+  expect_silent(createCompletePar(x = 20, y = 30, envLayers = matrix(0.5, 30, 20)))
   expect_silent(smallPar(traitSpeciationJump = c(0, 0.5, 1), traitEvolution = c(0, 0.5, 1), traitPull = c(0, 0.5, 1)))
 })
 
@@ -35,11 +35,11 @@ test_that("createCompletePar() rejects invalid single parameters", {
   expect_error(smallPar(prunePhylogeny = NA), "prunePhylogeny")
 })
 
-test_that("createCompletePar() checks the size and values of airmat", {
-  expect_error(createCompletePar(x = 20, y = 30, airmat = rep(0.5, 10)), "airmat")
-  expect_error(createCompletePar(x = 20, y = 30, airmat = matrix(0.5, 20, 30)), "airmat")
-  expect_error(smallPar(airmat = matrix(1.5, 10, 10)), "airmat")
-  expect_error(smallPar(airmat = matrix(NA_real_, 10, 10)), "airmat")
+test_that("createCompletePar() checks the size and values of envLayers", {
+  expect_error(createCompletePar(x = 20, y = 30, envLayers = rep(0.5, 10)), "envLayers")
+  expect_error(createCompletePar(x = 20, y = 30, envLayers = matrix(0.5, 20, 30)), "envLayers")
+  expect_error(smallPar(envLayers = matrix(1.5, 10, 10)), "envLayers")
+  expect_error(smallPar(envLayers = matrix(NA_real_, 10, 10)), "envLayers")
 })
 
 test_that("createCompletePar() checks combinations of parameters", {
@@ -62,7 +62,7 @@ test_that("fitnessActsOn = 'reproduction' is rejected only where it is not imple
     expect_error(smallPar(fitnessActsOn = f, redQueen = 0.5), "not implemented")
     expect_silent(smallPar(fitnessActsOn = f))
     p <- smallPar(fitnessActsOn = f, dispersal = 1, environment = 0.5, negativeDD = 0.5)
-    expect_s3_class(suppressWarnings(runSimulation(p)), "PhyloSim")
+    expect_s3_class(suppressWarnings(runSimulation(p)), "EcoPhyloSim")
   }
 })
 
@@ -137,11 +137,11 @@ test_that("parameter lists and simulations with the old name runs still work (#9
 
 test_that("runSimulation() checks parameter lists changed after createCompletePar()", {
   p <- smallPar()
-  # wrong airmat lengths read memory outside the vector, length 0 crashed R (#118)
+  # wrong environment lengths read memory outside the vector, length 0 crashed R (#118)
   for (len in c(0, 10, 101)) {
     p2 <- p
-    p2$airmatR <- rep(0.5, len)
-    expect_error(runSimulation(p2), "airmat")
+    p2$envLayers <- rep(0.5, len)
+    expect_error(runSimulation(p2), "envLayers")
   }
   p2 <- p; p2$x <- 0;               expect_error(runSimulation(p2), "'x'")
   p2 <- p; p2$generations <- c(5, 2);      expect_error(runSimulation(p2), "generations")
@@ -154,7 +154,7 @@ test_that("callModel() stops on invalid input (#13)", {
   args <- list(x = 10, y = 10, dispersal = 3, runs = 2, specRate = 1, dens = TRUE, env = FALSE,
                neutral = FALSE, mort = TRUE, mortStrength = 10, repro = FALSE, dispersalCutoff = 2,
                densityCutoff = 1, envStrength = 1, compStrength = 0.5, fission = 0,
-               redQueen = 0, redQueenStrength = 0, protracted = 0, airmatR = 1, soilmatR = 1,
+               redQueen = 0, redQueenStrength = 0, protracted = 0, airmatR = 1,
                prunePhylogeny = TRUE, nicheWidth = 0.03659906)
   call <- function(...) utils::capture.output(do.call(callModel, utils::modifyList(args, list(...))))
   expect_error(call(), NA)
@@ -178,7 +178,6 @@ test_that("callModel() stops on invalid input (#13)", {
   expect_error(call(airmatR = numeric(0)), "airmatR")
   expect_error(call(airmatR = rep(0.5, 7)), "airmatR")
   expect_error(call(airmatR = rep(1.5, 100)), "airmatR")
-  expect_error(call(soilmatR = rep(0.5, 100)), "soilmatR")
   expect_error(call(densityKernel = 4), "densityKernel")
   expect_error(call(densityWidth = 0), "densityWidth")
   expect_error(call(positiveStrength = 2), "positiveStrength")

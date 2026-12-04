@@ -9,13 +9,13 @@ createCompletePar(x = 50, y = 50, dispersal = "global",
   nicheWidth = 0.03659906, fitnessActsOn = "mortality",
   fitnessBaseMortalityRatio = 10, negativeDDCut = 1, seed = NULL,
   type = "base", fission = 0, redQueen = 0, redQueenStrength = 0,
-  protracted = 0, airmat = 1, scenario = NULL,
+  protracted = 0, envLayers = 1, scenario = NULL,
   calculateSummaries = FALSE, convertToBinaryTree = TRUE,
   prunePhylogeny = TRUE, negativeDDKernel = "absolute",
   negativeDDWidth = 0.1, negativeDDResponse = "linear", positiveDD = 0,
   positiveDDCut = 1, positiveDDKernel = "species", positiveDDWidth = 0.1,
   traitSpeciationJump = 0, traitEvolution = 0.01, traitPull = 0.2,
-  burnIn = NULL, density, densityCut, runs)
+  burnIn = NULL, density, densityCut, runs, airmat)
 }
 \arguments{
 \item{x}{Integer, Dimension of the model landscape in x-direction; the grid must have at least 2 cells (x * y >= 2)}
@@ -52,7 +52,7 @@ createCompletePar(x = 50, y = 50, dispersal = "global",
 
 \item{protracted}{Integer >= 0. With \code{protracted > 0}, each speciation event starts an incipient lineage, the chosen individual and its offspring, which becomes a new species \code{protracted} generations later if any of its members is still alive; an event on an incipient individual starts a lineage nested in its own (without fission, see \code{fission}). \code{specRate} then counts speciation events, which start incipient lineages, not completed species. In the phylogeny, the new species splits off when its speciation starts. Default is 0.}
 
-\item{airmat}{matrix determining the environment of the simulation, with \code{y} rows and \code{x} columns (the grid dimensions); values must be between 0 and 1. A single value (the default) gives an environmental gradient along \code{x} that rises from 0 to 1 and falls back (1 - |2i/x - 1| in column i = 0, ..., x - 1, so the maximum is below 1 if x is odd).}
+\item{envLayers}{Matrix with the environment of each grid cell, with \code{y} rows and \code{x} columns (the grid dimensions); values must be between 0 and 1. Several environmental variables and an environment that changes over time are planned (issue #185); then \code{envLayers} will take a list with one element per variable, each a matrix or a (y, x, time) array. A single value (the default) gives an environmental gradient along \code{x} that rises from 0 to 1 and falls back (1 - |2i/x - 1| in column i = 0, ..., x - 1, so the maximum is below 1 if x is odd).}
 
 \item{scenario}{String, further information you want to add to the parameter set in order to refer to a model run more conveniently.}
 
@@ -80,7 +80,7 @@ createCompletePar(x = 50, y = 50, dispersal = "global",
 
 \item{burnIn}{NULL (default) or a list with \code{generations} (the generation at which the burn-in ends) and values of some of \code{traitSpeciationJump}, \code{traitEvolution} and \code{traitPull} (in the same format as these arguments), which apply up to generation \code{burnIn$generations}; afterwards, the arguments of the same names apply. Both \code{generations} and \code{burnIn$generations} count generations from the start, so the burn-in is part of the run. Faster trait evolution or a trait jump at speciation during the burn-in shortens the time until trait-based density dependence acts (see \code{negativeDDKernel}): in the setting described there, \code{burnIn = list(generations = 1000, traitEvolution = c(0.01, 0.05, 0.01))} gave the final effect on mortality at generation 1,000, and from generation 10,000 on, the community did not differ detectably from long runs without burn-in. Phylogenetic statistics, e.g. gamma, still needed about 10,000 generations or longer, with or without burn-in. Species that arose during the burn-in stay in the phylogeny, so the burn-in is meant for analyses of the community, not of its evolutionary history. With \code{protracted > 0}, speciation started during the burn-in completes afterwards, with the target \code{traitSpeciationJump}.}
 
-\item{density, densityCut, runs}{Deprecated names of \code{negativeDD}, \code{negativeDDCut} and \code{generations}.}
+\item{density, densityCut, runs, airmat}{Deprecated names of \code{negativeDD}, \code{negativeDDCut}, \code{generations} and \code{envLayers}.}
 }
 \value{
 A List with parameters

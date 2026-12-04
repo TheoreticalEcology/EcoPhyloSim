@@ -7,7 +7,7 @@
 getSpeciesIndices(sim, speciesID, whichRun = 1)
 }
 \arguments{
-\item{sim}{PhyloSim object}
+\item{sim}{EcoPhyloSim object}
 
 \item{speciesID}{Integer, species ID}
 
@@ -17,7 +17,7 @@ getSpeciesIndices(sim, speciesID, whichRun = 1)
 Vector of indices
 }
 \description{
-Function to get the indices (positions) of a species on the PhyloSim grid
+Function to get the indices (positions) of a species on the grid of an EcoPhyloSim object
 }
 \details{
 The function returns the positions of all individuals of the species with speciesID in the species matrix of the run selected by whichRun.

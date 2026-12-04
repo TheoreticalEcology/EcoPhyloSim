@@ -5,7 +5,7 @@
 \title{Batch runner}
 \usage{
 runSimulationBatch(pars, parallel = FALSE, backup = FALSE, strip = NULL,
-  onError = c("stop", "NA"))
+  onError = c("stop", "NA"), progress = TRUE)
 }
 \arguments{
 \item{pars}{A list of parameter sets as created by \code{\link{createCompletePar}}}
@@ -17,9 +17,11 @@ runSimulationBatch(pars, parallel = FALSE, backup = FALSE, strip = NULL,
 \item{strip}{NULL or "summaries", determining whether the whole simulation or only the summary statistics should be returned. Summary statistics are only available if \code{calculateSummaries = TRUE} in \code{\link{createCompletePar}}.}
 
 \item{onError}{"stop" (default) to stop at the first simulation that fails, or "NA" to return NA for each failed simulation, with the error message as attribute "error" and a warning that lists the failed simulations.}
+
+\item{progress}{Logical, if TRUE (default), reports the start of each simulation and the total runtime as messages, and passes \code{progress} to \code{\link{runSimulation}} for sequential runs.}
 }
 \value{
-An object of class \code{\link{PhyloSimList}}, or, if strip = "summaries", a plain list of the summary statistics of each scenario. With onError = "NA", failed simulations are NA, so that methods for "PhyloSimList" may fail.
+An object of class \code{\link{EcoPhyloSimList}}, or, if strip = "summaries", a plain list of the summary statistics of each scenario. With onError = "NA", failed simulations are NA, so that methods for "EcoPhyloSimList" may fail.
 }
 \description{
 A model of species community assembly under different assembly mechanisms, using parallel computing to make use of multi core CPUs and clusters in order to reduce computation time. The function is an extension to \link{runSimulation} in order to accelerate the simulation of multiple scenarios.

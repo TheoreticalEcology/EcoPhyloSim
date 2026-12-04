@@ -7,16 +7,16 @@
 getSpecies(sim)
 }
 \arguments{
-\item{sim}{PhyloSim object}
+\item{sim}{EcoPhyloSim object}
 }
 \value{
 List of vectors containing the species IDs.
 }
 \description{
-Function to extract the recent species of a PhyloSim object
+Function to extract the recent species of an EcoPhyloSim object
 }
 \details{
-The function extracts the IDs of the recent species of the grid in the PhyloSim object.
+The function extracts the IDs of the recent species of the grid in the EcoPhyloSim object.
 }
 \examples{
 ## Define a parameter set

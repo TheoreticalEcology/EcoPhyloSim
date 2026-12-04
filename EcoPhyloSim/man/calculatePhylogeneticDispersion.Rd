@@ -9,7 +9,7 @@ calculatePhylogeneticDispersion(simu, plotlengths = 10, plots = 200,
   reduce = FALSE, fun = "mpd")
 }
 \arguments{
-\item{simu}{A PhyloSim object or a list of PhyloSim objects}
+\item{simu}{An EcoPhyloSim object or a list of EcoPhyloSim objects}
 
 \item{plotlengths}{Integer or vector of integers, edge length(s) of the sample plots used in the null models.}
 
@@ -29,7 +29,7 @@ calculatePhylogeneticDispersion(simu, plotlengths = 10, plots = 200,
 A list with pValues for each plot in the observed metacommunity; plots with a single species get NA. If you have calculated multiple scenarios, the results can be visualized by \code{\link{plotPhylogeneticDispersion}}.
 }
 \description{
-Generates null models for a list of PhyloSim objects as created by \code{\link{runSimulationBatch}} and compares the observed results against them.
+Generates null models for a list of EcoPhyloSim objects as created by \code{\link{runSimulationBatch}} and compares the observed results against them.
 }
 \details{
 In the type argument "PhylMeta" is equivalent to \code{\link{nullModel}} with abundance = FALSE, "PhylSample" is equivalent to the same function with abundance = TRUE, whereas the two other options use \code{\link[picante]{ses.mpd}}. "PhylPool" uses the argument null.model = "phylogeny.pool", "SamplePool" is setting null.model to "sample.pool". \cr\cr For more information see \code{\link{nullModel}}. \cr\cr If you choose which.result = NULL (default), the length of the output corresponds to the length of the 'generations' argument in your parameter definition. Otherwise the list has length max(which.result); elements of results not requested are NULL. \cr\cr The structure of the output is organized as follows: with \code{output[[t]]} you will get the results for result (time step) 't'. With \code{output[[t]][[n]]} you will get the results for scenario 'n' at 't'. \code{output[[t]][[n]]} is a list that contains one vector with p values for each element in the plotlengths argument.

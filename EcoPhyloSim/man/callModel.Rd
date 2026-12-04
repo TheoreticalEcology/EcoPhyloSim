@@ -7,8 +7,8 @@
 callModel(x, y, dispersal, runs, specRate, dens, env, neutral, mort,
   mortStrength, repro, dispersalCutoff, densityCutoff, envStrength,
   compStrength, fission, redQueen, redQueenStrength, protracted, airmatR,
-  soilmatR, prunePhylogeny, nicheWidth, recruit = FALSE,
-  densityKernel = 1L, densityWidth = 0.1, densityTable = as.numeric(c()),
+  prunePhylogeny, nicheWidth, recruit = FALSE, densityKernel = 1L,
+  densityWidth = 0.1, densityTable = as.numeric(c()),
   positiveStrength = 0, positiveCutoff = 1L, positiveKernel = 3L,
   positiveWidth = 0.1, traitSpeciationJump = as.numeric(c(0, 0, 0)),
   traitEvolution = as.numeric(c(0.01, 0.01, 0.01)),
@@ -100,15 +100,8 @@ turning into a 'good' species (protracted speciation). Default is 0 (point speci
 
 \item{airmatR}{Numeric vector, the environmental values of the grid, flattened
 column-major (length x*y), scaled between 0 and 1, or a single value for the default
-gradient. Corresponds to \code{airmat} in
+gradient. Corresponds to \code{envLayers} in
 \code{\link{createCompletePar}}.}
-
-\item{soilmatR}{Numeric vector, a second, optional environmental grid, flattened
-column-major (length x * y if \code{airmatR} has this length, or a single value),
-analogous to \code{airmatR}. Stored internally per grid
-cell but not currently read by any fitness or dispersal calculation, so it has no
-effect on simulation output. Retained for potential future use; not currently
-exposed as a separate argument in \code{createCompletePar}.}
 
 \item{prunePhylogeny}{Logical, whether extinct lineages without living descendants are removed from the
 phylogeny during the run, which keeps the tree and memory use small; the result contains only the
@@ -165,7 +158,7 @@ cell), \code{EnvTrait} (environmental trait per individual), \code{NeutralTrait}
 (neutral trait per individual), \code{CompetitionTrait} (competition trait per
 individual), \code{Environment} (environmental value per grid cell) and
 \code{Phylogeny} (Newick string). \code{\link{runSimulation}} reshapes and renames
-these into the final \code{PhyloSim} object (\code{specMat}, \code{traitMat},
+these into the final \code{EcoPhyloSim} object (\code{specMat}, \code{traitMat},
 \code{neutMat}, \code{compMat}, \code{envMat}, \code{phylogeny}, \code{phyloTXT}).
 }
 \description{

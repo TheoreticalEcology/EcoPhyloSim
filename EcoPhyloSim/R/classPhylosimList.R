@@ -1,11 +1,11 @@
-#' @title Class PhyloSimList
-#' @name PhyloSimList
+#' @title Class EcoPhyloSimList
+#' @name EcoPhyloSimList
 #' @aliases PhylosimList
-#' @description An object of class "PhyloSimList" is a list of simulation outputs of class "PhyloSim" (see \code{\link{runSimulation}}). It is returned by \code{\link{runSimulationBatch}} and created from a list of "PhyloSim" objects by \code{\link{createPhyloSimList}}. Before version 0.3.3, the class was called "PhylosimList"; such objects keep working. Its elements are accessed by indexing, e.g. \code{simuList[[2]]}, and can be passed to all functions for "PhyloSim" objects.
-#' @details Methods for "PhyloSimList" objects: \code{\link[=plot.PhyloSimList]{plot}}, \code{\link[=print.PhyloSimList]{print}} and \code{\link[=summary.PhyloSimList]{summary}}.
+#' @description An object of class "EcoPhyloSimList" is a list of simulation outputs of class "EcoPhyloSim" (see \code{\link{runSimulation}}), one for each parameter set. It is returned by \code{\link{runSimulationBatch}} and created from a list of "EcoPhyloSim" objects by \code{\link{createEcoPhyloSimList}}. Before version 0.3.3, the class was called "PhylosimList"; new objects also carry this class until version 0.4, and old objects keep working. Its elements are accessed by indexing, e.g. \code{simuList[[2]]}, and can be passed to all functions for "EcoPhyloSim" objects; with \code{onError = "NA"} in \code{\link{runSimulationBatch}}, failed simulations are NA.
+#' @details Methods for "EcoPhyloSimList" objects: \code{\link[=plot.EcoPhyloSimList]{plot}}, \code{\link[=print.EcoPhyloSimList]{print}} and \code{\link[=summary.EcoPhyloSimList]{summary}}.
 NULL
 
-#' @title Plot all objects in an object of class PhyloSimList
+#' @title Plot all objects in an object of class EcoPhyloSimList
 #' @description Plots the phylogeny tree, the spatial abundance of the evolved species and their traits.
 #' @param x Simulation output of \code{\link{runSimulationBatch}}
 #' @param ... further arguments, currently not used
@@ -14,7 +14,7 @@ NULL
 
 #' @export
 
-plot.PhyloSimList <- function(x, ...){
+plot.EcoPhyloSimList <- function(x, ...){
   for(i in 1:(length(x)-1)){
     plotSpatialPhylo(x[[i]])
     cat ("Press [enter] to continue")
@@ -25,14 +25,14 @@ plot.PhyloSimList <- function(x, ...){
 
 
 #print.phylosimlist 
-#' @title Prints summary for objects of class PhyloSimList
+#' @title Prints summary for objects of class EcoPhyloSimList
 #' @description Prints parameter settings, species richness and number of generations for each simulation.
 #' @param x Simulation output of \code{\link{runSimulationBatch}}
 #' @param ... further arguments, currently not used
 #' @export
 
-print.PhyloSimList <- function(x, ...){
-  cat("Summary for class PhyloSimList",  "\n")
+print.EcoPhyloSimList <- function(x, ...){
+  cat("Summary for class EcoPhyloSimList",  "\n")
   cat("------------------------------------", "\n","------------------------------------", "\n", sep="")
   cat("# Simu", "X ", "Y", "Dispersal", "Density", "Environment", "#Species","#Generations","\n")
   cat("------------------------------------", "\n")
@@ -45,14 +45,14 @@ print.PhyloSimList <- function(x, ...){
 }
 
 
-#' @title Summary for objects of class PhyloSimList
+#' @title Summary for objects of class EcoPhyloSimList
 #' @description Gives a summary of parameter settings, species richness, Colless' imbalance and Gamma for each simulation.
 #' @param object Simulation output of \code{\link{runSimulationBatch}}
 #' @param ... further arguments, currently not used
 #' @export
 
-summary.PhyloSimList <- function(object, ...){
-  cat("Summary for class PhyloSimList",  "\n")
+summary.EcoPhyloSimList <- function(object, ...){
+  cat("Summary for class EcoPhyloSimList",  "\n")
   cat("------------------------------------", "\n","------------------------------------", "\n", sep="")
   cat("# Simu", "X ", "Y", "Dispersal", "Density", "Environment","#Species","#Generations","Colless'","Gamma","\n")
   cat("------------------------------------", "\n")
@@ -68,7 +68,7 @@ summary.PhyloSimList <- function(object, ...){
 }
 
 # objects created before version 0.3.3 have class PhylosimList (#92)
-#' @rawNamespace S3method(plot, PhylosimList, plot.PhyloSimList)
-#' @rawNamespace S3method(print, PhylosimList, print.PhyloSimList)
-#' @rawNamespace S3method(summary, PhylosimList, summary.PhyloSimList)
+#' @rawNamespace S3method(plot, PhylosimList, plot.EcoPhyloSimList)
+#' @rawNamespace S3method(print, PhylosimList, print.EcoPhyloSimList)
+#' @rawNamespace S3method(summary, PhylosimList, summary.EcoPhyloSimList)
 NULL

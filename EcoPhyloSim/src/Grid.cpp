@@ -29,7 +29,7 @@ Landscape::Landscape(int xsize, int ysize, int type, bool neutral, bool dd, bool
                      int DensityCutoff, unsigned int mortalityStrength,
                      double envStrength, double compStrength, int fission, double redQueen, double redQueenStrength,
                      int protracted,
-                     std::vector<double> airmat, std::vector<double> soilmat, double nicheWidth,
+                     std::vector<double> airmat, double nicheWidth,
                      DensityOptions ddOptions) {
 
     m_Cutoff = dispersalCutoff;
@@ -95,29 +95,16 @@ Landscape::Landscape(int xsize, int ysize, int type, bool neutral, bool dd, bool
 
     // Set up Environment
     // if no environment (airmat) is passed, generate one
-    if ((airmat.size() == 1) && (soilmat.size() == 1)) {
+    if (airmat.size() == 1) {
         for (int i = 0; i < m_Xdimensions; i++) {
             // fixes #142 (gradient above 1 for odd x); unchanged for even x
             m_AirTemperature = 1.0 - std::fabs(2.0 * i / m_Xdimensions - 1.0);
-            for (int j = 0; j < m_Ydimensions; j++) {
-                std::pair<double, double> envi;
-                envi.first = m_AirTemperature;
-                envi.second = 1.0;
-                m_Environment.push_back(envi);
-            }
+            for (int j = 0; j < m_Ydimensions; j++) m_Environment.push_back(m_AirTemperature);
         }
-    }
-
-    // if environment (airmat) is passed use it
-    if (airmat.size() > 1) {
+    } else { // if environment (airmat) is passed use it
         for (int i = 0; i < m_Xdimensions; i++) {
             for (int j = 0; j < m_Ydimensions; j++) {
-                std::pair<double, double> envi;
-                envi.first = airmat[i * m_Ydimensions + j]; // fixes #122 (airmat index for x != y)
-                if (soilmat.size() > 1) {
-                    envi.second = soilmat[i * m_Ydimensions + j];
-                } else envi.second = 1.0;
-                m_Environment.push_back(envi);
+                m_Environment.push_back(airmat[i * m_Ydimensions + j]); // fixes #122 (airmat index for x != y)
             }
         }
     }
@@ -165,11 +152,11 @@ GlobalEnvironment::GlobalEnvironment(int xsize, int ysize, int type, bool neutra
                                      bool repro, unsigned int runs, double specRate, double dispersalCutoff,
                                      int densityCutoff, unsigned int mortalityStrength, double envStrength,
                                      double compStrength, int fission, double redQueen, double redQueenStrength,
-                                     int protracted, std::vector<double> airmat, std::vector<double> soilmat, double nicheWidth,
+                                     int protracted, std::vector<double> airmat, double nicheWidth,
                                      DensityOptions ddOptions) :
         Landscape(xsize, ysize, type, neutral, dd, env, mort, repro, runs, specRate, dispersalCutoff, densityCutoff,
                   mortalityStrength, envStrength, compStrength, fission, redQueen, redQueenStrength, protracted, airmat,
-                  soilmat, nicheWidth, ddOptions) {
+                  nicheWidth, ddOptions) {
 
     // fixes #207 (up to N fitness evaluations per death while few individuals fit): parents are proposed from bins
     // of the environmental trait and accepted with fitness / bound, i.e. with the same probability as before;
@@ -218,7 +205,7 @@ void GlobalEnvironment::binAllCells() {
 
 int GlobalEnvironment::binnedParent(int target) {
     int x = target / m_Ydimensions, y = target % m_Ydimensions;
-    int targetBin = traitBin(m_Environment[target].first);
+    int targetBin = traitBin(m_Environment[target]);
     int nBins = m_traitBins.size();
     double sum = 0.0;
     for (int b = 0; b < nBins; b++) {
@@ -321,7 +308,7 @@ void GlobalEnvironment::reproduce(unsigned int generation) {
                 for (int kernel_y = 0; kernel_y < m_Ydimensions; kernel_y++) {
                     ensureDensity(kernel_x, kernel_y);
                     weights[array_length] = m_Individuals[kernel_x][kernel_y].getFitness(
-                            m_Environment[kernel_x * m_Ydimensions + kernel_y].first, m_Env, m_DD, generation,
+                            m_Environment[kernel_x * m_Ydimensions + kernel_y], m_Env, m_DD, generation,
                             m_redQueenStrength, m_redQueen);
                     array_length++;
                 }
@@ -356,12 +343,12 @@ void GlobalEnvironment::reproduce(unsigned int generation) {
             if (m_mortality) ensureDensity(x_coordinate, y_coordinate);
             if (m_mortality && m_Env + m_DD + m_pDD > 1) { // proportional hazards, see Individual::deathProbability
                 double p = m_Individuals[x_coordinate][y_coordinate].deathProbability(
-                        m_Environment[x_coordinate * m_Ydimensions + y_coordinate].first, m_Env, m_DD,
+                        m_Environment[x_coordinate * m_Ydimensions + y_coordinate], m_Env, m_DD,
                         m_mortalityStrength, generation, m_redQueenStrength, m_redQueen, m_maxDeathRate);
                 if (m_RandomGenerator.randomDouble(0.0, 1.0) >= p) continue;
             } else if (m_mortality && event % m_mortalityStrength != 0) {
                 double weight = m_Individuals[x_coordinate][y_coordinate].getFitness(
-                        m_Environment[x_coordinate * m_Ydimensions + y_coordinate].first, m_Env, m_DD, generation,
+                        m_Environment[x_coordinate * m_Ydimensions + y_coordinate], m_Env, m_DD, generation,
                         m_redQueenStrength, m_redQueen);
                 // important!! the frequency in relation to the base mortality controls the intensity of the mechanisms
                 double chanceOfDeath = m_RandomGenerator.randomDouble(0.0, 1.0);
@@ -454,11 +441,11 @@ LocalEnvironment::LocalEnvironment(int xsize, int ysize, int type, bool neutral,
                                    bool repro, unsigned int runs, double specRate, double dispersalCutoff,
                                    int densityCutoff, unsigned int mortalityStrength, double envStrength,
                                    double compStrength, int fission, double redQueen, double redQueenStrength,
-                                   int protracted, std::vector<double> airmat, std::vector<double> soilmat, double nicheWidth,
+                                   int protracted, std::vector<double> airmat, double nicheWidth,
                                    DensityOptions ddOptions) :
         Landscape(xsize, ysize, type, neutral, dd, env, mort, repro, runs, specRate, dispersalCutoff, densityCutoff,
                   mortalityStrength, envStrength, compStrength, fission, redQueen, redQueenStrength, protracted, airmat,
-                  soilmat, nicheWidth, ddOptions) {
+                  nicheWidth, ddOptions) {
 
     // dispersal weights depend only on the offset; computed once instead of for every death
     m_dispersalOffsets = circleOffsets(m_Cutoff, false);
@@ -514,12 +501,12 @@ void LocalEnvironment::reproduce(unsigned int generation) {
         if (m_mortality) ensureDensity(x_coordinate, y_coordinate);
         if (m_mortality && m_Env + m_DD + m_pDD > 1) { // proportional hazards, see Individual::deathProbability
             double p = m_Individuals[x_coordinate][y_coordinate].deathProbability(
-                    m_Environment[x_coordinate * m_Ydimensions + y_coordinate].first, m_Env, m_DD,
+                    m_Environment[x_coordinate * m_Ydimensions + y_coordinate], m_Env, m_DD,
                     m_mortalityStrength, generation, m_redQueenStrength, m_redQueen, m_maxDeathRate);
             if (m_RandomGenerator.randomDouble(0.0, 1.0) >= p) continue;
         } else if (m_mortality && event % m_mortalityStrength != 0) {
             double weight = m_Individuals[x_coordinate][y_coordinate].getFitness(
-                    m_Environment[x_coordinate * m_Ydimensions + y_coordinate].first, m_Env, m_DD, generation,
+                    m_Environment[x_coordinate * m_Ydimensions + y_coordinate], m_Env, m_DD, generation,
                     m_redQueenStrength, m_redQueen);
             double chanceOfDeath = m_RandomGenerator.randomDouble(0.0, 1.0);
             if (weight > chanceOfDeath) continue;
@@ -545,7 +532,7 @@ void LocalEnvironment::reproduce(unsigned int generation) {
                 ensureDensity(p_x, p_y);
                 m_fitnessWeights[i] = m_Individuals[p_x][p_y].getSeedsTo(m_dispersalOffsets[i].first,
                                                                          m_dispersalOffsets[i].second, m_Dispersal_type,
-                                                                         m_Environment[p_x * m_Ydimensions + p_y].first,
+                                                                         m_Environment[p_x * m_Ydimensions + p_y],
                                                                          m_Env, m_DD, generation, m_redQueenStrength,
                                                                          m_redQueen);
             }
@@ -656,7 +643,7 @@ double Landscape::localDissimilarity(Individual &ind, int x, int y, bool positiv
 double Landscape::recruitFitness(int p_x, int p_y, int x, int y) {
     Individual &parent = m_Individuals[p_x][p_y];
     double out = 1.0;
-    if (m_Env) out *= parent.envTerm(m_Environment[x * m_Ydimensions + y].first);
+    if (m_Env) out *= parent.envTerm(m_Environment[x * m_Ydimensions + y]);
     if (m_DD) out *= parent.ddTerm(localDissimilarity(parent, x, y, false));
     if (m_pDD) out *= parent.posTerm(localDissimilarity(parent, x, y, true));
     return out;

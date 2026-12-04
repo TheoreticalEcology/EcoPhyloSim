@@ -57,6 +57,8 @@ test_that("burn-in runs are reproducible from $Model", {
 
 test_that("checkPar() checks burnIn", {
   expect_error(createCompletePar(burnIn = list(traitEvolution = 0.05)), "burnIn$generations", fixed = TRUE)
+  expect_warning(p <- createCompletePar(burnIn = list(runs = 10, traitEvolution = 0.05)), "deprecated") # #212
+  expect_equal(p$burnIn, list(generations = 10, traitEvolution = 0.05))
   expect_error(createCompletePar(burnIn = list(generations = 0, traitEvolution = 0.05)), "burnIn$generations", fixed = TRUE)
   expect_error(createCompletePar(burnIn = 1000), "burnIn")
   # parameter lists stored by runPhylosimAnalysis() have "NULL" for NULL

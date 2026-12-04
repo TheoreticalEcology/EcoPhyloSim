@@ -40,7 +40,7 @@ test_that("density dependence on recruitment reduces conspecific neighbors, also
             share(dispersal = 1) - 0.2)
   simu <- quietSimulation(x = 20, y = 20, dispersal = "global", generations = 100, specRate = 2, negativeDD = 1,
                           negativeDDKernel = "species", fitnessActsOn = "recruitment", seed = 1)
-  expect_s3_class(simu, "PhyloSim")
+  expect_s3_class(simu, "EcoPhyloSim")
 })
 
 test_that("environment on recruitment filters traits, and all stages can be combined", {
@@ -50,7 +50,7 @@ test_that("environment on recruitment filters traits, and all stages can be comb
   simu <- quietSimulation(x = 20, y = 20, dispersal = 1, generations = 100, specRate = 2, environment = 1,
                           negativeDD = 1, negativeDDKernel = "gaussian", negativeDDWidth = 0.05,
                           fitnessActsOn = c("mortality", "reproduction", "recruitment"), seed = 1)
-  expect_s3_class(simu, "PhyloSim")
+  expect_s3_class(simu, "EcoPhyloSim")
 })
 
 test_that("positive density dependence increases conspecific neighbors, on mortality and recruitment", {
@@ -63,7 +63,7 @@ test_that("positive density dependence increases conspecific neighbors, on morta
   simu <- quietSimulation(x = 20, y = 20, dispersal = 1, generations = 100, specRate = 2, environment = 1,
                           negativeDD = 1, negativeDDCut = 3, negativeDDKernel = "species",
                           positiveDD = 0.5, positiveDDKernel = "gaussian", positiveDDWidth = 0.05, seed = 1)
-  expect_s3_class(simu, "PhyloSim")
+  expect_s3_class(simu, "EcoPhyloSim")
 })
 
 test_that("positive density dependence equals the corresponding negativeDDResponse", {

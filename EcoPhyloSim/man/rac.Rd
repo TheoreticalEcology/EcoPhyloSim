@@ -4,21 +4,22 @@
 \alias{rac}
 \title{Rank Abundance Curve}
 \usage{
-rac(simu, which.result = NULL, type = "line", title = "RAC", plot)
+rac(simu, which.result = NULL, plot = TRUE, type = "line",
+  title = "RAC")
 }
 \arguments{
-\item{simu}{Simulation output of the class "PhyloSim", usually consisting of several lists. Needs at least the spatial distribution of the species stored in a matrix ($specMat)}
+\item{simu}{Simulation output of the class "EcoPhyloSim", usually consisting of several lists. Needs at least the spatial distribution of the species stored in a matrix ($specMat)}
 
 \item{which.result}{Integer or integer vector, determines which results should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used. With several results, e.g. \code{c(18, 19, 20)}, or "all", these results are shown in one plot (see 'Details').}
 
-\item{type}{determining whether to plot the RAC as "line" (default) or "bar" (only for a single result), or FALSE for no plot (formerly \code{plot}).}
+\item{plot}{Logical, whether to plot the RAC (default TRUE). Before version 0.3.3, \code{plot} gave the type of plot; \code{plot = "line"} or \code{"bar"} still works with a deprecation warning.}
+
+\item{type}{Type of plot, "line" (default) or "bar" (only for a single result).}
 
 \item{title}{String, determining the title of the plot.}
-
-\item{plot}{Deprecated name of \code{type}.}
 }
 \value{
-A dataframe containing the ranked abundances, sorted by ascending rank. If which.result = "all" or several results, only the plot is drawn and NULL is returned.
+A data frame containing the ranked abundances, sorted by ascending rank; with several results, the rows of all results with a column \code{generation}. Returned invisibly if \code{plot = TRUE}.
 }
 \description{
 Plots the Rank Abundance Curve for a given community.

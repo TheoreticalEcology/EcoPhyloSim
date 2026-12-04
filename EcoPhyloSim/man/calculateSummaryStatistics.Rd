@@ -7,7 +7,7 @@
 calculateSummaryStatistics(simulation, strict = FALSE, which.result = NULL)
 }
 \arguments{
-\item{simulation}{Simulation output of the class "PhyloSim"}
+\item{simulation}{Simulation output of the class "EcoPhyloSim"}
 
 \item{strict}{Logical. If TRUE, the output of the function is NA if at least one summary statistic could not be calculated. Default is FALSE.}
 
@@ -17,7 +17,7 @@ calculateSummaryStatistics(simulation, strict = FALSE, which.result = NULL)
 A list containing the summary statistics, or NA if strict = TRUE and at least one statistic could not be calculated. If the simulation contains only one species, a list of NA is returned.
 }
 \description{
-Calculates the summary statistics for a simulation of class PhyloSim.
+Calculates the summary statistics for a simulation of class "EcoPhyloSim".
 }
 \details{
 Computes the following summary statistics from one result of a simulation run. If calculateSummaries = TRUE in \code{\link{createCompletePar}}, \code{\link{runSimulation}} stores the summary statistics of the last result in \code{Output[[1]]$summaries}:

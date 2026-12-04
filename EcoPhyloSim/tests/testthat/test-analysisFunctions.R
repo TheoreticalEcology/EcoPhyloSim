@@ -21,11 +21,18 @@ test_that("rac ranks species by abundance", {
   expect_error(rac(fake, which.result = "all", type = "bar"), "not possible")
   expect_warning(old <- rac(fake, plot = "bar"), "deprecated")
   expect_equal(old, rac(fake, type = "bar"))
+  expect_error(rac(fake, plot = "bar", type = "line"), "not in 'plot'")
+  expect_equal(rac(fake, plot = FALSE), out)
+  all <- rac(fake, which.result = "all", plot = FALSE) # #212: data also for several results
+  expect_equal(all$generation, c(1, 2, 2, 2, 2))
+  last <- all[all$generation == 2, -1]
+  rownames(last) <- NULL
+  expect_equal(last, out)
 })
 
 test_that("sac counts every cell as a new species if all cells differ", {
   sq <- fakeSimulation(matrix(1:16, 4, 4)) # every cell a different species
-  out <- sac(sq, size = 1:4, plot = FALSE)
+  out <- sac(sq, plotSize = 1:4, plot = FALSE)
   expect_equal(out$size, (1:4)^2)
   expect_equal(out$sr.Mean, (1:4)^2)
   out <- sac(fakeSimulation(matrix(1:24, 4, 6)), plot = FALSE) # default sizes up to the shorter side (#151)
@@ -37,7 +44,7 @@ test_that("sac plots several results that do not start with the first", {
   pdf(NULL)
   on.exit(dev.off())
   multi <- fakeSimulation(list(matrix(1, 4, 4), matrix(1:16, 4, 4), matrix(1:16, 4, 4)))
-  expect_null(sac(multi, which.result = 2:3, size = 1:2))
+  expect_null(sac(multi, which.result = 2:3, plotSize = 1:2))
 })
 
 test_that("es gives one species for one individual and increases with specRate", {
@@ -51,8 +58,9 @@ test_that("es gives one species for one individual and increases with specRate",
   expect_equal(es(2, c(3, 3)), es(2, 3))
 })
 
-test_that("the bundled simulations have class PhyloSim", {
+test_that("the bundled simulations have the classes of version 0.3.3", {
   for (simu in list(simu.envcom.local, simu.neutral.local, simu.neutral.global)) {
-    expect_s3_class(simu, "PhyloSim", exact = TRUE) # #128
+    expect_s3_class(simu, c("EcoPhyloSim", "PhyloSim"), exact = TRUE) # #128, #212
+    expect_named(simu$Output, "gen10000")
   }
 })

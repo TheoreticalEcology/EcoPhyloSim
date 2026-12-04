@@ -147,7 +147,7 @@ in `generations`, here two. Each of them contains:
 | `phyloTXT` | the phylogeny as Newick text |
 | `summaries` | summary statistics if `calculateSummaries = TRUE`, stored in the first element of `$Output` only |
 
-Table: Elements of each recorded generation in `$Output` of a `PhyloSim` object.
+Table: Elements of each recorded generation in `$Output` of an `EcoPhyloSim` object.
 
 ```{r output1}
 str(simu$Output[[1]], max.level = 1)
@@ -156,7 +156,7 @@ str(simu$Output[[1]], max.level = 1)
 ## Several simulations
 
 `runSimulationBatch()` runs a list of parameter sets, optionally in parallel, and returns an object of
-class `PhyloSimList`, which is essentially a list of `PhyloSim` objects. In the
+class `EcoPhyloSimList`, which is essentially a list of `EcoPhyloSim` objects. In the
 following example, two slightly different parameter sets are run one after
 the other; for larger batches, `parallel = 2` runs them on two cores.
 
@@ -170,16 +170,16 @@ simuBatch <- runSimulationBatch(list(pars1, pars2), parallel = FALSE)
 
 The single simulations can be accessed by indexing, e.g. `simuBatch[[1]]`.
 
-```{r runfig, echo = FALSE, out.width = "80%", fig.cap = "Functions (boxes) and objects (ellipses) to run simulations. A single PhyloSim object is taken from a PhyloSimList by indexing."}
+```{r runfig, echo = FALSE, out.width = "80%", fig.cap = "Functions (boxes) and objects (ellipses) to run simulations. A single EcoPhyloSim object is taken from an EcoPhyloSimList by indexing."}
 knitr::include_graphics("runsimulation.svg")
 ```
 
 # Plots and summary statistics
 
 This chapter explains the functions that plot and summarize the output of a
-simulation. All of them take a `PhyloSim` object and use its last recorded
+simulation. All of them take an `EcoPhyloSim` object and use its last recorded
 generation unless `which.result` is given, except `getMortalityData()`, which
-uses all recorded generations; some also accept a `PhyloSimList`.
+uses all recorded generations; some also accept an `EcoPhyloSimList`.
 The table gives an overview; the chapter Community patterns of the vignette
 "EcoPhyloSim model" shows how these patterns respond to the processes of the
 model.
@@ -206,7 +206,7 @@ knitr::include_graphics("plots.svg")
 
 ## Plot functions
 
-**`plotSpatialPhylo()`** is the default plot method for a `PhyloSim` object and
+**`plotSpatialPhylo()`** is the default plot method for an `EcoPhyloSim` object and
 gives a first overview of a simulation. Each species has the same color in the
 phylogeny and in the map, and related species have similar colors; the middle
 panel shows the mean environment and traits of the species (point size), in
@@ -275,7 +275,7 @@ few clades indicate phylogenetic clustering, species spread over the whole tree
 overdispersion; the null models below test this.
 
 ```{r highlight-large, fig.width = 6, fig.height = 4.5, fig.cap = "highlightLocalPhylo() for the same simulation: phylogeny of all extant species in the grid (the metacommunity), with the species of one randomly placed subplot of 10 × 10 cells (the local community) in black, with thicker branches and their species numbers."}
-highlightLocalPhylo(simu, size = 10, n = 1, title = "")
+highlightLocalPhylo(simu, plotSize = 10, nPlots = 1, title = "")
 ```
 
 ## Summary statistics
@@ -325,7 +325,7 @@ subplots of a given size within the metacommunity and returns their species,
 environment and competition traits and positions:
 
 ```{r localplots}
-str(localPlots(simu, size = 10, n = 2), max.level = 1)
+str(localPlots(simu, plotSize = 10, nPlots = 2), max.level = 1)
 ```
 
 **Mortality data:** `getMortalityData()` returns, for each individual, the number
@@ -370,7 +370,7 @@ used); compare only values computed with the same settings.
 
 **`calculatePhylogeneticDispersion()`:** this and its associated plot function
 are convenience functions: they calculate
-null models for all runs in a `PhyloSimList` object and for different plot
+null models for all runs in an `EcoPhyloSimList` object and for different plot
 sizes. Which null model is used is determined by the `type` argument:
 
 - `"PhylMeta"`: equivalent to `nullModel()` with `abundance = FALSE`.

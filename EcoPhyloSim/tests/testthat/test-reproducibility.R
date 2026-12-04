@@ -9,7 +9,7 @@ snapshotSimulation <- function(...) {
   set.seed(1) # random plots in sac()
   list(abundances = sort(as.vector(table(out$specMat)), decreasing = TRUE),
        nTips = ape::Ntip(out$phylogeny),
-       sac = sac(simu, size = c(2, 5, 10, 20), plot = FALSE)$sr.Mean)
+       sac = sac(simu, plotSize = c(2, 5, 10, 20), plot = FALSE)$sr.Mean)
 }
 
 test_that("simulation results are numerically reproducible", {

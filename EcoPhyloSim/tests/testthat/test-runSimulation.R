@@ -4,8 +4,8 @@ test_that("Simulation is running correctly",{
   par<-createCompletePar(x=50, y=50, dispersal="global",negativeDD=1)
   simu<-runSimulation(par)
   
-  expect_output(str(par), "List of 34")
-  expect_is(simu, "PhyloSim")
+  expect_output(str(par), "List of 33")
+  expect_s3_class(simu, c("EcoPhyloSim", "PhyloSim"), exact = TRUE)
   
   })
 
@@ -15,9 +15,9 @@ test_that("SimulationBatch is running correctly",{
   parlist<-list(par1,par2)
   simuBatch<-runSimulationBatch(parlist)
 
-  expect_is(simuBatch, "PhyloSimList")
-  expect_is(simuBatch[[1]], "PhyloSim")
-  expect_is(simuBatch[[2]], "PhyloSim")
+  expect_s3_class(simuBatch, c("EcoPhyloSimList", "PhylosimList"), exact = TRUE)
+  expect_is(simuBatch[[1]], "EcoPhyloSim")
+  expect_is(simuBatch[[2]], "EcoPhyloSim")
 
 })
 
@@ -35,15 +35,16 @@ test_that("runSimulation warns if only one species is left", {
   expect_identical(simu$Output[[1]]$phylogeny, 0)
 })
 
-test_that("objects of the old class PhylosimList and createPhylosimList() still work (#92)", {
-  old <- structure(list(simu.neutral.global, simu.neutral.local), class = "PhylosimList")
-  expect_output(print(old), "PhyloSimList")
+test_that("objects of the old classes PhyloSim and PhylosimList and createPhylosimList() still work (#92, #212)", {
+  oldSimu <- structure(unclass(simu.neutral.global), class = "PhyloSim")
+  old <- structure(list(oldSimu, oldSimu), class = "PhylosimList")
+  expect_output(print(old), "EcoPhyloSimList")
+  expect_output(summary(old), "EcoPhyloSimList")
+  expect_output(print(oldSimu), "EcoPhyloSim")
+  expect_output(summary(oldSimu), "Number of Species")
   expect_warning(l <- createPhylosimList(list(simu.neutral.global, simu.neutral.local)), "deprecated")
-  expect_s3_class(l, "PhyloSimList")
-  s <- simu.neutral.global
-  s$Model$generations <- s$Model$runs
-  s$Model$runs <- NULL
-  expect_output(print(createPhyloSimList(list(s, s))), "10000")
+  expect_s3_class(l, c("EcoPhyloSimList", "PhylosimList"), exact = TRUE)
+  expect_output(print(createEcoPhyloSimList(list(simu.neutral.global, simu.neutral.global))), "10000")
 })
 
 test_that("runSimulation shows progress only on request (#221)", {
@@ -53,7 +54,7 @@ test_that("runSimulation shows progress only on request (#221)", {
   expect_output(callModel(x = 10, y = 10, dispersal = 1, runs = c(5, 10), specRate = 1, dens = FALSE, env = FALSE,
                           neutral = TRUE, mort = FALSE, mortStrength = 1, repro = FALSE, dispersalCutoff = 1,
                           densityCutoff = 1, envStrength = 1, compStrength = 1, fission = 0, redQueen = 0,
-                          redQueenStrength = 0, protracted = 0, airmatR = 1, soilmatR = 1, prunePhylogeny = TRUE,
+                          redQueenStrength = 0, protracted = 0, airmatR = 1, prunePhylogeny = TRUE,
                           nicheWidth = 0.03, progress = TRUE),
                 "100%  gen 10/10, finished after")
 })
@@ -73,4 +74,11 @@ test_that("runSimulation stops early at a time limit (#221)", {
   expect_lt(time, 3)
   expect_identical(.Random.seed, seed)
   expect_identical(runSimulation(par)$Output, simu$Output)
+})
+
+test_that("runSimulationBatch(progress = FALSE) is silent (#212)", {
+  pars <- list(createCompletePar(x = 10, y = 10, generations = 2, seed = 1),
+               createCompletePar(x = 10, y = 10, generations = 2, seed = 2))
+  expect_message(runSimulationBatch(pars), "running parameter 2")
+  expect_silent(runSimulationBatch(pars, progress = FALSE))
 })

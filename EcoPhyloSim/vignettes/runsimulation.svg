@@ -35,15 +35,15 @@
   <!-- results -->
   <path class="edge" d="M490,60 H513"/>
   <ellipse class="obj" cx="600" cy="60" rx="85" ry="28"/>
-  <text x="600" y="57" text-anchor="middle">PhyloSim</text>
+  <text x="600" y="57" text-anchor="middle">EcoPhyloSim</text>
   <text class="note" x="600" y="73" text-anchor="middle">(one simulation)</text>
   <path class="edge" d="M490,240 H513"/>
   <ellipse class="obj" cx="600" cy="240" rx="85" ry="28"/>
-  <text x="600" y="237" text-anchor="middle">PhyloSimList</text>
+  <text x="600" y="237" text-anchor="middle">EcoPhyloSimList</text>
   <text class="note" x="600" y="253" text-anchor="middle">(several simulations)</text>
   <path class="edge" d="M600,88 V130"/>
   <rect class="fun" x="510" y="132" width="180" height="36" rx="16"/>
-  <text class="code" x="600" y="155" text-anchor="middle">createPhyloSimList()</text>
+  <text class="code" x="600" y="155" text-anchor="middle">createEcoPhyloSimList()</text>
   <path class="edge" d="M600,168 V210"/>
   <path class="edge" d="M685,240 C720,240 720,60 687,60"/>
   <text class="code" x="718" y="154">[[i]]</text>

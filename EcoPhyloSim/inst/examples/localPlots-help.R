@@ -9,5 +9,5 @@ par <- createCompletePar(x = xSize,
 
 sim <- runSimulation(par = par)
 
-localPlots(simu = sim, size = 2, n = 3, plot = TRUE)
+localPlots(simu = sim, plotSize = 2, nPlots = 3, plot = TRUE)
 

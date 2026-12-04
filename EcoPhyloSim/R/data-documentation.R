@@ -11,7 +11,7 @@
 #'   \item{phylogeny}{phylogeny of the community, an object of class 'phylo'}
 #'   \item{phyloTXT}{the phylogeny in Newick format}
 #'    }
-#' @source created with \code{\link{runSimulation}}
+#' @source created with \code{\link{runSimulation}} of an early version; names updated to version 0.3.3 with the script \code{EcoPhyloSim/data-raw/exampleSimulations.R} in the package repository
 NULL
 
 
@@ -31,7 +31,7 @@ NULL
 #'   \item{phylogeny}{phylogeny of the community, an object of class 'phylo'}
 #'   \item{phyloTXT}{the phylogeny in Newick format}
 #'    }
-#' @source created with \code{\link{runSimulation}}
+#' @source created with \code{\link{runSimulation}} of an early version; names updated to version 0.3.3 with the script \code{EcoPhyloSim/data-raw/exampleSimulations.R} in the package repository
 NULL
 
 
@@ -53,7 +53,7 @@ NULL
 #'   \item{phylogeny}{phylogeny of the community, an object of class 'phylo'}
 #'   \item{phyloTXT}{the phylogeny in Newick format}
 #'    }
-#' @source created with \code{\link{runSimulation}}
+#' @source created with \code{\link{runSimulation}} of an early version; names updated to version 0.3.3 with the script \code{EcoPhyloSim/data-raw/exampleSimulations.R} in the package repository
 NULL
 
 #' Example p-values for the phylogenetic dispersion null model, used to demonstrate \code{\link{plotPhylogeneticDispersion}}

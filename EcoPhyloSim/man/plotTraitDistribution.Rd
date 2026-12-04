@@ -7,7 +7,7 @@
 plotTraitDistribution(simu, type = "hist", which.result = NULL)
 }
 \arguments{
-\item{simu}{Simulation output of the class "PhyloSim", usually consisting of several lists. Needs to contain at least the three trait matrices ($traitMat;$compMat;$neutMat) and the environment matrix ($envMat)}
+\item{simu}{Simulation output of the class "EcoPhyloSim", usually consisting of several lists. Needs to contain at least the three trait matrices ($traitMat;$compMat;$neutMat) and the environment matrix ($envMat)}
 
 \item{type}{defines whether the histograms should be plotted standalone or with the trait ~ Environment relationship and the spatial distribution. The latter is done by type = "all". Default is "hist"}
 

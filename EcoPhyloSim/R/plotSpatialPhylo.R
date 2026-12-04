@@ -1,15 +1,17 @@
 #' @title Phylogeny And Spatial Abundance Plot
 #' @description Plots the phylogeny tree, the spatial abundance of the evolved species and their traits.
-#' @param simu Simulation output of the class "PhyloSim", usually consisting of several lists. Needs to contain at least the spatial species matrix ($specMat) and the phylogeny ($phylogeny)   
-#' @param plot defines what to plot. "spatial" plots the spatial abundance, "phylogeny" the phylogeny tree. "both" plots both of them side by side 
+#' @param simu Simulation output of the class "EcoPhyloSim", usually consisting of several lists. Needs to contain at least the spatial species matrix ($specMat) and the phylogeny ($phylogeny)   
+#' @param type defines what to plot. "spatial" plots the spatial abundance, "phylogeny" the phylogeny tree. "both" plots both of them side by side
 #' @param plotTraits logical, defines if the traits should be plotted 
 #' @param which.result Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.
+#' @param plot Deprecated name of \code{type}.
 #' @details The tip labels of the phylogeny tree are colored according to the spatial abundance plot.
 #' @example /inst/examples/plotSpatialPhylo-help.R
 #' @import ape
 #' 
 #' @export
-plotSpatialPhylo <- function (simu, plot = "both", plotTraits = T, which.result = NULL){
+plotSpatialPhylo <- function (simu, type = "both", plotTraits = T, which.result = NULL, plot){
+  type <- renamedArg(type, plot, missing(type), missing(plot), "type", "plot")
   
   oldpar<-par()
   
@@ -35,16 +37,16 @@ plotSpatialPhylo <- function (simu, plot = "both", plotTraits = T, which.result 
   
   landscape <- matrix(as.numeric(factor(landscape, levels = tipNumbers, labels = 1:nSpecies)), nrow = nrow(landscape))
   
-  if(plot!="both"){
+  if(type!="both"){
     at <- 0.5
     if(plotTraits==T){
       layout(mat = matrix(1:4, nrow = 2, byrow = T), widths = c(0.5,1), heights = c(0.15,0.8))
       par(mar = c(0,0,0,0), oma = c(2,2,2,2))
-      plot(NULL,frame = F, yaxt='n', xaxt='n', ann=FALSE, xlim = c(0,7), ylim = c(0,3))
+      graphics::plot(NULL,frame = F, yaxt='n', xaxt='n', ann=FALSE, xlim = c(0,7), ylim = c(0,3))
       text(1:4 - 0.5, 0, colnames(traits), srt = 60, pos = 4, cex = 0.8)
       plot.new()
       size = dev.size()[2]/3
-      plot(rep(1:4, each = nSpecies), rep(1:nSpecies, 4), cex = size*traits, pch = 16, frame = F, yaxt='n', xaxt='n', ann=FALSE, xlim = c(0,7))
+      graphics::plot(rep(1:4, each = nSpecies), rep(1:nSpecies, 4), cex = size*traits, pch = 16, frame = F, yaxt='n', xaxt='n', ann=FALSE, xlim = c(0,7))
       mtext("Traits", at=0.1, outer=T, cex=1.5)
       at <- 0.6
       
@@ -53,19 +55,19 @@ plotSpatialPhylo <- function (simu, plot = "both", plotTraits = T, which.result 
     if(plotTraits==F){
       par(mfrow=c(1,1),mar = c(1,1,1,1), oma = c(0,0,2,0))
     }
-    if(plot=="spatial"){
+    if(type=="spatial"){
       .imageGrid(landscape, col = cols, yaxt='n', xaxt='n', bty="n")
       mtext(outer =T ,"Spatial distribution", cex=1.2, at =at)
       
     }
     else{
-      if(plot=="phylogeny"){
-        plot(extantPhylogeny, tip.color = cols, cex = tipCex)
+      if(type=="phylogeny"){
+        graphics::plot(extantPhylogeny, tip.color = cols, cex = tipCex)
         mtext(outer =T ,"Phylogeny", cex=1.2, at = at)
         
         
       }
-      else stop("wrong plot argument")
+      else stop("type must be \"both\", \"spatial\" or \"phylogeny\".")
     }
   }
   else{
@@ -73,12 +75,12 @@ plotSpatialPhylo <- function (simu, plot = "both", plotTraits = T, which.result 
       layout(mat = matrix(1:6, nrow = 2, byrow = T), widths = c(1,0.5,1), heights = c(0.15,0.8))
       par(mar = c(0,0,0,0), oma = c(2,2,2,2))
       plot.new()
-      plot(NULL,frame = F, yaxt='n', xaxt='n', ann=FALSE, xlim = c(0,7), ylim = c(0,3))
+      graphics::plot(NULL,frame = F, yaxt='n', xaxt='n', ann=FALSE, xlim = c(0,7), ylim = c(0,3))
       text(1:4 - 0.5, 0, colnames(traits), srt = 60, pos = 4, cex = 0.8)
       plot.new()
-      plot(extantPhylogeny, tip.color = cols, cex = tipCex)
+      graphics::plot(extantPhylogeny, tip.color = cols, cex = tipCex)
       size = dev.size()[2]/3
-      plot(rep(1:4, each = nSpecies), rep(1:nSpecies, 4), cex = size*traits, pch = 16, frame = F, yaxt='n', xaxt='n', ann=FALSE, xlim = c(0,7))
+      graphics::plot(rep(1:4, each = nSpecies), rep(1:nSpecies, 4), cex = size*traits, pch = 16, frame = F, yaxt='n', xaxt='n', ann=FALSE, xlim = c(0,7))
       par(mar = c(1,1,1,1))
       .imageGrid(landscape, col = cols, yaxt='n', xaxt='n', bty="n")
       mtext("Traits", at=0.48, outer=T, cex=1.2)
@@ -87,7 +89,7 @@ plotSpatialPhylo <- function (simu, plot = "both", plotTraits = T, which.result 
     }
     else{
       par(mfrow=c(1,2), oma = c(0,0,2,0))
-      plot(extantPhylogeny, tip.color = cols, cex = tipCex)
+      graphics::plot(extantPhylogeny, tip.color = cols, cex = tipCex)
       .imageGrid(landscape, col = cols, yaxt='n', xaxt='n', bty="n")
       mtext(outer =T ,"Spatial distribution",at =0.75, cex=1.2)
       mtext(outer =T ,"Phylogeny",at =0.25, cex=1.2)

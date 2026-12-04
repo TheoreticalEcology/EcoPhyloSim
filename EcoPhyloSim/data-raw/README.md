@@ -1,7 +1,7 @@
 # Scripts that create the data sets of the package
 
 The data sets in `EcoPhyloSim/data/` are created by the scripts in this folder
-(except the three older example simulations in the table) and are not edited by
+(the three older example simulations only partly, see the table) and are not edited by
 hand: to change one, change its script; a maintainer rebuilds the data set
 (`modelHistory` and `packageBehavior` only with new runs of releases, see
 [model-behavior/README.md](model-behavior/README.md)). This folder is not
@@ -13,7 +13,7 @@ included in the package that users install (it is excluded in
 | `modelHistory` | behavior of all versions of the model and the changes between them (vignette "Model history") | `EcoPhyloSim/data-raw/model-behavior/makeData.R` |
 | `packageBehavior` | patterns that emerge in the current version (vignette "EcoPhyloSim model") | `EcoPhyloSim/data-raw/model-behavior/makeData.R` |
 | `pPD.pvalues`, `pPD.positions` | example data of `plotPhylogeneticDispersion()` | `EcoPhyloSim/data-raw/model-behavior/pPD.R` |
-| `simu.envcom.local`, `simu.neutral.local`, `simu.neutral.global` | example simulations | no script in the repository (made with `runSimulation()`, see their help) |
+| `simu.envcom.local`, `simu.neutral.local`, `simu.neutral.global` | example simulations | simulated with `runSimulation()` of an early version (no script in the repository); names updated to version 0.3.3 with `EcoPhyloSim/data-raw/exampleSimulations.R` |
 
 ## Folders
 

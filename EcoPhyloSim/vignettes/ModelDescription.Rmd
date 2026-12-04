@@ -89,7 +89,7 @@ their traits are 0.5.
 | Argument | Meaning | Default | Range |
 |---|---|---|---|
 | `x`, `y` | grid dimensions (cells) | 50, 50 | integers $\ge 1$, $x \cdot y \ge 2$ |
-| `airmat` | environment of the cells (see Environmental filtering) | 1 (default gradient) | single value or matrix with $y$ rows and $x$ columns, values in $[0, 1]$ |
+| `envLayers` | environment of the cells (see Environmental filtering) | 1 (default gradient) | single value or matrix with $y$ rows and $x$ columns, values in $[0, 1]$ |
 
 Table: Arguments of `createCompletePar()` for the grid and its environment.
 
@@ -687,13 +687,13 @@ $$ w_{E,i} = e \cdot \exp\left(-\frac{(E_i - t_i)^2}{2\sigma^2}\right) + 1 - e, 
 where $E_i$ is the environment of the cell, $t_i$ is the environmental trait
 of the individual and $\sigma$ = `nicheWidth` is the width of the niche.
 
-**Environment.** If no `airmat` is given, the environment varies only along the
+**Environment.** If no `envLayers` is given, the environment varies only along the
 x-axis: it is $1 - |2i/x - 1|$ in column $i = 0, \dots, x - 1$, i.e., it
 increases linearly in steps of $2/x$ from 0 in the first column to its maximum in
 the middle and then decreases again. The maximum is 1 for even $x$ and $(x-1)/x$
 for odd $x$; for even $x$ all values except the minimum and maximum occur in two
 bands. A user-defined environment can be
-passed as a matrix with values in $[0, 1]$ (`airmat`).
+passed as a matrix with values in $[0, 1]$ (`envLayers`, called `airmat` before version 0.3.3).
 
 | Argument | Meaning | Default | Range |
 |---|---|---|---|
@@ -1843,7 +1843,7 @@ nicheRun <- function(evo, jump, seed) {
   traits <- getAverageTraits(simu)
   envTrait <- setNames(traits[, "env trait"], paste0("s", rownames(traits)))
   set.seed(seed)
-  comm <- localPlots(simu, size = 5, n = 30, community = TRUE)$communityTable
+  comm <- localPlots(simu, plotSize = 5, nPlots = 30, community = TRUE)$communityTable
   p <- picante::ses.mpd(comm, ape::cophenetic.phylo(phy), null.model = "taxa.labels", runs = 99)$mpd.obs.p
   c(K = picante::Kcalc(envTrait[phy$tip.label], phy), clustered = mean(p <= 0.05, na.rm = TRUE))
 }

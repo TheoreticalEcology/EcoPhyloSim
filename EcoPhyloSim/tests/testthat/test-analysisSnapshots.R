@@ -20,13 +20,13 @@ test_that("outputs of the analysis functions are numerically unchanged", {
   traits <- getAverageTraits(simu, which.result = 2, orderPhylo = TRUE) # orderPhylo = FALSE changes with #200
   seeded <- function(expr) {set.seed(1); values(expr)}
   out <- list(
-    rac = values(rac(simu, which.result = 2, type = FALSE)),
-    racFirst = values(rac(simu, which.result = 1, type = FALSE)),
+    rac = values(rac(simu, which.result = 2, plot = FALSE)),
+    racFirst = values(rac(simu, which.result = 1, plot = FALSE)),
     summaryStatistics = seeded(calculateSummaryStatistics(simu, which.result = 2)),
     colless = collessImbalance(simu, which.result = 2), # the other numbers of summary() are in summaryStatistics
     averageTraits = c(as.numeric(rownames(traits)), values(traits)),
     speciesTraits = values(getSpeciesTraits(simu, speciesID = 360, whichRun = 2)), # 13 individuals
-    sac = seeded(sac(simu, which.result = 2, size = c(2, 5, 10), rep = 10, plot = FALSE)),
+    sac = seeded(sac(simu, which.result = 2, plotSize = c(2, 5, 10), nPlots = 10, plot = FALSE)),
     nullModel = seeded(nullModel(simu, which.result = 2, localPlotSize = 5, numberOfPlots = 10,
                                  repetitions = 50)),
     nullModelPd = seeded(nullModel(simu, which.result = 2, localPlotSize = 5, numberOfPlots = 10,

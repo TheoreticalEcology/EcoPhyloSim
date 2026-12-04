@@ -1,19 +1,21 @@
 #' @title Create Subplots
 #' @description Generates subplots from a metacommunity, simulating field conditions
-#' @param simu Simulation output of the class "PhyloSim", usually consisting of several lists. Needs to contain at least a species matrix ($specMat)
+#' @param simu Simulation output of the class "EcoPhyloSim", usually consisting of several lists. Needs to contain at least a species matrix ($specMat)
 #' @param which.result Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default, the last result is used.
-#' @param size A single value (or a vector) determining the edge length(s) of the generated subplots. Must not exceed the shorter side of the grid.
-#' @param n The number of subplots to be generated for each element of size
+#' @param plotSize Integer or integer vector, edge length(s) of the subplots in grid cells (not their area). Must not exceed the shorter side of the grid.
+#' @param nPlots Integer, number of subplots for each element of \code{plotSize}.
 #' @param community Logical, determining whether to generate a community table or not. default is FALSE
 #' @param plot Logical, determining whether the results should be shown graphically. Default is FALSE.
 #' @param nested Logical, determining whether the subplots should be nested (see Details).
+#' @param size,n Deprecated names of \code{plotSize} and \code{nPlots}.
 #' @return A list with the species matrices of the subplots (subPlots), the corresponding environment (envPlots) and competition trait (compPlots) matrices, the subplot centers (positions) and, if community = TRUE, a community table (communityTable) with plots in rows and species in columns.
-#' @details If nested == TRUE the subplots are produced in a sequential order. That means if your 'size' argument has the length 5 and your 'n' argument is 2 you will get ten subplots. The first five will be one group of nested plots and the last five the second group of nested plots.
+#' @details If nested == TRUE the subplots are produced in a sequential order. That means if your 'plotSize' argument has the length 5 and your 'nPlots' argument is 2 you will get ten subplots. The first five will be one group of nested plots and the last five the second group of nested plots.
 #' @example inst/examples/localPlots-help.R
 #' @export
-localPlots <- function(simu, which.result=NULL,size, n, community = FALSE, plot = FALSE, nested = FALSE){
-  
-  checkmate::assert_count(n, positive = TRUE)
+localPlots <- function(simu, which.result=NULL, plotSize, nPlots, community = FALSE, plot = FALSE, nested = FALSE, size, n){
+  size <- renamedArg(plotSize, size, missing(plotSize), missing(size), "plotSize", "size")
+  n <- renamedArg(nPlots, n, missing(nPlots), missing(n), "nPlots", "n")
+  checkmate::assert_count(n, positive = TRUE, .var.name = "nPlots")
   if(community == T && length(size) != 1) stop("Community table only possible for same plot sizes")
   
   if (is.null(which.result)) which.result = length(simu$Output) 
@@ -21,7 +23,7 @@ localPlots <- function(simu, which.result=NULL,size, n, community = FALSE, plot 
   
   
   matrix <- simu$specMat
-  checkmate::assert_integerish(size, lower = 1, upper = min(dim(matrix)), any.missing = FALSE, min.len = 1)
+  checkmate::assert_integerish(size, lower = 1, upper = min(dim(matrix)), any.missing = FALSE, min.len = 1, .var.name = "plotSize")
   env <- simu$envMat
   comp <- simu$compMat
   

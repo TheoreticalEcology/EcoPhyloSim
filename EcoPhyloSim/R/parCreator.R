@@ -15,7 +15,7 @@
 #' @param protracted Integer >= 0. With \code{protracted > 0}, each speciation event starts an incipient lineage, the chosen individual and its offspring, which becomes a new species \code{protracted} generations later if any of its members is still alive; an event on an incipient individual starts a lineage nested in its own (without fission, see \code{fission}). \code{specRate} then counts speciation events, which start incipient lineages, not completed species. In the phylogeny, the new species splits off when its speciation starts. Default is 0.
 #' @param redQueenStrength Numeric, determining the strength of the Red Queen effect. A value > 0 means a new species gets a fitness boost due to its novelty. Must not be negative.
 #' @param redQueen Numeric, determining the strength of the fitness decline of an aging species. Must not be negative.
-#' @param airmat matrix determining the environment of the simulation, with `y` rows and `x` columns (the grid dimensions); values must be between 0 and 1. A single value (the default) gives an environmental gradient along `x` that rises from 0 to 1 and falls back (1 - |2i/x - 1| in column i = 0, ..., x - 1, so the maximum is below 1 if x is odd).
+#' @param envLayers Matrix with the environment of each grid cell, with `y` rows and `x` columns (the grid dimensions); values must be between 0 and 1. Several environmental variables and an environment that changes over time are planned (issue #185); then \code{envLayers} will take a list with one element per variable, each a matrix or a (y, x, time) array. A single value (the default) gives an environmental gradient along `x` that rises from 0 to 1 and falls back (1 - |2i/x - 1| in column i = 0, ..., x - 1, so the maximum is below 1 if x is odd).
 #' @param seed Integer, the seed of R's random number generator for the simulation (see \code{\link{runSimulation}}). If NULL (default), a seed is drawn from R's random number stream, so that \code{set.seed()} before \code{createCompletePar()} also gives reproducible results. Results for a seed are reproducible on the same platform with the same compiler settings; on other platforms, trait values can differ in the last digits (compilers may fuse multiplications and additions), which could in principle change the course of a simulation.
 #' @param type Character, determining which model should be used. Currently only "base" (the default) is available. For a simple neutral model in R, see \code{\link{NeutralMod}}.
 #' @param scenario String, further information you want to add to the parameter set in order to refer to a model run more conveniently. 
@@ -30,7 +30,7 @@
 #' @param traitEvolution Numeric, one value for all traits or three values (environment, competition and neutral trait), each between 0 and 1: half-width \code{w} of the random trait change at each birth. Each trait of an offspring becomes \code{(1 - traitPull) * t + traitPull * m + r}, where \code{t} is the trait of its parent, \code{m} the current mean trait of its species and \code{r} is drawn uniformly from \code{(-w, w)}; the result is reflected at 0 and 1. With the defaults, the standard deviation of a trait within a species is about 0.01 (approximately \code{w / sqrt(3 * traitPull * (2 - traitPull))}), and species means diverge only slowly unless selection acts on the trait; with 0, the traits of individuals change only by the pull to the species mean and at speciation (see \code{traitSpeciationJump}). With both at 0, all traits keep their start value 0.5, and neither environmental filtering nor density dependence on traits can favor any individual or species. The change happens after recruitment, so that \code{fitnessActsOn = "recruitment"} selects on the traits of the parent.
 #' @param traitPull Numeric, one value for all traits or three values, each between 0 and 1: weight of the current species mean in the trait of an offspring (see \code{traitEvolution}). With 0, there is no pull, so that the traits of the lineages within a species drift apart; with 1, the trait of the parent is ignored and the offspring gets the species mean plus the random change.
 #' @param burnIn NULL (default) or a list with \code{generations} (the generation at which the burn-in ends) and values of some of \code{traitSpeciationJump}, \code{traitEvolution} and \code{traitPull} (in the same format as these arguments), which apply up to generation \code{burnIn$generations}; afterwards, the arguments of the same names apply. Both \code{generations} and \code{burnIn$generations} count generations from the start, so the burn-in is part of the run. Faster trait evolution or a trait jump at speciation during the burn-in shortens the time until trait-based density dependence acts (see \code{negativeDDKernel}): in the setting described there, \code{burnIn = list(generations = 1000, traitEvolution = c(0.01, 0.05, 0.01))} gave the final effect on mortality at generation 1,000, and from generation 10,000 on, the community did not differ detectably from long runs without burn-in. Phylogenetic statistics, e.g. gamma, still needed about 10,000 generations or longer, with or without burn-in. Species that arose during the burn-in stay in the phylogeny, so the burn-in is meant for analyses of the community, not of its evolutionary history. With \code{protracted > 0}, speciation started during the burn-in completes afterwards, with the target \code{traitSpeciationJump}.
-#' @param density,densityCut,runs Deprecated names of \code{negativeDD}, \code{negativeDDCut} and \code{generations}.
+#' @param density,densityCut,runs,airmat Deprecated names of \code{negativeDD}, \code{negativeDDCut}, \code{generations} and \code{envLayers}.
 #' @param prunePhylogeny Logical, whether extinct lineages without living descendants are removed from the phylogeny during the run, which keeps the tree and memory use small; the phylogeny then contains only the extant species (see \code{\link{runSimulation}}). If FALSE, all species are kept.
 #' @details Fitness: environment and density dependence give fitness terms between 0 and 1, \code{w_env = environment * exp(-0.5 * ((E - t) / nicheWidth)^2) + 1 - environment} and the terms of negative and positive density dependence (see \code{negativeDD} and \code{positiveDD}). If several act on mortality, their relative death rates multiply (proportional hazards, i.e. their effects add up on the logarithmic scale of the death rate): an individual dies at a rate proportional to the product of \code{1 + (m - 1) * (1 - w)} over these terms, with \code{m = fitnessBaseMortalityRatio}. As the number of deaths per generation is fixed (\code{x * y}), only relative rates matter, and a term that is equal for all individuals has no effect. For reproduction and recruitment, the terms multiply directly. The Red Queen bonus multiplies fitness by \code{1 + redQueenStrength * exp(-redQueen * age)} (age of the species in generations); with several mechanisms on mortality, it divides the death rate by this factor.
 #'
@@ -40,27 +40,21 @@
 #' @example /inst/examples/parCreator-help.R
 #' @export
 
-createCompletePar <- function(x = 50, y = 50, dispersal = "global", generations = 100, specRate = 1.0, negativeDD = 0, environment = 0, nicheWidth = 0.03659906, fitnessActsOn = "mortality" , fitnessBaseMortalityRatio = 10, negativeDDCut = 1, seed=NULL,  type = "base", fission = 0, redQueen = 0, redQueenStrength = 0, protracted = 0, airmat = 1, scenario = NULL, calculateSummaries = FALSE, convertToBinaryTree = TRUE, prunePhylogeny = TRUE, negativeDDKernel = "absolute", negativeDDWidth = 0.1, negativeDDResponse = "linear", positiveDD = 0, positiveDDCut = 1, positiveDDKernel = "species", positiveDDWidth = 0.1, traitSpeciationJump = 0, traitEvolution = 0.01, traitPull = 0.2, burnIn = NULL, density, densityCut, runs){
+createCompletePar <- function(x = 50, y = 50, dispersal = "global", generations = 100, specRate = 1.0, negativeDD = 0, environment = 0, nicheWidth = 0.03659906, fitnessActsOn = "mortality" , fitnessBaseMortalityRatio = 10, negativeDDCut = 1, seed=NULL,  type = "base", fission = 0, redQueen = 0, redQueenStrength = 0, protracted = 0, envLayers = 1, scenario = NULL, calculateSummaries = FALSE, convertToBinaryTree = TRUE, prunePhylogeny = TRUE, negativeDDKernel = "absolute", negativeDDWidth = 0.1, negativeDDResponse = "linear", positiveDD = 0, positiveDDCut = 1, positiveDDKernel = "species", positiveDDWidth = 0.1, traitSpeciationJump = 0, traitEvolution = 0.01, traitPull = 0.2, burnIn = NULL, density, densityCut, runs, airmat){
 
   # old names, before negative and positive density dependence were separated
   negativeDD <- renamedArg(negativeDD, density, missing(negativeDD), missing(density), "negativeDD", "density")
   negativeDDCut <- renamedArg(negativeDDCut, densityCut, missing(negativeDDCut), missing(densityCut),
                               "negativeDDCut", "densityCut")
   generations <- renamedArg(generations, runs, missing(generations), missing(runs), "generations", "runs")
+  envLayers <- renamedArg(envLayers, airmat, missing(envLayers), missing(airmat), "envLayers", "airmat")
     
-  soilmat <- 1 # Needs to be defined here as long as it is not
-               # implemented in the model
-  if (length(airmat) != 1) checkmate::assert_matrix(airmat, nrows = y, ncols = x)
-
-  if(length(soilmat) != 1){
-    if((nrow(soilmat) != y) | (ncol(soilmat)!= x)) stop("Environment and matrix size do not match")
+  if ((is.list(envLayers) && !is.data.frame(envLayers)) || length(dim(envLayers)) > 2) {
+    stop("Several environmental layers and an environment that changes over time are not implemented yet ",
+         "(see https://github.com/TheoreticalEcology/EcoPhyloSim/issues/185); envLayers must be a matrix or a single value.",
+         call. = FALSE)
   }
-
-  airmat <- as.numeric(airmat)
-  
-  # The soilmat is not implemented in the model so far.
-  soilmat = 1
-  soilmat <- as.numeric(soilmat)
+  if (length(envLayers) != 1) checkmate::assert_matrix(envLayers, nrows = y, ncols = x, .var.name = "envLayers")
   
   if (is.null(seed)) seed <- sample.int(.Machine$integer.max, 1)
   
@@ -69,7 +63,7 @@ createCompletePar <- function(x = 50, y = 50, dispersal = "global", generations 
              fitnessBaseMortalityRatio=fitnessBaseMortalityRatio, negativeDDCut = negativeDDCut, 
              seed = seed, type = type, scenario = scenario, fission = fission, 
              redQueen = redQueen, redQueenStrength = redQueenStrength, protracted = protracted,
-             airmatR = airmat, soilmatR=soilmat, calculateSummaries=calculateSummaries,
+             envLayers = envLayers, calculateSummaries=calculateSummaries,
              convertToBinaryTree = convertToBinaryTree, prunePhylogeny = prunePhylogeny,
              negativeDDKernel = negativeDDKernel, negativeDDWidth = negativeDDWidth,
              negativeDDResponse = negativeDDResponse, positiveDD = positiveDD, positiveDDCut = positiveDDCut,

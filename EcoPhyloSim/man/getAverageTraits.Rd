@@ -7,7 +7,7 @@
 getAverageTraits(simu, which.result = NULL, orderPhylo = T)
 }
 \arguments{
-\item{simu}{Simulation output of the class "PhyloSim", usually consisting of several lists. Needs to contain at least the spatial species matrix ($specMat) the environment matrix ($envMat) and the three different trait matrices ($traitMat,$compMat, $neutMat). With orderPhylo = TRUE, the phylogeny ($phylogeny) is also needed.}
+\item{simu}{Simulation output of the class "EcoPhyloSim", usually consisting of several lists. Needs to contain at least the spatial species matrix ($specMat) the environment matrix ($envMat) and the three different trait matrices ($traitMat,$compMat, $neutMat). With orderPhylo = TRUE, the phylogeny ($phylogeny) is also needed.}
 
 \item{which.result}{Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.}
 

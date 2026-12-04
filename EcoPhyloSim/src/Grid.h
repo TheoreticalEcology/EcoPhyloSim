@@ -98,7 +98,7 @@ public:
               bool dd, bool env, bool mort, bool repro, unsigned int simulationEnd, double specRate,
               double dispersalCutoff, int densityCutoff, unsigned int mortalityStrength, double envStrength,
               double compStrength, int fission, double redQueen, double redQueenStrength, int protracted,
-              std::vector<double> airmat, std::vector<double> soilmat, double nicheWidth,
+              std::vector<double> airmat, double nicheWidth,
               DensityOptions ddOptions);
 
     virtual ~Landscape();
@@ -108,7 +108,7 @@ public:
 
     // A 2-D array of individuals.
     Individual **m_Individuals;
-    std::vector <std::pair<double, double> > m_Environment;
+    std::vector<double> m_Environment;
     RandomGen m_RandomGenerator;
 
     unsigned int m_SimulationEnd;
@@ -154,7 +154,7 @@ public:
                       unsigned int runs, double specRate, double dispersalCutoff, int densityCutoff,
                       unsigned int mortalityStrength,
                       double envStrength, double compStrength, int fission, double redQueen, double redQueenStrength,
-                      int protracted, std::vector<double> airmat, std::vector<double> soilmat, double nicheWidth,
+                      int protracted, std::vector<double> airmat, double nicheWidth,
                       DensityOptions ddOptions);
 
     virtual ~GlobalEnvironment();
@@ -182,7 +182,7 @@ public:
                      unsigned int runs, double specRate, double dispersalCutoff, int densityCutoff,
                      unsigned int mortalityStrength,
                      double envStrength, double compStrength, int fission, double redQueen, double redQueenStrength,
-                     int protracted, std::vector<double> airmat, std::vector<double> soilmat, double nicheWidth,
+                     int protracted, std::vector<double> airmat, double nicheWidth,
                      DensityOptions ddOptions);
 
     virtual ~LocalEnvironment();

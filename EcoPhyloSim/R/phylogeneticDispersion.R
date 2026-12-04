@@ -1,6 +1,6 @@
 #' @title Null Model Batch Extension
-#' @description Generates null models for a list of PhyloSim objects as created by \code{\link{runSimulationBatch}} and compares the observed results against them.
-#' @param simu A PhyloSim object or a list of PhyloSim objects
+#' @description Generates null models for a list of EcoPhyloSim objects as created by \code{\link{runSimulationBatch}} and compares the observed results against them.
+#' @param simu An EcoPhyloSim object or a list of EcoPhyloSim objects
 #' @param plotlengths Integer or vector of integers, edge length(s) of the sample plots used in the null models.
 #' @param plots Integer, number of sample plots
 #' @param replicates Integer, number of replicates
@@ -17,7 +17,7 @@
 # Version that accepts multiple types
 calculatePhylogeneticDispersion <- function(simu, plotlengths = 10,  plots = 200, replicates = 500, type = "PhylMeta",  which.result = NULL, reduce= FALSE, fun="mpd"){
   
-  if ("PhyloSim" %in% class(simu) ==T) simu = list(simu)
+  if (.isSimu(simu)) simu = list(simu)
   
   ## TODO implement function for only 1 scenario
   
@@ -69,7 +69,7 @@ calculatePhylogeneticDispersion <- function(simu, plotlengths = 10,  plots = 200
                                  repetitions = replicates)    
         
           }else if (type == "PhylPool"){
-          comMat <- localPlots(simu[[k]],size = plotsize, n = plots, 
+          comMat <- localPlots(simu[[k]], plotSize = plotsize, nPlots = plots, 
                                which.result = timeindex, community = T)$communityTable
           
           pval[[j]] <- picante::ses.mpd(samp = comMat, dis = extantPhyloDis, 
@@ -77,7 +77,7 @@ calculatePhylogeneticDispersion <- function(simu, plotlengths = 10,  plots = 200
                                         runs = replicates)$mpd.obs.p      
         
           }else if (type == "SamplePool"){
-          comMat <- localPlots(simu[[k]], size = plotsize, n = plots, 
+          comMat <- localPlots(simu[[k]], plotSize = plotsize, nPlots = plots, 
                                which.result = timeindex, community = T)$communityTable
          
           pval[[j]] <- picante::ses.mpd(samp = comMat, dis = extantPhyloDis, 

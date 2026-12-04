@@ -7,7 +7,7 @@
 getSpeciesTrait(sim, speciesID, trait = "neutral", whichRun = 1)
 }
 \arguments{
-\item{sim}{PhyloSim object}
+\item{sim}{EcoPhyloSim object}
 
 \item{speciesID}{Integer, species ID}
 
@@ -19,10 +19,10 @@ getSpeciesTrait(sim, speciesID, trait = "neutral", whichRun = 1)
 Vector, containing the trait values
 }
 \description{
-Function to extract the traits of a species from a PhyloSim object.
+Function to extract the traits of a species from an EcoPhyloSim object.
 }
 \details{
-The function extracts the environmental, competition or neutral trait of the species with speciesID from the PhyloSim object. If there are multiple runs, whichRun determines which run should be used.
+The function extracts the environmental, competition or neutral trait of the species with speciesID from the EcoPhyloSim object. If there are multiple runs, whichRun determines which run should be used.
 }
 \examples{
 ## Define a parameter set

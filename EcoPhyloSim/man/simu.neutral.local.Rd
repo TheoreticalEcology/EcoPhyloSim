@@ -16,7 +16,7 @@ A list containing two lists: The model output and the model input. The model out
 }
 }
 \source{
-created with \code{\link{runSimulation}}
+created with \code{\link{runSimulation}} of an early version; names updated to version 0.3.3 with the script \code{EcoPhyloSim/data-raw/exampleSimulations.R} in the package repository
 }
 \description{
 Simulation output of community assembly with local dispersal under neutral conditions

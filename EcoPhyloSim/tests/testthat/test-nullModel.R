@@ -39,7 +39,7 @@ test_that("nullModel gives roughly uniform p-values in a neutral model with glob
 test_that("nullModel gives NA, not p = 0, for plots with a single species (#186)", {
   # same seed, so that nullModel() draws the same plots (localPlots() is its first use of random numbers)
   set.seed(1)
-  single <- rowSums(localPlots(simu.neutral.global, size = 2, n = 100, community = TRUE)$communityTable > 0) == 1
+  single <- rowSums(localPlots(simu.neutral.global, plotSize = 2, nPlots = 100, community = TRUE)$communityTable > 0) == 1
   expect_true(any(single))
   set.seed(1)
   p <- nullModel(simu.neutral.global, localPlotSize = 2, numberOfPlots = 100, repetitions = 100)

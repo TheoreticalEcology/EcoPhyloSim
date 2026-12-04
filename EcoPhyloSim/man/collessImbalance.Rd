@@ -8,7 +8,7 @@ collessImbalance(simu, which.result = NULL, useApTreeshape = FALSE,
   norm = NULL, dropFossils = TRUE)
 }
 \arguments{
-\item{simu}{An object of type "PhyloSim"}
+\item{simu}{An object of class "EcoPhyloSim"}
 
 \item{which.result}{Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.}
 
