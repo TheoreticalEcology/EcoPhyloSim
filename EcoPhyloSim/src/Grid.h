@@ -86,8 +86,6 @@ public:
     double m_specJump[3] = {0, 0, 0};
     double m_traitEvolution[3] = {0.01, 0.01, 0.01};
     double m_traitPull[3] = {0.2, 0.2, 0.2};
-    std::vector<double> airmat;
-    std::vector<double> soilmat;
     int m_ddKernel;
     double m_ddWidth;
     int m_posCutoff;
@@ -117,9 +115,6 @@ public:
 
     // Start the reproduction of the species.
     virtual void reproduce(unsigned int generation);
-
-    // Increase the age of each individual by 1.
-    void increaseAge(unsigned int generation);
 
     void speciation(unsigned int generation);
 

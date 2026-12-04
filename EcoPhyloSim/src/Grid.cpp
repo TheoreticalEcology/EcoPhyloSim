@@ -72,14 +72,12 @@ Landscape::Landscape(int xsize, int ysize, int type, bool neutral, bool dd, bool
     // Initialization
 
     // Create new initial species
-    Species *spec = new Species(1, 1, 0, std::make_pair<int, int>(0, 0), m_SimulationEnd);
+    Species *spec = new Species(1, 0, m_SimulationEnd);
 
     // Add individuals of this new species across the grid
     for (int cols = 0; cols < m_Xdimensions; cols++) {
         for (int rows = 0; rows < m_Ydimensions; rows++) {
             this->m_Individuals[cols][rows].m_Species = spec;
-            this->m_Individuals[cols][rows].m_X_coordinate = cols;
-            this->m_Individuals[cols][rows].m_Y_coordinate = rows;
             this->m_Individuals[cols][rows].reportBirth();
             this->m_Individuals[cols][rows].m_dispersalDistance = m_Cutoff / 2.0;
             this->m_Individuals[cols][rows].m_envStrength = m_envStrength;
@@ -160,15 +158,6 @@ void Landscape::reproduce(unsigned int /* generation */) {
     // (Betim): This method is needed in order to use polymorphism method calls.
     // (e.g. Model->updateEnvironment, the argument Landscape needs the method "reproduce"
     // to be defined, although it is void.)
-}
-
-
-void Landscape::increaseAge(unsigned int /* generation */) {
-    for (int rows = 0; rows < this->m_Xdimensions; rows++) {
-        for (int cols = 0; cols < this->m_Ydimensions; cols++) {
-            this->m_Individuals[rows][cols].m_Age += 1;
-        }
-    }
 }
 
 
@@ -284,8 +273,6 @@ void GlobalEnvironment::reproduce(unsigned int generation) {
             m_Individuals[x_coordinate][y_coordinate].reportDeath(generation);
 
             m_Individuals[x_coordinate][y_coordinate] = m_Individuals[x_parent][y_parent]; // overloaded operator, copy !
-            m_Individuals[x_coordinate][y_coordinate].m_X_coordinate = x_coordinate;
-            m_Individuals[x_coordinate][y_coordinate].m_Y_coordinate = y_coordinate;
             // report birth and evolve is NOT automatic
             m_Individuals[x_coordinate][y_coordinate].evolve(m_traitEvolution, m_traitPull);
         }
@@ -444,9 +431,6 @@ void GlobalEnvironment::reproduce(unsigned int generation) {
 
 
             // TODO: old comment was: 'report birth and evolve is automatic' -> this is wrong, neither evolve nor report birth are automatic. Evolve is below, what about report birth
-            m_Individuals[x_coordinate][y_coordinate].m_X_coordinate = x_coordinate;
-            m_Individuals[x_coordinate][y_coordinate].m_Y_coordinate = y_coordinate;
-
             m_Individuals[x_coordinate][y_coordinate].evolve(m_traitEvolution, m_traitPull);
             if (!m_traitBins.empty()) binCell(target);
 
@@ -594,8 +578,6 @@ void LocalEnvironment::reproduce(unsigned int generation) {
         y_parent = parentY(new_parent);
 
         m_Individuals[x_coordinate][y_coordinate] = m_Individuals[x_parent][y_parent];  // overloaded operator, deep copy ! // report birth and evolve is automatic
-        m_Individuals[x_coordinate][y_coordinate].m_X_coordinate = x_coordinate;
-        m_Individuals[x_coordinate][y_coordinate].m_Y_coordinate = y_coordinate;
 
         m_Individuals[x_coordinate][y_coordinate].evolve(m_traitEvolution, m_traitPull);
 
@@ -717,8 +699,7 @@ void Landscape::speciation(unsigned int generation) {
         m_Global_Species_Counter += 1;
         founder.m_Species->m_Children.push_back(m_Global_Species_Counter);
         founder.reportDeath(generation);
-        founder.m_Species = new Species(m_Global_Species_Counter, founder.m_Species->get_species_ID(),
-                                        generation, std::make_pair(k, j), m_SimulationEnd);
+        founder.m_Species = new Species(m_Global_Species_Counter, generation, m_SimulationEnd);
         founder.m_Species->m_Date_of_Split = m_incipient.at(lineage).start;
 
         drawJump();
