@@ -23,16 +23,7 @@ sac <- function(simu, which.result = NULL, plotSize = NULL, nPlots = 50, plot = 
   meanSpeciesRichnessUpperCI <- numeric()
   meanSpeciesRichnessLowerCI <- numeric()
   
-  if(is.null(which.result)) which.result = length(simu$Output) 
-  
-  if(is.null(which.result) == FALSE){
-    if(identical(which.result, "all")){
-      simulations <- c(1:length(simu$Output))
-    
-    }else{
-      simulations<-which.result
-    } 
-  }
+  simulations <- .whichResults(simu, which.result)
   
   colfunc <- colorRampPalette(c("blue", "red"))
   cols<-colfunc(length(simulations))

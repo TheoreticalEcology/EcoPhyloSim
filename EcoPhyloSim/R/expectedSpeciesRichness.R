@@ -24,6 +24,6 @@ expectedRichness <- function(specRate, dimensions){
 #' @details \code{es()} is the deprecated name of \code{expectedRichness()}.
 #' @export
 es <- function(specRate, dimensions){
-  .Deprecated("expectedRichness")
+  .Deprecated("expectedRichness", old = "es")
   expectedRichness(specRate, dimensions)
 }

@@ -11,7 +11,7 @@
 #' @export
 
 collessImbalance <- function(simu, which.result = NULL, useApTreeshape = FALSE, norm = NULL, dropFossils = TRUE){
-  if (is.null(which.result)) which.result = length(simu$Output)
+  which.result <- .whichResult(simu, which.result)
   phylo <- simu$Output[[which.result]]$phylogeny
 
   if (dropFossils == TRUE) {

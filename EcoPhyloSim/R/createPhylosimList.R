@@ -5,8 +5,6 @@
 #' @details The function is used to make functions for objects of class "EcoPhyloSimList" usable for objects of class "EcoPhyloSim". The function needs at least two objects to work.
 #' @example /inst/examples/createPhylosimList-help.R
 #' @export
-
-
 createEcoPhyloSimList<-function(simu){
   simuBatch<-simu
   if(length(simuBatch) < 2) stop("Invalid argument. List of objects too short.")
@@ -19,6 +17,6 @@ createEcoPhyloSimList<-function(simu){
 #' @details \code{createPhylosimList()} is the deprecated name of \code{createEcoPhyloSimList()}.
 #' @export
 createPhylosimList <- function(simu){
-  .Deprecated("createEcoPhyloSimList")
+  .Deprecated("createEcoPhyloSimList", old = "createPhylosimList")
   createEcoPhyloSimList(simu)
 }

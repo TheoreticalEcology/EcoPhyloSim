@@ -15,7 +15,7 @@ plotSpatialPhylo <- function (simu, type = "both", plotTraits = T, which.result 
   
   oldpar<-par()
   
-  if (is.null(which.result)) which.result = length(simu$Output) 
+  which.result <- .whichResult(simu, which.result)
   simu <- simu$Output[[which.result]]
   
   phylogeny = simu$phylogeny

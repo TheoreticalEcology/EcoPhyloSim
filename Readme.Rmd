@@ -30,6 +30,7 @@ browseVignettes("EcoPhyloSim")
 
 ### Example
 
+The example uses the names of the development version; with release 0.3.2, use `runs` instead of `generations` and `rep` instead of `nPlots`.
 
 ```{r}
 set.seed(123)

@@ -21,6 +21,8 @@ after 0.3.2):
 
 ### Example
 
+The example uses the names of the development version; with release 0.3.2, use `runs` instead of `generations` and `rep` instead of `nPlots`.
+
     set.seed(123)
     library(EcoPhyloSim)
 

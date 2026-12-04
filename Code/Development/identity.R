@@ -46,7 +46,7 @@ sel <- if (long) c("dd2", "dd2species", "posDD", "dd2recruit", "envDDGlobal", "f
 out <- list()
 for (n in sel) for (seed in if (long) 3 else 1:2) {
   par <- do.call(createCompletePar, modifyList(list(x = 50, y = 50, specRate = 2, seed = seed,
-                                                    generations = if (long) c(1000, 2000) else c(150, 300)), settings[[n]]))
+                                                    runs = if (long) c(1000, 2000) else c(150, 300)), settings[[n]])) # runs: also builds before #199
   sim <- suppressWarnings(runSimulation(par))
   out[[paste(n, seed)]] <- lapply(sim$Output, function(o) o[setdiff(names(o), "runtime")])
 }

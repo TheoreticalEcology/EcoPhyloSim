@@ -25,7 +25,7 @@ localPlots(simu, which.result = NULL, plotSize, nPlots, community = FALSE,
 \item{size, n}{Deprecated names of \code{plotSize} and \code{nPlots}.}
 }
 \value{
-A list with the species matrices of the subplots (subPlots), the corresponding environment (envPlots) and competition trait (compPlots) matrices, the subplot centers (positions) and, if community = TRUE, a community table (communityTable) with plots in rows and species in columns.
+A list with the species matrices of the subplots (subPlots), the corresponding environment (envPlots) and competition trait (compPlots) matrices, the subplot centers (positions) and, if community = TRUE, a community table (communityTable) with plots in rows and species in columns. Returned invisibly if \code{plot = TRUE}.
 }
 \description{
 Generates subplots from a metacommunity, simulating field conditions

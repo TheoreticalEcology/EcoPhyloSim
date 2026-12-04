@@ -8,7 +8,7 @@
 #' @param plot Logical, determining whether the results should be shown graphically. Default is FALSE.
 #' @param nested Logical, determining whether the subplots should be nested (see Details).
 #' @param size,n Deprecated names of \code{plotSize} and \code{nPlots}.
-#' @return A list with the species matrices of the subplots (subPlots), the corresponding environment (envPlots) and competition trait (compPlots) matrices, the subplot centers (positions) and, if community = TRUE, a community table (communityTable) with plots in rows and species in columns.
+#' @return A list with the species matrices of the subplots (subPlots), the corresponding environment (envPlots) and competition trait (compPlots) matrices, the subplot centers (positions) and, if community = TRUE, a community table (communityTable) with plots in rows and species in columns. Returned invisibly if \code{plot = TRUE}.
 #' @details If nested == TRUE the subplots are produced in a sequential order. That means if your 'plotSize' argument has the length 5 and your 'nPlots' argument is 2 you will get ten subplots. The first five will be one group of nested plots and the last five the second group of nested plots.
 #' @example inst/examples/localPlots-help.R
 #' @export
@@ -18,7 +18,7 @@ localPlots <- function(simu, which.result=NULL, plotSize, nPlots, community = FA
   checkmate::assert_count(n, positive = TRUE, .var.name = "nPlots")
   if(community == T && length(size) != 1) stop("Community table only possible for same plot sizes")
   
-  if (is.null(which.result)) which.result = length(simu$Output) 
+  which.result <- .whichResult(simu, which.result)
   simu <- simu$Output[[which.result]]
   
   
@@ -107,9 +107,9 @@ localPlots <- function(simu, which.result=NULL, plotSize, nPlots, community = FA
     par(mar=oldpar)
   } 
   
-  if(community == T){
-    return(list(subPlots=subPlots, communityTable=communityTable, envPlots=envPlots, compPlots=compPlots, positions=positions))
-  } else return(list(subPlots=subPlots, envPlots=envPlots, compPlots=compPlots, positions=positions))
+  out <- if (community) list(subPlots=subPlots, communityTable=communityTable, envPlots=envPlots, compPlots=compPlots, positions=positions)
+  else list(subPlots=subPlots, envPlots=envPlots, compPlots=compPlots, positions=positions)
+  if (plot) invisible(out) else out
   
 }
 

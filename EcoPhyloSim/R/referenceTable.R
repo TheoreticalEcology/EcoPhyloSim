@@ -10,7 +10,7 @@
 #' A function given as \code{statistics} that is run on parallel cores must be self-contained (use \code{pkg::fun} for functions of other packages).
 #' @return A data frame with the columns of \code{params}, the \code{seed} of each simulation, \code{error} (NA, or the error message of a simulation that failed, whose statistics are NA) and the statistics. If the statistics of the simulations cannot be combined into one data frame, a list with a warning.
 #' @seealso \code{\link{calculateSummaryStatistics}}; the vignette "EcoPhyloSim manual" has an example with the package abc.
-#' @example /inst/examples/simulateReferenceTable-help.R
+#' @example /inst/examples/referenceTable-help.R
 #' @export
 simulateReferenceTable <- function(params, fixed = list(), statistics = "descriptive", which.result = NULL,
                                    parallel = FALSE, progress = TRUE) {
@@ -37,11 +37,6 @@ simulateReferenceTable <- function(params, fixed = list(), statistics = "descrip
   .bindRows(out, id = id)
 }
 
-# deprecation of the ABC functions (#212), once per function and session
-.abcDeprecated <- function(name) {
-  key <- paste0("abc_", name)
-  if (isTRUE(.warned[[key]])) return(invisible())
-  .warned[[key]] <- TRUE
-  warning(name, "() is deprecated and will be removed in version 0.4; use simulateReferenceTable() ",
-          "and the packages abc or abcrf instead.", call. = FALSE)
-}
+# deprecation of the ABC functions (#212)
+.abcDeprecated <- function(name) .warnOnce(paste0("abc_", name), name, "() is deprecated and will be removed in version 0.4; ",
+                                           "use simulateReferenceTable() and the packages abc or abcrf instead.")

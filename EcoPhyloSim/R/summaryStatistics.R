@@ -51,10 +51,9 @@ calculateSummaryStatistics <- function(simu, which.result = NULL, statistics = "
   if (!legacy) {
     if (identical(statistics, "descriptive")) statistics <- names(.descriptiveStats)
     checkmate::assert_subset(statistics, names(.descriptiveStats), empty.ok = FALSE)
-  } else if (!isTRUE(.warned$legacy)) {
-    warning("statistics = \"legacy\" is deprecated and will be removed in version 0.4; ",
-            "use the descriptive statistics or select them by name (see ?calculateSummaryStatistics).", call. = FALSE)
-    .warned$legacy <- TRUE # once per session (also with many simulations)
+  } else {
+    .warnOnce("legacy", "statistics = \"legacy\" is deprecated and will be removed in version 0.4; ",
+              "use the descriptive statistics or select them by name (see ?calculateSummaryStatistics).")
   }
   gens <- modelGenerations(simu$Model)
   rows <- lapply(which.result, function(i) {
@@ -71,9 +70,6 @@ calculateSummaryStatistics <- function(simu, which.result = NULL, statistics = "
   rownames(out) <- NULL
   out
 }
-
-# warnings given once per session
-.warned <- new.env()
 
 # tree of the extant species of a result, with polytomies resolved; NULL for fewer than 3 species
 .extantTree <- function(result) {

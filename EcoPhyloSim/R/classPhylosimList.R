@@ -51,17 +51,22 @@ print.summary.EcoPhyloSimList <- function(x, ...){
 # one row per simulation of a list, for print() and summary()
 .listTable <- function(x, trees) {
   rows <- lapply(seq_along(x), function(i) {
+    if (!.isSimu(x[[i]])) return(NULL) # failed simulation (onError = "NA"): a row of NA
     m <- x[[i]]$Model
     r <- data.frame(simu = i, x = m$x, y = m$y, dispersal = as.character(m$dispersal),
                     negativeDD = as.numeric(c(m$negativeDD, m$density)[1]), environment = as.numeric(m$environment),
                     species = specRich(x[[i]]), generations = utils::tail(modelGenerations(m), 1))
     if (trees) {
-      r$colless <- round(collessImbalance(x[[i]], norm = "yule"), 3)
-      r$gamma <- round(.gammaStat(x[[i]]$Output[[length(x[[i]]$Output)]]$phylogeny), 3)
+      s <- summary.EcoPhyloSim(x[[i]])
+      r$colless <- round(s$colless, 3)
+      r$gamma <- round(s$gamma, 3)
     }
     r
   })
-  do.call(rbind, rows)
+  out <- .bindRows(rows)
+  if (is.null(out)) return(data.frame(simu = seq_along(x)))
+  out$simu <- seq_along(x)
+  out
 }
 
 # objects created before version 0.3.3 have class PhylosimList (#92)

@@ -1241,7 +1241,7 @@ for (k in seq_along(sizes)) {
   s <- f[f$x == sizes[k], ]
   points(s$specRate, s$mean, col = sc[k], pch = 16)
   ciBars(s$specRate, s$mean, s$ci, sc[k])
-  lines(sr, sapply(sr, es, dimensions = sizes[k]), col = sc[k], lty = 2)
+  lines(sr, sapply(sr, expectedRichness, dimensions = sizes[k]), col = sc[k], lty = 2)
 }
 legend("topleft", legend = paste(sizes, "x", sizes), col = sc,
        pch = 16, bty = "n")

@@ -20,17 +20,8 @@ rac <- function(simu, which.result = NULL, plot = TRUE, type = "line", title = "
   checkmate::assert_flag(plot)
   checkmate::assert_choice(type, c("line", "bar"))
   
-  if(is.null(which.result)) which.result = length(simu$Output) 
-  
-  if(is.null(which.result) == FALSE){
-    if(identical(which.result, "all")){
-      if(plot && type=="bar")stop("type = 'bar' is not possible for which.result = 'all'")
-      simulations <- c(1:length(simu$Output))
-    }else{
-      if(plot && type=="bar" && length(which.result) > 1) stop("type = 'bar' is only possible for a single result")
-      simulations<-which.result
-    } 
-  }
+  simulations <- .whichResults(simu, which.result)
+  if (plot && type == "bar" && length(simulations) > 1) stop("type = 'bar' is only possible for a single result")
   
   colfunc <- colorRampPalette(c("blue", "red"))
   cols<-colfunc(length(simulations))

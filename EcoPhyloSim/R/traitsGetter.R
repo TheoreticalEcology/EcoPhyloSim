@@ -9,7 +9,7 @@
 getAverageTraits <- function(simu,which.result =NULL,orderPhylo = T){
   
   if(.isSimu(simu)){
-    if (is.null(which.result)) which.result = length(simu$Output) 
+    which.result <- .whichResult(simu, which.result)
     simu <- simu$Output[[which.result]]}
   
   if(orderPhylo == T){

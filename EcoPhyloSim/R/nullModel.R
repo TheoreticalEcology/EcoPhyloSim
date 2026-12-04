@@ -16,7 +16,7 @@ nullModel <- function(simu, which.result=NULL, abundance = FALSE, localPlotSize,
   comMat <- localPlots(simu=simu, which.result=which.result, plotSize = localPlotSize, nPlots = numberOfPlots, community = T)$communityTable # create community matrix from local communities (requires PhyloSim)
   
   
-  if (is.null(which.result)) which.result = length(simu$Output) 
+  which.result <- .whichResult(simu, which.result)
   simu <- simu$Output[[which.result]]
   phylogeny <- simu$phylogeny
   speciesMatrix <- simu$specMat

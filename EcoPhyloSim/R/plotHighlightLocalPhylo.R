@@ -22,7 +22,7 @@ highlightLocalPhylo <- function(simu,which.result=NULL, plotSize, nPlots, subplo
   community <- lp$communityTable} else community <- subplot
   
   if(is.null(phylogeny)){
-    if (is.null(which.result)) which.result = length(simu$Output) 
+    which.result <- .whichResult(simu, which.result)
     simu <- simu$Output[[which.result]]
   
   phylo <- simu$phylogeny} else phylo <- phylogeny

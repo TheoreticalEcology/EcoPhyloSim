@@ -20,7 +20,8 @@ plot.EcoPhyloSim <- function(x, ...){
 summary.EcoPhyloSim <- function(object, ...){
   last <- object$Output[[length(object$Output)]]
   structure(list(call = .callString(object$Model), species = specRich(object),
-                 colless = collessImbalance(object, norm = "yule"), gamma = .gammaStat(last$phylogeny),
+                 colless = tryCatch(collessImbalance(object, norm = "yule"), error = function(e) NA), # NA without phylogeny
+                 gamma = tryCatch(.gammaStat(last$phylogeny), error = function(e) NA),
                  runtime = object$Model$runtime), class = "summary.EcoPhyloSim")
 }
 

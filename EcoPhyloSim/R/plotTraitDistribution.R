@@ -12,7 +12,7 @@ plotTraitDistribution <- function (simu, type = "hist", which.result = NULL){
   
   oldpar<-par()
   
-  if (is.null(which.result)) which.result = length(simu$Output) 
+  which.result <- .whichResult(simu, which.result)
   dat <- simu$Output[[which.result]]
   
   names <- unique(as.numeric(dat$specMat))

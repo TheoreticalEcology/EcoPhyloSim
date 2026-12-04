@@ -28,6 +28,7 @@ test_that("the legacy statistics are deprecated and unchanged (#212)", {
   expect_warning(legacy <- calculateSummaryStatistics(simu, statistics = "legacy"), "deprecated")
   expect_length(legacy, 16)
   expect_equal(legacy$gammaDiversity, specRich(simu))
+  expect_true("meanEdgeLength" %in% names(legacy)) # formerly meanNodeAge (#139)
   set.seed(1)
   expect_equal(unlist(legacy[-(1:2)]), unlist(EcoPhyloSim:::.legacySummaries(simu)))
   expect_no_warning(calculateSummaryStatistics(simu, statistics = "legacy")) # once per session
@@ -72,6 +73,7 @@ test_that("the gamma statistic resolves polytomies (#169)", {
   gamma <- ape::gammaStat(ape::multi2di(phy, random = FALSE))
   expect_equal(calculateSummaryStatistics(simu)$gamma, gamma)
   expect_output(print(summary(simu)), paste("Gamma: ", format(gamma)), fixed = TRUE)
+  expect_equal(summary(simu)$colless, collessImbalance(simu, norm = "yule")) # #139
 })
 
 test_that("calculateSummaryStatistics gives NA for the plot statistics on grids with fewer than 15 cells in x or y (#157)", {

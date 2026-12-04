@@ -18,7 +18,9 @@ test_that("rac ranks species by abundance", {
   expect_equal(out$Abundance, c(7, 3, 1, 1))
   expect_equal(as.character(out$Species[1:2]), c("1", "2"))
   expect_equal(rac(fake, which.result = 1)$Abundance, 12)
-  expect_error(rac(fake, which.result = "all", type = "bar"), "not possible")
+  expect_error(rac(fake, which.result = "all", type = "bar"), "single result")
+  expect_error(rac(fake, which.result = 3), "which.result") # #212: checked against the number of results
+  expect_error(specRich(fake, which.result = "all"), "which.result")
   expect_warning(old <- rac(fake, plot = "bar"), "deprecated")
   expect_equal(old, rac(fake, type = "bar"))
   expect_error(rac(fake, plot = "bar", type = "line"), "not in 'plot'")

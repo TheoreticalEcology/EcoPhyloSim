@@ -36,7 +36,7 @@ getSpecies <- function (simu, which.result = NULL, sim) {
 #' @author Tankred Ott
 #' @export
 getSpeciesTrait <- function (sim, speciesID, trait="neutral", whichRun = 1) {
-  .Deprecated("getSpeciesTraits")
+  .Deprecated("getSpeciesTraits", old = "getSpeciesTrait")
   col <- c(neutral = "neutralTrait", competition = "compTrait", environment = "envTrait")[trait]
   if (is.na(col)) stop("Trait must be 'neutral', 'competition' or 'environment'")
   getSpeciesTraits(sim, speciesID, which.result = whichRun)[[col]]
@@ -71,6 +71,13 @@ getSpeciesTraits <- function (simu, speciesID, which.result = NULL, sim, whichRu
   o <- simu$Output[[which.result]]
   sel <- which(o$specMat == speciesID)
   data.frame(envTrait = o$traitMat[sel], compTrait = o$compMat[sel], neutralTrait = o$neutMat[sel])
+}
+
+# one selected result: NULL gives the last
+.whichResult <- function(simu, which.result) {
+  if (is.null(which.result)) return(length(simu$Output))
+  checkmate::assert_int(which.result, lower = 1, upper = length(simu$Output))
+  as.integer(which.result)
 }
 
 # selected results: NULL gives the last, "all" all results (#212)
@@ -131,4 +138,12 @@ getSpeciesTraits <- function (simu, speciesID, which.result = NULL, sim, whichRu
   if (is.null(out)) return(lst)
   rownames(out) <- NULL
   out
+}
+
+# warnings given once per session, e.g. for deprecated functions that are called for many simulations
+.warned <- new.env()
+.warnOnce <- function(key, ...) {
+  if (isTRUE(.warned[[key]])) return(invisible())
+  .warned[[key]] <- TRUE
+  warning(..., call. = FALSE)
 }
