@@ -14,14 +14,14 @@ runSimulationBatch(pars, parallel = FALSE, backup = FALSE, strip = NULL,
 
 \item{backup}{Logical, determining whether the results of the individual scenario runs should be saved with saveRDS() as \emph{scenario}.rds in the working directory (advised if the simulation takes a long time, or if the individual scenarios vary greatly in runtime. Default is FALSE)}
 
-\item{strip}{NULL or "summaries", determining whether the whole simulation or only the summary statistics should be returned. Summary statistics are only available if \code{calculateSummaries = TRUE} in \code{\link{createCompletePar}}.}
+\item{strip}{NULL, "summaries" or a function. With "summaries", only the summary statistics stored by \code{\link{runSimulation}} with \code{calculateSummaries} in \code{createCompletePar()} are returned (from the last result); with a function, its value for each simulation, computed where the simulation runs, so that only this value is kept in memory.}
 
 \item{onError}{"stop" (default) to stop at the first simulation that fails, or "NA" to return NA for each failed simulation, with the error message as attribute "error" and a warning that lists the failed simulations.}
 
 \item{progress}{Logical, if TRUE (default), reports the start of each simulation and the total runtime as messages, and passes \code{progress} to \code{\link{runSimulation}} for sequential runs.}
 }
 \value{
-An object of class \code{\link{EcoPhyloSimList}}, or, if strip = "summaries", a plain list of the summary statistics of each scenario. With onError = "NA", failed simulations are NA, so that methods for "EcoPhyloSimList" may fail.
+An object of class \code{\link{EcoPhyloSimList}}; with \code{strip = "summaries"}, a data frame with one row per simulation and the columns \code{simulation} (its position in \code{pars}), \code{result}, \code{generation} and the statistics (NA for a simulation that failed); with a function as \code{strip}, a plain list with one element per simulation.
 }
 \description{
 A model of species community assembly under different assembly mechanisms, using parallel computing to make use of multi core CPUs and clusters in order to reduce computation time. The function is an extension to \link{runSimulation} in order to accelerate the simulation of multiple scenarios.

@@ -35,7 +35,7 @@ after 0.3.2):
 ![](Readme_files/figure-markdown_strict/unnamed-chunk-2-1.png)
 
     #Look at the species area relation
-    sac(simu, rep = 100, plot= TRUE)
+    sac(simu, nPlots = 100, plot= TRUE)
 
 ![](Readme_files/figure-markdown_strict/unnamed-chunk-2-2.png)
 

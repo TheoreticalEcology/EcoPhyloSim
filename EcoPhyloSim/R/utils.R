@@ -1,125 +1,85 @@
 #' @title Get Recent Species
-#' @description Function to extract the recent species of an EcoPhyloSim object
-#' @param sim EcoPhyloSim object
-#' @details The function extracts the IDs of the recent species of the grid in the EcoPhyloSim object.
-#' @return List of vectors containing the species IDs.
+#' @description Extracts the IDs of the species of a result of an EcoPhyloSim object.
+#' @param simu EcoPhyloSim object
+#' @param which.result Integer or integer vector, the results (recorded generations) to use; by default (NULL), the last result; "all" uses all results.
+#' @param sim Deprecated name of \code{simu}.
+#' @return For one result, a vector of the species IDs; for several results, a data frame with the columns \code{generation} and \code{species}.
 #' @author Tankred Ott
-#' @examples 
+#' @examples
 #' ## Define a parameter set
 #' par <- createCompletePar(x = 50, y = 50, dispersal = "global", generations = c(500,1000),
 #'         negativeDD = 1, environment = 0.5, specRate = 1)
 #'
 #' ## Run the model
 #' simu <- runSimulation(par)
-#' 
+#'
 #' ## Extract species IDs
 #' speciesIDs <- getSpecies(simu)
-#' 
+#' getSpecies(simu, which.result = "all")
+#'
 #' @export
-getSpecies <- function (sim) {
-  nRuns <- length(sim$Output)
-  
-  out <- list(rep(NA, nRuns))
-  for (i in 1:nRuns) {
-    out[[i]] <- unique(as.vector(sim$Output[[i]]$specMat))
-  }
-  return(out)
+getSpecies <- function (simu, which.result = NULL, sim) {
+  simu <- renamedArg(simu, sim, missing(simu), missing(sim), "simu", "sim")
+  which.result <- .whichResults(simu, which.result)
+  ids <- lapply(which.result, function(i) unique(as.vector(simu$Output[[i]]$specMat)))
+  if (length(which.result) == 1) return(ids[[1]])
+  data.frame(generation = rep(modelGenerations(simu$Model)[which.result], lengths(ids)), species = unlist(ids))
 }
 
 #' @title Get Species Trait
-#' @description Function to extract the traits of a species from an EcoPhyloSim object.
+#' @description Deprecated; use \code{\link{getSpeciesTraits}}. Extracts one trait of the individuals of a species.
 #' @param sim EcoPhyloSim object
 #' @param speciesID Integer, species ID
 #' @param trait String, determining which trait should be returned ("environment", "competition", "neutral"). Default is "neutral".
-#' @param whichRun Integer, specifying from which run the data should be collected.
-#' @details The function extracts the environmental, competition or neutral trait of the species with speciesID from the EcoPhyloSim object. If there are multiple runs, whichRun determines which run should be used.
-
+#' @param whichRun Integer, specifying from which result the data should be collected (default: the first).
 #' @return Vector, containing the trait values
 #' @author Tankred Ott
-#' @examples 
-#' ## Define a parameter set
-#' par <- createCompletePar(x = 50, y = 50, generations = c(500,1000),
-#'         negativeDD = 1, environment = 0.5, specRate = 1)
-#'
-#' ## Run the model
-#' simu <- runSimulation(par)
-#' 
-#' ## Extract species IDs
-#' speciesIDs <- getSpecies(simu)
-#' 
-#' ## Get Species Traits of a species
-#' envTraits <- getSpeciesTrait(simu, speciesIDs[[1]][1], "environment", 1)
-#' 
-#' hist(envTraits)
-#' 
 #' @export
 getSpeciesTrait <- function (sim, speciesID, trait="neutral", whichRun = 1) {
-  out <- NA
-  specIndices <- getSpeciesIndices(sim, speciesID, whichRun)
-  
-  if (trait == "neutral") {
-    out <- sim$Output[[whichRun]]$neutMat[specIndices]
-  } else if (trait == "competition") {
-    out <- sim$Output[[whichRun]]$compMat[specIndices]
-  } else if (trait == "environment") {
-    out <- sim$Output[[whichRun]]$traitMat[specIndices]
-  } else {
-    stop("Trait must be 'neutral', 'competition' or 'environment'")
-  }
-  
-  return(out)
+  .Deprecated("getSpeciesTraits")
+  col <- c(neutral = "neutralTrait", competition = "compTrait", environment = "envTrait")[trait]
+  if (is.na(col)) stop("Trait must be 'neutral', 'competition' or 'environment'")
+  getSpeciesTraits(sim, speciesID, which.result = whichRun)[[col]]
 }
 
 #' @title Get Species Traits
-#' @description Function to extract the traits of a species from an EcoPhyloSim object.
-#' @param sim EcoPhyloSim object
+#' @description Extracts the traits of the individuals of a species from a result of an EcoPhyloSim object.
+#' @param simu EcoPhyloSim object
 #' @param speciesID Integer, species ID
-#' @param whichRun Integer, specifying from which run the data should be collected.
-#' @details The function extracts the environmental, competition and neutral trait of the species with speciesID from the EcoPhyloSim object. If there are multiple runs, whichRun determines which run should be used.
-#' @return List of trait types containing vectors with trait values.
+#' @param which.result Integer, the result (recorded generation) to use; by default (NULL), the last result.
+#' @param sim,whichRun Deprecated names of \code{simu} and \code{which.result}.
+#' @return A data frame with one row per individual of the species and the columns \code{envTrait}, \code{compTrait} and \code{neutralTrait}.
 #' @author Tankred Ott
-#' @examples 
+#' @examples
 #' ## Define a parameter set
 #' par <- createCompletePar(x = 50, y = 50, generations = c(500,1000),
 #'         negativeDD = 1, environment = 0.5, specRate = 1)
 #'
 #' ## Run the model
 #' simu <- runSimulation(par)
-#' 
-#' ## Extract species IDs
-#' speciesIDs <- getSpecies(simu)
-#' 
-#' ## Get Species Traits of a species
-#' traits <- getSpeciesTraits(simu, speciesIDs[[1]][1])
-#' 
-#' #hist(traits$environment)
-#' 
+#'
+#' ## Traits of the individuals of the first species
+#' traits <- getSpeciesTraits(simu, getSpecies(simu)[1])
+#' hist(traits$envTrait)
+#'
 #' @export
-getSpeciesTraits <- function (sim, speciesID, whichRun = 1) {
-  
-  out <- list(environment=NA, competition=NA, neutral=NA)
-  
-  specIndices <- getSpeciesIndices(sim, speciesID, whichRun)
-  
-  out$environment <- getSpeciesTrait(sim, speciesID, "environment", whichRun)
-  out$competition <- getSpeciesTrait(sim, speciesID, "competition", whichRun)
-  out$neutral <- getSpeciesTrait(sim, speciesID, "neutral", whichRun)
-
-  return(out)
+getSpeciesTraits <- function (simu, speciesID, which.result = NULL, sim, whichRun) {
+  simu <- renamedArg(simu, sim, missing(simu), missing(sim), "simu", "sim")
+  which.result <- renamedArg(which.result, whichRun, missing(which.result), missing(whichRun), "which.result", "whichRun")
+  which.result <- .whichResults(simu, which.result)
+  checkmate::assert_int(which.result)
+  o <- simu$Output[[which.result]]
+  sel <- which(o$specMat == speciesID)
+  data.frame(envTrait = o$traitMat[sel], compTrait = o$compMat[sel], neutralTrait = o$neutMat[sel])
 }
 
-
-#' @title Get Species Indices
-#' @description Function to get the indices (positions) of a species on the grid of an EcoPhyloSim object
-#' @param sim EcoPhyloSim object
-#' @param speciesID Integer, species ID
-#' @param whichRun Integer, specifying from which run the data should be collected.
-#' @details The function returns the positions of all individuals of the species with speciesID in the species matrix of the run selected by whichRun.
-#' @return Vector of indices
-#' @author Tankred Ott
-#' @keywords internal
-getSpeciesIndices <- function (sim, speciesID, whichRun=1) {
-  return(which(sim$Output[[whichRun]]$specMat == speciesID))  
+# selected results: NULL gives the last, "all" all results (#212)
+.whichResults <- function(simu, which.result) {
+  n <- length(simu$Output)
+  if (is.null(which.result)) return(n)
+  if (identical(which.result, "all")) return(seq_len(n))
+  checkmate::assert_integerish(which.result, lower = 1, upper = n, any.missing = FALSE, min.len = 1)
+  as.integer(which.result)
 }
 
 # Internal helper: removes extinct tips as ape::drop.fossil(), but with root-to-tip
@@ -151,3 +111,24 @@ getSpeciesIndices <- function (sim, speciesID, whichRun=1) {
 }
 
 
+
+# binds a list of data frames (one per simulation); elements that are not data frames, e.g. of failed
+# simulations, give a row of NA. If the data frames cannot be bound, the list is returned with a warning.
+.bindRows <- function(lst, id = NULL) {
+  ok <- vapply(lst, is.data.frame, logical(1))
+  if (!any(ok)) return(NULL)
+  empty <- lst[[which(ok)[1]]][1, , drop = FALSE]
+  empty[] <- NA
+  rows <- lapply(seq_along(lst), function(i) {
+    r <- if (ok[i]) lst[[i]] else empty
+    if (is.null(id)) r else cbind(id[i, , drop = FALSE][rep(1, max(1, nrow(r))), , drop = FALSE], r)
+  })
+  out <- tryCatch(do.call(rbind, rows), error = function(e) {
+    warning("The results could not be combined into one data frame (", conditionMessage(e),
+            "), so they are returned as a list.", call. = FALSE)
+    NULL
+  })
+  if (is.null(out)) return(lst)
+  rownames(out) <- NULL
+  out
+}

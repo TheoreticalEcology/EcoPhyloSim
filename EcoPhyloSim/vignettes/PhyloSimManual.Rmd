@@ -145,7 +145,7 @@ in `generations`, here two. Each of them contains:
 | `envMat` | environment of each cell |
 | `phylogeny` | phylogeny of the species (class `phylo` of the package ape; 0 if only one species is left) |
 | `phyloTXT` | the phylogeny as Newick text |
-| `summaries` | summary statistics if `calculateSummaries = TRUE`, stored in the first element of `$Output` only |
+| `summaries` | summary statistics if `calculateSummaries = TRUE`, stored in the element of the last recorded generation only |
 
 Table: Elements of each recorded generation in `$Output` of an `EcoPhyloSim` object.
 
@@ -292,32 +292,33 @@ collessImbalance(simu, norm = "yule")
 
 `calculateSummaryStatistics()` computes a set of statistics at once, e.g. to
 compare simulations or to fit the model to data (see the chapter Fitting the
-model to data). It takes some seconds, as the phylogenetic dispersion is
-computed with a null model; with `calculateSummaries = TRUE` in
-`createCompletePar()`, `runSimulation()` computes them for the last recorded
-generation.
+model to data). Its default set describes the community with statistics that
+need no random numbers; they are the indicators of the vignette "EcoPhyloSim
+model", which shows how they respond to the processes of the model. With
+`calculateSummaries = TRUE` in `createCompletePar()`, `runSimulation()`
+computes them for the last recorded generation.
 
-```{r summarystats, eval = FALSE}
+```{r summarystats}
 calculateSummaryStatistics(simu)
 ```
 
 ::: {.grouped}
 | Group | Statistic | Meaning |
 |---|---|---|
-| Diversity | `gammaDiversity`, `alphaDiversity`, `betaDiversity` | species in the grid, mean species in subplots, turnover between subplots |
-| Abundances and space | `racAuc`, `sacAuc` | area under the rank–abundance and species–area curves |
-| | `ce`, `nb8` | spatial aggregation of the species: mean Clark–Evans index over the species, and an index of conspecifics among the 8 neighboring cells |
-| Traits and environment | `envSorting` | share of the variance of the environment explained by species identity (0 if all species occupy the same mix of environments, 1 if each species occupies one environment; see `?calculateSummaryStatistics`) |
-| | `varPart_1`, `varPart_2` | variance of the community composition explained by environment and by competition traits |
-| Phylogeny | `imbalance`, `gammaStatistics` | Colless index and gamma statistic (negative: branching slows down towards the present) |
-| | `meanNodeAge`, `dispersion` | mean branch length; standardized phylogenetic dispersion of subplots (SES of the MPD) |
+| Diversity | `richness`, `shannon` | number of species, Shannon index of the abundances |
+| Space | `conspecificNeighbors` | share of the 4 neighboring cells occupied by the same species |
+| Traits and environment | `corTraitEnv` | correlation between the environmental trait and the environment of the cells |
+| Phylogeny | `colless`, `gamma` | Yule-normalized Colless index and gamma statistic of the extant species (negative gamma: branching slows down towards the present) |
+| | `meanSpeciesAge` | mean age of the species, estimated from the species IDs |
 
-Table: Summary statistics returned by `calculateSummaryStatistics()`, grouped by the pattern they describe.
+Table: Statistics of the default set of `calculateSummaryStatistics()`, grouped by the pattern they describe.
 :::
 
-The phylogenetic statistics use the tree of the extant species. Several
-statistics use random subplots; call `set.seed()` first for reproducible values
-(`?calculateSummaryStatistics` gives the details).
+Further statistics of the phylogeny, e.g. those of the package treestats, can be
+computed from the `phylo` object of a result (`simu$Output[[1]]$phylogeny`).
+`which.result = "all"` gives one row per recorded generation. The statistics
+of versions before 0.3.3 are available as `statistics = "legacy"` until version
+0.4 (`?calculateSummaryStatistics` gives the details).
 
 Several functions, such as species–area curves and the null models below, are
 based on `localPlots()`, a simple observation model that creates random
@@ -410,44 +411,50 @@ decides what can be learned; the patterns in the vignette "EcoPhyloSim model"
 show which outputs respond to which parameters, and how long runs must be to
 reach equilibrium.
 
-## Approximate Bayesian computation
+## A reference table of simulations
 
-The package contains a pipeline for rejection ABC. `runPhylosimAnalysis()`
-draws parameters from priors (functions that return one value each), runs the
-simulations in parallel and saves the parameters and summary statistics in
-chunks, which `chunkwiseCleanup()`, `combineChunks()` and
-`prepareForAnalysis()` combine into tables of parameters and scaled summaries. `rejectionSamplePhylosimAnalysis()` then tests how well
-the parameters can be recovered: it takes some of the simulations as
-pseudo-observed data, estimates their parameters from the closest of the other
-simulations and returns the true and the estimated values. With many
-summaries, it can first reduce them to predictions of the parameters
-(`which = "saABC"`: semi-automatic ABC with the package abctools; `which = "rf"`:
-a random forest with the package ranger).
+`simulateReferenceTable()` runs one simulation for each row of a data frame of
+parameters, e.g. values drawn from a prior, and returns the parameters together
+with the summary statistics of each simulation. The seeds are drawn from R's
+random number generator, so `set.seed()` makes the table reproducible, also
+with `parallel`; each row can be rerun with its `seed`. `statistics` also takes
+a function of a simulation, e.g. to use other statistics or raw outputs.
 
 ```{r abc, eval = FALSE}
-priors <- list(specRate = function() runif(1, 0.5, 8),
-               negativeDD = function() runif(1, 0, 1),
-               environment = function() runif(1, 0, 1))
+set.seed(1)
+n <- 10000
+prior <- data.frame(specRate = runif(n, 0.5, 8), negativeDD = runif(n, 0, 1),
+                    environment = runif(n, 0, 1))
 # runs long enough to reach equilibrium (see the vignette "EcoPhyloSim model")
-fixed <- list(x = 50, y = 50, dispersal = 1, generations = 50000, calculateSummaries = TRUE)
-runPhylosimAnalysis(priors, fixed, nRuns = 10000, outDir = "abc", summariesOnly = TRUE, nCores = 2)
-chunkwiseCleanup("abc", nCores = 2)
-combineChunks("abc/cleaned_up", "summary_clean")
-combineChunks("abc/cleaned_up", "param_clean")
-prepareForAnalysis("abc", priors)
-recovery <- rejectionSamplePhylosimAnalysis("abc/analysis_ready/parameters",
-                                            "abc/analysis_ready/summaries_scaled",
-                                            nDraws = 100, which = c("none", "rf"), nCores = 2)
+fixed <- list(x = 50, y = 50, dispersal = 1, generations = 50000)
+ref <- simulateReferenceTable(prior, fixed, parallel = 2)
 ```
 
-Such runs need thousands of simulations, each run to equilibrium, so they take
-long (see Runtime in the vignette "EcoPhyloSim model"). For observed data, the
-same table of simulated parameters and summaries can be used with general ABC
-packages, e.g. abc [@csillery2012], or abcrf, which estimates the parameters
-with random forests, is robust to the choice of summary statistics and needs no
-tolerance level [@raynal2019]. The observed summaries must be computed in the
-same way as the simulated ones and scaled with the standard deviations of the
-simulated summaries.
+Such tables need thousands of simulations, each run to equilibrium, so they take
+long (see Runtime in the vignette "EcoPhyloSim model").
+
+## Approximate Bayesian computation
+
+The table can be used with general ABC packages, e.g. abc [@csillery2012], or
+abcrf, which estimates the parameters with random forests, is robust to the
+choice of summary statistics and needs no tolerance level [@raynal2019]. The
+observed statistics must be computed in the same way as the simulated ones;
+here, one simulation serves as pseudo-observed data:
+
+```{r abcfit, eval = FALSE}
+stats <- c("richness", "shannon", "conspecificNeighbors", "corTraitEnv", "colless", "gamma",
+           "meanSpeciesAge")
+ok <- stats::complete.cases(ref[stats])
+obs <- calculateSummaryStatistics(runSimulation(createCompletePar(
+  x = 50, y = 50, dispersal = 1, generations = 50000, specRate = 2, negativeDD = 0.5, environment = 0.5)))
+fit <- abc::abc(target = unlist(obs[stats]), param = as.matrix(ref[ok, names(prior)]),
+                sumstat = as.matrix(ref[ok, stats]), tol = 0.05, method = "loclinear")
+summary(fit)
+```
+
+The functions of earlier versions for ABC (`runPhylosimAnalysis()`,
+`rejectionSamplePhylosimAnalysis()` and related functions) are deprecated and
+will be removed in version 0.4.
 
 ## Neural simulation-based inference
 
@@ -457,8 +464,9 @@ likelihood estimation) [@cranmer2020]. They can learn informative summaries
 from high-dimensional outputs, and a network trained once can be applied to new
 data sets without new simulations (amortized inference). Python libraries such
 as sbi [@tejero2020] and BayesFlow [@radev2023] implement these methods; the
-simulations can be produced with `runPhylosimAnalysis()` and exported from R,
-e.g. as tables of parameters and summaries.
+training data can be produced with `simulateReferenceTable()`, whose
+`statistics` can also be a function that returns raw outputs (as list columns
+of a data frame), and exported from R.
 
 # Acknowledgements
 

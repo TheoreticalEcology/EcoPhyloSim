@@ -2,15 +2,23 @@
 % Please edit documentation in R/classPhylosim.R
 \name{summary.EcoPhyloSim}
 \alias{summary.EcoPhyloSim}
+\alias{print.summary.EcoPhyloSim}
 \title{Summary for objects of class EcoPhyloSim}
 \usage{
 \method{summary}{EcoPhyloSim}(object, ...)
+
+\method{print}{summary.EcoPhyloSim}(x, ...)
 }
 \arguments{
 \item{object}{Simulation output of \code{\link{runSimulation}}}
 
 \item{...}{further arguments, currently not used}
+
+\item{x}{An object returned by \code{summary()}}
+}
+\value{
+An object of class "summary.EcoPhyloSim": a list with the call (\code{call}), the number of species (\code{species}), the Yule-normalized Colless index (\code{colless}), the gamma statistic (\code{gamma}) and the runtime in seconds (\code{runtime}); \code{print()} returns it invisibly.
 }
 \description{
-Gives a summary of parameter settings, runtime and species richness.
+Summarizes the parameter settings, the runtime, the number of species and the tree statistics of the last result.
 }

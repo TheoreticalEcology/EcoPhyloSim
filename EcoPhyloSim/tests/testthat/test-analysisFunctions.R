@@ -44,18 +44,20 @@ test_that("sac plots several results that do not start with the first", {
   pdf(NULL)
   on.exit(dev.off())
   multi <- fakeSimulation(list(matrix(1, 4, 4), matrix(1:16, 4, 4), matrix(1:16, 4, 4)))
-  expect_null(sac(multi, which.result = 2:3, plotSize = 1:2))
+  out <- sac(multi, which.result = 2:3, plotSize = 1:2) # data also for several results (#212)
+  expect_equal(out$generation, c(2, 2, 3, 3))
+  expect_equal(out$sr.Mean, c(1, 4, 1, 4))
 })
 
 test_that("es gives one species for one individual and increases with specRate", {
-  expect_equal(es(1, 1), 1) # a single individual is a single species
-  expect_equal(es(0, 3), 1)
-  expect_equal(es(9, 3), 9) # every birth is a new species
-  expect_error(es(10, 3)) # more new species than cells
-  expect_gt(es(2, 10), es(1, 10))
+  expect_equal(expectedRichness(1, 1), 1) # a single individual is a single species
+  expect_equal(expectedRichness(0, 3), 1)
+  expect_equal(expectedRichness(9, 3), 9) # every birth is a new species
+  expect_error(expectedRichness(10, 3)) # more new species than cells
+  expect_gt(expectedRichness(2, 10), expectedRichness(1, 10))
   theta <- 2 * 8 / 7 # specRate * (J - 1) / (J - specRate), #124
-  expect_equal(es(2, 3), sum(theta / (theta + 0:8)))
-  expect_equal(es(2, c(3, 3)), es(2, 3))
+  expect_equal(expectedRichness(2, 3), sum(theta / (theta + 0:8)))
+  expect_equal(expectedRichness(2, c(3, 3)), expectedRichness(2, 3))
 })
 
 test_that("the bundled simulations have the classes of version 0.3.3", {

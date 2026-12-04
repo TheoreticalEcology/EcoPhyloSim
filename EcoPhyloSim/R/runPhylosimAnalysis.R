@@ -27,6 +27,7 @@
 #' @export
 # TODO: Rename this
 runPhylosimAnalysis <- function(variableParams, fixedParams, nRuns, outDir, summariesOnly=FALSE, nCores="auto", chunkSize="auto") {
+  .abcDeprecated("runPhylosimAnalysis")
   # Get available parameters
   arguments <- formals(EcoPhyloSim::createCompletePar)
   # deprecated names (#144) are renamed, so that the defaults and the stored parameters use the current names
@@ -58,6 +59,7 @@ runPhylosimAnalysis <- function(variableParams, fixedParams, nRuns, outDir, summ
   
   # Create a list of parameter that are fixed over all simulations
   fixedParamsList <- c(defaultParams, fixedParams)
+  if (isTRUE(fixedParamsList$calculateSummaries)) fixedParamsList$calculateSummaries <- "legacy" # statistics before 0.3.3 (#212)
   
   # Runs the simulation in chunks and saves the results to outDir
   runSimulationChunkwise(fixedParamsList, variableParams, nRuns, chunkSize, outDir, summariesOnly, nCores)  
@@ -71,6 +73,7 @@ runPhylosimAnalysis <- function(variableParams, fixedParams, nRuns, outDir, summ
 #' @author Tankred Ott
 #' @export
 chunkwiseCalculateSummaries <- function (dir=".", nCores="auto") {
+  .abcDeprecated("chunkwiseCalculateSummaries")
   simFiles <- getFileNames(path=dir)
   if (length(simFiles) == 0) stop(paste("No PhyloSim output files found in", if (dir == ".") getwd() else dir))
   
@@ -87,7 +90,7 @@ chunkwiseCalculateSummaries <- function (dir=".", nCores="auto") {
     simChunk <- loadLocal(joinPath(c(dir, simFiles[i])))
     
     # Calculate summaries
-    tryCalcSummaries <- function(x,...)return(tryCatch(EcoPhyloSim::calculateSummaryStatistics(x,...),
+    tryCalcSummaries <- function(x,...)return(tryCatch(utils::getFromNamespace(".legacySummaries", "EcoPhyloSim")(x,...),
                                                    error=function(x)return(NA)))
     summaryChunk <- lapply(simChunk, tryCalcSummaries, strict=TRUE)
     
@@ -111,6 +114,7 @@ chunkwiseCalculateSummaries <- function (dir=".", nCores="auto") {
 #' @return None. Writes summary_clean_FROM-TO and param_clean_FROM-TO files to dir/cleaned_up.
 #' @export
 chunkwiseCleanup <- function (dir=".", nCores="auto") {
+  .abcDeprecated("chunkwiseCleanup")
   nCores <- getValidatedNCores(nCores)
   cl <- startCluster(nCores)
   
@@ -173,6 +177,7 @@ chunkwiseCleanup <- function (dir=".", nCores="auto") {
 #' @author Tankred Ott
 #' @export
 combineChunks <- function(dir=".", prefix) {
+  .abcDeprecated("combineChunks")
   files <- getFileNames(path=dir, pattern=paste("^", prefix,".*", sep = ""))
   if (length(files) == 0) stop(paste("No files with prefix", prefix, "found in", if (dir == ".") getwd() else dir))
   out <- list()
@@ -193,6 +198,7 @@ combineChunks <- function(dir=".", prefix) {
 #' @author Tankred Ott
 #' @export
 extractParams <- function(parList, params, outFormat="df") {
+  .abcDeprecated("extractParams")
   # check if params in parList
   parNames <- names(parList[[1]])
   invalidParams <- which(!is.element(params, parNames))
@@ -216,7 +222,7 @@ extractParams <- function(parList, params, outFormat="df") {
 # combining the fixed parameters and draws from the priors of the variable parameter, runs the phylosim model in
 # parallel mode and saves the results and the parameters in outDir
 runSimulationChunkwise <- function (fixedParamsList, variableParams, nRuns, chunkSize, outDir, summariesOnly, nCores) {
-  if (summariesOnly && !isTRUE(fixedParamsList$calculateSummaries)) stop("summariesOnly is set to TRUE, but calculateSummaries is not TRUE in fixedParams")
+  if (summariesOnly && isFALSE(fixedParamsList$calculateSummaries)) stop("summariesOnly is set to TRUE, but calculateSummaries is not TRUE in fixedParams")
   nChunks <- ceiling(nRuns / chunkSize)
   remainder <- nRuns %% chunkSize
   for (i in 1:nChunks) {
@@ -251,7 +257,7 @@ runSimulationChunkwise <- function (fixedParamsList, variableParams, nRuns, chun
     
     # run simulations in parallel
     # a failed simulation gives NA at its position, so that out matches params (fixes #158)
-    out <- tryCatch(runSimulationBatch(params, nCores, strip = if (summariesOnly) "summaries", onError = "NA"),
+    out <- tryCatch(runSimulationBatch(params, nCores, strip = if (summariesOnly) summaryList, onError = "NA"),
                     error = function(e) {
                       warning("Chunk ", from, "-", to, " failed: ", conditionMessage(e), call. = FALSE)
                       rep(list(structure(NA, error = conditionMessage(e))), n)
@@ -273,6 +279,7 @@ runSimulationChunkwise <- function (fixedParamsList, variableParams, nRuns, chun
 
 
 prepareForAnalysis <- function(dir=".", variableParams) {
+  .abcDeprecated("prepareForAnalysis")
   # load Data
   cleanedDir <- joinPath(c(dir,"cleaned_up"))
   summaries <- loadLocal(joinPath(c(cleanedDir, "combined_summary_clean")))
@@ -450,6 +457,7 @@ getFileNames <- function(path=".", pattern="^out_[0-9]+-[0-9]+$") {
 #' @export
 
 rejectionSamplePhylosimAnalysis <- function (p, s, nDraws, eQuantile=0.025, nCores="auto", which=c("none", "saABC", "rf"), sumFun=median, ...) {
+  .abcDeprecated("rejectionSamplePhylosimAnalysis")
   pars <- NULL
   sums <- NULL
   
@@ -499,6 +507,7 @@ rejectionSamplePhylosimAnalysis <- function (p, s, nDraws, eQuantile=0.025, nCor
 #' @author Tankred Ott
 #' @export
 rejectionSample <- function(params, summaries, nDraws = 10, eQuantile = 0.025, nCores="auto", sumFun=median){
+  .abcDeprecated("rejectionSample")
   # draw random samples
   drawIndices <- sample(1:nrow(params), nDraws)
   
@@ -604,4 +613,10 @@ summaryRedsaABC <- function (p, s, scale = TRUE, ...) {
   }
   
   return(pPred)
+}
+
+# summary statistics of the last result as a list, as in versions before 0.3.3
+summaryList <- function(simu) {
+  x <- simu$Output[[length(simu$Output)]]$summaries
+  as.list(x[setdiff(names(x), c("result", "generation"))])
 }

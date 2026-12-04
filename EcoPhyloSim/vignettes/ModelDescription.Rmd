@@ -1211,7 +1211,7 @@ $$E(S) = \sum_{i=0}^{J-1} \frac{\theta}{\theta + i}, \qquad
 \theta = \frac{(J-1)\,\nu}{1-\nu} \approx \texttt{specRate}.$$
 For large $J$ and small $\nu$, this $\theta$ is about half of the fundamental
 biodiversity number $2J\nu$ used in other formulations of neutral theory
-[@hubbell2001; @vallade2003]; `es()` calculates $E(S)$ with this $\theta$. The
+[@hubbell2001; @vallade2003]; `expectedRichness()` calculates $E(S)$ with this $\theta$. The
 same theory predicts that two random individuals belong to the same species
 with probability $1/(1+\theta)$. With global dispersal, space plays no role, so
 this is also the expected share of conspecific neighbors. The theory also gives
@@ -1227,7 +1227,7 @@ the slowdown of branching towards the present (negative gamma statistic) that
 is typical of empirical trees [@davies2011; @manceau2015; @phillimore2008].
 :::
 
-```{r neutral, echo = FALSE, fig.width = 7, fig.height = 3.5, fig.cap = paste0("Neutral model with global dispersal against the speciation rate, for three grid sizes, at the end of runs of ", fmt(gens[["neutral"]]), " generations (mean and 95% confidence interval of ", reps, " replicate runs). Left: species richness; dashed: Ewens sampling formula (es()). Right: share of conspecific neighbors; dashed: 1/(1 + θ).")}
+```{r neutral, echo = FALSE, fig.width = 7, fig.height = 3.5, fig.cap = paste0("Neutral model with global dispersal against the speciation rate, for three grid sizes, at the end of runs of ", fmt(gens[["neutral"]]), " generations (mean and 95% confidence interval of ", reps, " replicate runs). Left: species richness; dashed: Ewens sampling formula (expectedRichness()). Right: share of conspecific neighbors; dashed: 1/(1 + θ).")}
 op <- style(mfrow = c(1, 2))
 f <- final(main, "neutral", "richness")
 g <- final(main, "neutral", "conspecificNeighbors")
@@ -1277,7 +1277,7 @@ agree with the Ewens sampling formula. Species richness is higher than expected
 in most settings, by up to about 15%, but within the 95% confidence interval in
 more than half of them (e.g.
 `r val("neutral", "richness", x = 50, specRate = 8, digits = 3)` instead of
-`r round(es(8, 50), 1)` for 50 × 50 cells and `specRate = 8`),
+`r round(expectedRichness(8, 50), 1)` for 50 × 50 cells and `specRate = 8`),
 likely because of the batch speciation described above
 ([#124](https://github.com/TheoreticalEcology/EcoPhyloSim/issues/124)). As predicted, the Colless index is
 positive in all settings. The gamma statistic is positive and increases with the
@@ -1841,7 +1841,7 @@ nicheRun <- function(evo, jump, seed) {
   invisible(capture.output(simu <- runSimulation(par)))
   phy <- simu$Output[[1]]$phylogeny
   traits <- getAverageTraits(simu)
-  envTrait <- setNames(traits[, "env trait"], paste0("s", rownames(traits)))
+  envTrait <- setNames(traits$envTrait, paste0("s", traits$species))
   set.seed(seed)
   comm <- localPlots(simu, plotSize = 5, nPlots = 30, community = TRUE)$communityTable
   p <- picante::ses.mpd(comm, ape::cophenetic.phylo(phy), null.model = "taxa.labels", runs = 99)$mpd.obs.p

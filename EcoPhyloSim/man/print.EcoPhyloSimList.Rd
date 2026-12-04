@@ -2,7 +2,7 @@
 % Please edit documentation in R/classPhylosimList.R
 \name{print.EcoPhyloSimList}
 \alias{print.EcoPhyloSimList}
-\title{Prints summary for objects of class EcoPhyloSimList}
+\title{Print objects of class EcoPhyloSimList}
 \usage{
 \method{print}{EcoPhyloSimList}(x, ...)
 }
@@ -11,6 +11,9 @@
 
 \item{...}{further arguments, currently not used}
 }
+\value{
+\code{x}, invisibly.
+}
 \description{
-Prints parameter settings, species richness and number of generations for each simulation.
+Prints the parameter settings, species richness and number of generations of each simulation.
 }

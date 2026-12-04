@@ -1,10 +1,24 @@
 
 #' @title Summary Statistics
-#' @description Calculates the summary statistics for a simulation of class "EcoPhyloSim".
-#' @param simulation Simulation output of the class "EcoPhyloSim"
-#' @param strict Logical. If TRUE, the output of the function is NA if at least one summary statistic could not be calculated. Default is FALSE.
-#' @param which.result Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.
-#' @details Computes the following summary statistics from one result of a simulation run. If calculateSummaries = TRUE in \code{\link{createCompletePar}}, \code{\link{runSimulation}} stores the summary statistics of the last result in `Output[[1]]$summaries`:
+#' @description Calculates summary statistics of one or several results of a simulation of class "EcoPhyloSim".
+#' @param simu Simulation output of the class "EcoPhyloSim"
+#' @param which.result Integer or integer vector, the results (recorded generations) to use; by default (NULL), the last result; "all" uses all results.
+#' @param statistics Character, the name of a set of statistics ("descriptive", the default, or "legacy") or a vector of names of statistics of the descriptive set (see Details).
+#' @param strict Deprecated. Use \code{complete.cases()} on the returned data frame instead.
+#' @param simulation Deprecated name of \code{simu}.
+#' @details The descriptive set contains the following statistics, which describe the community and use no random numbers:
+#' \describe{
+#'   \item{richness}{Number of species.}
+#'   \item{shannon}{Shannon index of the species abundances, \code{-sum(p * log(p))}.}
+#'   \item{conspecificNeighbors}{Share of the 4 neighbors of a cell (torus) that belong to the same species.}
+#'   \item{corTraitEnv}{Correlation between the environmental trait of the individuals and the environment of their cells; NA if the environment is constant.}
+#'   \item{colless}{Yule-normalized Colless index of the extant species (see \code{\link{collessImbalance}}); NA for fewer than 3 species.}
+#'   \item{gamma}{Gamma statistic of the extant species (see \code{\link[ape]{gammaStat}}); NA for fewer than 3 species.}
+#'   \item{meanSpeciesAge}{Mean age of the species in generations, estimated from the species IDs: IDs are counted up at each speciation, so the age of species i at generation G is approximately \code{G * (1 - i / max(ID))}, assuming a constant rate of speciation. NA if only one species is left.}
+#' }
+#' corTraitEnv is NA without traits (\code{\link{NeutralMod}}), and the phylogenetic statistics and meanSpeciesAge without a phylogeny (one species, or \code{NeutralMod}). For the phylogenetic statistics, the tree contains the extant species, and polytomies are resolved with \code{ape::multi2di(random = FALSE)}. The vignette "EcoPhyloSim model" shows how these statistics respond to the processes of the model.
+#'
+#' The set "legacy" contains the statistics of versions before 0.3.3; it is deprecated and will be removed in version 0.4 and can only be selected as a whole:
 #' \describe{
 #'   \item{racAuc}{Area under the Rank Abundance Curve (see \code{\link{rac}}).}
 #'   \item{sacAuc}{Area under the Species Area Curve (see \code{\link{sac}}).}
@@ -14,20 +28,95 @@
 #'   \item{imbalance}{Yule-normalized Colless index of phylogenetic imbalance.}
 #'   \item{dispersion}{Standardized phylogenetic dispersion (SES-MPD z-score).}
 #'   \item{gammaStatistics}{Gamma statistic (see \code{\link[ape]{gammaStat}}) testing for deviation from a constant diversification rate.}
-#'   \item{meanNodeAge}{Mean branch length of the phylogeny.}
+#'   \item{meanEdgeLength}{Mean branch length of the phylogeny (formerly meanNodeAge).}
 #'   \item{varPart_1}{Variance in community composition explained by environment (see \code{\link[vegan]{varpart}}).}
 #'   \item{varPart_2}{Variance in community composition explained by competition (see \code{\link[vegan]{varpart}}).}
 #'   \item{ce}{Clark-Evans index of spatial clustering.}
 #'   \item{nb8}{Index of local species clustering among neighboring grid cells.}
 #'   \item{envSorting}{Share of the variance of the environment across all cells that is explained by species identity, 1 - sum((e - e_s)^2) / sum((e - mean(e))^2), where e is the environment of a cell and e_s the mean environment of the cells occupied by its species. 0 if all species occupy the same mix of environments, 1 if each species occupies a single environmental value; NA if the environment is constant. Without environmental sorting, the expected value is about (S - 1) / (N - 1) for S species in N cells, so it increases with the number of species; with local dispersal, spatial clustering alone gives values above 0.}
 #' }
-#' The phylogenetic statistics (imbalance, dispersion, gammaStatistics, meanNodeAge) use only the extant species; for imbalance and gammaStatistics, polytomies are resolved with \code{ape::multi2di(random = FALSE)}. sacAuc, alphaDiversity, betaDiversity, dispersion, varPart_1 and varPart_2 use random numbers; use \code{set.seed()} for reproducible results (\code{\link{runSimulation}} sets R's seed from the \code{seed} parameter). These six statistics use square plots of fixed size, independent of the grid size (plot sizes 1 to 15 cells for sacAuc, 20 random plots of 10 x 10 cells for the others); on grids with fewer than 15 cells in x or y, they are NA, with a message. On Windows, dispersion is NA, with a message, for trees with more than 23170 extant species (in a binary tree), where the phylogenetic distances cannot be computed.
-#' @return A list containing the summary statistics, or NA if strict = TRUE and at least one statistic could not be calculated. If the simulation contains only one species, a list of NA is returned.
+#' The phylogenetic statistics (imbalance, dispersion, gammaStatistics, meanEdgeLength) use only the extant species; for imbalance and gammaStatistics, polytomies are resolved with \code{ape::multi2di(random = FALSE)}. sacAuc, alphaDiversity, betaDiversity, dispersion, varPart_1 and varPart_2 use random numbers; use \code{set.seed()} for reproducible results (\code{\link{runSimulation}} sets R's seed from the \code{seed} parameter). These six statistics use square plots of fixed size, independent of the grid size (plot sizes 1 to 15 cells for sacAuc, 20 random plots of 10 x 10 cells for the others); on grids with fewer than 15 cells in x or y, they are NA, with a message. On Windows, dispersion is NA, with a message, for trees with more than 23170 extant species (in a binary tree), where the phylogenetic distances cannot be computed.
+#'
+#' If \code{calculateSummaries = TRUE} in \code{\link{createCompletePar}}, \code{\link{runSimulation}} stores the descriptive statistics of the last result in its element \code{summaries} of \code{$Output}.
+#' @return A data frame with one row per result: the name of the result in \code{$Output} (\code{result}), its \code{generation}, and one column per statistic.
 #' @example /inst/examples/summaryStatistics-help.R
 #' @export
-#' 
+calculateSummaryStatistics <- function(simu, which.result = NULL, statistics = "descriptive", strict, simulation) {
+  simu <- renamedArg(simu, simulation, missing(simu), missing(simulation), "simu", "simulation")
+  n <- length(simu$Output)
+  if (is.null(which.result)) which.result <- n
+  if (identical(which.result, "all")) which.result <- seq_len(n)
+  checkmate::assert_integerish(which.result, lower = 1, upper = n, any.missing = FALSE, min.len = 1)
+  legacy <- identical(statistics, "legacy")
+  if (!legacy) {
+    if (identical(statistics, "descriptive")) statistics <- names(.descriptiveStats)
+    checkmate::assert_subset(statistics, names(.descriptiveStats), empty.ok = FALSE)
+  } else if (!isTRUE(.warned$legacy)) {
+    warning("statistics = \"legacy\" is deprecated and will be removed in version 0.4; ",
+            "use the descriptive statistics or select them by name (see ?calculateSummaryStatistics).", call. = FALSE)
+    .warned$legacy <- TRUE # once per session (also with many simulations)
+  }
+  gens <- modelGenerations(simu$Model)
+  rows <- lapply(which.result, function(i) {
+    stats <- if (legacy) .legacySummaries(simu, which.result = i)
+             else lapply(.descriptiveStats[statistics], function(f) f(simu$Output[[i]], gens[i]))
+    data.frame(result = if (is.null(names(simu$Output))) paste0("gen", gens[i]) else names(simu$Output)[i],
+               generation = gens[i], stats, check.names = FALSE)
+  })
+  out <- do.call(rbind, rows)
+  if (!missing(strict)) {
+    warning("Argument 'strict' is deprecated; use complete.cases() on the result instead.", call. = FALSE)
+    if (isTRUE(strict)) out <- out[stats::complete.cases(out), , drop = FALSE]
+  }
+  rownames(out) <- NULL
+  out
+}
 
-calculateSummaryStatistics <- function(simulation, strict=FALSE, which.result=NULL) {
+# warnings given once per session
+.warned <- new.env()
+
+# tree of the extant species of a result, with polytomies resolved; NULL for fewer than 3 species
+.extantTree <- function(result) {
+  if (!inherits(result$phylogeny, "phylo")) return(NULL)
+  phylo <- tryCatch(ape::multi2di(ape::keep.tip(result$phylogeny, paste0("s", unique(c(result$specMat)))),
+                                  random = FALSE), error = function(e) NULL)
+  if (is.null(phylo) || ape::Ntip(phylo) < 3) NULL else phylo
+}
+
+# statistics of the descriptive set (#203), each a function of one result and its generation;
+# the same definitions as the indicators of the vignette "EcoPhyloSim model" (data-raw/model-behavior)
+.descriptiveStats <- list(
+  richness = function(result, generation) length(unique(c(result$specMat))),
+  shannon = function(result, generation) {
+    p <- as.vector(table(result$specMat)) / length(result$specMat)
+    -sum(p * log(p))
+  },
+  conspecificNeighbors = function(result, generation) {
+    m <- result$specMat
+    shift <- function(dr, dc) m[(seq_len(nrow(m)) + dr - 1) %% nrow(m) + 1, (seq_len(ncol(m)) + dc - 1) %% ncol(m) + 1]
+    mean(c(m == shift(1, 0), m == shift(0, 1)))
+  },
+  corTraitEnv = function(result, generation) {
+    if (is.null(result$traitMat) || is.null(result$envMat)) return(NA_real_) # e.g. NeutralMod()
+    suppressWarnings(stats::cor(c(result$traitMat), c(result$envMat)))
+  },
+  colless = function(result, generation) {
+    phylo <- .extantTree(result)
+    if (is.null(phylo)) NA_real_ else tryCatch(.collessIndex(phylo, norm = "yule"), error = function(e) NA_real_)
+  },
+  gamma = function(result, generation) {
+    phylo <- .extantTree(result)
+    if (is.null(phylo)) NA_real_ else tryCatch(ape::gammaStat(phylo), error = function(e) NA_real_)
+  },
+  meanSpeciesAge = function(result, generation) {
+    if (!inherits(result$phylogeny, "phylo")) return(NA_real_)
+    id <- as.integer(names(table(result$specMat)))
+    mean(generation * (1 - id / max(as.integer(sub("s", "", result$phylogeny$tip.label)), id)))
+  }
+)
+
+# statistics of versions before 0.3.3 (set "legacy" of calculateSummaryStatistics()), as a list
+.legacySummaries <- function(simulation, strict=FALSE, which.result=NULL) {
   summaryStatistics <- list(racAuc=NA,
                             sacAuc=NA,
                             alphaDiversity = NA,
@@ -36,7 +125,7 @@ calculateSummaryStatistics <- function(simulation, strict=FALSE, which.result=NU
                             imbalance = NA,
                             dispersion = NA,
                             gammaStatistics = NA,
-                            meanNodeAge = NA,
+                            meanEdgeLength = NA,
                             varPart_1 = NA,
                             varPart_2 = NA,
                             ce = NA,
@@ -134,7 +223,7 @@ calculateSummaryStatistics <- function(simulation, strict=FALSE, which.result=NU
   summaryStatistics$gammaStatistics <- .gammaStat(extant)
   
   # mean node age
-  summaryStatistics$meanNodeAge <- mean(extant$edge.length)
+  summaryStatistics$meanEdgeLength <- mean(extant$edge.length)
   
   
   # variation partitioning

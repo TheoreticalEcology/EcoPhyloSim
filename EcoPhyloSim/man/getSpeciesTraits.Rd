@@ -4,23 +4,22 @@
 \alias{getSpeciesTraits}
 \title{Get Species Traits}
 \usage{
-getSpeciesTraits(sim, speciesID, whichRun = 1)
+getSpeciesTraits(simu, speciesID, which.result = NULL, sim, whichRun)
 }
 \arguments{
-\item{sim}{EcoPhyloSim object}
+\item{simu}{EcoPhyloSim object}
 
 \item{speciesID}{Integer, species ID}
 
-\item{whichRun}{Integer, specifying from which run the data should be collected.}
+\item{which.result}{Integer, the result (recorded generation) to use; by default (NULL), the last result.}
+
+\item{sim, whichRun}{Deprecated names of \code{simu} and \code{which.result}.}
 }
 \value{
-List of trait types containing vectors with trait values.
+A data frame with one row per individual of the species and the columns \code{envTrait}, \code{compTrait} and \code{neutralTrait}.
 }
 \description{
-Function to extract the traits of a species from an EcoPhyloSim object.
-}
-\details{
-The function extracts the environmental, competition and neutral trait of the species with speciesID from the EcoPhyloSim object. If there are multiple runs, whichRun determines which run should be used.
+Extracts the traits of the individuals of a species from a result of an EcoPhyloSim object.
 }
 \examples{
 ## Define a parameter set
@@ -30,13 +29,9 @@ par <- createCompletePar(x = 50, y = 50, generations = c(500,1000),
 ## Run the model
 simu <- runSimulation(par)
 
-## Extract species IDs
-speciesIDs <- getSpecies(simu)
-
-## Get Species Traits of a species
-traits <- getSpeciesTraits(simu, speciesIDs[[1]][1])
-
-#hist(traits$environment)
+## Traits of the individuals of the first species
+traits <- getSpeciesTraits(simu, getSpecies(simu)[1])
+hist(traits$envTrait)
 
 }
 \author{

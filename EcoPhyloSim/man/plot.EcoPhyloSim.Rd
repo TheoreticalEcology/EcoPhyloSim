@@ -9,7 +9,7 @@
 \arguments{
 \item{x}{Simulation output of \code{\link{runSimulation}}}
 
-\item{...}{further arguments, currently not used}
+\item{...}{further arguments, passed to \code{\link{plotSpatialPhylo}}}
 }
 \description{
 Plots the phylogeny tree, the spatial abundance of the evolved species and their traits.

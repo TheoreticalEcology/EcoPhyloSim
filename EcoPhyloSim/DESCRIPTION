@@ -42,7 +42,8 @@ Suggests:
     abctools,
     ranger,
     data.table,
-    gtools
+    gtools,
+    abc
 LinkingTo: Rcpp (>= 1.0.10)
 Roxygen: list(old_usage = TRUE, markdown = TRUE)
 LazyData: true

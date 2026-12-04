@@ -4,23 +4,40 @@
 \alias{calculateSummaryStatistics}
 \title{Summary Statistics}
 \usage{
-calculateSummaryStatistics(simulation, strict = FALSE, which.result = NULL)
+calculateSummaryStatistics(simu, which.result = NULL,
+  statistics = "descriptive", strict, simulation)
 }
 \arguments{
-\item{simulation}{Simulation output of the class "EcoPhyloSim"}
+\item{simu}{Simulation output of the class "EcoPhyloSim"}
 
-\item{strict}{Logical. If TRUE, the output of the function is NA if at least one summary statistic could not be calculated. Default is FALSE.}
+\item{which.result}{Integer or integer vector, the results (recorded generations) to use; by default (NULL), the last result; "all" uses all results.}
 
-\item{which.result}{Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.}
+\item{statistics}{Character, the name of a set of statistics ("descriptive", the default, or "legacy") or a vector of names of statistics of the descriptive set (see Details).}
+
+\item{strict}{Deprecated. Use \code{complete.cases()} on the returned data frame instead.}
+
+\item{simulation}{Deprecated name of \code{simu}.}
 }
 \value{
-A list containing the summary statistics, or NA if strict = TRUE and at least one statistic could not be calculated. If the simulation contains only one species, a list of NA is returned.
+A data frame with one row per result: the name of the result in \code{$Output} (\code{result}), its \code{generation}, and one column per statistic.
 }
 \description{
-Calculates the summary statistics for a simulation of class "EcoPhyloSim".
+Calculates summary statistics of one or several results of a simulation of class "EcoPhyloSim".
 }
 \details{
-Computes the following summary statistics from one result of a simulation run. If calculateSummaries = TRUE in \code{\link{createCompletePar}}, \code{\link{runSimulation}} stores the summary statistics of the last result in \code{Output[[1]]$summaries}:
+The descriptive set contains the following statistics, which describe the community and use no random numbers:
+\describe{
+\item{richness}{Number of species.}
+\item{shannon}{Shannon index of the species abundances, \code{-sum(p * log(p))}.}
+\item{conspecificNeighbors}{Share of the 4 neighbors of a cell (torus) that belong to the same species.}
+\item{corTraitEnv}{Correlation between the environmental trait of the individuals and the environment of their cells; NA if the environment is constant.}
+\item{colless}{Yule-normalized Colless index of the extant species (see \code{\link{collessImbalance}}); NA for fewer than 3 species.}
+\item{gamma}{Gamma statistic of the extant species (see \code{\link[ape]{gammaStat}}); NA for fewer than 3 species.}
+\item{meanSpeciesAge}{Mean age of the species in generations, estimated from the species IDs: IDs are counted up at each speciation, so the age of species i at generation G is approximately \code{G * (1 - i / max(ID))}, assuming a constant rate of speciation. NA if only one species is left.}
+}
+corTraitEnv is NA without traits (\code{\link{NeutralMod}}), and the phylogenetic statistics and meanSpeciesAge without a phylogeny (one species, or \code{NeutralMod}). For the phylogenetic statistics, the tree contains the extant species, and polytomies are resolved with \code{ape::multi2di(random = FALSE)}. The vignette "EcoPhyloSim model" shows how these statistics respond to the processes of the model.
+
+The set "legacy" contains the statistics of versions before 0.3.3; it is deprecated and will be removed in version 0.4 and can only be selected as a whole:
 \describe{
 \item{racAuc}{Area under the Rank Abundance Curve (see \code{\link{rac}}).}
 \item{sacAuc}{Area under the Species Area Curve (see \code{\link{sac}}).}
@@ -30,14 +47,16 @@ Computes the following summary statistics from one result of a simulation run. I
 \item{imbalance}{Yule-normalized Colless index of phylogenetic imbalance.}
 \item{dispersion}{Standardized phylogenetic dispersion (SES-MPD z-score).}
 \item{gammaStatistics}{Gamma statistic (see \code{\link[ape]{gammaStat}}) testing for deviation from a constant diversification rate.}
-\item{meanNodeAge}{Mean branch length of the phylogeny.}
+\item{meanEdgeLength}{Mean branch length of the phylogeny (formerly meanNodeAge).}
 \item{varPart_1}{Variance in community composition explained by environment (see \code{\link[vegan]{varpart}}).}
 \item{varPart_2}{Variance in community composition explained by competition (see \code{\link[vegan]{varpart}}).}
 \item{ce}{Clark-Evans index of spatial clustering.}
 \item{nb8}{Index of local species clustering among neighboring grid cells.}
 \item{envSorting}{Share of the variance of the environment across all cells that is explained by species identity, 1 - sum((e - e_s)^2) / sum((e - mean(e))^2), where e is the environment of a cell and e_s the mean environment of the cells occupied by its species. 0 if all species occupy the same mix of environments, 1 if each species occupies a single environmental value; NA if the environment is constant. Without environmental sorting, the expected value is about (S - 1) / (N - 1) for S species in N cells, so it increases with the number of species; with local dispersal, spatial clustering alone gives values above 0.}
 }
-The phylogenetic statistics (imbalance, dispersion, gammaStatistics, meanNodeAge) use only the extant species; for imbalance and gammaStatistics, polytomies are resolved with \code{ape::multi2di(random = FALSE)}. sacAuc, alphaDiversity, betaDiversity, dispersion, varPart_1 and varPart_2 use random numbers; use \code{set.seed()} for reproducible results (\code{\link{runSimulation}} sets R's seed from the \code{seed} parameter). These six statistics use square plots of fixed size, independent of the grid size (plot sizes 1 to 15 cells for sacAuc, 20 random plots of 10 x 10 cells for the others); on grids with fewer than 15 cells in x or y, they are NA, with a message. On Windows, dispersion is NA, with a message, for trees with more than 23170 extant species (in a binary tree), where the phylogenetic distances cannot be computed.
+The phylogenetic statistics (imbalance, dispersion, gammaStatistics, meanEdgeLength) use only the extant species; for imbalance and gammaStatistics, polytomies are resolved with \code{ape::multi2di(random = FALSE)}. sacAuc, alphaDiversity, betaDiversity, dispersion, varPart_1 and varPart_2 use random numbers; use \code{set.seed()} for reproducible results (\code{\link{runSimulation}} sets R's seed from the \code{seed} parameter). These six statistics use square plots of fixed size, independent of the grid size (plot sizes 1 to 15 cells for sacAuc, 20 random plots of 10 x 10 cells for the others); on grids with fewer than 15 cells in x or y, they are NA, with a message. On Windows, dispersion is NA, with a message, for trees with more than 23170 extant species (in a binary tree), where the phylogenetic distances cannot be computed.
+
+If \code{calculateSummaries = TRUE} in \code{\link{createCompletePar}}, \code{\link{runSimulation}} stores the descriptive statistics of the last result in its element \code{summaries} of \code{$Output}.
 }
 \examples{
 

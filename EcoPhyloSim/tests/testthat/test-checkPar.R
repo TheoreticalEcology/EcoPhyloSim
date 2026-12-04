@@ -131,7 +131,7 @@ test_that("parameter lists and simulations with the old name runs still work (#9
   expect_identical(simu$Output, new$Output)
   simu$Model$runs <- simu$Model$generations
   simu$Model$generations <- NULL
-  expect_output(print(simu), "generations =c\\( 2 , 3 \\)")
+  expect_output(print(simu), "generations = c(2, 3)", fixed = TRUE)
   expect_equal(unique(getMortalityData(simu)$census), 2)
 })
 

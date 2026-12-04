@@ -4,19 +4,20 @@
 \alias{getSpecies}
 \title{Get Recent Species}
 \usage{
-getSpecies(sim)
+getSpecies(simu, which.result = NULL, sim)
 }
 \arguments{
-\item{sim}{EcoPhyloSim object}
+\item{simu}{EcoPhyloSim object}
+
+\item{which.result}{Integer or integer vector, the results (recorded generations) to use; by default (NULL), the last result; "all" uses all results.}
+
+\item{sim}{Deprecated name of \code{simu}.}
 }
 \value{
-List of vectors containing the species IDs.
+For one result, a vector of the species IDs; for several results, a data frame with the columns \code{generation} and \code{species}.
 }
 \description{
-Function to extract the recent species of an EcoPhyloSim object
-}
-\details{
-The function extracts the IDs of the recent species of the grid in the EcoPhyloSim object.
+Extracts the IDs of the species of a result of an EcoPhyloSim object.
 }
 \examples{
 ## Define a parameter set
@@ -28,6 +29,7 @@ simu <- runSimulation(par)
 
 ## Extract species IDs
 speciesIDs <- getSpecies(simu)
+getSpecies(simu, which.result = "all")
 
 }
 \author{

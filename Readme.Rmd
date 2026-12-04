@@ -44,7 +44,7 @@ simu <- runSimulation(par)
 plot(simu)
 
 #Look at the species area relation
-sac(simu, rep = 100, plot= TRUE)
+sac(simu, nPlots = 100, plot= TRUE)
 ```
 
 

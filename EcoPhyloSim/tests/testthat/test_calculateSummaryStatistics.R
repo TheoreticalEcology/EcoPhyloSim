@@ -1,16 +1,36 @@
-test_that("calculateSummaryStatistics returns all statistics", {
-  set.seed(1)
+test_that("calculateSummaryStatistics returns the descriptive statistics (#212)", {
   simu <- quietSimulation(x = 20, y = 20, specRate = 2, generations = 200, seed = 1, negativeDD = 0.5, environment = 0.5)
-  summStat <- calculateSummaryStatistics(simu, strict = FALSE)
-  expect_length(summStat, 14)
-  expect_false(anyNA(unlist(summStat)))
-  expect_equal(summStat$gammaDiversity, specRich(simu))
+  summStat <- calculateSummaryStatistics(simu)
+  expect_s3_class(summStat, "data.frame")
+  expect_named(summStat, c("result", "generation", "richness", "shannon", "conspecificNeighbors", "corTraitEnv",
+                           "colless", "gamma", "meanSpeciesAge"))
+  expect_false(anyNA(summStat))
+  expect_equal(summStat$richness, specRich(simu))
+  expect_equal(calculateSummaryStatistics(simu, statistics = c("shannon", "richness"))$richness, specRich(simu))
+  expect_error(calculateSummaryStatistics(simu, statistics = "racAuc"), "statistics")
+  expect_warning(calculateSummaryStatistics(simulation = simu), "deprecated")
 })
 
 test_that("calculateSummaryStatistics uses the last result if runs has several values", {
   simu <- quietSimulation(x = 20, y = 20, specRate = 2, generations = c(100, 200), seed = 1)
-  expect_equal(calculateSummaryStatistics(simu, strict = FALSE)$gammaDiversity, specRich(simu))
+  expect_equal(calculateSummaryStatistics(simu)$richness, specRich(simu))
+  all <- calculateSummaryStatistics(simu, which.result = "all")
+  expect_equal(all$generation, c(100, 200))
+  expect_equal(all$result, c("gen100", "gen200"))
+  expect_equal(all$richness, c(specRich(simu, which.result = 1), specRich(simu)))
   expect_error(calculateSummaryStatistics(simu, which.result = 3), "which.result")
+})
+
+test_that("the legacy statistics are deprecated and unchanged (#212)", {
+  simu <- quietSimulation(x = 20, y = 20, specRate = 2, generations = 200, seed = 1, negativeDD = 0.5, environment = 0.5)
+  rm(list = ls(EcoPhyloSim:::.warned), envir = EcoPhyloSim:::.warned)
+  set.seed(1)
+  expect_warning(legacy <- calculateSummaryStatistics(simu, statistics = "legacy"), "deprecated")
+  expect_length(legacy, 16)
+  expect_equal(legacy$gammaDiversity, specRich(simu))
+  set.seed(1)
+  expect_equal(unlist(legacy[-(1:2)]), unlist(EcoPhyloSim:::.legacySummaries(simu)))
+  expect_no_warning(calculateSummaryStatistics(simu, statistics = "legacy")) # once per session
 })
 
 test_that("clarkEvans() places cells correctly on wide, tall and square grids (#163)", {
@@ -50,22 +70,23 @@ test_that("the gamma statistic resolves polytomies (#169)", {
   phy <- simu$Output[[1]]$phylogeny
   expect_false(ape::is.binary(phy))
   gamma <- ape::gammaStat(ape::multi2di(phy, random = FALSE))
-  expect_equal(calculateSummaryStatistics(simu, strict = FALSE)$gammaStatistics, gamma)
-  expect_output(summary(simu), paste("Gamma: ", format(gamma)), fixed = TRUE)
+  expect_equal(calculateSummaryStatistics(simu)$gamma, gamma)
+  expect_output(print(summary(simu)), paste("Gamma: ", format(gamma)), fixed = TRUE)
 })
 
 test_that("calculateSummaryStatistics gives NA for the plot statistics on grids with fewer than 15 cells in x or y (#157)", {
   plotStats <- c("sacAuc", "alphaDiversity", "betaDiversity", "dispersion", "varPart_1", "varPart_2")
   for (d in list(c(12, 12), c(30, 12))) {
     simu <- quietSimulation(x = d[1], y = d[2], specRate = 2, generations = 100, seed = 1)
-    expect_message(summStat <- calculateSummaryStatistics(simu), "fewer than 15 cells")
+    expect_message(summStat <- suppressWarnings(calculateSummaryStatistics(simu, statistics = "legacy")), "fewer than 15 cells")
     expect_true(all(is.na(unlist(summStat[plotStats]))))
     expect_equal(summStat$gammaDiversity, specRich(simu))
     expect_false(is.na(summStat$racAuc))
-    expect_identical(suppressMessages(calculateSummaryStatistics(simu, strict = TRUE)), NA)
+    expect_identical(suppressMessages(EcoPhyloSim:::.legacySummaries(simu, strict = TRUE)), NA)
+    expect_warning(suppressMessages(calculateSummaryStatistics(simu, strict = TRUE)), "deprecated")
   }
-  # the simulation is kept
-  expect_message(simu <- quietSimulation(x = 10, y = 10, specRate = 2, generations = 100, seed = 1, calculateSummaries = TRUE),
-                 "fewer than 15 cells")
-  expect_equal(simu$Output[[1]]$summaries$gammaDiversity, specRich(simu))
+  # the summaries are stored with the last result (#212)
+  simu <- quietSimulation(x = 10, y = 10, specRate = 2, generations = c(50, 100), seed = 1, calculateSummaries = TRUE)
+  expect_equal(simu$Output[[2]]$summaries$richness, specRich(simu))
+  expect_true(is.na(simu$Output[[1]]$summaries))
 })

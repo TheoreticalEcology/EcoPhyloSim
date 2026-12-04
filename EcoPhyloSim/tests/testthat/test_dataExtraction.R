@@ -72,6 +72,6 @@ test_that("getAverageTraits gives one row per species for both orderings (#200)"
   species <- unique(as.vector(s$Output[[2]]$specMat))
   tr <- getAverageTraits(s, orderPhylo = FALSE)
   expect_equal(rownames(tr), as.character(species))
-  expect_equal(unname(tr[, "env trait"]), sapply(species, function(sp) mean(s$Output[[2]]$traitMat[s$Output[[2]]$specMat == sp])))
+  expect_equal(unname(tr$envTrait), sapply(species, function(sp) mean(s$Output[[2]]$traitMat[s$Output[[2]]$specMat == sp])))
   expect_equal(sort(rownames(getAverageTraits(s))), sort(rownames(tr)))
 })

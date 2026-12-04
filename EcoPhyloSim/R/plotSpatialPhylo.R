@@ -28,7 +28,8 @@ plotSpatialPhylo <- function (simu, type = "both", plotTraits = T, which.result 
   landscape = simu$specMat
   
   if (plotTraits == T){
-    traits = getAverageTraits(simu)  
+    traits = as.matrix(getAverageTraits(simu)[c("env", "envTrait", "compTrait", "neutralTrait")])
+    colnames(traits) <- c("environment", "env trait", "comp trait", "neutral trait")  
   }
   
   cols <- speciesColors(extantPhylogeny)

@@ -2,7 +2,7 @@
 % Please edit documentation in R/classPhylosim.R
 \name{print.EcoPhyloSim}
 \alias{print.EcoPhyloSim}
-\title{Prints summary for objects of class EcoPhyloSim}
+\title{Print objects of class EcoPhyloSim}
 \usage{
 \method{print}{EcoPhyloSim}(x, ...)
 }
@@ -11,6 +11,9 @@
 
 \item{...}{further arguments, currently not used}
 }
+\value{
+\code{x}, invisibly.
+}
 \description{
-Prints parameter settings and runtime.
+Prints the parameter settings and the runtime.
 }

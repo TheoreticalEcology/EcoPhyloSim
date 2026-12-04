@@ -22,10 +22,10 @@ test_that("outputs of the analysis functions are numerically unchanged", {
   out <- list(
     rac = values(rac(simu, which.result = 2, plot = FALSE)),
     racFirst = values(rac(simu, which.result = 1, plot = FALSE)),
-    summaryStatistics = seeded(calculateSummaryStatistics(simu, which.result = 2)),
+    summaryStatistics = seeded(suppressWarnings(calculateSummaryStatistics(simu, which.result = 2, statistics = "legacy"))[-(1:2)]),
     colless = collessImbalance(simu, which.result = 2), # the other numbers of summary() are in summaryStatistics
-    averageTraits = c(as.numeric(rownames(traits)), values(traits)),
-    speciesTraits = values(getSpeciesTraits(simu, speciesID = 360, whichRun = 2)), # 13 individuals
+    averageTraits = c(as.numeric(rownames(traits)), values(traits[c("env", "envTrait", "compTrait", "neutralTrait")])),
+    speciesTraits = values(getSpeciesTraits(simu, speciesID = 360, which.result = 2)), # 13 individuals
     sac = seeded(sac(simu, which.result = 2, plotSize = c(2, 5, 10), nPlots = 10, plot = FALSE)),
     nullModel = seeded(nullModel(simu, which.result = 2, localPlotSize = 5, numberOfPlots = 10,
                                  repetitions = 50)),
@@ -34,7 +34,7 @@ test_that("outputs of the analysis functions are numerically unchanged", {
     phylogeneticDispersion = values(lapply(c("PhylPool", "SamplePool"), function(type)
       seeded(calculatePhylogeneticDispersion(simu, which.result = 2, plotlengths = 5, plots = 10,
                                              replicates = 50, type = type)))),
-    es = es(specRate = 2, dimensions = 30)
+    es = expectedRichness(specRate = 2, dimensions = 30)
   )
   expect_snapshot_value(out, style = "deparse", tolerance = 1e-6)
 })

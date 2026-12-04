@@ -10,7 +10,7 @@
 #' @param nested Logical, determining whether nested subplots should be used.
 #' @param size,rep Deprecated names of \code{plotSize} and \code{nPlots}.
 #' @details Displays the accumulated species richness as a function of plot size. It serves as an indicator for the clustering of a species community. A positively bent curve usually indicates clustering since an increase in plot size leads to an increase in species richness while a negatively bent curve indicates a more neutral distribution of species within the community. \cr\cr If which.result = "all" or contains several results, these results are shown in one plot. The colors of the lines are plotted as a gradient from blue (first results) to red (end result).
-#' @return A data frame with the plot area (plotSize^2), the mean species richness and its 5% and 95% quantiles. If which.result = "all" or contains several results, the plot is drawn and NULL is returned.
+#' @return A data frame with the plot area (plotSize^2), the mean species richness and its 5% and 95% quantiles; with several results, the rows of all results with a column \code{generation}. Returned invisibly if \code{plot = TRUE}.
 #' @example /inst/examples/plotSAC-help.R
 
 #' @export
@@ -37,6 +37,7 @@ sac <- function(simu, which.result = NULL, plotSize = NULL, nPlots = 50, plot = 
   colfunc <- colorRampPalette(c("blue", "red"))
   cols<-colfunc(length(simulations))
   
+  tables <- list()
   for(t in seq_along(simulations)){ # position, so that t == 1 is the first result (several results)
     res <- simulations[t]
     simu_t <- simu$Output[[res]]
@@ -80,6 +81,10 @@ sac <- function(simu, which.result = NULL, plotSize = NULL, nPlots = 50, plot = 
         }
       }}
     
+    res_t <- data.frame(size = size^2, sr.Mean = meanSpeciesRichness,
+                        sr.UpperCI = sapply(speciesRichnesslist, stats::quantile, probs = 0.95, na.rm = TRUE, names = FALSE),
+                        sr.LowerCI = sapply(speciesRichnesslist, stats::quantile, probs = 0.05, na.rm = TRUE, names = FALSE))
+    tables[[t]] <- if (length(simulations) == 1) res_t else cbind(generation = modelGenerations(simu$Model)[res], res_t)
     if(plot == T){
       if(t == 1){
         if(length(simulations)==1){
@@ -107,8 +112,8 @@ sac <- function(simu, which.result = NULL, plotSize = NULL, nPlots = 50, plot = 
       }
     }
   }
-  if(length(simulations)==1) return(data.frame(size = size^2, sr.Mean = meanSpeciesRichness,
-                                    sr.UpperCI = meanSpeciesRichnessUpperCI, sr.LowerCI = meanSpeciesRichnessLowerCI))
+  out <- do.call(rbind, tables)
+  if (plot) invisible(out) else out
 }
 
 

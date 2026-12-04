@@ -80,7 +80,10 @@ checkPar <- function(par) {
   checkmate::assert_numeric(par[["envLayers"]], lower = 0, upper = 1, any.missing = FALSE, min.len = 1,
                             .var.name = "envLayers", add = coll)
   checkmate::assert_string(par[["scenario"]], null.ok = TRUE, .var.name = "scenario", add = coll)
-  checkmate::assert_flag(par[["calculateSummaries"]], .var.name = "calculateSummaries", add = coll)
+  if (!checkmate::test_flag(par[["calculateSummaries"]]) &&
+      !checkmate::test_choice(par[["calculateSummaries"]], c("descriptive", "legacy"))) {
+    coll$push("Variable 'calculateSummaries': Must be TRUE, FALSE, \"descriptive\" or \"legacy\".")
+  }
   checkmate::assert_flag(par[["convertToBinaryTree"]], .var.name = "convertToBinaryTree", add = coll)
   checkmate::assert_flag(par[["prunePhylogeny"]], .var.name = "prunePhylogeny", add = coll)
   checkmate::reportAssertions(coll)

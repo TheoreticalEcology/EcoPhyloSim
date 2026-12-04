@@ -6,65 +6,62 @@
 NULL
 
 #' @title Plot all objects in an object of class EcoPhyloSimList
-#' @description Plots the phylogeny tree, the spatial abundance of the evolved species and their traits.
+#' @description Plots the phylogeny tree, the spatial abundance of the evolved species and their traits of each simulation, one after the other.
 #' @param x Simulation output of \code{\link{runSimulationBatch}}
-#' @param ... further arguments, currently not used
-
-#' @details The tip labels of the phylogeny tree are colored according to the spatial abundance plot.
-
+#' @param ... further arguments, passed to \code{\link{plotSpatialPhylo}}
+#' @details In interactive sessions, the next plot is shown after a key is pressed (see \code{\link[grDevices]{devAskNewPage}}).
 #' @export
-
 plot.EcoPhyloSimList <- function(x, ...){
-  for(i in 1:(length(x)-1)){
-    plotSpatialPhylo(x[[i]])
-    cat ("Press [enter] to continue")
-    line <- readline()
-  } 
-  plotSpatialPhylo(x[[length(x)]])
+  old <- grDevices::devAskNewPage(length(x) > 1 && grDevices::dev.interactive())
+  on.exit(grDevices::devAskNewPage(old))
+  for (i in seq_along(x)) plotSpatialPhylo(x[[i]], ...)
 }
 
-
-#print.phylosimlist 
-#' @title Prints summary for objects of class EcoPhyloSimList
-#' @description Prints parameter settings, species richness and number of generations for each simulation.
+#' @title Print objects of class EcoPhyloSimList
+#' @description Prints the parameter settings, species richness and number of generations of each simulation.
 #' @param x Simulation output of \code{\link{runSimulationBatch}}
 #' @param ... further arguments, currently not used
+#' @return \code{x}, invisibly.
 #' @export
-
 print.EcoPhyloSimList <- function(x, ...){
-  cat("Summary for class EcoPhyloSimList",  "\n")
-  cat("------------------------------------", "\n","------------------------------------", "\n", sep="")
-  cat("# Simu", "X ", "Y", "Dispersal", "Density", "Environment", "#Species","#Generations","\n")
-  cat("------------------------------------", "\n")
-  cat()
-  for(i in 1:length(x)){
-    cat("#",i," ",x[[i]]$Model$x,"", x[[i]]$Model$y," ",x[[i]]$Model$dispersal,"     ",
-        as.numeric(c(x[[i]]$Model$negativeDD, x[[i]]$Model$density)[1]),"      ", 
-        as.numeric(x[[i]]$Model$environment),"      ", specRich(x[[i]]),"   ", utils::tail(modelGenerations(x[[i]]$Model), 1), "\n")
-  }
+  cat("EcoPhyloSimList of", length(x), "simulations\n")
+  print(.listTable(x, trees = FALSE), row.names = FALSE)
+  invisible(x)
 }
-
 
 #' @title Summary for objects of class EcoPhyloSimList
-#' @description Gives a summary of parameter settings, species richness, Colless' imbalance and Gamma for each simulation.
+#' @description Summarizes the parameter settings, species richness, the Yule-normalized Colless index and Gamma of each simulation.
 #' @param object Simulation output of \code{\link{runSimulationBatch}}
+#' @param x An object returned by \code{summary()}
 #' @param ... further arguments, currently not used
+#' @return A data frame of class "summary.EcoPhyloSimList" with one row per simulation; \code{print()} returns it invisibly.
 #' @export
-
 summary.EcoPhyloSimList <- function(object, ...){
-  cat("Summary for class EcoPhyloSimList",  "\n")
-  cat("------------------------------------", "\n","------------------------------------", "\n", sep="")
-  cat("# Simu", "X ", "Y", "Dispersal", "Density", "Environment","#Species","#Generations","Colless'","Gamma","\n")
-  cat("------------------------------------", "\n")
-  cat()
-  for(i in 1:length(object)){
-    cat("#",i," ",object[[i]]$Model$x,"", object[[i]]$Model$y," ",object[[i]]$Model$dispersal,"     ",
-        as.numeric(c(object[[i]]$Model$negativeDD, object[[i]]$Model$density)[1]),"      ", 
-        as.numeric(object[[i]]$Model$environment),"      ", specRich(object[[i]]),"   ", 
-        utils::tail(modelGenerations(object[[i]]$Model), 1),
-        "  ", round(collessImbalance(object[[i]]),3), "  ",
-        round(.gammaStat(object[[i]]$Output[[length(object[[i]]$Output)]]$phylogeny),3),"\n")
-  }
+  structure(.listTable(object, trees = TRUE), class = c("summary.EcoPhyloSimList", "data.frame"))
+}
+
+#' @rdname summary.EcoPhyloSimList
+#' @export
+print.summary.EcoPhyloSimList <- function(x, ...){
+  cat("Summary of an EcoPhyloSimList of", nrow(x), "simulations\n")
+  print(structure(x, class = "data.frame"), row.names = FALSE)
+  invisible(x)
+}
+
+# one row per simulation of a list, for print() and summary()
+.listTable <- function(x, trees) {
+  rows <- lapply(seq_along(x), function(i) {
+    m <- x[[i]]$Model
+    r <- data.frame(simu = i, x = m$x, y = m$y, dispersal = as.character(m$dispersal),
+                    negativeDD = as.numeric(c(m$negativeDD, m$density)[1]), environment = as.numeric(m$environment),
+                    species = specRich(x[[i]]), generations = utils::tail(modelGenerations(m), 1))
+    if (trees) {
+      r$colless <- round(collessImbalance(x[[i]], norm = "yule"), 3)
+      r$gamma <- round(.gammaStat(x[[i]]$Output[[length(x[[i]]$Output)]]$phylogeny), 3)
+    }
+    r
+  })
+  do.call(rbind, rows)
 }
 
 # objects created before version 0.3.3 have class PhylosimList (#92)

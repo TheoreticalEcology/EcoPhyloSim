@@ -63,7 +63,7 @@ notes <- list("0.3.2" = c(
   "0.3.1" = c(
   "With local dispersal, the indicators of the communities equal those of 0.3 (same seeds), except on the grid with an odd number of columns (#173) and in the settings with the Red Queen advantage, in which many simulations of 0.3 failed; the indicators of the phylogeny differ (census half a generation later, #147, #160; #174). With global dispersal, all differ slightly (#154), none significantly. The simulations with the Red Queen advantage no longer fail (see 0.3).",
   sprintf("Neutral model: richness up to about %s%% above the Ewens sampling formula (batch speciation, #124); Colless index and gamma statistic positive.",
-          round(100 * max(n0$mean / mapply(function(x, y, r) EcoPhyloSim::es(r, c(x, y)), n0$x, n0$y, n0$specRate) - 1))),
+          round(100 * max(n0$mean / mapply(function(x, y, r) EcoPhyloSim::expectedRichness(r, c(x, y)), n0$x, n0$y, n0$specRate) - 1))),
   sprintf("Density dependence is weak: richness increases only from about %s to %s species and levels off from `density = 0.25`–`0.5`; the competition traits split into two groups at the ends of their range (#133). Combined with environmental filtering, density dependence reduces richness.",
           val("0.3.1", "density", "richness", density = 0, densityCut = 1, digits = 2),
           val("0.3.1", "density", "richness", densityCut = 1, digits = 2)),

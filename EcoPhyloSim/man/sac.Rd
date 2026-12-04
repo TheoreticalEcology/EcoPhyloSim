@@ -25,7 +25,7 @@ sac(simu, which.result = NULL, plotSize = NULL, nPlots = 50, plot = T,
 \item{size, rep}{Deprecated names of \code{plotSize} and \code{nPlots}.}
 }
 \value{
-A data frame with the plot area (plotSize^2), the mean species richness and its 5\% and 95\% quantiles. If which.result = "all" or contains several results, the plot is drawn and NULL is returned.
+A data frame with the plot area (plotSize^2), the mean species richness and its 5\% and 95\% quantiles; with several results, the rows of all results with a column \code{generation}. Returned invisibly if \code{plot = TRUE}.
 }
 \description{
 Plots the species area curve for a given community.

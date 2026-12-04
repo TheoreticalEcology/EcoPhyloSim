@@ -9,11 +9,11 @@
 \arguments{
 \item{x}{Simulation output of \code{\link{runSimulationBatch}}}
 
-\item{...}{further arguments, currently not used}
+\item{...}{further arguments, passed to \code{\link{plotSpatialPhylo}}}
 }
 \description{
-Plots the phylogeny tree, the spatial abundance of the evolved species and their traits.
+Plots the phylogeny tree, the spatial abundance of the evolved species and their traits of each simulation, one after the other.
 }
 \details{
-The tip labels of the phylogeny tree are colored according to the spatial abundance plot.
+In interactive sessions, the next plot is shown after a key is pressed (see \code{\link[grDevices]{devAskNewPage}}).
 }

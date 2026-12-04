@@ -91,7 +91,7 @@ test_that(".cophenetic() stops instead of crashing R above the size limit of ape
   cophen <- EcoPhyloSim:::.cophenetic
   local_mocked_bindings(.cophenetic = function(phy) cophen(phy, limit = 0), .package = "EcoPhyloSim")
   simu <- quietSimulation(x = 20, y = 20, specRate = 2, generations = 100, seed = 1)
-  expect_message(summStat <- calculateSummaryStatistics(simu), "So dispersion is NA")
+  expect_message(summStat <- suppressWarnings(calculateSummaryStatistics(simu, statistics = "legacy")), "So dispersion is NA")
   expect_true(is.na(summStat$dispersion))
   expect_false(is.na(summStat$alphaDiversity))
   expect_error(nullModel(simu, localPlotSize = 3, numberOfPlots = 2, repetitions = 5), class = "largeTree")

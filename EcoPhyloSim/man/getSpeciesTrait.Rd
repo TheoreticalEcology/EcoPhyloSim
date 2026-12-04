@@ -13,33 +13,13 @@ getSpeciesTrait(sim, speciesID, trait = "neutral", whichRun = 1)
 
 \item{trait}{String, determining which trait should be returned ("environment", "competition", "neutral"). Default is "neutral".}
 
-\item{whichRun}{Integer, specifying from which run the data should be collected.}
+\item{whichRun}{Integer, specifying from which result the data should be collected (default: the first).}
 }
 \value{
 Vector, containing the trait values
 }
 \description{
-Function to extract the traits of a species from an EcoPhyloSim object.
-}
-\details{
-The function extracts the environmental, competition or neutral trait of the species with speciesID from the EcoPhyloSim object. If there are multiple runs, whichRun determines which run should be used.
-}
-\examples{
-## Define a parameter set
-par <- createCompletePar(x = 50, y = 50, generations = c(500,1000),
-        negativeDD = 1, environment = 0.5, specRate = 1)
-
-## Run the model
-simu <- runSimulation(par)
-
-## Extract species IDs
-speciesIDs <- getSpecies(simu)
-
-## Get Species Traits of a species
-envTraits <- getSpeciesTrait(simu, speciesIDs[[1]][1], "environment", 1)
-
-hist(envTraits)
-
+Deprecated; use \code{\link{getSpeciesTraits}}. Extracts one trait of the individuals of a species.
 }
 \author{
 Tankred Ott

@@ -117,8 +117,9 @@ runSimulation <- function(par, progress = TRUE)
     
     class(output) <- c("EcoPhyloSim", "PhyloSim")
     
-    if(par$calculateSummaries) {
-      output$Output[[1]]$summaries = calculateSummaryStatistics(output)
+    if (!isFALSE(par$calculateSummaries)) { # stored with the result they describe (#212)
+      stats <- if (isTRUE(par$calculateSummaries)) "descriptive" else par$calculateSummaries
+      output$Output[[length(output$Output)]]$summaries <- calculateSummaryStatistics(output, statistics = stats)
     }
     
     return(output)

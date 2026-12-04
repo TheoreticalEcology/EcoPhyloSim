@@ -3,10 +3,10 @@
 #' @param pars A list of parameter sets as created by \code{\link{createCompletePar}} 
 #' @param parallel FALSE (default) for sequential runs, or an integer giving the number of cores used for parallel computing. If parallel = TRUE or "auto", n-1 cores are used.
 #' @param backup Logical, determining whether the results of the individual scenario runs should be saved with saveRDS() as \emph{scenario}.rds in the working directory (advised if the simulation takes a long time, or if the individual scenarios vary greatly in runtime. Default is FALSE)
-#' @param strip NULL or "summaries", determining whether the whole simulation or only the summary statistics should be returned. Summary statistics are only available if \code{calculateSummaries = TRUE} in \code{\link{createCompletePar}}.
+#' @param strip NULL, "summaries" or a function. With "summaries", only the summary statistics stored by \code{\link{runSimulation}} with \code{calculateSummaries} in \code{createCompletePar()} are returned (from the last result); with a function, its value for each simulation, computed where the simulation runs, so that only this value is kept in memory.
 #' @param progress Logical, if TRUE (default), reports the start of each simulation and the total runtime as messages, and passes \code{progress} to \code{\link{runSimulation}} for sequential runs.
 #' @param onError "stop" (default) to stop at the first simulation that fails, or "NA" to return NA for each failed simulation, with the error message as attribute "error" and a warning that lists the failed simulations.
-#' @return An object of class \code{\link{EcoPhyloSimList}}, or, if strip = "summaries", a plain list of the summary statistics of each scenario. With onError = "NA", failed simulations are NA, so that methods for "EcoPhyloSimList" may fail.
+#' @return An object of class \code{\link{EcoPhyloSimList}}; with \code{strip = "summaries"}, a data frame with one row per simulation and the columns \code{simulation} (its position in \code{pars}), \code{result}, \code{generation} and the statistics (NA for a simulation that failed); with a function as \code{strip}, a plain list with one element per simulation.
 #' @details This function uses the \pkg{foreach} and \pkg{doParallel} packages to compute the model scenarios in parallel on several cores. \cr\cr The phylogeny is passed to R in the newick format and parsed to an object of class "phylo" with the function \code{\link[ape]{read.tree}} from the \pkg{ape} package.
 #' @example /inst/examples/runSimulationBatch-help.R
 #' @importFrom foreach foreach %dopar% %do%
@@ -19,7 +19,8 @@ runSimulationBatch <- function(pars, parallel = FALSE, backup = FALSE, strip = N
   checkmate::assert_flag(progress)
   say <- function(...) if (progress) message(...)
   errorHandling <- if (onError == "NA") "pass" else "stop" # fixes #158
-  if (!is.null(strip) && !identical(strip, "summaries")) stop("EcoPhyloSim::runSimulationBatch unrecognized argument to strip")
+  if (!is.null(strip) && !identical(strip, "summaries") && !is.function(strip)) stop("EcoPhyloSim::runSimulationBatch unrecognized argument to strip")
+  stripFun <- if (identical(strip, "summaries")) function(simu) simu$Output[[length(simu$Output)]]$summaries else strip
   
   if (parallel != FALSE){
     say("running ", length(pars), " batch simulations with parallelization")
@@ -37,12 +38,7 @@ runSimulationBatch <- function(pars, parallel = FALSE, backup = FALSE, strip = N
         saveRDS(OUT, file = name)
       }
       
-      if(!is.null(strip) && !is.null(OUT)) {
-        if(strip == "summaries") {
-          OUT <- OUT$Output[[1]]$summaries
-          class(OUT) <- "list"
-        }
-      }
+      if (!is.null(stripFun) && !is.null(OUT)) OUT <- stripFun(OUT)
       OUT
     }
     parallel::stopCluster(cl)
@@ -59,12 +55,7 @@ runSimulationBatch <- function(pars, parallel = FALSE, backup = FALSE, strip = N
         name <- paste0(pars[[i]]$scenario, ".rds")
         saveRDS(OUT, file = name)
       }
-      if(!is.null(strip)) {
-        if(strip == "summaries") {
-          OUT <- OUT$Output[[1]]$summaries
-          class(OUT) <- "list"
-        }
-      }
+      if (!is.null(stripFun) && !is.null(OUT)) OUT <- stripFun(OUT)
       OUT
     }
   }
@@ -83,6 +74,11 @@ runSimulationBatch <- function(pars, parallel = FALSE, backup = FALSE, strip = N
     class(out) <- c("EcoPhyloSimList", "PhylosimList")
   } else {
     class(out) <- "list"
+  }
+  if (identical(strip, "summaries")) {
+    bound <- .bindRows(out, id = data.frame(simulation = seq_along(out)))
+    if (is.null(bound)) warning("No simulation has summary statistics; set calculateSummaries in createCompletePar().", call. = FALSE)
+    else out <- bound
   }
   
   # Fix timing output
