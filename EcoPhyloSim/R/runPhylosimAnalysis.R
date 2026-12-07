@@ -335,7 +335,7 @@ validatePriors <- function(variableParams) {
 # expects a lists of parameter names and the corresponding values
 # return a list of parameters and corresponding values that stay at the default value
 getDefaultParams <- function (allParams, nonDefaultParams) {
-  replacedIndices <- is.element(names(allParams), c(names(nonDefaultParams), "density", "densityCut", "runs", "airmat")) # deprecated names
+  replacedIndices <- is.element(names(allParams), c(names(nonDefaultParams), names(deprecatedArgs)))
   return(allParams[!replacedIndices])
 }
 

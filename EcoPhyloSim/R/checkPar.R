@@ -191,12 +191,14 @@ renamedArg <- function(new, old, newMissing, oldMissing, newName, oldName, fun =
   old
 }
 
+# Deprecated argument names of createCompletePar() and their new names (#212)
+deprecatedArgs <- c(density = "negativeDD", densityCut = "negativeDDCut", runs = "generations", airmat = "envLayers")
+
 # Parameter list with deprecated argument names of createCompletePar() renamed, with their warnings (#144, #212)
 renameDeprecated <- function(params, fun = "runPhylosimAnalysis") {
   params <- as.list(params) # also named vectors, as allowed by prepareForAnalysis()
-  renamed <- c(density = "negativeDD", densityCut = "negativeDDCut", runs = "generations", airmat = "envLayers")
-  for (old in intersect(names(params), names(renamed))) {
-    new <- renamed[[old]]
+  for (old in intersect(names(params), names(deprecatedArgs))) {
+    new <- deprecatedArgs[[old]]
     params[[new]] <- renamedArg(params[[new]], params[[old]], is.null(params[[new]]), FALSE, new, old, fun)
     params[[old]] <- NULL
   }

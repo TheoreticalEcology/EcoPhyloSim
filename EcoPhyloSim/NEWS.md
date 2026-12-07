@@ -13,7 +13,7 @@
 
 * `runs` in `createCompletePar()` and `NeutralMod()` was renamed to `generations` (also in the parameter list, in `simu$Model` and in `burnIn`); the old names still work with a deprecation warning, and old parameter lists and simulation objects keep working. The elements of `simu$Output` are named after their generation, e.g. `simu$Output$gen1000` (#92, #199).
 * `rac()` takes `plot = TRUE/FALSE` and the type of plot in `type`, like `sac()`; `rac(plot = "bar")` still works with a deprecation warning. `plotSpatialPhylo(plot = )` was renamed to `type`. The fourth argument of `rac()` is now `type` (formerly `title`). With several results, `rac()` now returns their data in one data frame with a column `generation` instead of `NULL` (#212).
-* Arguments for subplots have the same names in `localPlots()`, `sac()` and `highlightLocalPhylo()`: `plotSize` (edge length in grid cells) and `nPlots` (number of subplots) in `localPlots()` (formerly `size`, `n`), `sac()` (`size`, `rep`) and `highlightLocalPhylo()` (`size`, `n`); the old names still work with a deprecation warning (#212).
+* Arguments for subplots have the same names: `plotSize` (edge length in grid cells) and `nPlots` (number of subplots) in `localPlots()` (formerly `size`, `n`), `sac()` (`size`, `rep`) and `highlightLocalPhylo()` (`size`, `n`); the old names still work with a deprecation warning (#212).
 * `createCompletePar(airmat = )` was renamed to `envLayers`; `airmat` still works with a deprecation warning, and old parameter lists keep working. The name prepares several environmental variables and an environment that changes over time (#185); lists and arrays are rejected until then. The internal second environment `soilmat`, which the model never used, was removed (#111).
 * `NeutralMod()` and `runSimulationBatch()` have an argument `progress` (default `TRUE`) for their messages; with `FALSE` they print nothing, as `runSimulation(progress = FALSE)`. `NeutralMod(verbose = )` still works with a deprecation warning, and `runSimulationBatch()` reports through `message()` instead of `cat()` and, for sequential runs in interactive sessions, shows one progress bar over the simulations instead of a message per simulation (#212).
 * Deprecation warnings come only once per session (for renamed arguments once per function, which they name), so that scripts that call a function for many simulations are not flooded with them (#212).
@@ -30,10 +30,6 @@
 * `runSimulation()` is faster: about 5 to 60 times with local dispersal (more with larger `dispersal`; less with fitness acting on reproduction), 5 to 25 times with density dependence, about 2 times in global neutral runs and up to 7 times with global dispersal and fitness on recruitment. Results for a given seed are unchanged, except with global dispersal and the environment acting on recruitment, where parents are now proposed from bins of their environmental trait: each parent is drawn with the same probability as before, but with other random numbers (#207).
 * Unused members and functions of the C++ model (e.g., the ancestor and origin of a species, the coordinates and age of an individual) were removed; results are unchanged (#187).
 
-## Documentation
-
-* Help pages: the examples run small simulations instead of loading stored data, a new help page describes the simulation object (`?"EcoPhyloSim-class"`), related functions link to each other, and `plot()` is documented with `plotSpatialPhylo()` (#212).
-
 ## Bug fixes
 
 * `expectedRichness()` (formerly `es()`) uses the speciation parameter of the Moran model, θ = `specRate` (J − 1) / (J − `specRate`) with J cells (Vallade & Houchmandzadeh 2003), instead of 2 · `specRate`; the expected richness was 1.5 to 1.7 times too high on 10 x 10 to 30 x 30 cells. It stops if `specRate` exceeds the number of cells (#124).
@@ -45,6 +41,10 @@
 * `runSimulation()` with local dispersal: parents are drawn from the cells within the distance `2 * dispersal`, with weights `exp(-distance / dispersal)`, also for values between multiples of 0.5, which acted like the next lower multiple before. Results with global dispersal and with multiples of 0.5 are unchanged (#141).
 * `runSimulation()` with `protracted > 0`: the offspring of an incipient individual inherit its incipient state; before, only the founding individual could complete speciation, which reduced the speciation rate by a factor of about `exp(-protracted)`. In the phylogeny, a new species now splits off when its speciation starts. Results with the default `protracted = 0` are unchanged (#143).
 * `runSimulation()` with `fission = 1` or `2`: without protracted speciation, each speciation event creates a new species. Before, two events on the same species in one generation created only one, and with `fission = 2`, events on species within one or two adjacent columns created none. `fission = 2` now splits a species by rank along the axis on which it extends farther, measured on the torus, instead of at its mean x coordinate. With `protracted > 0`, a new event no longer restarts the incipient stage of individuals marked by an earlier event. Results with fission change (#208).
+
+## Documentation
+
+* Help pages: the examples run small simulations instead of loading stored data, a new help page describes the simulation object (`?"EcoPhyloSim-class"`), related functions link to each other, and `plot()` is documented with `plotSpatialPhylo()` (#212).
 
 # EcoPhyloSim 0.3.2
 
