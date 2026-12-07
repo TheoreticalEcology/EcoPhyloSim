@@ -315,7 +315,7 @@ Table: Statistics of the default set of `calculateSummaryStatistics()`, grouped 
 :::
 
 Further statistics of the phylogeny, e.g. those of the package treestats, can be
-computed from the `phylo` object of a result (`simu$Output[[1]]$phylogeny`).
+computed from the `phylo` object of a result (e.g. `simu$Output[[length(simu$Output)]]$phylogeny` for the last one).
 `which.result = "all"` gives one row per recorded generation. The statistics
 of versions before 0.3.3 are available as `statistics = "legacy"` until version
 0.4 (`?calculateSummaryStatistics` gives the details).

@@ -44,8 +44,7 @@ getSpeciesTrait <- function (sim, speciesID, trait="neutral", whichRun = 1) {
 getSpeciesTraits <- function (simu, speciesID, which.result = NULL, sim, whichRun) {
   simu <- renamedArg(simu, sim, missing(simu), missing(sim), "simu", "sim")
   which.result <- renamedArg(which.result, whichRun, missing(which.result), missing(whichRun), "which.result", "whichRun")
-  which.result <- .whichResults(simu, which.result)
-  checkmate::assert_int(which.result)
+  which.result <- .whichResult(simu, which.result)
   o <- simu$Output[[which.result]]
   sel <- which(o$specMat == speciesID)
   data.frame(envTrait = o$traitMat[sel], compTrait = o$compMat[sel], neutralTrait = o$neutMat[sel])

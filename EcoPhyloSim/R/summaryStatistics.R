@@ -45,10 +45,7 @@
 #' @export
 calculateSummaryStatistics <- function(simu, which.result = NULL, statistics = "descriptive", strict, simulation) {
   simu <- renamedArg(simu, simulation, missing(simu), missing(simulation), "simu", "simulation")
-  n <- length(simu$Output)
-  if (is.null(which.result)) which.result <- n
-  if (identical(which.result, "all")) which.result <- seq_len(n)
-  checkmate::assert_integerish(which.result, lower = 1, upper = n, any.missing = FALSE, min.len = 1)
+  which.result <- .whichResults(simu, which.result)
   legacy <- identical(statistics, "legacy")
   if (!legacy) {
     if (identical(statistics, "descriptive")) statistics <- names(.descriptiveStats)

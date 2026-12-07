@@ -283,7 +283,7 @@ prepareForAnalysis <- function(dir=".", variableParams) {
   pars <- loadLocal(joinPath(c(cleanedDir, "combined_param_clean")))
   
   # extract variable parameters' values
-  pars_df <- EcoPhyloSim::extractParams(pars, names(renameDeprecated(variableParams)))
+  pars_df <- EcoPhyloSim::extractParams(pars, names(renameDeprecated(variableParams, "prepareForAnalysis")))
   
   # scale summaries
   summaries_df <- as.data.frame(data.table::rbindlist(summaries))
@@ -335,9 +335,7 @@ validatePriors <- function(variableParams) {
 # expects a lists of parameter names and the corresponding values
 # return a list of parameters and corresponding values that stay at the default value
 getDefaultParams <- function (allParams, nonDefaultParams) {
-  given <- names(nonDefaultParams)
-  given <- c(given, renamedParams[intersect(given, names(renamedParams))]) # an old name replaces the default of the new one (#92)
-  replacedIndices <- is.element(names(allParams), given)
+  replacedIndices <- is.element(names(allParams), c(names(nonDefaultParams), "density", "densityCut", "runs", "airmat")) # deprecated names
   return(allParams[!replacedIndices])
 }
 

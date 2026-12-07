@@ -37,18 +37,21 @@ test_that("runPhylosimAnalysis saves only the summaries with summariesOnly = TRU
   expect_true("racAuc" %in% names(summaries[[1]]))
 })
 
-test_that("runPhylosimAnalysis renames the deprecated density and densityCut (#144)", {
+test_that("runPhylosimAnalysis renames the deprecated density, densityCut, runs and airmat (#144, #212)", {
   dir <- tempfile()
   on.exit(unlink(dir, recursive = TRUE))
   skip_on_cran() # starts a cluster
   expect_warning(capture.output(runPhylosimAnalysis(variableParams = list(density = function() 0.5),
-                                                    fixedParams = list(x = 10, y = 10, generations = 10, densityCut = 2),
+                                                    fixedParams = list(x = 10, y = 10, runs = 10, densityCut = 2, airmat = 0.5),
                                                     nRuns = 1, outDir = dir, nCores = 1, chunkSize = 1)),
                  "'density' of runPhylosimAnalysis() is deprecated", fixed = TRUE)
   pars <- get(load(file.path(dir, "param_1-1")))
   expect_equal(pars[[1]]$negativeDD, 0.5)
   expect_equal(pars[[1]]$negativeDDCut, 2)
   expect_null(pars[[1]]$density)
+  expect_equal(pars[[1]]$generations, 10)
+  expect_equal(pars[[1]]$envLayers, 0.5)
+  expect_equal(as.vector(suppressWarnings(extractParams(pars, names(renameDeprecated(c(runs = "a"), "prepareForAnalysis"))))), 10)
 })
 
 test_that("runSimulationBatch(onError = \"NA\") keeps the other simulations if one fails (#158)", {
@@ -124,7 +127,7 @@ test_that("cluster workers load EcoPhyloSim from the first library of the sessio
 })
 
 test_that("old parameter names replace the defaults of the new ones (#92)", {
-  d <- getDefaultParams(formals(createCompletePar), list(runs = 5, density = 0.5))
+  d <- getDefaultParams(formals(createCompletePar), suppressWarnings(renameDeprecated(list(runs = 5, density = 0.5))))
   expect_false(any(c("generations", "negativeDD") %in% names(d)))
   expect_true("negativeDDCut" %in% names(d))
 })

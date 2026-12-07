@@ -26,16 +26,7 @@ calculatePhylogeneticDispersion <- function(simu, plotlengths = 10,  plots = 200
   nScenarios = length(simu) 
   nRuns = length(simu[[1]]$Output)
   parIndex = simu[[1]] 
-  times <- which.result
-  if(is.null(times)){
-    times = nRuns
-  }
-  
-  if(is.null(times) == FALSE){
-    if(identical(times, "all")){
-      times = c(1:nRuns)     
-    }
-  }
+  times <- .whichResults(simu[[1]], which.result)
   # type / scenario / plotlength / repetition
   
   pValues = list()

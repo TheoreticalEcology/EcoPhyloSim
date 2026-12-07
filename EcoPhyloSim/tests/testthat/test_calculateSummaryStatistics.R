@@ -11,7 +11,7 @@ test_that("calculateSummaryStatistics returns the descriptive statistics (#212)"
   expect_warning(calculateSummaryStatistics(simulation = simu), "deprecated")
 })
 
-test_that("calculateSummaryStatistics uses the last result if runs has several values", {
+test_that("calculateSummaryStatistics uses the last result if generations has several values", {
   simu <- quietSimulation(x = 20, y = 20, specRate = 2, generations = c(100, 200), seed = 1)
   expect_equal(calculateSummaryStatistics(simu)$richness, specRich(simu))
   all <- calculateSummaryStatistics(simu, which.result = "all")
