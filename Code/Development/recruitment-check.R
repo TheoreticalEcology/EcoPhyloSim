@@ -10,7 +10,7 @@ settings <- list(env = list(environment = 1, fitnessActsOn = "recruitment"),
                  narrow = list(environment = 1, nicheWidth = 0.01, fitnessActsOn = "recruitment"))
 names <- if (length(a) >= 6) strsplit(a[6], ",")[[1]] else names(settings)
 for (n in names) for (seed in as.integer(a[4]):as.integer(a[5])) {
-  p <- do.call(createCompletePar, c(list(x = 30, y = 30, dispersal = "global", runs = 300, specRate = 2, seed = seed),
+  p <- do.call(createCompletePar, c(list(x = 30, y = 30, dispersal = "global", generations = 300, specRate = 2, seed = seed),
                                     settings[[n]]))
   t <- system.time(invisible(capture.output(sim <- suppressWarnings(runSimulation(p)))))[["user.self"]]
   o <- sim$Output[[1]]

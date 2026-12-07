@@ -12,7 +12,7 @@ a <- commandArgs(TRUE)
 
 MR <- c("mortality", "recruitment")
 settings <- list( # added to x = 50, y = 50, specRate = 2
-  local1       = list(dispersal = 1, runs = 10000),
+  local1       = list(dispersal = 1, runs = 10000), # runs: also builds before #199
   local3       = list(dispersal = 3, runs = 9000),
   global       = list(dispersal = "global", x = 100, y = 100, runs = 4000),
   env          = list(dispersal = 1, environment = 1, runs = 4000),
