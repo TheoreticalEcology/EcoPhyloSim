@@ -180,11 +180,14 @@ renamedParams <- c(density = "negativeDD", densityCut = "negativeDDCut", runs = 
 # Recorded generations of a simulation; objects created before #92 have runs instead
 modelGenerations <- function(model) if (is.null(model$generations)) model$runs else model$generations
 
-# Value of a renamed argument: the old one, with a deprecation warning, if it was given
-renamedArg <- function(new, old, newMissing, oldMissing, newName, oldName) {
+# Value of a renamed argument: the old one, with a deprecation warning (once per function), if it was given
+renamedArg <- function(new, old, newMissing, oldMissing, newName, oldName, fun = sys.call(-1)[[1]]) {
   if (oldMissing) return(new)
   if (!newMissing) stop("Give only '", newName, "', not also the deprecated '", oldName, "'.", call. = FALSE)
-  .warnOnce(paste(oldName, newName), "Argument '", oldName, "' is deprecated; use '", newName, "' instead.")
+  if (is.call(fun) && identical(fun[[1]], as.name("::"))) fun <- fun[[3]]
+  fun <- if ((is.name(fun) || is.character(fun)) && !identical(fun, as.name("FUN"))) # not via do.call() or lapply()
+    paste0(" of ", as.character(fun), "()") else ""
+  .warnOnce(paste0(oldName, fun), "Argument '", oldName, "'", fun, " is deprecated; use '", newName, "' instead.")
   old
 }
 
@@ -193,7 +196,8 @@ renamedArg <- function(new, old, newMissing, oldMissing, newName, oldName) {
 renameDeprecated <- function(params) {
   for (old in intersect(names(params), c("density", "densityCut"))) {
     new <- sub("density", "negativeDD", old)
-    params[[new]] <- renamedArg(params[[new]], params[[old]], is.null(params[[new]]), FALSE, new, old)
+    params[[new]] <- renamedArg(params[[new]], params[[old]], is.null(params[[new]]), FALSE, new, old,
+                                "runPhylosimAnalysis")
     params[[old]] <- NULL
   }
   params

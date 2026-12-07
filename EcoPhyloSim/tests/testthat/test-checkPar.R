@@ -199,6 +199,7 @@ test_that("deprecation warnings come once per session (#212)", {
   expect_warning(createCompletePar(x = 10, y = 10, runs = 10), "deprecated")
   expect_no_warning(createCompletePar(x = 10, y = 10, runs = 10))
   expect_warning(createCompletePar(x = 10, y = 10, density = 0.5), "deprecated") # other names still warn
+  expect_warning(NeutralMod(x = 10, y = 10, runs = 2, progress = FALSE), "of NeutralMod") # other functions too
   expect_warning(es(1, 100), "deprecated")
   expect_no_warning(es(1, 100))
   simu <- quietSimulation(x = 10, y = 10, generations = 20, seed = 1)

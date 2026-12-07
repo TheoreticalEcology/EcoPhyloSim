@@ -44,7 +44,7 @@ test_that("runPhylosimAnalysis renames the deprecated density and densityCut (#1
   expect_warning(capture.output(runPhylosimAnalysis(variableParams = list(density = function() 0.5),
                                                     fixedParams = list(x = 10, y = 10, generations = 10, densityCut = 2),
                                                     nRuns = 1, outDir = dir, nCores = 1, chunkSize = 1)),
-                 "'density' is deprecated")
+                 "'density' of runPhylosimAnalysis() is deprecated", fixed = TRUE)
   pars <- get(load(file.path(dir, "param_1-1")))
   expect_equal(pars[[1]]$negativeDD, 0.5)
   expect_equal(pars[[1]]$negativeDDCut, 2)
