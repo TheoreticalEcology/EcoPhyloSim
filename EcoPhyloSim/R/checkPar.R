@@ -53,7 +53,7 @@ checkPar <- function(par) {
   if (identical(b, "NULL")) { b <- NULL; par["burnIn"] <- list(NULL) } # parameter lists stored by runPhylosimAnalysis()
   if (is.list(b)) b <- par[["burnIn"]] <- Filter(Negate(is.null), b) # NULL means the target value
   if (is.list(b) && !is.null(b$runs) && is.null(b$generations)) {
-    warning("'burnIn$runs' is deprecated; use 'burnIn$generations' instead.", call. = FALSE)
+    .warnOnce("burnIn$runs", "'burnIn$runs' is deprecated; use 'burnIn$generations' instead.")
     names(b)[names(b) == "runs"] <- "generations"
     par[["burnIn"]] <- b
   }
@@ -184,7 +184,7 @@ modelGenerations <- function(model) if (is.null(model$generations)) model$runs e
 renamedArg <- function(new, old, newMissing, oldMissing, newName, oldName) {
   if (oldMissing) return(new)
   if (!newMissing) stop("Give only '", newName, "', not also the deprecated '", oldName, "'.", call. = FALSE)
-  warning("Argument '", oldName, "' is deprecated; use '", newName, "' instead.", call. = FALSE)
+  .warnOnce(paste(oldName, newName), "Argument '", oldName, "' is deprecated; use '", newName, "' instead.")
   old
 }
 

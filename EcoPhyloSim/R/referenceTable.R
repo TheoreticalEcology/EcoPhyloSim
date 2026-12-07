@@ -29,7 +29,7 @@ simulateReferenceTable <- function(params, fixed = list(), statistics = "descrip
   }
   out <- runSimulationBatch(pars, parallel = parallel, strip = strip, onError = "NA", progress = progress)
   id <- params
-  id$seed <- vapply(pars, function(p) p$seed, numeric(1))
+  id$seed <- as.integer(vapply(pars, function(p) p$seed, numeric(1)))
   ok <- vapply(out, is.data.frame, logical(1))
   id$error <- vapply(seq_along(out), function(i) if (ok[i]) NA_character_ else
     paste(as.character(attr(out[[i]], "error")), collapse = ""), character(1))

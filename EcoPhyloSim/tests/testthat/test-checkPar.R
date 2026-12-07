@@ -191,3 +191,17 @@ test_that("callModel() stops on invalid input (#13)", {
   expect_error(call(traitPull = 0.2), "traitPull")
   expect_error(call(recruit = TRUE, mort = FALSE, densityKernel = 3, densityTable = c(1, 0.5, 0.3, 0.2, 0)), NA)
 })
+
+test_that("deprecation warnings come once per session (#212)", {
+  old <- options(EcoPhyloSim.warnOnce = NULL)
+  on.exit(options(old), add = TRUE)
+  rm(list = ls(EcoPhyloSim:::.warned), envir = EcoPhyloSim:::.warned)
+  expect_warning(createCompletePar(x = 10, y = 10, runs = 10), "deprecated")
+  expect_no_warning(createCompletePar(x = 10, y = 10, runs = 10))
+  expect_warning(createCompletePar(x = 10, y = 10, density = 0.5), "deprecated") # other names still warn
+  expect_warning(es(1, 100), "deprecated")
+  expect_no_warning(es(1, 100))
+  simu <- quietSimulation(x = 10, y = 10, generations = 20, seed = 1)
+  expect_warning(calculateSummaryStatistics(simu, statistics = "legacy"), "deprecated")
+  expect_no_warning(calculateSummaryStatistics(simu, statistics = "legacy"))
+})

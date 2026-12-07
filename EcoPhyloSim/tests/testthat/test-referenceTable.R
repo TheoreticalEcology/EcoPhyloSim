@@ -4,6 +4,7 @@ test_that("simulateReferenceTable() returns parameters, seeds and statistics (#2
   set.seed(1)
   ref <- simulateReferenceTable(prior, fixed, progress = FALSE)
   expect_equal(nrow(ref), 3)
+  expect_type(ref$seed, "integer")
   expect_equal(ref$specRate, prior$specRate)
   expect_true(all(is.na(ref$error)))
   # reproducible with set.seed(), and each row can be rerun with its seed

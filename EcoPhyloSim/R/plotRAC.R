@@ -13,7 +13,7 @@
 rac <- function(simu, which.result = NULL, plot = TRUE, type = "line", title = "RAC"){
   if (is.character(plot)) { # rac(plot = "line") before version 0.3.3 (#212)
     if (!missing(type)) stop("Give the type of plot in 'type', not in 'plot'.", call. = FALSE)
-    warning("rac(plot = \"", plot, "\") is deprecated; use rac(type = \"", plot, "\").", call. = FALSE)
+    .warnOnce("rac plot", "rac(plot = \"", plot, "\") is deprecated; use rac(type = \"", plot, "\").")
     type <- plot
     plot <- TRUE
   }

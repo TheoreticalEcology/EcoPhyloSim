@@ -1,3 +1,6 @@
+# deprecation warnings at every call, not only at the first (#212)
+options(EcoPhyloSim.warnOnce = FALSE)
+
 # Hand-built EcoPhyloSim object for tests of the analysis functions without a simulation.
 # Each element of 'mats' is the species matrix of one recorded generation.
 fakeSimulation <- function(mats) {

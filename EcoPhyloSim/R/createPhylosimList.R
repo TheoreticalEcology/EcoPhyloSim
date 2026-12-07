@@ -17,6 +17,6 @@ createEcoPhyloSimList<-function(simu){
 #' @details \code{createPhylosimList()} is the deprecated name of \code{createEcoPhyloSimList()}.
 #' @export
 createPhylosimList <- function(simu){
-  .Deprecated("createEcoPhyloSimList", old = "createPhylosimList")
+  if (.firstWarning("createPhylosimList")) .Deprecated("createEcoPhyloSimList", old = "createPhylosimList")
   createEcoPhyloSimList(simu)
 }

@@ -83,6 +83,6 @@ test_that("runSimulation stops early at a time limit (#221)", {
 test_that("runSimulationBatch(progress = FALSE) is silent (#212)", {
   pars <- list(createCompletePar(x = 10, y = 10, generations = 2, seed = 1),
                createCompletePar(x = 10, y = 10, generations = 2, seed = 2))
-  expect_message(runSimulationBatch(pars), "running parameter 2")
+  expect_message(runSimulationBatch(pars), "without parallelization")
   expect_silent(runSimulationBatch(pars, progress = FALSE))
 })

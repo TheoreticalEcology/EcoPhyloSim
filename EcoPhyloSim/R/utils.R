@@ -36,7 +36,7 @@ getSpecies <- function (simu, which.result = NULL, sim) {
 #' @author Tankred Ott
 #' @export
 getSpeciesTrait <- function (sim, speciesID, trait="neutral", whichRun = 1) {
-  .Deprecated("getSpeciesTraits", old = "getSpeciesTrait")
+  if (.firstWarning("getSpeciesTrait")) .Deprecated("getSpeciesTraits", old = "getSpeciesTrait")
   col <- c(neutral = "neutralTrait", competition = "compTrait", environment = "envTrait")[trait]
   if (is.na(col)) stop("Trait must be 'neutral', 'competition' or 'environment'")
   getSpeciesTraits(sim, speciesID, which.result = whichRun)[[col]]
@@ -140,10 +140,12 @@ getSpeciesTraits <- function (simu, speciesID, which.result = NULL, sim, whichRu
   out
 }
 
-# warnings given once per session, e.g. for deprecated functions that are called for many simulations
+# Deprecation warnings are given once per session, as scripts call the same functions for many
+# simulations; option EcoPhyloSim.warnOnce = FALSE gives them at every call (used in the tests)
 .warned <- new.env()
-.warnOnce <- function(key, ...) {
-  if (isTRUE(.warned[[key]])) return(invisible())
+.firstWarning <- function(key) {
+  if (!isFALSE(getOption("EcoPhyloSim.warnOnce")) && isTRUE(.warned[[key]])) return(FALSE)
   .warned[[key]] <- TRUE
-  warning(..., call. = FALSE)
+  TRUE
 }
+.warnOnce <- function(key, ...) if (.firstWarning(key)) warning(..., call. = FALSE)

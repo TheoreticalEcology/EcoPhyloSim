@@ -16,9 +16,9 @@ runSimulationBatch(pars, parallel = FALSE, backup = FALSE, strip = NULL,
 
 \item{strip}{NULL, "summaries" or a function. With "summaries", only the summary statistics stored by \code{\link{runSimulation}} with \code{calculateSummaries} in \code{createCompletePar()} are returned (from the last result); with a function, its value for each simulation, computed where the simulation runs, so that only this value is kept in memory.}
 
-\item{onError}{"stop" (default) to stop at the first simulation that fails, or "NA" to return NA for each failed simulation, with the error message as attribute "error" and a warning that lists the failed simulations.}
+\item{onError}{"stop" (default) to stop with an error if a simulation fails (sequential runs finish the remaining simulations first), or "NA" to return NA for each failed simulation, with the error message as attribute "error" and a warning that lists the failed simulations.}
 
-\item{progress}{Logical, if TRUE (default), reports the start of each simulation and the total runtime as messages, and passes \code{progress} to \code{\link{runSimulation}} for sequential runs.}
+\item{progress}{Logical, if TRUE (default), reports the start and the total runtime as messages and, for sequential runs in interactive sessions (not while knitting a document), shows a progress bar over the simulations.}
 }
 \value{
 An object of class \code{\link{EcoPhyloSimList}}; with \code{strip = "summaries"}, a data frame with one row per simulation and the columns \code{simulation} (its position in \code{pars}), \code{result}, \code{generation} and the statistics (NA for a simulation that failed); with a function as \code{strip}, a plain list with one element per simulation.

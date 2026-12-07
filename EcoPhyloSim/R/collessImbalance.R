@@ -19,8 +19,8 @@ collessImbalance <- function(simu, which.result = NULL, useApTreeshape = FALSE, 
   }
 
   if (isTRUE(useApTreeshape)) {
-    warning("'useApTreeshape' is deprecated: apTreeshape was archived from CRAN. ",
-            "The Colless index is now computed internally.", call. = FALSE)
+    .warnOnce("useApTreeshape", "'useApTreeshape' is deprecated: apTreeshape was archived from CRAN. ",
+              "The Colless index is now computed internally.")
   }
 
   return(.collessIndex(phylo, norm = norm))

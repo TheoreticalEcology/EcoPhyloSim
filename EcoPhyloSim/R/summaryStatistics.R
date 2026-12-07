@@ -64,7 +64,7 @@ calculateSummaryStatistics <- function(simu, which.result = NULL, statistics = "
   })
   out <- do.call(rbind, rows)
   if (!missing(strict)) {
-    warning("Argument 'strict' is deprecated; use complete.cases() on the result instead.", call. = FALSE)
+    .warnOnce("strict", "Argument 'strict' is deprecated; use complete.cases() on the result instead.")
     if (isTRUE(strict)) out <- out[stats::complete.cases(out), , drop = FALSE]
   }
   rownames(out) <- NULL

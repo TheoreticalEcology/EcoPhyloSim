@@ -23,7 +23,6 @@ test_that("calculateSummaryStatistics uses the last result if runs has several v
 
 test_that("the legacy statistics are deprecated and unchanged (#212)", {
   simu <- quietSimulation(x = 20, y = 20, specRate = 2, generations = 200, seed = 1, negativeDD = 0.5, environment = 0.5)
-  rm(list = ls(EcoPhyloSim:::.warned), envir = EcoPhyloSim:::.warned)
   set.seed(1)
   expect_warning(legacy <- calculateSummaryStatistics(simu, statistics = "legacy"), "deprecated")
   expect_length(legacy, 16)
@@ -31,7 +30,6 @@ test_that("the legacy statistics are deprecated and unchanged (#212)", {
   expect_true("meanEdgeLength" %in% names(legacy)) # formerly meanNodeAge (#139)
   set.seed(1)
   expect_equal(unlist(legacy[-(1:2)]), unlist(EcoPhyloSim:::.legacySummaries(simu)))
-  expect_no_warning(calculateSummaryStatistics(simu, statistics = "legacy")) # once per session
 })
 
 test_that("clarkEvans() places cells correctly on wide, tall and square grids (#163)", {
