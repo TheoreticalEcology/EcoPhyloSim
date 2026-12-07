@@ -2,7 +2,7 @@
 % Please edit documentation in R/referenceTable.R
 \name{simulateReferenceTable}
 \alias{simulateReferenceTable}
-\title{Reference table of parameters and summary statistics}
+\title{Reference Table of Parameters and Summary Statistics}
 \usage{
 simulateReferenceTable(params, fixed = list(), statistics = "descriptive",
   which.result = NULL, parallel = FALSE, progress = TRUE)
@@ -25,7 +25,7 @@ A data frame with the columns of \code{params}, the \code{seed} of each simulati
 Runs one simulation for each row of \code{params} and returns the parameters together with summary statistics of the simulations, e.g. as a reference table for approximate Bayesian computation (packages abc or abcrf) or as training data for simulation-based inference.
 }
 \details{
-All parameter sets are created with \code{\link{createCompletePar}} before the first simulation runs, so that invalid values stop the function at once. If \code{params} has no column \code{seed}, the seeds are drawn from R's random number generator, so that \code{set.seed()} before the call makes the table reproducible, also with \code{parallel}; each row can be rerun with \code{runSimulation(createCompletePar(...))} and its seed. The statistics are computed where the simulation runs, with R's random number generator set again to the seed of the simulation (so that statistics that use random numbers, e.g. those of the set \"legacy\", differ from those of \code{runSimulation(calculateSummaries = ...)}), and only they are kept in memory.
+All parameter sets are created with \code{\link{createCompletePar}} before the first simulation runs, so that invalid values stop the function at once. If \code{params} has no column \code{seed}, the seeds are drawn from R's random number generator, so that \code{set.seed()} before the call makes the table reproducible, also with \code{parallel}; each row can be rerun with \code{runSimulation(createCompletePar(...))} and its seed. The statistics are computed where the simulation runs, with R's random number generator set again to the seed of the simulation (so that statistics that use random numbers, e.g. those of the set "legacy", differ from those of \code{runSimulation(calculateSummaries = ...)}), and only they are kept in memory.
 
 A function given as \code{statistics} that is run on parallel cores must be self-contained (use \code{pkg::fun} for functions of other packages).
 }
@@ -42,5 +42,21 @@ ref2 <- simulateReferenceTable(prior, fixed, progress = FALSE,
                                statistics = function(simu) c(richness = specRich(simu)))
 }
 \seealso{
-\code{\link{calculateSummaryStatistics}}; the vignette "EcoPhyloSim manual" has an example with the package abc.
+\code{\link{calculateSummaryStatistics}}; the vignette "EcoPhyloSim user guide" (\code{vignette("PhyloSimManual", package = "EcoPhyloSim")}) has an example with the package abc. \code{simulateReferenceTable()} replaces the deprecated functions \code{\link{runPhylosimAnalysis}} and \code{\link{rejectionSample}}.
+
+Other simulation:
+\code{\link{EcoPhyloSim-class}},
+\code{\link{EcoPhyloSimList}},
+\code{\link[=NeutralMod]{NeutralMod()}},
+\code{\link[=createCompletePar]{createCompletePar()}},
+\code{\link[=createEcoPhyloSimList]{createEcoPhyloSimList()}},
+\code{\link[=runSimulation]{runSimulation()}},
+\code{\link[=runSimulationBatch]{runSimulationBatch()}}
+
+Other summary statistics:
+\code{\link[=calculateSummaryStatistics]{calculateSummaryStatistics()}},
+\code{\link[=collessImbalance]{collessImbalance()}},
+\code{\link[=specRich]{specRich()}}
 }
+\concept{simulation}
+\concept{summary statistics}

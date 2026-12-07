@@ -2,7 +2,7 @@
 % Please edit documentation in R/getMortalityData.R
 \name{getMortalityData}
 \alias{getMortalityData}
-\title{Get mortality data for density dependence analyses}
+\title{Mortality Data for Analyses of Density Dependence}
 \usage{
 getMortalityData(simu, radius = NULL)
 }
@@ -81,3 +81,13 @@ mean(dat$died) # share of individuals that died within one generation
 fit <- glm(died ~ con, family = binomial, data = dat)
 summary(fit)
 }
+\seealso{
+Other species and traits:
+\code{\link[=expectedRichness]{expectedRichness()}},
+\code{\link[=getAverageTraits]{getAverageTraits()}},
+\code{\link[=getSpecies]{getSpecies()}},
+\code{\link[=getSpeciesTraits]{getSpeciesTraits()}},
+\code{\link[=localPlots]{localPlots()}},
+\code{\link[=specRich]{specRich()}}
+}
+\concept{species and traits}

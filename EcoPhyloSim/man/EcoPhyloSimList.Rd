@@ -3,10 +3,54 @@
 \name{EcoPhyloSimList}
 \alias{EcoPhyloSimList}
 \alias{PhylosimList}
-\title{Class EcoPhyloSimList}
+\alias{plot.EcoPhyloSimList}
+\alias{print.EcoPhyloSimList}
+\alias{summary.EcoPhyloSimList}
+\alias{print.summary.EcoPhyloSimList}
+\title{Lists of Simulations: Class EcoPhyloSimList}
+\usage{
+\method{plot}{EcoPhyloSimList}(x, ...)
+
+\method{print}{EcoPhyloSimList}(x, ...)
+
+\method{summary}{EcoPhyloSimList}(object, ...)
+
+\method{print}{summary.EcoPhyloSimList}(x, ...)
+}
+\arguments{
+\item{x, object}{A list of simulations, an object of class "EcoPhyloSimList"; for \code{print.summary.EcoPhyloSimList()}, an object returned by \code{summary()}.}
+
+\item{...}{for \code{plot()}, further arguments passed to \code{\link{plotSpatialPhylo}}; otherwise currently not used.}
+}
+\value{
+\code{print()} returns \code{x} invisibly, and \code{plot()} returns NULL invisibly. \code{summary()} returns a data frame of class "summary.EcoPhyloSimList" with one row per simulation; its \code{print()} method returns it invisibly.
+}
 \description{
-An object of class "EcoPhyloSimList" is a list of simulation outputs of class "EcoPhyloSim" (see \code{\link{runSimulation}}), one for each parameter set. It is returned by \code{\link{runSimulationBatch}} and created from a list of "EcoPhyloSim" objects by \code{\link{createEcoPhyloSimList}}. Before version 0.3.3, the class was called "PhylosimList"; new objects also carry this class until version 0.4, and old objects keep working. Its elements are accessed by indexing, e.g. \code{simuList[[2]]}, and can be passed to all functions for "EcoPhyloSim" objects; with \code{onError = "NA"} in \code{\link{runSimulationBatch}}, failed simulations are NA.
+An object of class "EcoPhyloSimList" is a list of simulation results of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}, one for each parameter set. It is returned by \code{\link{runSimulationBatch}} and created from a list of "EcoPhyloSim" objects by \code{\link{createEcoPhyloSimList}}. Its elements are accessed by indexing, e.g. \code{simuList[[2]]}, and can be passed to all functions for "EcoPhyloSim" objects; with \code{onError = "NA"} in \code{\link{runSimulationBatch}}, failed simulations are NA.
+
+\code{print()} shows the main parameters, the number of species and the last recorded generation of each simulation; \code{summary()} adds the Yule-normalized Colless index and the gamma statistic. \code{plot()} plots each simulation with \code{\link{plotSpatialPhylo}}, one after the other; in interactive sessions, the next plot is shown after a key is pressed (see \code{\link[grDevices]{devAskNewPage}}).
 }
 \details{
-Methods for "EcoPhyloSimList" objects: \code{\link[=plot.EcoPhyloSimList]{plot}}, \code{\link[=print.EcoPhyloSimList]{print}} and \code{\link[=summary.EcoPhyloSimList]{summary}}.
+Before version 0.3.3, the class was called "PhylosimList"; new objects also carry this class until version 0.4, and old objects keep working.
 }
+\examples{
+pars <- list(createCompletePar(x = 30, y = 30, dispersal = 1, generations = 1000, seed = 1),
+             createCompletePar(x = 30, y = 30, dispersal = 1, generations = 1000,
+                               environment = 1, seed = 1))
+simuList <- runSimulationBatch(pars, progress = FALSE)
+simuList
+summary(simuList)
+plot(simuList, plotTraits = FALSE) # one plot per simulation
+summary(simuList[[2]])             # a single simulation
+}
+\seealso{
+Other simulation:
+\code{\link{EcoPhyloSim-class}},
+\code{\link[=NeutralMod]{NeutralMod()}},
+\code{\link[=createCompletePar]{createCompletePar()}},
+\code{\link[=createEcoPhyloSimList]{createEcoPhyloSimList()}},
+\code{\link[=runSimulation]{runSimulation()}},
+\code{\link[=runSimulationBatch]{runSimulationBatch()}},
+\code{\link[=simulateReferenceTable]{simulateReferenceTable()}}
+}
+\concept{simulation}

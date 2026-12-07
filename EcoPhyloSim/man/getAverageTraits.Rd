@@ -2,12 +2,12 @@
 % Please edit documentation in R/traitsGetter.R
 \name{getAverageTraits}
 \alias{getAverageTraits}
-\title{Get Average Traits}
+\title{Mean Traits of Each Species}
 \usage{
-getAverageTraits(simu, which.result = NULL, orderPhylo = T)
+getAverageTraits(simu, which.result = NULL, orderPhylo = TRUE)
 }
 \arguments{
-\item{simu}{Simulation output of the class "EcoPhyloSim", usually consisting of several lists. Needs to contain at least the spatial species matrix ($specMat) the environment matrix ($envMat) and the three different trait matrices ($traitMat,$compMat, $neutMat). With orderPhylo = TRUE, the phylogeny ($phylogeny) is also needed.}
+\item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}, or one of its results (an element of \code{simu$Output}). It needs the species matrix (\code{specMat}), the environment matrix (\code{envMat}) and the three trait matrices (\code{traitMat}, \code{compMat}, \code{neutMat}); with \code{orderPhylo = TRUE}, also the phylogeny (\code{phylogeny}).}
 
 \item{which.result}{Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.}
 
@@ -17,5 +17,27 @@ getAverageTraits(simu, which.result = NULL, orderPhylo = T)
 A data frame with one row per species: \code{species}, the mean environment of the cells of the species (\code{env}) and the means of its traits (\code{envTrait}, \code{compTrait}, \code{neutralTrait}); the row names are the species IDs.
 }
 \description{
-calculates the arithmetic mean of the trait values for each species.
+Calculates the mean of each trait over the individuals of each species, and the mean environment of the cells they occupy.
 }
+\examples{
+## Environmental filtering with local dispersal
+simu <- runSimulation(createCompletePar(x = 50, y = 50, dispersal = 1, generations = 2000,
+                                        environment = 1, seed = 1))
+traits <- getAverageTraits(simu)
+head(traits)
+
+## The mean environmental trait of a species follows the environment it occupies
+plot(envTrait ~ env, data = traits)
+}
+\seealso{
+\code{\link{getSpeciesTraits}} for the traits of the individuals of one species.
+
+Other species and traits:
+\code{\link[=expectedRichness]{expectedRichness()}},
+\code{\link[=getMortalityData]{getMortalityData()}},
+\code{\link[=getSpecies]{getSpecies()}},
+\code{\link[=getSpeciesTraits]{getSpeciesTraits()}},
+\code{\link[=localPlots]{localPlots()}},
+\code{\link[=specRich]{specRich()}}
+}
+\concept{species and traits}

@@ -2,45 +2,49 @@
 % Please edit documentation in R/runSimulation.R
 \name{runSimulation}
 \alias{runSimulation}
-\title{Species Community Simulation}
+\title{Simulate Community Assembly}
 \usage{
 runSimulation(par, progress = TRUE)
 }
 \arguments{
-\item{par}{a list of model parameters created with \link{createCompletePar}}
+\item{par}{a list of model parameters created with \code{\link{createCompletePar}}}
 
 \item{progress}{logical, whether to show a progress bar with the estimated remaining time in interactive sessions (not while knitting a document). The estimate assumes a constant time per generation and is too short if later generations take longer, e.g. while the number of species grows. In either case, the run can be interrupted (e.g., with Esc or Ctrl+C), and a time limit set with \code{\link{setTimeLimit}} stops it with an error.}
 }
 \value{
-An object of class \code{EcoPhyloSim}. This object contains the species matrix, the trait matrix, the environmental matrix, the competition matrix and the neutral matrix, as well as the phylogeny and the parameter settings of the simulation.
+An object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}: a list with the parameters (\code{Model}) and, for each recorded generation, the matrices of the species, the environment and the three traits of the individuals, and the phylogeny (\code{Output}).
 }
 \description{
-A model of species community assembly under different assembly mechanisms.
+Runs the model of species community assembly with the parameters created by \code{\link{createCompletePar}}: speciation, dispersal, environmental filtering and density dependence on a grid of cells, each occupied by one individual.
 }
 \details{
-If the generations argument of your parameter set contains more than one element, each interim step is saved in the EcoPhyloSim object. \cr\cr For larger simulations consider \link{runSimulationBatch} to make use of parallel computing. \cr\cr It is possible that more than one new species arises per generation. This leads to a multifurcated phylogeny, yet many packages such as "ape" can only work with bifurcating trees. If \code{convertToBinaryTree = TRUE} (the default), the phylogeny is converted to a bifurcating one using \code{multi2di(random = FALSE)} from the "ape" package, so that the same \code{seed} gives the same phylogeny. \cr\cr Branch lengths of the phylogeny are in generations. Speciation and extinction events of generation g are placed at time g (with \code{protracted > 0}, a new species splits off at the generation in which its speciation started), and the census of generation g (an entry in \code{generations}) at time g + 0.5, after all events of that generation. Tips of extant species therefore end half a generation after those of species that went extinct in the last generation, so that \code{ape::drop.fossil()} removes the latter. Internal nodes are labeled with the species from which the descendants emerged (nodes added by \code{convertToBinaryTree} have no label); the tree has no root edge. With \code{prunePhylogeny = TRUE} (the default), the phylogeny contains only the extant species; with \code{prunePhylogeny = FALSE}, it also contains all extinct species as tips. \cr\cr If a result contains only one species, no phylogeny can be built, and its \code{phylogeny} element is set to 0 with a warning. This is common in short runs, because all individuals start as one species and new species arise at a rate of \code{specRate} per generation. \cr\cr The simulation uses R's random number generator, set with \code{set.seed(par$seed, kind = "Mersenne-Twister", normal.kind = "Inversion", sample.kind = "Rejection")}; the random number state of the R session is restored afterwards. Results for a given seed therefore do not depend on the compiler's random number library.
+If \code{generations} in \code{\link{createCompletePar}} has more than one element, e.g. \code{c(1000, 2000)}, the result at each of these generations is saved in \code{Output}; most analysis and plot functions select one with their argument \code{which.result}. \cr\cr To run several parameter sets, optionally in parallel, use \code{\link{runSimulationBatch}}. \cr\cr It is possible that more than one new species arises per generation. This leads to a multifurcated phylogeny, yet many packages such as "ape" can only work with bifurcating trees. If \code{convertToBinaryTree = TRUE} (the default), the phylogeny is converted to a bifurcating one using \code{multi2di(random = FALSE)} from the "ape" package, so that the same \code{seed} gives the same phylogeny. \cr\cr Branch lengths of the phylogeny are in generations. Speciation and extinction events of generation g are placed at time g (with \code{protracted > 0}, a new species splits off at the generation in which its speciation started), and the census of generation g (an entry in \code{generations}) at time g + 0.5, after all events of that generation. Tips of extant species therefore end half a generation after those of species that went extinct in the last generation, so that \code{ape::drop.fossil()} removes the latter. Internal nodes are labeled with the species from which the descendants emerged (nodes added by \code{convertToBinaryTree} have no label); the tree has no root edge. With \code{prunePhylogeny = TRUE} (the default), the phylogeny contains only the extant species; with \code{prunePhylogeny = FALSE}, it also contains all extinct species as tips. \cr\cr If a result contains only one species, no phylogeny can be built, and its \code{phylogeny} element is set to 0 with a warning. This is common in short runs, because all individuals start as one species and new species arise at a rate of \code{specRate} per generation. \cr\cr The simulation uses R's random number generator, set with \code{set.seed(par$seed, kind = "Mersenne-Twister", normal.kind = "Inversion", sample.kind = "Rejection")}; the random number state of the R session is restored afterwards. Results for a given seed therefore do not depend on the compiler's random number library.
 }
 \examples{
- library(EcoPhyloSim)
-# Define a parameter set
-par <- createCompletePar(x = 50, y = 50, dispersal = 1 , generations = c(500, 1000),
-        negativeDD = 0, environment = 0, specRate = 1, fission = 0, redQueen=0, redQueenStrength=0,
-        protracted=0)
-
-# Run the model
+## Local dispersal and environmental filtering, results saved at generations 1000 and 2000
+par <- createCompletePar(x = 50, y = 50, dispersal = 1, generations = c(1000, 2000),
+                         environment = 1, seed = 1)
 simu <- runSimulation(par)
+simu
+summary(simu)
 
+## Phylogeny, traits and spatial distribution of the last result;
+## the same as plotSpatialPhylo(simu)
 plot(simu)
 
-# Look at the phylogeny (requires package 'ape')
-require(ape)
-
-# Get the phylogeny of the last run. In this example this is after 1000 generations.
-phylogeny <- simu$Output[[2]]$phylogeny
-
-# Display the results (with the default prunePhylogeny = TRUE, only extant species)
-plot(phylogeny)
-
-#Look at the species area relation
-sac(simu, plotSize = c(1,10,30,50), nPlots = 100, plot= TRUE)
+## The result at generation 1000 (see ?"EcoPhyloSim-class" for the structure)
+names(simu$Output)
+plot(simu$Output$gen1000$phylogeny) # extant species only (prunePhylogeny = TRUE)
+specRich(simu, which.result = 1)
 }
+\seealso{
+Other simulation:
+\code{\link{EcoPhyloSim-class}},
+\code{\link{EcoPhyloSimList}},
+\code{\link[=NeutralMod]{NeutralMod()}},
+\code{\link[=createCompletePar]{createCompletePar()}},
+\code{\link[=createEcoPhyloSimList]{createEcoPhyloSimList()}},
+\code{\link[=runSimulationBatch]{runSimulationBatch()}},
+\code{\link[=simulateReferenceTable]{simulateReferenceTable()}}
+}
+\concept{simulation}

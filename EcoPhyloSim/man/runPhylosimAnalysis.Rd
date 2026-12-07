@@ -2,7 +2,7 @@
 % Please edit documentation in R/runPhylosimAnalysis.R
 \name{runPhylosimAnalysis}
 \alias{runPhylosimAnalysis}
-\title{Run PhyloSim Analysis}
+\title{Deprecated: Run Many Simulations and Save Them in Chunks}
 \usage{
 runPhylosimAnalysis(variableParams, fixedParams, nRuns, outDir,
   summariesOnly = FALSE, nCores = "auto", chunkSize = "auto")
@@ -10,7 +10,7 @@ runPhylosimAnalysis(variableParams, fixedParams, nRuns, outDir,
 \arguments{
 \item{variableParams}{A named list, where the names are parameter names and the values are priors (functions). A call to the function must return a single value. See details.}
 
-\item{fixedParams}{A named list, where the names are parameter names and the values are parameter values for the PhyloSim model.}
+\item{fixedParams}{A named list, where the names are parameter names and the values are parameter values (arguments of \code{\link{createCompletePar}}).}
 
 \item{nRuns}{Integer, specifying the number of simulations to run}
 
@@ -26,7 +26,7 @@ runPhylosimAnalysis(variableParams, fixedParams, nRuns, outDir,
 None. Writes paramOverview.txt and the files param_FROM-TO and out_FROM-TO (summary_FROM-TO if summariesOnly = TRUE) to outDir.
 }
 \description{
-This function is used to perform many (>1000) PhyloSim simulations in parallel with only one function call. The user can specify parameters that are fixed across all simulations and parameters that are variable. The results are saved to a specified folder.
+Deprecated; use \code{\link{simulateReferenceTable}}. This function is used to perform many (>1000) simulations in parallel with only one function call. The user can specify parameters that are fixed across all simulations and parameters that are variable. The results are saved to a specified folder.
 }
 \details{
 variableParams must be a list of functions. The idea behind this is to draw from a prior, so the functions should return a single value drawn from the corresponding parameter prior. However, the implementation allows the user to specify stateful functions instead of priors to perform analyses with variable parameters that are not drawn from a prior, but follow a sequence e.g. run simulations with varying specRate.
@@ -46,6 +46,6 @@ runPhylosimAnalysis(variableParams,
                     "outDirName")
 }
 }
-\author{
-Tankred Ott
+\seealso{
+\code{\link{simulateReferenceTable}}, which replaces the functions of this pipeline.
 }

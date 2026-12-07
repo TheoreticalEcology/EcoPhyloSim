@@ -2,7 +2,7 @@
 % Please edit documentation in R/runSimulationBatch.R
 \name{runSimulationBatch}
 \alias{runSimulationBatch}
-\title{Batch runner}
+\title{Run Several Simulations, Optionally in Parallel}
 \usage{
 runSimulationBatch(pars, parallel = FALSE, backup = FALSE, strip = NULL,
   onError = c("stop", "NA"), progress = TRUE)
@@ -24,28 +24,44 @@ runSimulationBatch(pars, parallel = FALSE, backup = FALSE, strip = NULL,
 An object of class \code{\link{EcoPhyloSimList}}; with \code{strip = "summaries"}, a data frame with one row per simulation and the columns \code{simulation} (its position in \code{pars}), \code{result}, \code{generation} and the statistics (NA for a simulation that failed); with a function as \code{strip}, a plain list with one element per simulation.
 }
 \description{
-A model of species community assembly under different assembly mechanisms, using parallel computing to make use of multi core CPUs and clusters in order to reduce computation time. The function is an extension to \link{runSimulation} in order to accelerate the simulation of multiple scenarios.
+Runs \code{\link{runSimulation}} for each of a list of parameter sets, sequentially or in parallel on several cores, e.g. to compare scenarios or to run replicates.
 }
 \details{
-This function uses the \pkg{foreach} and \pkg{doParallel} packages to compute the model scenarios in parallel on several cores. \cr\cr The phylogeny is passed to R in the newick format and parsed to an object of class "phylo" with the function \code{\link[ape]{read.tree}} from the \pkg{ape} package.
+This function uses the \pkg{foreach} and \pkg{doParallel} packages to run the simulations in parallel on several cores. If the parameter sets have a \code{scenario} (see \code{\link{createCompletePar}}), the elements of the result are named after it. \cr\cr For a reference table of parameters and summary statistics, e.g. for approximate Bayesian computation, see \code{\link{simulateReferenceTable}}. \cr\cr The phylogeny is passed to R in the newick format and parsed to an object of class "phylo" with the function \code{\link[ape]{read.tree}} from the \pkg{ape} package.
 }
 \examples{
-## Define two parameter sets
-par1 <- createCompletePar(x = 50, y = 50, dispersal = 0 , generations = c(500,1000),
-        negativeDD = 0, environment = 0.5, specRate = 1)
-par2 <- createCompletePar(x = 50, y = 50, dispersal = 0 , generations = c(500,1000),
-        negativeDD = 1, environment = 0.5, specRate = 1)
+## Two parameter sets: neutral community and environmental filtering,
+## both with local dispersal
+pars <- list(createCompletePar(x = 50, y = 50, dispersal = 1, generations = 2000, seed = 1),
+             createCompletePar(x = 50, y = 50, dispersal = 1, generations = 2000,
+                               environment = 1, seed = 1))
 
-## Merge the parameter sets. It is important to note that the function
-## needs a list of parameter sets.
-par <- list(par1,par2)
+## Run them one after the other; the result is an EcoPhyloSimList
+simuList <- runSimulationBatch(pars)
+simuList
 
-## Run the model
-simu <- runSimulationBatch(par, parallel = 2)
+## Compare the results, here with the species area curves
+op <- par(mfrow = c(1, 2))
+sac(simuList[[1]], title = "Neutral")
+sac(simuList[[2]], title = "Environmental filtering")
+par(op)
 
-
-## Compare the results, here the SAC is shown as an example.
-par(mfrow=c(1,2))
-sac(simu[[1]])
-sac(simu[[2]])
+\donttest{
+## Three replicates of a smaller neutral simulation with different seeds, run on
+## two cores; only the number of species of each simulation is kept
+replicates <- lapply(1:3, function(seed) createCompletePar(x = 30, y = 30, generations = 1000,
+                                                           seed = seed))
+runSimulationBatch(replicates, parallel = 2, strip = specRich)
 }
+}
+\seealso{
+Other simulation:
+\code{\link{EcoPhyloSim-class}},
+\code{\link{EcoPhyloSimList}},
+\code{\link[=NeutralMod]{NeutralMod()}},
+\code{\link[=createCompletePar]{createCompletePar()}},
+\code{\link[=createEcoPhyloSimList]{createEcoPhyloSimList()}},
+\code{\link[=runSimulation]{runSimulation()}},
+\code{\link[=simulateReferenceTable]{simulateReferenceTable()}}
+}
+\concept{simulation}

@@ -2,35 +2,42 @@
 % Please edit documentation in R/reconstructPhylogeny.R
 \name{phyloReconstruct}
 \alias{phyloReconstruct}
-\title{Phylogeny Reconstruction}
+\title{Reconstruct a Phylogeny from the Neutral Traits}
 \usage{
 phyloReconstruct(simu, which.result = NULL, ...)
 }
 \arguments{
-\item{simu}{An object of class "EcoPhyloSim"}
+\item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}.}
 
 \item{which.result}{Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.}
 
-\item{...}{Additional arguments to be passed to function \code{\link{hclust}}}
+\item{...}{Optionally the agglomeration method of \code{\link[stats]{hclust}}, given without name after \code{which.result}, e.g. \code{phyloReconstruct(simu, NULL, "average")}; by default "complete".}
 }
 \value{
-An object of class 'phylo'
+An object of class "phylo" with tips named "s" followed by the species ID, as in the phylogeny of the simulation.
 }
 \description{
-reconstructs a phylogeny from a neutral trait matrix as returned by \code{\link{runSimulation}}
+Reconstructs a phylogeny of the species of a simulation result by hierarchical clustering (\code{\link[stats]{hclust}}) of their mean neutral traits, e.g. to compare it with the true phylogeny of the simulation.
 }
 \examples{
-# Run a simulation
-par <- createCompletePar(x = 50, y = 50, dispersal = "global" , generations = 500,
-        negativeDD = 1, environment = 0.5, specRate = 1)
+## Neutral community with global dispersal
+simu <- runSimulation(createCompletePar(x = 50, y = 50, generations = 2000, seed = 1))
 
-simu <- runSimulation(par)
-
-## Reconstruct phylogeny
+## Reconstruct the phylogeny from the neutral traits
 rePhyl <- phyloReconstruct(simu)
 
-## Compare to the real phylogeny (requires package 'ape')
-par(mfrow=c(1,2))
-plot(ape::drop.fossil(simu$Output[[1]]$phylogeny))
-plot(rePhyl)
+## Compare it with the true phylogeny of the simulation
+op <- par(mfrow = c(1, 2))
+plot(simu$Output[[1]]$phylogeny, main = "Simulated")
+plot(rePhyl, main = "Reconstructed")
+par(op)
 }
+\seealso{
+Other phylogeny:
+\code{\link[=calculatePhylogeneticDispersion]{calculatePhylogeneticDispersion()}},
+\code{\link[=collessImbalance]{collessImbalance()}},
+\code{\link[=highlightLocalPhylo]{highlightLocalPhylo()}},
+\code{\link[=nullModel]{nullModel()}},
+\code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}}
+}
+\concept{phylogeny}

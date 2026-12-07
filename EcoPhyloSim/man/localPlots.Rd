@@ -2,13 +2,13 @@
 % Please edit documentation in R/localPlots.R
 \name{localPlots}
 \alias{localPlots}
-\title{Create Subplots}
+\title{Sample Local Plots from a Simulation}
 \usage{
 localPlots(simu, which.result = NULL, plotSize, nPlots, community = FALSE,
   plot = FALSE, nested = FALSE, size, n)
 }
 \arguments{
-\item{simu}{Simulation output of the class "EcoPhyloSim", usually consisting of several lists. Needs to contain at least a species matrix ($specMat)}
+\item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}. It needs the species matrix (\code{specMat}).}
 
 \item{which.result}{Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default, the last result is used.}
 
@@ -28,23 +28,41 @@ localPlots(simu, which.result = NULL, plotSize, nPlots, community = FALSE,
 A list with the species matrices of the subplots (subPlots), the corresponding environment (envPlots) and competition trait (compPlots) matrices, the subplot centers (positions) and, if community = TRUE, a community table (communityTable) with plots in rows and species in columns. Returned invisibly if \code{plot = TRUE}.
 }
 \description{
-Generates subplots from a metacommunity, simulating field conditions
+Draws square subplots at random positions in the grid of a simulation result (the metacommunity), as in a field survey, and returns their species, environment and competition traits. Subplots that extend over the edge of the grid continue on the opposite side (torus).
 }
 \details{
-If nested == TRUE the subplots are produced in a sequential order. That means if your 'plotSize' argument has the length 5 and your 'nPlots' argument is 2 you will get ten subplots. The first five will be one group of nested plots and the last five the second group of nested plots.
+If nested == TRUE, the subplots of all sizes in a group start at the same random cell, so that smaller subplots lie within larger ones. If your 'plotSize' argument has the length 5 and your 'nPlots' argument is 2, you get ten subplots: the first five form one group of nested plots and the last five the second group. \cr\cr The positions are drawn with R's random number generator; use \code{set.seed()} for reproducible results.
 }
 \examples{
-library(EcoPhyloSim)
-xSize <- 30
-ySize <- 30
-nGenerations <- 300
+## Neutral community with local dispersal
+simu <- runSimulation(createCompletePar(x = 50, y = 50, dispersal = 1,
+                                        generations = 2000, seed = 1))
 
-par <- createCompletePar(x = xSize,
-                         y = ySize,
-                         generations = nGenerations)
+## Three random plots of 10 x 10 cells, shown in the grid, with a community table
+set.seed(1)
+plots <- localPlots(simu, plotSize = 10, nPlots = 3, community = TRUE, plot = TRUE)
+plots$communityTable # abundances of the species (columns) in the plots (rows)
 
-sim <- runSimulation(par = par)
-
-localPlots(simu = sim, plotSize = 2, nPlots = 3, plot = TRUE)
-
+## Nested plots of 2, 5 and 10 cells edge length
+nested <- localPlots(simu, plotSize = c(2, 5, 10), nPlots = 2, nested = TRUE)
+sapply(nested$subPlots, function(m) length(unique(as.vector(m)))) # species per plot
 }
+\seealso{
+Other plots:
+\code{\link[=highlightLocalPhylo]{highlightLocalPhylo()}},
+\code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}},
+\code{\link[=plotSpatialPhylo]{plotSpatialPhylo()}},
+\code{\link[=plotTraitDistribution]{plotTraitDistribution()}},
+\code{\link[=rac]{rac()}},
+\code{\link[=sac]{sac()}}
+
+Other species and traits:
+\code{\link[=expectedRichness]{expectedRichness()}},
+\code{\link[=getAverageTraits]{getAverageTraits()}},
+\code{\link[=getMortalityData]{getMortalityData()}},
+\code{\link[=getSpecies]{getSpecies()}},
+\code{\link[=getSpeciesTraits]{getSpeciesTraits()}},
+\code{\link[=specRich]{specRich()}}
+}
+\concept{plots}
+\concept{species and traits}

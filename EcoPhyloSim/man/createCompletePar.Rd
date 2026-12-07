@@ -2,7 +2,7 @@
 % Please edit documentation in R/parCreator.R
 \name{createCompletePar}
 \alias{createCompletePar}
-\title{Parameter Generator}
+\title{Create a Parameter Set for a Simulation}
 \usage{
 createCompletePar(x = 50, y = 50, dispersal = "global",
   generations = 100, specRate = 1, negativeDD = 0, environment = 0,
@@ -24,7 +24,7 @@ createCompletePar(x = 50, y = 50, dispersal = "global",
 
 \item{dispersal}{Numeric or character. Type 0 or "global" for global dispersal. For local dispersal, a number >= 0.5 sets the dispersal distance: parents are drawn from the cells within the distance \code{2 * dispersal}, with weights \code{exp(-distance / dispersal)}; \code{2 * floor(2 * dispersal) + 1} must not exceed \code{min(x, y)} (see \code{vignette("ModelDescription", package = "EcoPhyloSim")}).}
 
-\item{generations}{Integer or vector of Integers, number of generations or sequence of generations the model runs over (formerly \code{runs}; see Details); values must not decrease.}
+\item{generations}{Integer or vector of Integers, number of generations or sequence of generations the model runs over (formerly \code{runs}); values must not decrease. With several values, the result at each of them is saved (see Details and \code{\link{runSimulation}}).}
 
 \item{specRate}{Numeric, speciation rate: mean number of speciation events per generation (the realized number is drawn from a Poisson distribution); must not exceed x * y}
 
@@ -34,7 +34,7 @@ createCompletePar(x = 50, y = 50, dispersal = "global",
 
 \item{nicheWidth}{Numeric > 0, width (standard deviation) of the Gaussian environmental niche (no effect on the simulation if environment = 0). The default 0.03659906 is the value that was fixed in earlier versions. Values much smaller or larger than the spread of the environment (standard deviation about 0.29 for the default gradient) weaken environmental filtering; values below 0.003 or above 3 give a message.}
 
-\item{fitnessActsOn}{Character vector, the life stages on which fitness acts: "mortality" (default; individuals with low fitness in their cell die more often), "reproduction" (parents with high fitness in their own cell produce more offspring), "recruitment" (the offspring of a parent is established in a free cell with a probability given by its fitness in that cell, evaluated with the traits of the parent), or a combination, e.g. \code{c("mortality", "recruitment")}; "both" is short for \code{c("mortality", "reproduction")}. With several stages, environment and density dependence act at each of them. With global dispersal, "reproduction" is only implemented if environment, negativeDD, positiveDD, redQueen and redQueenStrength are 0. redQueen and redQueenStrength do not act on recruitment. With "recruitment", the parents within dispersal range compete in a weighted lottery for the free cell, so there is no effect if they all have the same fitness there; parents are drawn until a recruit is accepted, and after as many rejections as there are possible parents (at most 1000), the parent is drawn directly with probabilities proportional to dispersal weight times fitness. With global dispersal and the environment, parents are proposed from bins of their environmental trait after 10 rejections, which gives the same probabilities with fewer rejections.}
+\item{fitnessActsOn}{Character vector, the life stages on which fitness acts: "mortality" (default; individuals with low fitness in their cell die more often), "reproduction" (parents with high fitness in their own cell produce more offspring), "recruitment" (the offspring of a parent is established in a free cell with a probability given by its fitness in that cell, evaluated with the traits of the parent), or a combination, e.g. \code{c("mortality", "recruitment")}; "both" is short for \code{c("mortality", "reproduction")}. With several stages, environment and density dependence act at each of them. With global dispersal, "reproduction" is only implemented if environment, negativeDD, positiveDD, redQueen and redQueenStrength are 0. redQueen and redQueenStrength do not act on recruitment. With "recruitment", the parents within dispersal range compete in a weighted lottery for the free cell: a parent is drawn with a probability proportional to its dispersal weight times its fitness in that cell (implemented by drawing parents until a recruit is accepted, with a direct draw after many rejections), so there is no effect if all parents have the same fitness there.}
 
 \item{fitnessBaseMortalityRatio}{Integer >= 1, ratio of the death rates at fitness terms 0 and 1 for each mechanism acting on mortality (environment, negative and positive density dependence; see Details). For a linear term with strength \code{s} (e.g. \code{negativeDD}), the ratio between individuals is at most \code{1 + (fitnessBaseMortalityRatio - 1) * s}. 1 gives no fitness differences in mortality. No effect if fitness does not act on mortality.}
 
@@ -52,7 +52,7 @@ createCompletePar(x = 50, y = 50, dispersal = "global",
 
 \item{protracted}{Integer >= 0. With \code{protracted > 0}, each speciation event starts an incipient lineage, the chosen individual and its offspring, which becomes a new species \code{protracted} generations later if any of its members is still alive; an event on an incipient individual starts a lineage nested in its own (without fission, see \code{fission}). \code{specRate} then counts speciation events, which start incipient lineages, not completed species. In the phylogeny, the new species splits off when its speciation starts. Default is 0.}
 
-\item{envLayers}{Matrix with the environment of each grid cell, with \code{y} rows and \code{x} columns (the grid dimensions); values must be between 0 and 1. Several environmental variables and an environment that changes over time are planned (issue #185); then \code{envLayers} will take a list with one element per variable, each a matrix or a (y, x, time) array. A single value (the default) gives an environmental gradient along \code{x} that rises from 0 to 1 and falls back (1 - |2i/x - 1| in column i = 0, ..., x - 1, so the maximum is below 1 if x is odd).}
+\item{envLayers}{A single value (the default) or a matrix with the environment of each grid cell, with \code{y} rows and \code{x} columns; values must be between 0 and 1. A single value gives an environmental gradient along \code{x} that rises from 0 to 1 and falls back (1 - |2i/x - 1| in column i = 0, ..., x - 1, so the maximum is below 1 if x is odd). Several environmental variables and an environment that changes over time are planned (issue #185).}
 
 \item{scenario}{String, further information you want to add to the parameter set in order to refer to a model run more conveniently.}
 
@@ -62,7 +62,7 @@ createCompletePar(x = 50, y = 50, dispersal = "global",
 
 \item{prunePhylogeny}{Logical, whether extinct lineages without living descendants are removed from the phylogeny during the run, which keeps the tree and memory use small; the phylogeny then contains only the extant species (see \code{\link{runSimulation}}). If FALSE, all species are kept.}
 
-\item{negativeDDKernel}{Character, how the similarity \code{S} of an individual to its neighbors is measured for negative density dependence: "absolute" (default) uses the absolute difference in the competition trait, \code{S = 1 - D}, where \code{D} is the mean difference to the neighbors; "gaussian" uses the mean of \code{exp(-0.5 * (difference / negativeDDWidth)^2)} over the neighbors; "species" uses the proportion of conspecifics among the neighbors, i.e., conspecific density dependence that acts from the first speciation on. The trait-based kernels act only once the competition traits have diverged, because all individuals start with the same traits: with \code{negativeDD = 1}, \code{negativeDDCut = 2}, \code{dispersal = 1} and 50 x 50 cells (other arguments at their defaults), the effect of the absolute kernel on mortality was fully developed only after 5,000 to 10,000 generations. A jump of the competition trait at speciation (\code{traitSpeciationJump = c(0, 0.3, 0)}) or faster trait evolution (\code{traitEvolution = c(0.01, 0.05, 0.01)}) shortened this to about 1,000 generations, but changed the state reached (e.g. fewer species with the jump); with \code{burnIn}, they apply only at the start. Strengths are not directly comparable between kernels, as the distributions of \code{S} differ.}
+\item{negativeDDKernel}{Character, how the similarity \code{S} of an individual to its neighbors is measured for negative density dependence: "absolute" (default), \code{S = 1 - D}, where \code{D} is the mean absolute difference in the competition trait to the neighbors; "gaussian", the mean of \code{exp(-0.5 * (difference / negativeDDWidth)^2)} over the neighbors; "species", the proportion of conspecifics among the neighbors, i.e., conspecific density dependence that acts from the first speciation on. Strengths are not directly comparable between kernels, as the distributions of \code{S} differ. The trait-based kernels act only once the competition traits have diverged, because all individuals start with the same traits. This can take thousands of generations: with \code{negativeDD = 1}, \code{negativeDDCut = 2}, \code{dispersal = 1} and 50 x 50 cells (other arguments at their defaults), the effect of the absolute kernel on mortality was fully developed after 5,000 to 10,000 generations. A jump of the competition trait at speciation (\code{traitSpeciationJump = c(0, 0.3, 0)}) or faster trait evolution (\code{traitEvolution = c(0.01, 0.05, 0.01)}) shortened this to about 1,000 generations, but changed the state reached (e.g. fewer species with the jump); with \code{burnIn}, they apply only at the start.}
 
 \item{negativeDDWidth}{Numeric > 0, width of the Gaussian kernel for \code{negativeDDKernel = "gaussian"}; values above 1 give a message, as the competition trait lies between 0 and 1, and so do values below a tenth of the standard deviation of the competition trait within species (about 0.01 with the defaults; see \code{traitEvolution}; no message with \code{traitPull = 0}).}
 
@@ -78,15 +78,15 @@ createCompletePar(x = 50, y = 50, dispersal = "global",
 
 \item{traitPull}{Numeric, one value for all traits or three values, each between 0 and 1: weight of the current species mean in the trait of an offspring (see \code{traitEvolution}). With 0, there is no pull, so that the traits of the lineages within a species drift apart; with 1, the trait of the parent is ignored and the offspring gets the species mean plus the random change.}
 
-\item{burnIn}{NULL (default) or a list with \code{generations} (the generation at which the burn-in ends) and values of some of \code{traitSpeciationJump}, \code{traitEvolution} and \code{traitPull} (in the same format as these arguments), which apply up to generation \code{burnIn$generations}; afterwards, the arguments of the same names apply. Both \code{generations} and \code{burnIn$generations} count generations from the start, so the burn-in is part of the run. Faster trait evolution or a trait jump at speciation during the burn-in shortens the time until trait-based density dependence acts (see \code{negativeDDKernel}): in the setting described there, \code{burnIn = list(generations = 1000, traitEvolution = c(0.01, 0.05, 0.01))} gave the final effect on mortality at generation 1,000, and from generation 10,000 on, the community did not differ detectably from long runs without burn-in. Phylogenetic statistics, e.g. gamma, still needed about 10,000 generations or longer, with or without burn-in. Species that arose during the burn-in stay in the phylogeny, so the burn-in is meant for analyses of the community, not of its evolutionary history. With \code{protracted > 0}, speciation started during the burn-in completes afterwards, with the target \code{traitSpeciationJump}.}
+\item{burnIn}{NULL (default) or a list with \code{generations} (the generation at which the burn-in ends) and values of some of \code{traitSpeciationJump}, \code{traitEvolution} and \code{traitPull} (in the same format as these arguments), which apply up to generation \code{burnIn$generations}; afterwards, the arguments of the same names apply. The burn-in is part of the run: \code{generations} and \code{burnIn$generations} both count from the start. A burn-in with faster trait evolution or a trait jump at speciation shortens the time until trait-based density dependence acts (see \code{negativeDDKernel}): in the setting described there, \code{burnIn = list(generations = 1000, traitEvolution = c(0.01, 0.05, 0.01))} gave the final effect on mortality at generation 1,000, and from generation 10,000 on, the community did not differ detectably from long runs without burn-in. Phylogenetic statistics, e.g. gamma, still needed about 10,000 generations or more, with or without burn-in. Species that arose during the burn-in stay in the phylogeny, so the burn-in is meant for analyses of the community, not of its evolutionary history. With \code{protracted > 0}, speciation started during the burn-in completes afterwards, with the target \code{traitSpeciationJump}.}
 
 \item{density, densityCut, runs, airmat}{Deprecated names of \code{negativeDD}, \code{negativeDDCut}, \code{generations} and \code{envLayers}.}
 }
 \value{
-A List with parameters
+A list of the parameters, to be passed to \code{\link{runSimulation}}, or in a list of several parameter sets to \code{\link{runSimulationBatch}}. It contains the arguments above (deprecated names replaced by the current ones), the seed drawn if \code{seed = NULL}, and a function given as \code{negativeDDResponse} as its values. \code{\link{runSimulation}} stores it as element \code{Model} of its result.
 }
 \description{
-Function to create a list of parameters for biogeographical simulations with \code{\link{runSimulation}} or \code{\link{runSimulationBatch}}
+Creates the list of parameters for a simulation with \code{\link{runSimulation}} or \code{\link{runSimulationBatch}} and checks it; invalid values stop with an error.
 }
 \details{
 Fitness: environment and density dependence give fitness terms between 0 and 1, \code{w_env = environment * exp(-0.5 * ((E - t) / nicheWidth)^2) + 1 - environment} and the terms of negative and positive density dependence (see \code{negativeDD} and \code{positiveDD}). If several act on mortality, their relative death rates multiply (proportional hazards, i.e. their effects add up on the logarithmic scale of the death rate): an individual dies at a rate proportional to the product of \code{1 + (m - 1) * (1 - w)} over these terms, with \code{m = fitnessBaseMortalityRatio}. As the number of deaths per generation is fixed (\code{x * y}), only relative rates matter, and a term that is equal for all individuals has no effect. For reproduction and recruitment, the terms multiply directly. The Red Queen bonus multiplies fitness by \code{1 + redQueenStrength * exp(-redQueen * age)} (age of the species in generations); with several mechanisms on mortality, it divides the death rate by this factor.
@@ -94,17 +94,29 @@ Fitness: environment and density dependence give fitness terms between 0 and 1, 
 If generations is a sequence of generations, intermediate results are saved. E.g. when generations is c(500, 600, 700), the simulation runs 700 generations in total, and the intermediate results at generations 500 and 600 are saved additionally. The intermediate and end results are saved in the output of \code{runSimulation}.
 }
 \examples{
-## Define a parameter set
-par <- createCompletePar(x = 50, y = 50, dispersal = "global", generations = c(500,1000),
-        negativeDD = 1, environment = 0.5, specRate = 1)
-
-## Run the model
+## Local dispersal and environmental filtering on 50 x 50 cells, with results
+## saved at generations 1000 and 2000
+par <- createCompletePar(x = 50, y = 50, dispersal = 1, generations = c(1000, 2000),
+                         environment = 1, seed = 1)
 simu <- runSimulation(par)
+simu
 
 ## Faster evolution of the competition trait during the first 1000 generations
-par <- createCompletePar(x = 50, y = 50, dispersal = 1, generations = c(1000, 2000), negativeDD = 1,
-        burnIn = list(generations = 1000, traitEvolution = c(0.01, 0.05, 0.01)))
+## (see the arguments negativeDDKernel and burnIn)
+par <- createCompletePar(x = 50, y = 50, dispersal = 1, generations = c(1000, 2000),
+                         negativeDD = 1,
+                         burnIn = list(generations = 1000, traitEvolution = c(0.01, 0.05, 0.01)))
 }
 \seealso{
 \code{\link{getMortalityData}} for analyses of density dependence in mortality
+
+Other simulation:
+\code{\link{EcoPhyloSim-class}},
+\code{\link{EcoPhyloSimList}},
+\code{\link[=NeutralMod]{NeutralMod()}},
+\code{\link[=createEcoPhyloSimList]{createEcoPhyloSimList()}},
+\code{\link[=runSimulation]{runSimulation()}},
+\code{\link[=runSimulationBatch]{runSimulationBatch()}},
+\code{\link[=simulateReferenceTable]{simulateReferenceTable()}}
 }
+\concept{simulation}

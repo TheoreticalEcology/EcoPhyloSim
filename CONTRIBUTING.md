@@ -86,6 +86,7 @@ EcoPhyloSim is an R package with a simulation model in C++ (via Rcpp); the packa
 
 ### Documentation and examples
 
+- Update the help pages, examples, vignettes and NEWS affected by a change in the same pull request; new exported functions need a `\value`, an example and links to related functions (`@family` or `@seealso`).
 - New or changed functions should include roxygen2 documentation. The help files in `EcoPhyloSim/man/` and `EcoPhyloSim/NAMESPACE` are generated from it; do not edit them by hand, but run `devtools::document("EcoPhyloSim")` from the repository root, and commit only the changes that belong to your change.
 - Examples always go into a separate file in `EcoPhyloSim/inst/examples/`, named after the R file that contains the function, and are included in the roxygen block with `@example`, e.g., `#' @example inst/examples/plotSAC-help.R` for `sac()` in `EcoPhyloSim/R/plotSAC.R`. Do not write examples directly in the roxygen block with `@examples`. Examples must run in a few seconds; wrap longer ones in `\donttest{}`.
 

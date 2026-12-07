@@ -3,38 +3,42 @@
 \name{createEcoPhyloSimList}
 \alias{createEcoPhyloSimList}
 \alias{createPhylosimList}
-\title{EcoPhyloSimList creator}
+\title{Combine Simulations into an EcoPhyloSimList}
 \usage{
 createEcoPhyloSimList(simu)
 
 createPhylosimList(simu)
 }
 \arguments{
-\item{simu}{List of objects of class "EcoPhyloSim" as created by \code{\link{runSimulation}}}
+\item{simu}{List of at least two objects of class "EcoPhyloSim", e.g. created by \code{\link{runSimulation}}.}
 }
 \value{
-An object of class \code{\link{EcoPhyloSimList}}
+An object of class \code{\link{EcoPhyloSimList}}.
 }
 \description{
-Creates an object of class "EcoPhyloSimList" from a list of "EcoPhyloSim" objects.
+Creates an object of class \code{\link{EcoPhyloSimList}}, the class returned by \code{\link{runSimulationBatch}}, from a list of simulations of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}. \code{createPhylosimList()} is deprecated; use \code{createEcoPhyloSimList()}.
 }
 \details{
-The function is used to make functions for objects of class "EcoPhyloSimList" usable for objects of class "EcoPhyloSim". The function needs at least two objects to work.
-
-\code{createPhylosimList()} is the deprecated name of \code{createEcoPhyloSimList()}.
+The function makes the methods for "EcoPhyloSimList" objects, e.g. \code{print()} and \code{summary()}, available for simulations that were run separately.
 }
 \examples{
-## Create two objects of class "EcoPhyloSim"
-par1 <- createCompletePar(x = 50, y = 50, dispersal = "global" , generations = 500,
-        negativeDD = 1, environment = 0.5, specRate = 1)
-par2 <- createCompletePar(x = 50, y = 50, dispersal = "global" , generations = 500,
-        negativeDD = 1, environment = 0.5, specRate = 2)
+## Two simulations, run separately
+simu1 <- runSimulation(createCompletePar(x = 30, y = 30, generations = 1000, seed = 1))
+simu2 <- runSimulation(createCompletePar(x = 30, y = 30, generations = 1000, specRate = 2,
+                                         seed = 1))
 
-simu1 <- runSimulation(par1)
-simu2 <- runSimulation(par2)
-
-## Use the function
-simuList <- createEcoPhyloSimList(list(simu1,simu2))
-
-## The object can now be handed to functions designed for objects of class "EcoPhyloSimList".
+## Combine them into an EcoPhyloSimList
+simuList <- createEcoPhyloSimList(list(simu1, simu2))
+summary(simuList)
 }
+\seealso{
+Other simulation:
+\code{\link{EcoPhyloSim-class}},
+\code{\link{EcoPhyloSimList}},
+\code{\link[=NeutralMod]{NeutralMod()}},
+\code{\link[=createCompletePar]{createCompletePar()}},
+\code{\link[=runSimulation]{runSimulation()}},
+\code{\link[=runSimulationBatch]{runSimulationBatch()}},
+\code{\link[=simulateReferenceTable]{simulateReferenceTable()}}
+}
+\concept{simulation}

@@ -2,18 +2,42 @@
 % Please edit documentation in R/speciesRichness.R
 \name{specRich}
 \alias{specRich}
-\title{Species richness}
+\title{Species Richness}
 \usage{
 specRich(simu, which.result = NULL)
 }
 \arguments{
-\item{simu}{Object of class "EcoPhyloSim", usually consisting of several lists. Needs at least the spatial distribution of the species stored in a matrix ($specMat)}
+\item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}; only the species matrices (\code{specMat}) are used.}
 
 \item{which.result}{Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.}
 }
 \value{
-An integer value for the species richness
+The number of species, an integer.
 }
 \description{
-Calculate the total species richness of a community
+Calculates the number of species in a result of a simulation.
 }
+\examples{
+simu <- runSimulation(createCompletePar(x = 50, y = 50, generations = c(1000, 2000), seed = 1))
+specRich(simu)                   # last result (generation 2000)
+specRich(simu, which.result = 1) # generation 1000
+expectedRichness(specRate = 1, dimensions = 50) # neutral expectation
+}
+\seealso{
+\code{\link{expectedRichness}} for the expected number of species in a neutral model with global dispersal.
+
+Other species and traits:
+\code{\link[=expectedRichness]{expectedRichness()}},
+\code{\link[=getAverageTraits]{getAverageTraits()}},
+\code{\link[=getMortalityData]{getMortalityData()}},
+\code{\link[=getSpecies]{getSpecies()}},
+\code{\link[=getSpeciesTraits]{getSpeciesTraits()}},
+\code{\link[=localPlots]{localPlots()}}
+
+Other summary statistics:
+\code{\link[=calculateSummaryStatistics]{calculateSummaryStatistics()}},
+\code{\link[=collessImbalance]{collessImbalance()}},
+\code{\link[=simulateReferenceTable]{simulateReferenceTable()}}
+}
+\concept{species and traits}
+\concept{summary statistics}

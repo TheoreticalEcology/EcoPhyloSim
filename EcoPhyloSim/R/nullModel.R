@@ -1,15 +1,17 @@
-#' @title Null Model
-#' @description Generates a null model and compares the observed results against it.
-#' @param simu an object of class "EcoPhyloSim" as created by \code{\link{runSimulation}} or \code{\link{runSimulationBatch}}
+#' @title Phylogenetic Dispersion of Local Plots Compared with a Null Model
+#' @description Compares the mean pairwise phylogenetic distance (MPD) or the phylogenetic diversity (PD) of the species in random local plots of one simulation result with that of null communities drawn at random from the species abundances.
+#' @param simu A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}, e.g. from \code{\link{runSimulation}} or an element of the list returned by \code{\link{runSimulationBatch}}. For a list of simulations, see \code{\link{calculatePhylogeneticDispersion}}.
 #' @param which.result Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.
-#' @param abundance Logical, determining whether the null model should be based on the abundance distribution of the sample plots. Default is FALSE.
+#' @param abundance Logical, determining whether the null communities are drawn from the abundances of the species in all sample plots together (TRUE) or in the whole community (FALSE, default).
 #' @param localPlotSize edge length (in grid cells) of the square plots drawn within the metacommunity
 #' @param numberOfPlots number of plots drawn within the metacommunity
 #' @param repetitions number of generated null model plots
 #' @param fun String, phylogenetic measure that is used. Possible inputs are "mpd" (\code{\link[picante]{mpd}}) and "pd" (\code{\link[picante]{pd}}). 
-#' @return A numeric vector with pValues for each plot in the observed metacommunity. With fun = "mpd", plots with a single species have no MPD and get NA; null communities with a single species are left out of the null distribution, and if all of them have a single species (e.g. with localPlotSize = 1), all p-values are NA.
+#' @return A numeric vector with a p-value for each local plot: the share of null communities whose MPD (or PD) is at most that of the plot. Small values indicate that the species of the plot are more closely related than expected (phylogenetic clustering), values near 1 that they are more distantly related (overdispersion). With fun = "mpd", plots with a single species have no MPD and get NA; null communities with a single species are left out of the null distribution, and if all of them have a single species (e.g. with localPlotSize = 1), all p-values are NA.
+#' @details The local plots are drawn with \code{\link{localPlots}}; each null community has as many individuals as a local plot (\code{localPlotSize^2}), drawn from a multinomial distribution with the species abundances as probabilities. MPD is weighted by abundance (see \code{\link[picante]{mpd}}). The plots and null communities are drawn with R's random number generator; use \code{set.seed()} for reproducible results.
+#' @seealso \code{\link{calculatePhylogeneticDispersion}} for several simulations and plot sizes, and \code{\link{plotPhylogeneticDispersion}} to plot its results.
+#' @family phylogeny
 #' @example /inst/examples/nullModel-help.R
- 
 #' @export
 nullModel <- function(simu, which.result=NULL, abundance = FALSE, localPlotSize, numberOfPlots, repetitions, fun="mpd"){
   checkmate::assert_count(localPlotSize, positive = TRUE)

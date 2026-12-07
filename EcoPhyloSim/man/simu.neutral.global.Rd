@@ -2,22 +2,19 @@
 % Please edit documentation in R/data-documentation.R
 \name{simu.neutral.global}
 \alias{simu.neutral.global}
-\title{Simulation output of community assembly with global dispersal under neutral conditions}
+\title{Example Simulation of a Neutral Community with Global Dispersal}
 \format{
-A list containing two lists: The model output and the model input. The model output is described here
-\describe{
-\item{specMat}{species matrix, a matrix containing the species ID of the individual in each cell}
-\item{traitMat}{trait matrix, a matrix containing the environmental trait of the individual in each cell (corresponding to the species matrix)}
-\item{envMat}{environment matrix, contains the environmental conditions for each cell}
-\item{compMat}{competition matrix, contains the competition attribute for each cell}
-\item{neutMat}{neutral matrix, contains the neutral traits}
-\item{phylogeny}{phylogeny of the community, an object of class 'phylo'}
-\item{phyloTXT}{the phylogeny in Newick format}
-}
+An object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}, a list with the parameters (\code{$Model}) and one result (\code{$Output$gen10000}) with the matrices \code{specMat}, \code{traitMat}, \code{envMat}, \code{compMat} and \code{neutMat}, the \code{phylogeny} and \code{phyloTXT} (see \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}). The parameters are stored in the format of the version that created them, e.g. \code{negativeDD} and \code{environment} as TRUE or FALSE with the strengths in \code{compStrength} and \code{envStrength}.
 }
 \source{
 created with \code{\link{runSimulation}} of an early version; names updated to version 0.3.3 with the script \code{EcoPhyloSim/data-raw/exampleSimulations.R} in the package repository
 }
 \description{
-Simulation output of community assembly with global dispersal under neutral conditions
+A simulation result stored with the package: a neutral community with global dispersal on 100 x 100 cells after 10,000 generations, with \code{specRate = 1}. It has 13 species. The model, including its random number generator, has changed since (see the vignette "Model history: how simulation results changed between releases", \code{vignette("ModelHistory", package = "EcoPhyloSim")}), so a new simulation with the same parameters and seed does not reproduce it.
 }
+\seealso{
+Other example simulations:
+\code{\link{simu.envcom.local}},
+\code{\link{simu.neutral.local}}
+}
+\concept{example simulations}

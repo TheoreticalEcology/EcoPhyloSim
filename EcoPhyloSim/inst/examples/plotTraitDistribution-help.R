@@ -1,22 +1,11 @@
-#Load data
-data(simu.neutral.global)
-data(simu.neutral.local)
-data(simu.envcom.local)
+## Neutral community and environmental filtering, both with local dispersal
+neutral <- runSimulation(createCompletePar(x = 50, y = 50, dispersal = 1,
+                                           generations = 2000, seed = 1))
+filtered <- runSimulation(createCompletePar(x = 50, y = 50, dispersal = 1,
+                                            generations = 2000, environment = 1, seed = 1))
 
+## Trait histograms of the species
+plotTraitDistribution(neutral)
 
-
-#neutral model with global dispersal
-plotTraitDistribution(simu=simu.neutral.global)
-plotTraitDistribution(simu=simu.neutral.global, type ="all")
-
-
-#neutral model with local dispersal
-plotTraitDistribution(simu=simu.neutral.local)
-plotTraitDistribution(simu=simu.neutral.local, type = "all")
-
-
-
-#environment and competition model with local dispersal
-plotTraitDistribution(simu=simu.envcom.local)
-plotTraitDistribution(simu=simu.envcom.local, type = "all")
-
+## With environmental filtering, the environmental trait follows the environment
+plotTraitDistribution(filtered, type = "all")

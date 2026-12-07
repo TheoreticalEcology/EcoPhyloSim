@@ -2,7 +2,7 @@
 % Please edit documentation in R/data-documentation.R
 \name{packageBehavior}
 \alias{packageBehavior}
-\title{Summaries of simulations on how the model outputs depend on the parameters}
+\title{Summaries of Simulations on How the Model Outputs Depend on the Parameters}
 \format{
 A list with two entries, \code{main} and \code{info}. \code{main}
 contains:
@@ -56,6 +56,6 @@ simulated and built with the scripts in the folder
 current release (archive named in \code{info$archive}); its \code{README.md} describes how to regenerate the data.
 }
 \description{
-Used in the vignette "EcoPhyloSim model" (chapters "Overview", "Processes" and "Community patterns") to show
+Used in the vignette "EcoPhyloSim model: processes and community patterns" (chapters "Overview", "Processes" and "Community patterns") to show
 how the outputs of the model respond to its parameters, how fast they reach equilibrium and how long the simulations take.
 }

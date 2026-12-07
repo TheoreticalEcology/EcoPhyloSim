@@ -1,15 +1,17 @@
-#' @title Phylogenetic clades
-#' @description Visualizes the phylogenetic clades of a local community within a metacommunity. 
-#' @param simu Simulation output of the class "EcoPhyloSim", usually consisting of several lists. Needs to contain at least the phylogeny ($phylogeny) and species matrix ($specMat). The species matrix is used as metacommunity
+#' @title Plot Local Communities in the Phylogeny
+#' @description Draws random local plots (see \code{\link{localPlots}}) and plots, for each of them, the phylogeny of the whole community (the metacommunity) with the branches leading to the species of the plot in black.
+#' @param simu A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}. It needs the phylogeny (\code{phylogeny}) and the species matrix (\code{specMat}), the metacommunity from which the local plots are drawn.
 #' @param which.result Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.
 #' @param plotSize Integer, edge length of the local plots in grid cells (not their area).
-#' @param nPlots Integer, number of local communities. For each community a new plot is created.
-#' @param subplot if no simu object is given, a community table of a local community can be given here
-#' @param phylogeny if no simu object is given, an object of the class 'phylo' can be given here to describe the community's phylogeny
+#' @param nPlots Integer, number of local communities; one plot is drawn for each.
+#' @param subplot If no \code{simu} is given, a community table of the local communities, with plots in rows and species in columns (as \code{communityTable} of \code{\link{localPlots}}).
+#' @param phylogeny If no \code{simu} is given, the phylogeny of the metacommunity, an object of class "phylo".
 #' @param title string, the title of each plot; by default (NULL), the size and number of the local community.
 #' @param size,n Deprecated names of \code{plotSize} and \code{nPlots}.
-#' @details This function works with a single simu object (class "EcoPhyloSim"). If no simu object is given, it is also possible to calculate the clades from a given phylogeny and local plots. Here the phylogeny represents the metacommunity within which the local plots create the clades
-#' @return None; the function is called for its plots.
+#' @details Instead of a simulation, a community table (\code{subplot}) and a phylogeny (\code{phylogeny}) can be given.
+#' @return None (invisible NULL); the function is called for its plots.
+#' @family plots
+#' @family phylogeny
 #' @example /inst/examples/plotHighlightLocalPhylo-help.R
 #' @export
 highlightLocalPhylo <- function(simu,which.result=NULL, plotSize, nPlots, subplot = NULL, phylogeny=NULL, title = NULL, size, n){

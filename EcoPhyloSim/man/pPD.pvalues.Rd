@@ -2,7 +2,7 @@
 % Please edit documentation in R/data-documentation.R
 \name{pPD.pvalues}
 \alias{pPD.pvalues}
-\title{Example p-values for the phylogenetic dispersion null model, used to demonstrate \code{\link{plotPhylogeneticDispersion}}}
+\title{Example P-Values of Phylogenetic Dispersion}
 \format{
 A list of length 1, wrapping a list of 28 scenarios (one for each combination of the 7 x-axis and 4 y-axis positions in \code{\link{pPD.positions}}). Each scenario is itself a list of 9 elements, named "2" to "10", corresponding to the sample plot sizes (argument \code{plotlengths}) used when the data was generated with \code{\link{calculatePhylogeneticDispersion}}. Each of these holds a numeric vector of p-values, one for each of the 200 sample plots drawn for that scenario/plot-size combination.
 }
@@ -14,5 +14,5 @@ with 500 replicates; \code{attr(pPD.pvalues, "provenance")} records the run. The
 data only illustrate the plot.
 }
 \description{
-Example p-values for the phylogenetic dispersion null model, used to demonstrate \code{\link{plotPhylogeneticDispersion}}
+P-values of the phylogenetic dispersion null model for 28 scenarios, used in the examples of \code{\link{plotPhylogeneticDispersion}}.
 }

@@ -2,13 +2,13 @@
 % Please edit documentation in R/collessImbalance.R
 \name{collessImbalance}
 \alias{collessImbalance}
-\title{Colless' imbalance}
+\title{Colless' Imbalance of the Phylogeny}
 \usage{
 collessImbalance(simu, which.result = NULL, useApTreeshape = FALSE,
   norm = NULL, dropFossils = TRUE)
 }
 \arguments{
-\item{simu}{An object of class "EcoPhyloSim"}
+\item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}}
 
 \item{which.result}{Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.}
 
@@ -19,14 +19,36 @@ collessImbalance(simu, which.result = NULL, useApTreeshape = FALSE,
 \item{dropFossils}{Logical, if TRUE (default), extinct lineages are removed with \code{ape::drop.fossil} before the index is computed.}
 }
 \value{
-A numeric value for the Colless' Imbalance
+Colless' index, a number. For a result with only one species, which has no phylogeny, the function stops with an error.
 }
 \description{
-Calculates the Colless' imbalance for a Phylogeny.
+Calculates Colless' index of imbalance of the phylogeny of a simulation result.
 }
 \details{
 Multifurcations are resolved deterministically (\code{random = FALSE}) with \code{\link[ape]{multi2di}} before the index is computed, because the Colless index is only defined for binary trees.
 }
+\examples{
+simu <- runSimulation(createCompletePar(x = 50, y = 50, generations = 2000, seed = 1))
+collessImbalance(simu)                # raw index
+collessImbalance(simu, norm = "yule") # as in summary(simu)
+}
 \references{
 Colless, D. H. "Review of phylogenetics: the theory and practice of phylogenetic systematics." Syst. Zool 31 (1982): 100-104.
 }
+\seealso{
+\code{summary()} of a simulation (see \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}) and \code{\link{calculateSummaryStatistics}}, which report the Yule-normalized index (\code{norm = "yule"}).
+
+Other phylogeny:
+\code{\link[=calculatePhylogeneticDispersion]{calculatePhylogeneticDispersion()}},
+\code{\link[=highlightLocalPhylo]{highlightLocalPhylo()}},
+\code{\link[=nullModel]{nullModel()}},
+\code{\link[=phyloReconstruct]{phyloReconstruct()}},
+\code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}}
+
+Other summary statistics:
+\code{\link[=calculateSummaryStatistics]{calculateSummaryStatistics()}},
+\code{\link[=simulateReferenceTable]{simulateReferenceTable()}},
+\code{\link[=specRich]{specRich()}}
+}
+\concept{phylogeny}
+\concept{summary statistics}

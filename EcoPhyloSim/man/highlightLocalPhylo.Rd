@@ -2,66 +2,67 @@
 % Please edit documentation in R/plotHighlightLocalPhylo.R
 \name{highlightLocalPhylo}
 \alias{highlightLocalPhylo}
-\title{Phylogenetic clades}
+\title{Plot Local Communities in the Phylogeny}
 \usage{
 highlightLocalPhylo(simu, which.result = NULL, plotSize, nPlots,
   subplot = NULL, phylogeny = NULL, title = NULL, size, n)
 }
 \arguments{
-\item{simu}{Simulation output of the class "EcoPhyloSim", usually consisting of several lists. Needs to contain at least the phylogeny ($phylogeny) and species matrix ($specMat). The species matrix is used as metacommunity}
+\item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}. It needs the phylogeny (\code{phylogeny}) and the species matrix (\code{specMat}), the metacommunity from which the local plots are drawn.}
 
 \item{which.result}{Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.}
 
 \item{plotSize}{Integer, edge length of the local plots in grid cells (not their area).}
 
-\item{nPlots}{Integer, number of local communities. For each community a new plot is created.}
+\item{nPlots}{Integer, number of local communities; one plot is drawn for each.}
 
-\item{subplot}{if no simu object is given, a community table of a local community can be given here}
+\item{subplot}{If no \code{simu} is given, a community table of the local communities, with plots in rows and species in columns (as \code{communityTable} of \code{\link{localPlots}}).}
 
-\item{phylogeny}{if no simu object is given, an object of the class 'phylo' can be given here to describe the community's phylogeny}
+\item{phylogeny}{If no \code{simu} is given, the phylogeny of the metacommunity, an object of class "phylo".}
 
 \item{title}{string, the title of each plot; by default (NULL), the size and number of the local community.}
 
 \item{size, n}{Deprecated names of \code{plotSize} and \code{nPlots}.}
 }
 \value{
-None; the function is called for its plots.
+None (invisible NULL); the function is called for its plots.
 }
 \description{
-Visualizes the phylogenetic clades of a local community within a metacommunity.
+Draws random local plots (see \code{\link{localPlots}}) and plots, for each of them, the phylogeny of the whole community (the metacommunity) with the branches leading to the species of the plot in black.
 }
 \details{
-This function works with a single simu object (class "EcoPhyloSim"). If no simu object is given, it is also possible to calculate the clades from a given phylogeny and local plots. Here the phylogeny represents the metacommunity within which the local plots create the clades
+Instead of a simulation, a community table (\code{subplot}) and a phylogeny (\code{phylogeny}) can be given.
 }
 \examples{
+## Neutral community with local dispersal, and environmental filtering
+neutral <- runSimulation(createCompletePar(x = 50, y = 50, dispersal = 1,
+                                           generations = 2000, seed = 1))
+filtered <- runSimulation(createCompletePar(x = 50, y = 50, dispersal = 1,
+                                            generations = 2000, environment = 1, seed = 1))
 
-#Load data
-data(simu.neutral.global)
-data(simu.neutral.local)
-data(simu.envcom.local)
-
-
-
-#Plot clades for neutral model with global dispersal with three subplots
-par(mfrow=c(1,3))
-highlightLocalPhylo(simu.neutral.global, plotSize = 50, nPlots = 3)
-
-
-
-#Plot clades for neutral model with local dispersal with three subplots
-par(mfrow=c(1,3))
-highlightLocalPhylo(simu.neutral.local, plotSize = 50, nPlots = 3)
-
-
-
-#Plot clades for environment and competition model with local dispersal with three subplots
-par(mfrow=c(1,3))
-highlightLocalPhylo(simu.envcom.local, plotSize = 50, nPlots = 3)
-
-
-
-#compare different plot sizes
-par(mfrow=c(2,2))
-highlightLocalPhylo(simu.envcom.local, plotSize = 10, nPlots =2)
-highlightLocalPhylo(simu.envcom.local, plotSize = 50, nPlots =2)
+## The species of three local plots of 10 x 10 cells (black) within the
+## phylogeny of the whole community
+set.seed(1) # the plots are placed at random
+op <- par(mfrow = c(2, 3))
+highlightLocalPhylo(neutral, plotSize = 10, nPlots = 3, title = "Neutral")
+highlightLocalPhylo(filtered, plotSize = 10, nPlots = 3, title = "Environmental filtering")
+par(op)
 }
+\seealso{
+Other plots:
+\code{\link[=localPlots]{localPlots()}},
+\code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}},
+\code{\link[=plotSpatialPhylo]{plotSpatialPhylo()}},
+\code{\link[=plotTraitDistribution]{plotTraitDistribution()}},
+\code{\link[=rac]{rac()}},
+\code{\link[=sac]{sac()}}
+
+Other phylogeny:
+\code{\link[=calculatePhylogeneticDispersion]{calculatePhylogeneticDispersion()}},
+\code{\link[=collessImbalance]{collessImbalance()}},
+\code{\link[=nullModel]{nullModel()}},
+\code{\link[=phyloReconstruct]{phyloReconstruct()}},
+\code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}}
+}
+\concept{phylogeny}
+\concept{plots}

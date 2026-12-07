@@ -2,7 +2,7 @@
 % Please edit documentation in R/data-documentation.R
 \name{pPD.positions}
 \alias{pPD.positions}
-\title{Example axis positions and labels for \code{\link{plotPhylogeneticDispersion}}, matching \code{\link{pPD.pvalues}}}
+\title{Example Plot Positions for plotPhylogeneticDispersion()}
 \format{
 A list with 5 entries, determining where the scenarios in \code{\link{pPD.pvalues}} should be plotted and how the axes should be labeled
 \describe{
@@ -17,5 +17,5 @@ A list with 5 entries, determining where the scenarios in \code{\link{pPD.pvalue
 created together with \code{\link{pPD.pvalues}}
 }
 \description{
-Example axis positions and labels for \code{\link{plotPhylogeneticDispersion}}, matching \code{\link{pPD.pvalues}}
+Positions and axis labels of the scenarios in \code{\link{pPD.pvalues}} for \code{\link{plotPhylogeneticDispersion}}.
 }

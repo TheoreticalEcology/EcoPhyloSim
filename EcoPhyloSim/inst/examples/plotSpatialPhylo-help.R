@@ -1,54 +1,19 @@
+## Neutral community with local dispersal, results saved at generations 1000 and 2000
+neutral <- runSimulation(createCompletePar(x = 50, y = 50, dispersal = 1,
+                                           generations = c(1000, 2000), seed = 1))
 
-#Load data
+## Phylogeny, traits and spatial distribution of the last result
+plotSpatialPhylo(neutral)
 
-data(simu.neutral.global)
-data(simu.neutral.local)
-data(simu.envcom.local)
+## Phylogeny and spatial distribution only, or the phylogeny with the traits
+plotSpatialPhylo(neutral, plotTraits = FALSE)
+plotSpatialPhylo(neutral, type = "phylogeny")
 
-#neutral model with global dispersal
-simu <- simu.neutral.global
-   #phylogeny and traits
-   plotSpatialPhylo(simu, type = "phylogeny")
+## The first recorded generation (1000)
+plotSpatialPhylo(neutral, which.result = 1)
 
-   #phylogeny and spatial distribution
-   plotSpatialPhylo(simu, type = "both", plotTraits = FALSE)
-
-   #all three
-   plotSpatialPhylo(simu, type = "both", plotTraits = TRUE)
-
-
- #neutral model with local dispersal
- simu <- simu.neutral.local
-   #phylogeny and traits
-   plotSpatialPhylo(simu, type = "phylogeny")
-
-   #phylogeny and spatial distribution
-   plotSpatialPhylo(simu, type = "both", plotTraits = FALSE)
-
-   #all three
-   plotSpatialPhylo(simu, type = "both", plotTraits = TRUE)
-
-
- #environment and competition model with local dispersal
- simu <- simu.envcom.local
-   #phylogeny and traits
-   plotSpatialPhylo(simu, type = "phylogeny")
-
-   #phylogeny and spatial distribution
-   plotSpatialPhylo(simu, type = "both", plotTraits = FALSE)
-
-   #all three
-   plotSpatialPhylo(simu, type = "both", plotTraits = TRUE)
-
-#Set simulation run with which.result
-#Here, two simulation runs are stored in simu (one with 500 timesteps, one with 1000)
-  par <- createCompletePar(
-     x = 50, y = 50, dispersal = 1,
-     generations = c(500,1000), negativeDD = 1,
-     environment = 0.5, specRate = 1)
-simu <- runSimulation(par)
-
-#Choose to take the first simulation run (default is the last)
-plotSpatialPhylo(simu, which.result = 1)
-
-
+## Environmental filtering: the environmental traits of the species follow
+## the gradient of the environment; plot() is the same as plotSpatialPhylo()
+filtered <- runSimulation(createCompletePar(x = 50, y = 50, dispersal = 1,
+                                            generations = 2000, environment = 1, seed = 1))
+plot(filtered)

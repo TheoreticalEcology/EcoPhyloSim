@@ -2,12 +2,12 @@
 % Please edit documentation in R/utils.R
 \name{getSpecies}
 \alias{getSpecies}
-\title{Get Recent Species}
+\title{Species IDs of a Simulation Result}
 \usage{
 getSpecies(simu, which.result = NULL, sim)
 }
 \arguments{
-\item{simu}{EcoPhyloSim object}
+\item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}.}
 
 \item{which.result}{Integer or integer vector, the results (recorded generations) to use; by default (NULL), the last result; "all" uses all results.}
 
@@ -17,21 +17,23 @@ getSpecies(simu, which.result = NULL, sim)
 For one result, a vector of the species IDs; for several results, a data frame with the columns \code{generation} and \code{species}.
 }
 \description{
-Extracts the IDs of the species of a result of an EcoPhyloSim object.
+Extracts the IDs of the species present in a result of a simulation.
 }
 \examples{
-## Define a parameter set
-par <- createCompletePar(x = 50, y = 50, dispersal = "global", generations = c(500,1000),
-        negativeDD = 1, environment = 0.5, specRate = 1)
+## Neutral community, results saved at generations 1000 and 2000
+simu <- runSimulation(createCompletePar(x = 50, y = 50, generations = c(1000, 2000), seed = 1))
 
-## Run the model
-simu <- runSimulation(par)
-
-## Extract species IDs
-speciesIDs <- getSpecies(simu)
+## Species IDs of the last result, and of all results
+getSpecies(simu)
 getSpecies(simu, which.result = "all")
-
 }
-\author{
-Tankred Ott
+\seealso{
+Other species and traits:
+\code{\link[=expectedRichness]{expectedRichness()}},
+\code{\link[=getAverageTraits]{getAverageTraits()}},
+\code{\link[=getMortalityData]{getMortalityData()}},
+\code{\link[=getSpeciesTraits]{getSpeciesTraits()}},
+\code{\link[=localPlots]{localPlots()}},
+\code{\link[=specRich]{specRich()}}
 }
+\concept{species and traits}

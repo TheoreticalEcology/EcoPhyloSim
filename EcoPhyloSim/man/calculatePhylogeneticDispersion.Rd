@@ -2,20 +2,20 @@
 % Please edit documentation in R/phylogeneticDispersion.R
 \name{calculatePhylogeneticDispersion}
 \alias{calculatePhylogeneticDispersion}
-\title{Null Model Batch Extension}
+\title{Phylogenetic Dispersion of Several Simulations}
 \usage{
 calculatePhylogeneticDispersion(simu, plotlengths = 10, plots = 200,
   replicates = 500, type = "PhylMeta", which.result = NULL,
   reduce = FALSE, fun = "mpd")
 }
 \arguments{
-\item{simu}{An EcoPhyloSim object or a list of EcoPhyloSim objects}
+\item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}, or a list of them, e.g. an \code{\link{EcoPhyloSimList}}.}
 
 \item{plotlengths}{Integer or vector of integers, edge length(s) of the sample plots used in the null models.}
 
-\item{plots}{Integer, number of sample plots}
+\item{plots}{Integer, number of sample plots per simulation and plot size.}
 
-\item{replicates}{Integer, number of replicates}
+\item{replicates}{Integer, number of null communities (or randomizations for "PhylPool" and "SamplePool").}
 
 \item{type}{String, determines which null model should be created. Possible inputs are "PhylMeta" (default), "PhylSample", "PhylPool", "SamplePool" (see details).}
 
@@ -26,29 +26,40 @@ calculatePhylogeneticDispersion(simu, plotlengths = 10, plots = 200,
 \item{fun}{String, currently not used by this function; MPD is always used.}
 }
 \value{
-A list with pValues for each plot in the observed metacommunity; plots with a single species get NA. If you have calculated multiple scenarios, the results can be visualized by \code{\link{plotPhylogeneticDispersion}}.
+A nested list of p-values: \code{output[[t]][[n]]} is, for result \code{t} and simulation \code{n}, a list named by plot size with a vector of one p-value per sample plot for each size in \code{plotlengths}; plots with a single species get NA. For a single simulation, \code{n} is 1. The results of several simulations can be plotted with \code{\link{plotPhylogeneticDispersion}}.
 }
 \description{
-Generates null models for a list of EcoPhyloSim objects as created by \code{\link{runSimulationBatch}} and compares the observed results against them.
+Compares the phylogenetic dispersion of random local plots with null models (see \code{\link{nullModel}}) for one simulation or a list of simulations, e.g. from \code{\link{runSimulationBatch}}, and for several plot sizes.
 }
 \details{
-In the type argument "PhylMeta" is equivalent to \code{\link{nullModel}} with abundance = FALSE, "PhylSample" is equivalent to the same function with abundance = TRUE, whereas the two other options use \code{\link[picante]{ses.mpd}}. "PhylPool" uses the argument null.model = "phylogeny.pool", "SamplePool" is setting null.model to "sample.pool". \cr\cr For more information see \code{\link{nullModel}}. \cr\cr If you choose which.result = NULL (default), the length of the output corresponds to the length of the 'generations' argument in your parameter definition. Otherwise the list has length max(which.result); elements of results not requested are NULL. \cr\cr The structure of the output is organized as follows: with \code{output[[t]]} you will get the results for result (time step) 't'. With \code{output[[t]][[n]]} you will get the results for scenario 'n' at 't'. \code{output[[t]][[n]]} is a list that contains one vector with p values for each element in the plotlengths argument.
+In the type argument "PhylMeta" is equivalent to \code{\link{nullModel}} with abundance = FALSE, "PhylSample" is equivalent to the same function with abundance = TRUE, whereas the two other options use \code{\link[picante]{ses.mpd}}. "PhylPool" uses the argument null.model = "phylogeny.pool", "SamplePool" is setting null.model to "sample.pool". \cr\cr For more information see \code{\link{nullModel}}. \cr\cr The output has length max(which.result), by default the number of recorded results; elements of results not requested are NULL.
 }
 \examples{
+## Neutral community and environmental filtering, both with local dispersal
+pars <- list(createCompletePar(x = 50, y = 50, dispersal = 1, generations = 2000, seed = 1),
+             createCompletePar(x = 50, y = 50, dispersal = 1, generations = 2000,
+                               environment = 1, seed = 1))
+simuList <- runSimulationBatch(pars, progress = FALSE)
 
-## Create a set of parameters
-par1 <- createCompletePar(x = 50, y = 50, dispersal = 0 , generations = c(500,1000),
-        negativeDD = 0, environment = 0.5, specRate = 1)
-par2 <- createCompletePar(x = 50, y = 50, dispersal = 0 , generations = c(500,1000),
-        negativeDD = 1, environment = 0.5, specRate = 1)
+## p-values of 10 local plots for plot sizes 5 and 10, with 50 null communities each
+set.seed(1)
+pValues <- calculatePhylogeneticDispersion(simuList, plotlengths = c(5, 10), plots = 10,
+                                           replicates = 50)
 
-## Merge the parameter sets.
-par <- list(par1,par2)
+## Mean p-value per simulation (columns) and plot size (rows) of the last result
+sapply(pValues[[1]], function(simulation) sapply(simulation, mean, na.rm = TRUE))
 
-## Run the model
-simu <- runSimulationBatch(par, parallel = FALSE)
-
-## Calculate null model and compare the observed results against it
-pValues <- calculatePhylogeneticDispersion(simu, plotlengths = 20, plots = 20,
-                                           replicates = 20, type = "PhylMeta")
+## A single simulation
+calculatePhylogeneticDispersion(simuList[[2]], plotlengths = 10, plots = 10, replicates = 50)
 }
+\seealso{
+\code{\link{nullModel}} for one simulation and plot size.
+
+Other phylogeny:
+\code{\link[=collessImbalance]{collessImbalance()}},
+\code{\link[=highlightLocalPhylo]{highlightLocalPhylo()}},
+\code{\link[=nullModel]{nullModel()}},
+\code{\link[=phyloReconstruct]{phyloReconstruct()}},
+\code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}}
+}
+\concept{phylogeny}

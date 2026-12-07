@@ -2,7 +2,7 @@
 % Please edit documentation in R/utils.R
 \name{getSpeciesTrait}
 \alias{getSpeciesTrait}
-\title{Get Species Trait}
+\title{Deprecated: Traits of the Individuals of a Species}
 \usage{
 getSpeciesTrait(sim, speciesID, trait = "neutral", whichRun = 1)
 }
@@ -19,8 +19,5 @@ getSpeciesTrait(sim, speciesID, trait = "neutral", whichRun = 1)
 Vector, containing the trait values
 }
 \description{
-Deprecated; use \code{\link{getSpeciesTraits}}. Extracts one trait of the individuals of a species.
-}
-\author{
-Tankred Ott
+Deprecated; use \code{\link{getSpeciesTraits}}, which returns all three traits. Extracts one trait of the individuals of a species.
 }

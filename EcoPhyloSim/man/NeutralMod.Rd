@@ -2,7 +2,7 @@
 % Please edit documentation in R/neutralModelR.R
 \name{NeutralMod}
 \alias{NeutralMod}
-\title{Neutral model in R}
+\title{Neutral Model in R}
 \usage{
 NeutralMod(x = 50, y = 50, dispersal = "global", generations = 100,
   specRate = 1, negativeDD = 0, negativeDDCut = 1, seed = NULL,
@@ -61,3 +61,14 @@ rac(simu, which.result = "all")
 \references{
 Hubbell, Stephen P. The unified neutral theory of biodiversity and biogeography (MPB-32). Vol. 32. Princeton University Press, 2001.
 }
+\seealso{
+Other simulation:
+\code{\link{EcoPhyloSim-class}},
+\code{\link{EcoPhyloSimList}},
+\code{\link[=createCompletePar]{createCompletePar()}},
+\code{\link[=createEcoPhyloSimList]{createEcoPhyloSimList()}},
+\code{\link[=runSimulation]{runSimulation()}},
+\code{\link[=runSimulationBatch]{runSimulationBatch()}},
+\code{\link[=simulateReferenceTable]{simulateReferenceTable()}}
+}
+\concept{simulation}

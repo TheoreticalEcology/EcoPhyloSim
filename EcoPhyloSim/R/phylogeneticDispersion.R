@@ -1,15 +1,17 @@
-#' @title Null Model Batch Extension
-#' @description Generates null models for a list of EcoPhyloSim objects as created by \code{\link{runSimulationBatch}} and compares the observed results against them.
-#' @param simu An EcoPhyloSim object or a list of EcoPhyloSim objects
+#' @title Phylogenetic Dispersion of Several Simulations
+#' @description Compares the phylogenetic dispersion of random local plots with null models (see \code{\link{nullModel}}) for one simulation or a list of simulations, e.g. from \code{\link{runSimulationBatch}}, and for several plot sizes.
+#' @param simu A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}, or a list of them, e.g. an \code{\link{EcoPhyloSimList}}.
 #' @param plotlengths Integer or vector of integers, edge length(s) of the sample plots used in the null models.
-#' @param plots Integer, number of sample plots
-#' @param replicates Integer, number of replicates
+#' @param plots Integer, number of sample plots per simulation and plot size.
+#' @param replicates Integer, number of null communities (or randomizations for "PhylPool" and "SamplePool").
 #' @param type String, determines which null model should be created. Possible inputs are "PhylMeta" (default), "PhylSample", "PhylPool", "SamplePool" (see details).
 #' @param which.result Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used. You can choose one or several results (e.g. which.result = c(1, 2)), or use all results with which.result = "all".
 #' @param reduce Logical, currently not used by this function (reserved for a future implementation; has no effect on the output).
 #' @param fun String, currently not used by this function; MPD is always used.
-#' @details In the type argument "PhylMeta" is equivalent to \code{\link{nullModel}} with abundance = FALSE, "PhylSample" is equivalent to the same function with abundance = TRUE, whereas the two other options use \code{\link[picante]{ses.mpd}}. "PhylPool" uses the argument null.model = "phylogeny.pool", "SamplePool" is setting null.model to "sample.pool". \cr\cr For more information see \code{\link{nullModel}}. \cr\cr If you choose which.result = NULL (default), the length of the output corresponds to the length of the 'generations' argument in your parameter definition. Otherwise the list has length max(which.result); elements of results not requested are NULL. \cr\cr The structure of the output is organized as follows: with `output[[t]]` you will get the results for result (time step) 't'. With `output[[t]][[n]]` you will get the results for scenario 'n' at 't'. `output[[t]][[n]]` is a list that contains one vector with p values for each element in the plotlengths argument.
-#' @return A list with pValues for each plot in the observed metacommunity; plots with a single species get NA. If you have calculated multiple scenarios, the results can be visualized by \code{\link{plotPhylogeneticDispersion}}.
+#' @details In the type argument "PhylMeta" is equivalent to \code{\link{nullModel}} with abundance = FALSE, "PhylSample" is equivalent to the same function with abundance = TRUE, whereas the two other options use \code{\link[picante]{ses.mpd}}. "PhylPool" uses the argument null.model = "phylogeny.pool", "SamplePool" is setting null.model to "sample.pool". \cr\cr For more information see \code{\link{nullModel}}. \cr\cr The output has length max(which.result), by default the number of recorded results; elements of results not requested are NULL.
+#' @return A nested list of p-values: \code{output[[t]][[n]]} is, for result \code{t} and simulation \code{n}, a list named by plot size with a vector of one p-value per sample plot for each size in \code{plotlengths}; plots with a single species get NA. For a single simulation, \code{n} is 1. The results of several simulations can be plotted with \code{\link{plotPhylogeneticDispersion}}.
+#' @seealso \code{\link{nullModel}} for one simulation and plot size.
+#' @family phylogeny
 #' @example /inst/examples/phylogeneticDispersion-help.R
 #'
 #' @export

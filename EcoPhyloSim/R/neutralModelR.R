@@ -1,4 +1,4 @@
-#' @title Neutral model in R
+#' @title Neutral Model in R
 #' @description A simple neutral model of community assembly (Hubbell 2001), written in R, for teaching and testing. It is a separate implementation that follows the rules of the C++ model of \code{\link{runSimulation}}, with the differences listed in Details, and returns an object of class \code{EcoPhyloSim} with a species matrix only.
 #' @param x Integer, dimension of the landscape in x-direction; the grid must have at least 2 cells (x * y >= 2)
 #' @param y Integer, dimension of the landscape in y-direction
@@ -18,6 +18,7 @@
 #' The model is slow and only suitable for small landscapes. The output contains the species matrix (\code{specMat}) and the parameters (\code{Model}), so that functions that only need the species matrix, such as \code{\link{specRich}}, \code{\link{rac}}, \code{\link{sac}} and \code{\link{localPlots}}, can be used. There is no phylogeny and there are no traits, so functions that need them (e.g. \code{plot()} and \code{summary()}) do not work.
 #' @references Hubbell, Stephen P. The unified neutral theory of biodiversity and biogeography (MPB-32). Vol. 32. Princeton University Press, 2001.
 #' @return An object of class \code{EcoPhyloSim}, see \code{\link{runSimulation}}. Each element of \code{Output} contains only \code{specMat}, a matrix of species IDs with \code{y} rows and \code{x} columns.
+#' @family simulation
 #' @example /inst/examples/neutralModelR-help.R
 #' @export
 NeutralMod <- function(x = 50, y = 50, dispersal = "global", generations = 100, specRate = 1,

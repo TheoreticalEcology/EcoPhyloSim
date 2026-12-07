@@ -1,9 +1,10 @@
-#' @title Phylogeny Reconstruction
-#' @description reconstructs a phylogeny from a neutral trait matrix as returned by \code{\link{runSimulation}}
-#' @param simu An object of class "EcoPhyloSim"
+#' @title Reconstruct a Phylogeny from the Neutral Traits
+#' @description Reconstructs a phylogeny of the species of a simulation result by hierarchical clustering (\code{\link[stats]{hclust}}) of their mean neutral traits, e.g. to compare it with the true phylogeny of the simulation.
+#' @param simu A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}.
 #' @param which.result Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.
-#' @param ...  Additional arguments to be passed to function \code{\link{hclust}}
-#' @return An object of class 'phylo'
+#' @param ... Optionally the agglomeration method of \code{\link[stats]{hclust}}, given without name after \code{which.result}, e.g. \code{phyloReconstruct(simu, NULL, "average")}; by default "complete".
+#' @return An object of class "phylo" with tips named "s" followed by the species ID, as in the phylogeny of the simulation.
+#' @family phylogeny
 #' @example /inst/examples/reconstructPhylogeny-help.R
 #' @export
 #' 

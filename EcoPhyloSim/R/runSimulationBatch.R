@@ -1,5 +1,5 @@
-#' @title Batch runner
-#' @description A model of species community assembly under different assembly mechanisms, using parallel computing to make use of multi core CPUs and clusters in order to reduce computation time. The function is an extension to \link{runSimulation} in order to accelerate the simulation of multiple scenarios.
+#' @title Run Several Simulations, Optionally in Parallel
+#' @description Runs \code{\link{runSimulation}} for each of a list of parameter sets, sequentially or in parallel on several cores, e.g. to compare scenarios or to run replicates.
 #' @param pars A list of parameter sets as created by \code{\link{createCompletePar}} 
 #' @param parallel FALSE (default) for sequential runs, or an integer giving the number of cores used for parallel computing. If parallel = TRUE or "auto", n-1 cores are used.
 #' @param backup Logical, determining whether the results of the individual scenario runs should be saved with saveRDS() as \emph{scenario}.rds in the working directory (advised if the simulation takes a long time, or if the individual scenarios vary greatly in runtime. Default is FALSE)
@@ -7,7 +7,8 @@
 #' @param progress Logical, if TRUE (default), reports the start and the total runtime as messages and, for sequential runs in interactive sessions (not while knitting a document), shows a progress bar over the simulations.
 #' @param onError "stop" (default) to stop with an error if a simulation fails (sequential runs finish the remaining simulations first), or "NA" to return NA for each failed simulation, with the error message as attribute "error" and a warning that lists the failed simulations.
 #' @return An object of class \code{\link{EcoPhyloSimList}}; with \code{strip = "summaries"}, a data frame with one row per simulation and the columns \code{simulation} (its position in \code{pars}), \code{result}, \code{generation} and the statistics (NA for a simulation that failed); with a function as \code{strip}, a plain list with one element per simulation.
-#' @details This function uses the \pkg{foreach} and \pkg{doParallel} packages to compute the model scenarios in parallel on several cores. \cr\cr The phylogeny is passed to R in the newick format and parsed to an object of class "phylo" with the function \code{\link[ape]{read.tree}} from the \pkg{ape} package.
+#' @details This function uses the \pkg{foreach} and \pkg{doParallel} packages to run the simulations in parallel on several cores. If the parameter sets have a \code{scenario} (see \code{\link{createCompletePar}}), the elements of the result are named after it. \cr\cr For a reference table of parameters and summary statistics, e.g. for approximate Bayesian computation, see \code{\link{simulateReferenceTable}}. \cr\cr The phylogeny is passed to R in the newick format and parsed to an object of class "phylo" with the function \code{\link[ape]{read.tree}} from the \pkg{ape} package.
+#' @family simulation
 #' @example /inst/examples/runSimulationBatch-help.R
 #' @importFrom foreach foreach %dopar% %do%
 #' @export

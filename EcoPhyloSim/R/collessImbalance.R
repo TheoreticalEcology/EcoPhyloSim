@@ -1,13 +1,17 @@
-#' @title Colless' imbalance
-#' @description Calculates the Colless' imbalance for a Phylogeny.
-#' @param simu An object of class "EcoPhyloSim"
+#' @title Colless' Imbalance of the Phylogeny
+#' @description Calculates Colless' index of imbalance of the phylogeny of a simulation result.
+#' @param simu A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}
 #' @param which.result Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.
 #' @param useApTreeshape Deprecated and ignored. The Colless index is now computed internally; the (archived) apTreeshape package is no longer required. Kept only for backward compatibility. Note that \code{useApTreeshape = FALSE} previously returned the normalized index \code{2 * sum / ((n - 1) * (n - 2))}; this normalization is no longer available.
 #' @param norm Normalization: Either NULL (raw Colless index), "yule" or "pda".
 #' @param dropFossils Logical, if TRUE (default), extinct lineages are removed with \code{ape::drop.fossil} before the index is computed.
-#' @return A numeric value for the Colless' Imbalance
+#' @return Colless' index, a number. For a result with only one species, which has no phylogeny, the function stops with an error.
 #' @details Multifurcations are resolved deterministically (\code{random = FALSE}) with \code{\link[ape]{multi2di}} before the index is computed, because the Colless index is only defined for binary trees.
 #' @references Colless, D. H. "Review of phylogenetics: the theory and practice of phylogenetic systematics." Syst. Zool 31 (1982): 100-104.
+#' @seealso \code{summary()} of a simulation (see \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}) and \code{\link{calculateSummaryStatistics}}, which report the Yule-normalized index (\code{norm = "yule"}).
+#' @family phylogeny
+#' @family summary statistics
+#' @example inst/examples/collessImbalance-help.R
 #' @export
 
 collessImbalance <- function(simu, which.result = NULL, useApTreeshape = FALSE, norm = NULL, dropFossils = TRUE){

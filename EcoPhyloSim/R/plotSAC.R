@@ -1,22 +1,22 @@
 
 #' @title Species Area Curve
-#' @description Plots the species area curve for a given community. 
-#' @param simu Simulation output of the class "EcoPhyloSim", usually consisting of several lists. Needs at least the spatial distribution of the species stored in a matrix ($specMat)
+#' @description Plots the species area curve of a simulation result, the mean number of species in square subplots as a function of their area, and returns its values.
+#' @param simu A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}; only the species matrices (\code{specMat}) are used.
 #' @param which.result Integer or integer vector, determines which results should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used. With several results, e.g. \code{c(18, 19, 20)}, or "all", these results are shown in one plot (see 'Details').
 #' @param plotSize Integer or integer vector, edge length(s) of the subplots in grid cells (not their area). If not provided, up to 10 logarithmically spaced plot sizes between 2 and the shorter side of the grid will be used.
-#' @param nPlots Integer, number of subplots per size from which the mean species richness is calculated.
+#' @param nPlots Integer, number of random subplots per size from which the mean species richness is calculated.
 #' @param plot Logical determining whether to plot the SAC or not
 #' @param title String, determining the title of the plot
-#' @param nested Logical, determining whether nested subplots should be used.
+#' @param nested Logical, determining whether nested subplots should be used (see \code{\link{localPlots}}).
 #' @param size,rep Deprecated names of \code{plotSize} and \code{nPlots}.
-#' @details Displays the accumulated species richness as a function of plot size. It serves as an indicator for the clustering of a species community. A positively bent curve usually indicates clustering since an increase in plot size leads to an increase in species richness while a negatively bent curve indicates a more neutral distribution of species within the community. \cr\cr If which.result = "all" or contains several results, these results are shown in one plot. The colors of the lines are plotted as a gradient from blue (first results) to red (end result).
+#' @details The subplots are drawn at random positions with \code{\link{localPlots}}, so the curve depends on R's random number generator; use \code{set.seed()} for reproducible results. Spatial clustering of species, e.g. with local dispersal, lowers the number of species in small subplots compared with randomly distributed species (see Examples). \cr\cr If which.result = "all" or contains several results, these results are shown in one plot. The colors of the lines are plotted as a gradient from blue (first results) to red (end result).
 #' @return A data frame with the plot area (plotSize^2), the mean species richness and its 5% and 95% quantiles; with several results, the rows of all results with a column \code{generation}. Returned invisibly if \code{plot = TRUE}.
+#' @seealso \code{\link{rac}} for the rank abundance curve.
+#' @family plots
 #' @example /inst/examples/plotSAC-help.R
-
 #' @export
-#' 
 ## Modification of the SAC function to plot all recorded time steps
-sac <- function(simu, which.result = NULL, plotSize = NULL, nPlots = 50, plot = T, title = "SAC", nested = FALSE, size, rep){
+sac <- function(simu, which.result = NULL, plotSize = NULL, nPlots = 50, plot = TRUE, title = "SAC", nested = FALSE, size, rep){
   size <- renamedArg(plotSize, size, missing(plotSize), missing(size), "plotSize", "size")
   n <- renamedArg(nPlots, rep, missing(nPlots), missing(rep), "nPlots", "rep")
   

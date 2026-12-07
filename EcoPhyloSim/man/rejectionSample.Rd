@@ -2,7 +2,7 @@
 % Please edit documentation in R/runPhylosimAnalysis.R
 \name{rejectionSample}
 \alias{rejectionSample}
-\title{Rejection Sampling}
+\title{Deprecated: Rejection Sampling}
 \usage{
 rejectionSample(params, summaries, nDraws = 10, eQuantile = 0.025,
   nCores = "auto", sumFun = median)
@@ -24,8 +24,8 @@ rejectionSample(params, summaries, nDraws = 10, eQuantile = 0.025,
 A matrix containing the true parameters postfixed with "_true" and the estimated parameters postfixed with "_estimated".
 }
 \description{
-Applies rejection sampling.
+Deprecated; use \code{\link{simulateReferenceTable}} and the packages abc or abcrf. Applies rejection sampling to a table of parameters and summary statistics.
 }
-\author{
-Tankred Ott
+\seealso{
+\code{\link{rejectionSamplePhylosimAnalysis}} for the files of \code{\link{runPhylosimAnalysis}}, and \code{\link{simulateReferenceTable}} with the packages abc or abcrf, which replace both.
 }

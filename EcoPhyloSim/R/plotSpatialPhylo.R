@@ -1,16 +1,19 @@
-#' @title Phylogeny And Spatial Abundance Plot
-#' @description Plots the phylogeny tree, the spatial abundance of the evolved species and their traits.
-#' @param simu Simulation output of the class "EcoPhyloSim", usually consisting of several lists. Needs to contain at least the spatial species matrix ($specMat) and the phylogeny ($phylogeny)   
-#' @param type defines what to plot. "spatial" plots the spatial abundance, "phylogeny" the phylogeny tree. "both" plots both of them side by side
-#' @param plotTraits logical, defines if the traits should be plotted 
+#' @title Plot the Phylogeny, Traits and Spatial Distribution of Species
+#' @description Plots the phylogeny of the extant species, their mean traits and their spatial distribution in the grid. \code{plot(simu)} for a simulation \code{simu} is the same as \code{plotSpatialPhylo(simu)}; further arguments of \code{plot()} are passed to \code{plotSpatialPhylo()}.
+#' @param simu A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}. It needs the species matrix (\code{specMat}) and the phylogeny (\code{phylogeny}), and with \code{plotTraits = TRUE} also the trait and environment matrices.
+#' @param type What to plot: "spatial" the spatial distribution, "phylogeny" the phylogeny, "both" (default) both of them side by side.
+#' @param plotTraits Logical, whether to plot the mean environment and the mean traits of each species in an extra panel (see \code{\link{getAverageTraits}}), as points whose size is proportional to the value.
 #' @param which.result Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.
 #' @param plot Deprecated name of \code{type}.
-#' @details The tip labels of the phylogeny tree are colored according to the spatial abundance plot.
+#' @details The tip labels of the phylogeny are colored like the species in the spatial distribution; closely related species get similar colors.
+#' @return No useful value; the functions are called for the plot (invisibly, they return graphical parameters).
+#' @family plots
+#' @order 1
 #' @example /inst/examples/plotSpatialPhylo-help.R
 #' @import ape
 #' 
 #' @export
-plotSpatialPhylo <- function (simu, type = "both", plotTraits = T, which.result = NULL, plot){
+plotSpatialPhylo <- function (simu, type = "both", plotTraits = TRUE, which.result = NULL, plot){
   type <- renamedArg(type, plot, missing(type), missing(plot), "type", "plot")
   
   oldpar<-par()

@@ -1,7 +1,7 @@
 
-#' @title Summary Statistics
+#' @title Summary Statistics of a Simulation
 #' @description Calculates summary statistics of one or several results of a simulation of class "EcoPhyloSim".
-#' @param simu Simulation output of the class "EcoPhyloSim"
+#' @param simu A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}.
 #' @param which.result Integer or integer vector, the results (recorded generations) to use; by default (NULL), the last result; "all" uses all results.
 #' @param statistics Character, the name of a set of statistics ("descriptive", the default, or "legacy") or a vector of names of statistics of the descriptive set (see Details).
 #' @param strict Deprecated. Use \code{complete.cases()} on the returned data frame instead.
@@ -16,7 +16,7 @@
 #'   \item{gamma}{Gamma statistic of the extant species (see \code{\link[ape]{gammaStat}}); NA for fewer than 3 species.}
 #'   \item{meanSpeciesAge}{Mean age of the species in generations, estimated from the species IDs: IDs are counted up at each speciation, so the age of species i at generation G is approximately \code{G * (1 - i / max(ID))}, assuming a constant rate of speciation. NA if only one species is left.}
 #' }
-#' corTraitEnv is NA without traits (\code{\link{NeutralMod}}), and the phylogenetic statistics and meanSpeciesAge without a phylogeny (one species, or \code{NeutralMod}). For the phylogenetic statistics, the tree contains the extant species, and polytomies are resolved with \code{ape::multi2di(random = FALSE)}. The vignette "EcoPhyloSim model" shows how these statistics respond to the processes of the model.
+#' corTraitEnv is NA without traits (\code{\link{NeutralMod}}), and the phylogenetic statistics and meanSpeciesAge without a phylogeny (one species, or \code{NeutralMod}). For the phylogenetic statistics, the tree contains the extant species, and polytomies are resolved with \code{ape::multi2di(random = FALSE)}. The vignette "EcoPhyloSim model: processes and community patterns" (\code{vignette("ModelDescription", package = "EcoPhyloSim")}) shows how these statistics respond to the processes of the model.
 #'
 #' The set "legacy" contains the statistics of versions before 0.3.3; it is deprecated and will be removed in version 0.4 and can only be selected as a whole:
 #' \describe{
@@ -39,6 +39,8 @@
 #'
 #' If \code{calculateSummaries = TRUE} in \code{\link{createCompletePar}}, \code{\link{runSimulation}} stores the descriptive statistics of the last result in its element \code{summaries} of \code{$Output}.
 #' @return A data frame with one row per result: the name of the result in \code{$Output} (\code{result}), its \code{generation}, and one column per statistic.
+#' @seealso \code{summary()} of a simulation (see \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}) for a short overview, and \code{\link{simulateReferenceTable}} for the statistics of many simulations.
+#' @family summary statistics
 #' @example /inst/examples/summaryStatistics-help.R
 #' @export
 calculateSummaryStatistics <- function(simu, which.result = NULL, statistics = "descriptive", strict, simulation) {

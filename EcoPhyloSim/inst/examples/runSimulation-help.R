@@ -1,22 +1,15 @@
- library(EcoPhyloSim)
-# Define a parameter set
-par <- createCompletePar(x = 50, y = 50, dispersal = 1 , generations = c(500, 1000),
-        negativeDD = 0, environment = 0, specRate = 1, fission = 0, redQueen=0, redQueenStrength=0,
-        protracted=0)
-
-# Run the model
+## Local dispersal and environmental filtering, results saved at generations 1000 and 2000
+par <- createCompletePar(x = 50, y = 50, dispersal = 1, generations = c(1000, 2000),
+                         environment = 1, seed = 1)
 simu <- runSimulation(par)
+simu
+summary(simu)
 
+## Phylogeny, traits and spatial distribution of the last result;
+## the same as plotSpatialPhylo(simu)
 plot(simu)
 
-# Look at the phylogeny (requires package 'ape')
-require(ape)
-
-# Get the phylogeny of the last run. In this example this is after 1000 generations.
-phylogeny <- simu$Output[[2]]$phylogeny
-
-# Display the results (with the default prunePhylogeny = TRUE, only extant species)
-plot(phylogeny)
-
-#Look at the species area relation
-sac(simu, plotSize = c(1,10,30,50), nPlots = 100, plot= TRUE)
+## The result at generation 1000 (see ?"EcoPhyloSim-class" for the structure)
+names(simu$Output)
+plot(simu$Output$gen1000$phylogeny) # extant species only (prunePhylogeny = TRUE)
+specRich(simu, which.result = 1)

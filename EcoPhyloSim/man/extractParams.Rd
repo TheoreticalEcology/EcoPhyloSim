@@ -2,12 +2,12 @@
 % Please edit documentation in R/runPhylosimAnalysis.R
 \name{extractParams}
 \alias{extractParams}
-\title{Extract params}
+\title{Deprecated: Extract Parameters from a List of Parameter Sets}
 \usage{
 extractParams(parList, params, outFormat = "df")
 }
 \arguments{
-\item{parList}{List of phylosim parameter objects}
+\item{parList}{List of parameter sets created by \code{\link{createCompletePar}}}
 
 \item{params}{Vector of parameter names to extract}
 
@@ -17,8 +17,8 @@ extractParams(parList, params, outFormat = "df")
 A data frame with one column per parameter in params.
 }
 \description{
-Extracts parameters from a list of PhyloSim parameter objects.
+Deprecated; use \code{\link{simulateReferenceTable}}. Extracts parameters from a list of parameter sets.
 }
-\author{
-Tankred Ott
+\seealso{
+\code{\link{simulateReferenceTable}}, which replaces the functions of this pipeline.
 }

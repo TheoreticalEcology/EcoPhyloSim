@@ -2,7 +2,7 @@
 % Please edit documentation in R/data-documentation.R
 \name{modelHistory}
 \alias{modelHistory}
-\title{Model history: simulation results across releases}
+\title{Model History: Simulation Results Across Releases}
 \format{
 A list with three entries:
 \describe{
@@ -19,7 +19,7 @@ shannon, conspecificNeighbors, corTraitEnv, sdCompetitionTrait, colless,
 gamma, meanSpeciesAge, corAgeAbundance, cndd) and the
 \code{runtime} of the core simulation in seconds, the share of failed
 simulations (\code{failed}), treeHeight, evenness, dominance,
-sdNeutralTrait and mpdLocal (see the vignette "Model history").}
+sdNeutralTrait and mpdLocal (see the vignette "Model history: how simulation results changed between releases").}
 \item{changes}{data frame of the releases and the changes of the model code
 that alter results: \code{date}, \code{kind} (release or change), release
 \code{version}, \code{commit}, issue \code{reference}, \code{type} (N: results
@@ -39,5 +39,5 @@ Simulated and built with the scripts in the folder
 \description{
 Summaries of the same simulation design run with each release of the package,
 and the changes of the model code that alter simulation results. Used in the
-vignette "Model history".
+vignette "Model history: how simulation results changed between releases".
 }

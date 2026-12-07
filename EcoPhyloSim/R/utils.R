@@ -1,22 +1,11 @@
-#' @title Get Recent Species
-#' @description Extracts the IDs of the species of a result of an EcoPhyloSim object.
-#' @param simu EcoPhyloSim object
+#' @title Species IDs of a Simulation Result
+#' @description Extracts the IDs of the species present in a result of a simulation.
+#' @param simu A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}.
 #' @param which.result Integer or integer vector, the results (recorded generations) to use; by default (NULL), the last result; "all" uses all results.
 #' @param sim Deprecated name of \code{simu}.
 #' @return For one result, a vector of the species IDs; for several results, a data frame with the columns \code{generation} and \code{species}.
-#' @author Tankred Ott
-#' @examples
-#' ## Define a parameter set
-#' par <- createCompletePar(x = 50, y = 50, dispersal = "global", generations = c(500,1000),
-#'         negativeDD = 1, environment = 0.5, specRate = 1)
-#'
-#' ## Run the model
-#' simu <- runSimulation(par)
-#'
-#' ## Extract species IDs
-#' speciesIDs <- getSpecies(simu)
-#' getSpecies(simu, which.result = "all")
-#'
+#' @family species and traits
+#' @example inst/examples/utils-getSpecies-help.R
 #' @export
 getSpecies <- function (simu, which.result = NULL, sim) {
   simu <- renamedArg(simu, sim, missing(simu), missing(sim), "simu", "sim")
@@ -26,14 +15,13 @@ getSpecies <- function (simu, which.result = NULL, sim) {
   data.frame(generation = rep(modelGenerations(simu$Model)[which.result], lengths(ids)), species = unlist(ids))
 }
 
-#' @title Get Species Trait
-#' @description Deprecated; use \code{\link{getSpeciesTraits}}. Extracts one trait of the individuals of a species.
+#' @title Deprecated: Traits of the Individuals of a Species
+#' @description Deprecated; use \code{\link{getSpeciesTraits}}, which returns all three traits. Extracts one trait of the individuals of a species.
 #' @param sim EcoPhyloSim object
 #' @param speciesID Integer, species ID
 #' @param trait String, determining which trait should be returned ("environment", "competition", "neutral"). Default is "neutral".
 #' @param whichRun Integer, specifying from which result the data should be collected (default: the first).
 #' @return Vector, containing the trait values
-#' @author Tankred Ott
 #' @export
 getSpeciesTrait <- function (sim, speciesID, trait="neutral", whichRun = 1) {
   if (.firstWarning("getSpeciesTrait")) .Deprecated("getSpeciesTraits", old = "getSpeciesTrait")
@@ -42,26 +30,16 @@ getSpeciesTrait <- function (sim, speciesID, trait="neutral", whichRun = 1) {
   getSpeciesTraits(sim, speciesID, which.result = whichRun)[[col]]
 }
 
-#' @title Get Species Traits
-#' @description Extracts the traits of the individuals of a species from a result of an EcoPhyloSim object.
-#' @param simu EcoPhyloSim object
+#' @title Traits of the Individuals of a Species
+#' @description Extracts the traits of the individuals of a species from a result of a simulation.
+#' @param simu A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}.
 #' @param speciesID Integer, species ID
 #' @param which.result Integer, the result (recorded generation) to use; by default (NULL), the last result.
 #' @param sim,whichRun Deprecated names of \code{simu} and \code{which.result}.
 #' @return A data frame with one row per individual of the species and the columns \code{envTrait}, \code{compTrait} and \code{neutralTrait}.
-#' @author Tankred Ott
-#' @examples
-#' ## Define a parameter set
-#' par <- createCompletePar(x = 50, y = 50, generations = c(500,1000),
-#'         negativeDD = 1, environment = 0.5, specRate = 1)
-#'
-#' ## Run the model
-#' simu <- runSimulation(par)
-#'
-#' ## Traits of the individuals of the first species
-#' traits <- getSpeciesTraits(simu, getSpecies(simu)[1])
-#' hist(traits$envTrait)
-#'
+#' @seealso \code{\link{getAverageTraits}} for the mean traits of each species.
+#' @family species and traits
+#' @example inst/examples/utils-getSpeciesTraits-help.R
 #' @export
 getSpeciesTraits <- function (simu, speciesID, which.result = NULL, sim, whichRun) {
   simu <- renamedArg(simu, sim, missing(simu), missing(sim), "simu", "sim")

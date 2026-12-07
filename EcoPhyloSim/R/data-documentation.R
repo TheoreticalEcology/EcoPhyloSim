@@ -1,62 +1,36 @@
-#' Simulation output of community assembly with local dispersal under the influence of environment and competition
+#' Example Simulation with Environmental Filtering and Competition
+#'
+#' A simulation result stored with the package: environmental filtering (strength 0.5) and negative density dependence (strength 1, neighborhood radius 1) with local dispersal (\code{dispersal = 1}) on 100 x 100 cells after 10,000 generations, with \code{specRate = 1}. It has 42 species. The model, including its random number generator, has changed since (see the vignette "Model history: how simulation results changed between releases", \code{vignette("ModelHistory", package = "EcoPhyloSim")}), so a new simulation with the same parameters and seed does not reproduce it.
 #'
 #' @name simu.envcom.local
-#' @format A list containing two lists: The model output and the model input. The model output is described here
-#' \describe{
-#'   \item{specMat}{species matrix, a matrix containing the species ID of the individual in each cell}
-#'   \item{traitMat}{trait matrix, a matrix containing the environmental trait of the individual in each cell (corresponding to the species matrix)}
-#'   \item{envMat}{environment matrix, contains the environmental conditions for each cell}
-#'   \item{compMat}{competition matrix, contains the competition attribute for each cell}
-#'   \item{neutMat}{neutral matrix, contains the neutral traits}
-#'   \item{phylogeny}{phylogeny of the community, an object of class 'phylo'}
-#'   \item{phyloTXT}{the phylogeny in Newick format}
-#'    }
+#' @format An object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}, a list with the parameters (\code{$Model}) and one result (\code{$Output$gen10000}) with the matrices \code{specMat}, \code{traitMat}, \code{envMat}, \code{compMat} and \code{neutMat}, the \code{phylogeny} and \code{phyloTXT} (see \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}). The parameters are stored in the format of the version that created them, e.g. \code{negativeDD} and \code{environment} as TRUE or FALSE with the strengths in \code{compStrength} and \code{envStrength}.
 #' @source created with \code{\link{runSimulation}} of an early version; names updated to version 0.3.3 with the script \code{EcoPhyloSim/data-raw/exampleSimulations.R} in the package repository
+#' @family example simulations
 NULL
 
-
-
-
-
-#' Simulation output of community assembly with local dispersal under neutral conditions
+#' Example Simulation of a Neutral Community with Local Dispersal
+#'
+#' A simulation result stored with the package: a neutral community with local dispersal (\code{dispersal = 1}) on 100 x 100 cells after 10,000 generations, with \code{specRate = 1}. It has 15 species. The model, including its random number generator, has changed since (see the vignette "Model history: how simulation results changed between releases", \code{vignette("ModelHistory", package = "EcoPhyloSim")}), so a new simulation with the same parameters and seed does not reproduce it.
 #'
 #' @name simu.neutral.local
-#' @format A list containing two lists: The model output and the model input. The model output is described here
-#' \describe{
-#'   \item{specMat}{species matrix, a matrix containing the species ID of the individual in each cell}
-#'   \item{traitMat}{trait matrix, a matrix containing the environmental trait of the individual in each cell (corresponding to the species matrix)}
-#'   \item{envMat}{environment matrix, contains the environmental conditions for each cell}
-#'   \item{compMat}{competition matrix, contains the competition attribute for each cell}
-#'   \item{neutMat}{neutral matrix, contains the neutral traits}
-#'   \item{phylogeny}{phylogeny of the community, an object of class 'phylo'}
-#'   \item{phyloTXT}{the phylogeny in Newick format}
-#'    }
+#' @format An object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}, a list with the parameters (\code{$Model}) and one result (\code{$Output$gen10000}) with the matrices \code{specMat}, \code{traitMat}, \code{envMat}, \code{compMat} and \code{neutMat}, the \code{phylogeny} and \code{phyloTXT} (see \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}). The parameters are stored in the format of the version that created them, e.g. \code{negativeDD} and \code{environment} as TRUE or FALSE with the strengths in \code{compStrength} and \code{envStrength}.
 #' @source created with \code{\link{runSimulation}} of an early version; names updated to version 0.3.3 with the script \code{EcoPhyloSim/data-raw/exampleSimulations.R} in the package repository
+#' @family example simulations
 NULL
 
-
-
-
-
-
-
-#' Simulation output of community assembly with global dispersal under neutral conditions
+#' Example Simulation of a Neutral Community with Global Dispersal
+#'
+#' A simulation result stored with the package: a neutral community with global dispersal on 100 x 100 cells after 10,000 generations, with \code{specRate = 1}. It has 13 species. The model, including its random number generator, has changed since (see the vignette "Model history: how simulation results changed between releases", \code{vignette("ModelHistory", package = "EcoPhyloSim")}), so a new simulation with the same parameters and seed does not reproduce it.
 #'
 #' @name simu.neutral.global
-#' @format A list containing two lists: The model output and the model input. The model output is described here
-#' \describe{
-#'   \item{specMat}{species matrix, a matrix containing the species ID of the individual in each cell}
-#'   \item{traitMat}{trait matrix, a matrix containing the environmental trait of the individual in each cell (corresponding to the species matrix)}
-#'   \item{envMat}{environment matrix, contains the environmental conditions for each cell}
-#'   \item{compMat}{competition matrix, contains the competition attribute for each cell}
-#'   \item{neutMat}{neutral matrix, contains the neutral traits}
-#'   \item{phylogeny}{phylogeny of the community, an object of class 'phylo'}
-#'   \item{phyloTXT}{the phylogeny in Newick format}
-#'    }
+#' @format An object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}, a list with the parameters (\code{$Model}) and one result (\code{$Output$gen10000}) with the matrices \code{specMat}, \code{traitMat}, \code{envMat}, \code{compMat} and \code{neutMat}, the \code{phylogeny} and \code{phyloTXT} (see \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}). The parameters are stored in the format of the version that created them, e.g. \code{negativeDD} and \code{environment} as TRUE or FALSE with the strengths in \code{compStrength} and \code{envStrength}.
 #' @source created with \code{\link{runSimulation}} of an early version; names updated to version 0.3.3 with the script \code{EcoPhyloSim/data-raw/exampleSimulations.R} in the package repository
+#' @family example simulations
 NULL
 
-#' Example p-values for the phylogenetic dispersion null model, used to demonstrate \code{\link{plotPhylogeneticDispersion}}
+#' Example P-Values of Phylogenetic Dispersion
+#'
+#' P-values of the phylogenetic dispersion null model for 28 scenarios, used in the examples of \code{\link{plotPhylogeneticDispersion}}.
 #'
 #' @name pPD.pvalues
 #' @format A list of length 1, wrapping a list of 28 scenarios (one for each combination of the 7 x-axis and 4 y-axis positions in \code{\link{pPD.positions}}). Each scenario is itself a list of 9 elements, named "2" to "10", corresponding to the sample plot sizes (argument \code{plotlengths}) used when the data was generated with \code{\link{calculatePhylogeneticDispersion}}. Each of these holds a numeric vector of p-values, one for each of the 200 sample plots drawn for that scenario/plot-size combination.
@@ -68,7 +42,9 @@ NULL
 NULL
 
 
-#' Example axis positions and labels for \code{\link{plotPhylogeneticDispersion}}, matching \code{\link{pPD.pvalues}}
+#' Example Plot Positions for plotPhylogeneticDispersion()
+#'
+#' Positions and axis labels of the scenarios in \code{\link{pPD.pvalues}} for \code{\link{plotPhylogeneticDispersion}}.
 #'
 #' @name pPD.positions
 #' @format A list with 5 entries, determining where the scenarios in \code{\link{pPD.pvalues}} should be plotted and how the axes should be labeled
@@ -83,9 +59,9 @@ NULL
 NULL
 
 
-#' Summaries of simulations on how the model outputs depend on the parameters
+#' Summaries of Simulations on How the Model Outputs Depend on the Parameters
 #'
-#' Used in the vignette "EcoPhyloSim model" (chapters "Overview", "Processes" and "Community patterns") to show
+#' Used in the vignette "EcoPhyloSim model: processes and community patterns" (chapters "Overview", "Processes" and "Community patterns") to show
 #' how the outputs of the model respond to its parameters, how fast they reach equilibrium and how long the simulations take.
 #'
 #' @name packageBehavior
@@ -136,16 +112,15 @@ NULL
 #' @source simulated and built with the scripts in the folder
 #' \code{EcoPhyloSim/data-raw/model-behavior} of the package repository
 #' (\url{https://github.com/TheoreticalEcology/EcoPhyloSim}), from the run of the
-#' current release (archive named in \code{info$archive}); its \code{README.md}
-#' describes how to regenerate the data.
+#' current release (archive named in \code{info$archive}); its \code{README.md} describes how to regenerate the data.
 NULL
 
 
-#' Model history: simulation results across releases
+#' Model History: Simulation Results Across Releases
 #'
 #' Summaries of the same simulation design run with each release of the package,
 #' and the changes of the model code that alter simulation results. Used in the
-#' vignette "Model history".
+#' vignette "Model history: how simulation results changed between releases".
 #'
 #' @name modelHistory
 #' @format A list with three entries:
@@ -163,7 +138,7 @@ NULL
 #'   gamma, meanSpeciesAge, corAgeAbundance, cndd) and the
 #'   \code{runtime} of the core simulation in seconds, the share of failed
 #'   simulations (\code{failed}), treeHeight, evenness, dominance,
-#'   sdNeutralTrait and mpdLocal (see the vignette "Model history").}
+#'   sdNeutralTrait and mpdLocal (see the vignette "Model history: how simulation results changed between releases").}
 #'   \item{changes}{data frame of the releases and the changes of the model code
 #'   that alter results: \code{date}, \code{kind} (release or change), release
 #'   \code{version}, \code{commit}, issue \code{reference}, \code{type} (N: results

@@ -5,31 +5,45 @@
 \alias{EcoPhyloSim-package}
 \alias{EcoPhyloSim}
 \alias{PhyloSim}
-\title{Analyzing phylogenetic and biogeographic patterns and inferring species community assembly}
+\title{EcoPhyloSim: Analysis of Phylogenetic and Biogeographic Patterns, Inferring Species Community Assembly}
 \description{
-This package is designed to simulate and analyze species community assembly processes. It allows the user to implement different mechanisms of community assembly such as environmental filtering, competitive exclusion or dispersal limitation. These mechanisms can be combined or activated separately, which allows the user to identify biogeographic or phylogenetic patterns exclusively correlated with a certain mechanism or combination of mechanisms.
+This package simulates and analyzes species community assembly processes. It allows the user to implement different mechanisms of community assembly such as environmental filtering, competitive exclusion or dispersal limitation. These mechanisms can be combined or activated separately, which allows the user to identify biogeographic or phylogenetic patterns exclusively correlated with a certain mechanism or combination of mechanisms.
 }
 \details{
-The core of this package is basically a community assembly model, which can be run with \code{\link{runSimulation}} or \code{\link{runSimulationBatch}}. All other functions help analyze and visualize the model outcome. For visualization the following functions can be useful:
-\tabular{ll}{
-\code{\link{plotSpatialPhylo}} \tab Plots the phylogeny tree, the spatial abundance of the evolved species and their traits.\cr
-\code{\link{rac}} \tab Plots the Rank Abundance Curve for a given community\cr
-\code{\link{sac}} \tab Plots the species area curve for a given community\cr
-\code{\link{highlightLocalPhylo}} \tab Visualizes the phylogenetic clades of a local community within a metacommunity.\cr
-\code{\link{plotTraitDistribution}} \tab Plots trait-histograms, trait ~ Environment relationship and the spatial distribution of the different traits\cr
+A typical workflow has four steps:
+\enumerate{
+\item Define the parameters of a simulation with \code{\link{createCompletePar}}.
+\item Run it with \code{\link{runSimulation}}, or run several parameter sets, optionally in parallel, with \code{\link{runSimulationBatch}}. The result is an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}} (or a list of them, class \code{\link{EcoPhyloSimList}}).
+\item Analyze and plot the results with the functions listed below.
+\item Summarize simulations with \code{\link{calculateSummaryStatistics}}, or create a reference table of parameters and summary statistics, e.g. for approximate Bayesian computation, with \code{\link{simulateReferenceTable}}.
 }
 
-The function \code{\link{phyloReconstruct}} creates a phylogeny from given neutral traits of a community in order to compare them with the existing phylogeny. The observed patterns in the simulation output can be tested against null models using the function \code{\link{nullModel}}.
+Main functions by group:
+\describe{
+\item{Simulation}{\code{\link{createCompletePar}}, \code{\link{runSimulation}}, \code{\link{runSimulationBatch}}, \code{\link{simulateReferenceTable}}, \code{\link{NeutralMod}} (a simple neutral model in R)}
+\item{Plots}{\code{\link{plotSpatialPhylo}} (the same as \code{plot()} of a simulation), \code{\link{plotTraitDistribution}}, \code{\link{highlightLocalPhylo}}, \code{\link{rac}}, \code{\link{sac}}, \code{\link{plotPhylogeneticDispersion}}}
+\item{Species and traits}{\code{\link{getSpecies}}, \code{\link{specRich}}, \code{\link{getSpeciesTraits}}, \code{\link{getAverageTraits}}, \code{\link{localPlots}}, \code{\link{getMortalityData}}, \code{\link{expectedRichness}}}
+\item{Phylogeny}{\code{\link{collessImbalance}}, \code{\link{phyloReconstruct}}, \code{\link{nullModel}}, \code{\link{calculatePhylogeneticDispersion}}}
+\item{Summary statistics}{\code{\link{calculateSummaryStatistics}}, \code{\link{simulateReferenceTable}}, \code{summary()} of a simulation (see \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}})}
+}
+
+The package has three vignettes: "EcoPhyloSim user guide" (\code{vignette("PhyloSimManual", package = "EcoPhyloSim")}), "EcoPhyloSim model: processes and community patterns" (\code{vignette("ModelDescription", package = "EcoPhyloSim")}) and "Model history: how simulation results changed between releases" (\code{vignette("ModelHistory", package = "EcoPhyloSim")}).
 }
 \examples{
-data(simu.envcom.local)
-plotSpatialPhylo(simu.envcom.local)
+## 1. Parameters: local dispersal and environmental filtering on 50 x 50 cells
+par <- createCompletePar(x = 50, y = 50, dispersal = 1, generations = 2000,
+                         environment = 1, seed = 1)
 
-par <- createCompletePar(x = 50, y = 50, dispersal = "global",
-                         generations = c(500,1000), negativeDD = 1,
-                         environment = 0.5, specRate = 1)
-new.simulation <- runSimulation(par)
-plotSpatialPhylo(new.simulation)
+## 2. Simulation
+simu <- runSimulation(par)
+summary(simu)
+
+## 3. Plots and analyses
+plot(simu) # the same as plotSpatialPhylo(simu)
+rac(simu)
+
+## 4. Summary statistics
+calculateSummaryStatistics(simu)
 }
 \seealso{
 Useful links:
@@ -42,4 +56,3 @@ Useful links:
 \author{
 Florian Hartig, Paul Bauche, Bingxue Wu
 }
-\keyword{internal}

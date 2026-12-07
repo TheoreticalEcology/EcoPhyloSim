@@ -1,30 +1,12 @@
+## Environmental filtering with local dispersal
+simu <- runSimulation(createCompletePar(x = 50, y = 50, dispersal = 1,
+                                        generations = 2000, environment = 1, seed = 1))
 
-### Usage with runSimulation
-## Define a parameter set
-par <- createCompletePar(x = 50, y = 50, dispersal = 0,
-                         generations = c(500,1000), negativeDD = 1,
-                         environment = 0.5, specRate = 1)
+## Compare the MPD of 10 local plots of 10 x 10 cells with 50 null communities
+## drawn from the abundances of the whole community
+set.seed(1)
+p <- nullModel(simu, localPlotSize = 10, numberOfPlots = 10, repetitions = 50)
+p # small values: closer relatives than expected; values near 1: more distant ones
 
-## Run Model
-simu <- runSimulation(par)
-
-## Compare to null model
-nullModel(simu, abundance= FALSE, localPlotSize = 10, numberOfPlots = 10, repetitions = 10)
-
-## Usage with runSimulationBatch
-## Define two (or multiple) parameter sets
-par1 <- createCompletePar(x = 50, y = 50, dispersal = 0 , generations = c(500,1000),
-        negativeDD = 1, environment = 0.5, specRate = 1)
-par2 <- createCompletePar(x = 50, y = 50, dispersal = 0 , generations = c(500,1000),
-        negativeDD = 0, environment = 0.5, specRate = 1)
-
-## Merge the parameter sets. It is important to note that the function
-## needs a list of parameter sets.
-par <- list(par1,par2)
-
-## Run the model
-simubatch <- runSimulationBatch(par, parallel = FALSE)
-
-## Compare results to null model
-nullModel(simubatch[[1]],localPlotSize = 10, numberOfPlots = 10, repetitions = 10)
-nullModel(simubatch[[2]],localPlotSize = 10, numberOfPlots = 10, repetitions = 10)
+## Null communities drawn from the abundances in the local plots
+nullModel(simu, abundance = TRUE, localPlotSize = 10, numberOfPlots = 10, repetitions = 50)

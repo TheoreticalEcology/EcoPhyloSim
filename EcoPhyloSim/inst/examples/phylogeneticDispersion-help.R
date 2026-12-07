@@ -1,16 +1,16 @@
+## Neutral community and environmental filtering, both with local dispersal
+pars <- list(createCompletePar(x = 50, y = 50, dispersal = 1, generations = 2000, seed = 1),
+             createCompletePar(x = 50, y = 50, dispersal = 1, generations = 2000,
+                               environment = 1, seed = 1))
+simuList <- runSimulationBatch(pars, progress = FALSE)
 
-## Create a set of parameters
-par1 <- createCompletePar(x = 50, y = 50, dispersal = 0 , generations = c(500,1000),
-        negativeDD = 0, environment = 0.5, specRate = 1)
-par2 <- createCompletePar(x = 50, y = 50, dispersal = 0 , generations = c(500,1000),
-        negativeDD = 1, environment = 0.5, specRate = 1)
+## p-values of 10 local plots for plot sizes 5 and 10, with 50 null communities each
+set.seed(1)
+pValues <- calculatePhylogeneticDispersion(simuList, plotlengths = c(5, 10), plots = 10,
+                                           replicates = 50)
 
-## Merge the parameter sets.
-par <- list(par1,par2)
+## Mean p-value per simulation (columns) and plot size (rows) of the last result
+sapply(pValues[[1]], function(simulation) sapply(simulation, mean, na.rm = TRUE))
 
-## Run the model
-simu <- runSimulationBatch(par, parallel = FALSE)
-
-## Calculate null model and compare the observed results against it
-pValues <- calculatePhylogeneticDispersion(simu, plotlengths = 20, plots = 20,
-                                           replicates = 20, type = "PhylMeta")
+## A single simulation
+calculatePhylogeneticDispersion(simuList[[2]], plotlengths = 10, plots = 10, replicates = 50)

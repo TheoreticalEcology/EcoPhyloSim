@@ -1,6 +1,6 @@
-#' @title Create Subplots
-#' @description Generates subplots from a metacommunity, simulating field conditions
-#' @param simu Simulation output of the class "EcoPhyloSim", usually consisting of several lists. Needs to contain at least a species matrix ($specMat)
+#' @title Sample Local Plots from a Simulation
+#' @description Draws square subplots at random positions in the grid of a simulation result (the metacommunity), as in a field survey, and returns their species, environment and competition traits. Subplots that extend over the edge of the grid continue on the opposite side (torus).
+#' @param simu A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}. It needs the species matrix (\code{specMat}).
 #' @param which.result Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default, the last result is used.
 #' @param plotSize Integer or integer vector, edge length(s) of the subplots in grid cells (not their area). Must not exceed the shorter side of the grid.
 #' @param nPlots Integer, number of subplots for each element of \code{plotSize}.
@@ -9,7 +9,9 @@
 #' @param nested Logical, determining whether the subplots should be nested (see Details).
 #' @param size,n Deprecated names of \code{plotSize} and \code{nPlots}.
 #' @return A list with the species matrices of the subplots (subPlots), the corresponding environment (envPlots) and competition trait (compPlots) matrices, the subplot centers (positions) and, if community = TRUE, a community table (communityTable) with plots in rows and species in columns. Returned invisibly if \code{plot = TRUE}.
-#' @details If nested == TRUE the subplots are produced in a sequential order. That means if your 'plotSize' argument has the length 5 and your 'nPlots' argument is 2 you will get ten subplots. The first five will be one group of nested plots and the last five the second group of nested plots.
+#' @details If nested == TRUE, the subplots of all sizes in a group start at the same random cell, so that smaller subplots lie within larger ones. If your 'plotSize' argument has the length 5 and your 'nPlots' argument is 2, you get ten subplots: the first five form one group of nested plots and the last five the second group. \cr\cr The positions are drawn with R's random number generator; use \code{set.seed()} for reproducible results.
+#' @family plots
+#' @family species and traits
 #' @example inst/examples/localPlots-help.R
 #' @export
 localPlots <- function(simu, which.result=NULL, plotSize, nPlots, community = FALSE, plot = FALSE, nested = FALSE, size, n){

@@ -2,7 +2,7 @@
 % Please edit documentation in R/runPhylosimAnalysis.R
 \name{combineChunks}
 \alias{combineChunks}
-\title{combine chunks}
+\title{Deprecated: Combine Saved Chunks}
 \usage{
 combineChunks(dir = ".", prefix)
 }
@@ -15,8 +15,8 @@ combineChunks(dir = ".", prefix)
 None. Writes the combined list to the file combined_PREFIX in dir.
 }
 \description{
-Combines files with a common prefix into a combined file and saves it as combined_PREFIX.
+Deprecated; use \code{\link{simulateReferenceTable}}. Combines files with a common prefix into a combined file and saves it as combined_PREFIX.
 }
-\author{
-Tankred Ott
+\seealso{
+\code{\link{simulateReferenceTable}}, which replaces the functions of this pipeline.
 }

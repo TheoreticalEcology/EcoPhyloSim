@@ -1,8 +1,9 @@
-#' @title EcoPhyloSimList creator
-#' @description Creates an object of class "EcoPhyloSimList" from a list of "EcoPhyloSim" objects.
-#' @param simu List of objects of class "EcoPhyloSim" as created by \code{\link{runSimulation}}
-#' @return An object of class \code{\link{EcoPhyloSimList}}
-#' @details The function is used to make functions for objects of class "EcoPhyloSimList" usable for objects of class "EcoPhyloSim". The function needs at least two objects to work.
+#' @title Combine Simulations into an EcoPhyloSimList
+#' @description Creates an object of class \code{\link{EcoPhyloSimList}}, the class returned by \code{\link{runSimulationBatch}}, from a list of simulations of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}. \code{createPhylosimList()} is deprecated; use \code{createEcoPhyloSimList()}.
+#' @param simu List of at least two objects of class "EcoPhyloSim", e.g. created by \code{\link{runSimulation}}.
+#' @return An object of class \code{\link{EcoPhyloSimList}}.
+#' @details The function makes the methods for "EcoPhyloSimList" objects, e.g. \code{print()} and \code{summary()}, available for simulations that were run separately.
+#' @family simulation
 #' @example /inst/examples/createPhylosimList-help.R
 #' @export
 createEcoPhyloSimList<-function(simu){
@@ -14,7 +15,6 @@ createEcoPhyloSimList<-function(simu){
 
 
 #' @rdname createEcoPhyloSimList
-#' @details \code{createPhylosimList()} is the deprecated name of \code{createEcoPhyloSimList()}.
 #' @export
 createPhylosimList <- function(simu){
   if (.firstWarning("createPhylosimList")) .Deprecated("createEcoPhyloSimList", old = "createPhylosimList")

@@ -2,12 +2,12 @@
 % Please edit documentation in R/utils.R
 \name{getSpeciesTraits}
 \alias{getSpeciesTraits}
-\title{Get Species Traits}
+\title{Traits of the Individuals of a Species}
 \usage{
 getSpeciesTraits(simu, speciesID, which.result = NULL, sim, whichRun)
 }
 \arguments{
-\item{simu}{EcoPhyloSim object}
+\item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}.}
 
 \item{speciesID}{Integer, species ID}
 
@@ -19,21 +19,27 @@ getSpeciesTraits(simu, speciesID, which.result = NULL, sim, whichRun)
 A data frame with one row per individual of the species and the columns \code{envTrait}, \code{compTrait} and \code{neutralTrait}.
 }
 \description{
-Extracts the traits of the individuals of a species from a result of an EcoPhyloSim object.
+Extracts the traits of the individuals of a species from a result of a simulation.
 }
 \examples{
-## Define a parameter set
-par <- createCompletePar(x = 50, y = 50, generations = c(500,1000),
-        negativeDD = 1, environment = 0.5, specRate = 1)
-
-## Run the model
-simu <- runSimulation(par)
+## Environmental filtering with local dispersal
+simu <- runSimulation(createCompletePar(x = 50, y = 50, dispersal = 1, generations = 2000,
+                                        environment = 1, seed = 1))
 
 ## Traits of the individuals of the first species
 traits <- getSpeciesTraits(simu, getSpecies(simu)[1])
-hist(traits$envTrait)
+head(traits)
+hist(traits$envTrait, main = "Environmental trait of a species")
+}
+\seealso{
+\code{\link{getAverageTraits}} for the mean traits of each species.
 
+Other species and traits:
+\code{\link[=expectedRichness]{expectedRichness()}},
+\code{\link[=getAverageTraits]{getAverageTraits()}},
+\code{\link[=getMortalityData]{getMortalityData()}},
+\code{\link[=getSpecies]{getSpecies()}},
+\code{\link[=localPlots]{localPlots()}},
+\code{\link[=specRich]{specRich()}}
 }
-\author{
-Tankred Ott
-}
+\concept{species and traits}

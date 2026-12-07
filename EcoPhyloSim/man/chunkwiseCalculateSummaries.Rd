@@ -2,7 +2,7 @@
 % Please edit documentation in R/runPhylosimAnalysis.R
 \name{chunkwiseCalculateSummaries}
 \alias{chunkwiseCalculateSummaries}
-\title{Chunkwise summary statistics calculation}
+\title{Deprecated: Calculate Summary Statistics of Saved Chunks}
 \usage{
 chunkwiseCalculateSummaries(dir = ".", nCores = "auto")
 }
@@ -15,8 +15,8 @@ chunkwiseCalculateSummaries(dir = ".", nCores = "auto")
 None. Writes summary_FROM-TO files to dir.
 }
 \description{
-Calculates summary statistics for all "out_" files created with runPhylosimAnalysis and saves the results to "summary_" files in the same folder.
+Deprecated; use \code{\link{simulateReferenceTable}}. Calculates summary statistics for all "out_" files created with runPhylosimAnalysis and saves the results to "summary_" files in the same folder.
 }
-\author{
-Tankred Ott
+\seealso{
+\code{\link{simulateReferenceTable}}, which replaces the functions of this pipeline.
 }

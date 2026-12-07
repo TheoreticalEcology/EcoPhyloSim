@@ -134,7 +134,7 @@ generations are enough for a first look, but some outputs, in particular with
 density dependence and the phylogeny, need tens of thousands of generations to
 reach equilibrium (see Time to equilibrium in the vignette "EcoPhyloSim model").
 
-The result is an object of class `PhyloSim` with two lists: `$Model` contains
+The result is an object of class `EcoPhyloSim` with two lists: `$Model` contains
 the parameters of the run, and `$Output` contains one element per generation
 in `generations`, here two. Each of them contains:
 
@@ -215,7 +215,7 @@ spatial aggregation, which local dispersal creates even in the neutral model;
 colors that follow the environmental gradient show environmental filtering. The
 middle panel shows whether related species have similar traits.
 
-```{r plotspatialphylo, fig.width = 7, fig.height = 5, fig.cap = "plotSpatialPhylo() for the simulation of the section Running a simulation (50 × 50 cells, dispersal 1, environment 1, specRate 2) after 1,000 generations: phylogeny of the extant species (left), mean environment and traits of the species in the order of the tips (middle) and the species of each cell (right), with the colors of the phylogeny. The arguments plot and plotTraits select the panels."}
+```{r plotspatialphylo, fig.width = 7, fig.height = 5, fig.cap = "plotSpatialPhylo() for the simulation of the section Running a simulation (50 × 50 cells, dispersal 1, environment 1, specRate 2) after 1,000 generations: phylogeny of the extant species (left), mean environment and traits of the species in the order of the tips (middle) and the species of each cell (right), with the colors of the phylogeny. The arguments type and plotTraits select the panels."}
 plotSpatialPhylo(simu)
 ```
 

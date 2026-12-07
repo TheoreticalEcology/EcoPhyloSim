@@ -1,21 +1,44 @@
 ## Class functions for class EcoPhyloSim
 
-#' @title Plot objects of class EcoPhyloSim
-#' @description Plots the phylogeny tree, the spatial abundance of the evolved species and their traits.
-#' @param x Simulation output of \code{\link{runSimulation}}
-#' @param ... further arguments, passed to \code{\link{plotSpatialPhylo}}
-#' @details The tip labels of the phylogeny tree are colored according to the spatial abundance plot.
+#' @title Simulation Results: Class EcoPhyloSim
+#' @name EcoPhyloSim-class
+#' @aliases EcoPhyloSim-class
+#' @description An object of class "EcoPhyloSim" is the result of a simulation with \code{\link{runSimulation}} (or \code{\link{NeutralMod}}). It is a list with the elements \code{Model}, the parameters, and \code{Output}, the results at the recorded generations. \code{print()} shows the main settings and the runtime; \code{summary()} adds the number of species and tree statistics of the last result. \code{plot()} is the same as \code{\link{plotSpatialPhylo}}.
+#' @details \code{Model} is the list of parameters created by \code{\link{createCompletePar}}, with the runtime of the simulation in seconds (\code{runtime}) and values used internally.
+#'
+#' \code{Output} has one element per value of \code{generations} in \code{\link{createCompletePar}}, named \code{gen} followed by the generation (e.g. \code{simu$Output$gen1000}); \code{simu$Output[[length(simu$Output)]]} is the last result. Each element is a list with
+#' \describe{
+#'   \item{specMat}{matrix of the species IDs of the individuals, one per cell, with \code{y} rows and \code{x} columns. The other matrices have the same layout.}
+#'   \item{traitMat}{matrix of the environmental traits of the individuals.}
+#'   \item{envMat}{matrix of the environment of the cells.}
+#'   \item{compMat}{matrix of the competition traits of the individuals.}
+#'   \item{neutMat}{matrix of the neutral traits of the individuals.}
+#'   \item{phylogeny}{the phylogeny, an object of class "phylo" (see \code{\link{runSimulation}} for its time scale and the extinct species it contains), or 0 if the community contains only one species.}
+#'   \item{phyloTXT}{the phylogeny in Newick format.}
+#'   \item{summaries}{for the last result, the summary statistics if \code{calculateSummaries} was set in \code{\link{createCompletePar}} (see \code{\link{calculateSummaryStatistics}}); NA for the other results and without \code{calculateSummaries}.}
+#' }
+#' Results of \code{\link{NeutralMod}} contain only \code{specMat}.
+#'
+#' Before version 0.3.3, the class was called "PhyloSim"; new objects also carry this class until version 0.4, and old objects keep working with all functions of the package.
+#' @param object,x A simulation, an object of class "EcoPhyloSim"; for \code{print.summary.EcoPhyloSim()}, an object returned by \code{summary()}.
+#' @param ... further arguments, currently not used.
+#' @return \code{print()} returns \code{x} invisibly. \code{summary()} returns an object of class "summary.EcoPhyloSim": a list with the call (\code{call}), the number of species (\code{species}), the Yule-normalized Colless index (\code{colless}, see \code{\link{collessImbalance}}), the gamma statistic (\code{gamma}, see \code{\link[ape]{gammaStat}}), both NA if the last result has no phylogeny (only one species), and the runtime in seconds (\code{runtime}); its \code{print()} method returns it invisibly.
+#' @family simulation
+#' @example inst/examples/classPhylosim-help.R
+#' @order 1
+NULL
+
+#' @rdname plotSpatialPhylo
+#' @order 2
+#' @param x A simulation, an object of class "EcoPhyloSim" (for \code{plot()}).
+#' @param ... further arguments of \code{plot()}, passed to \code{plotSpatialPhylo()}.
 #' @export
 plot.EcoPhyloSim <- function(x, ...){
   plotSpatialPhylo(x, ...)
 }
 
-#' @title Summary for objects of class EcoPhyloSim
-#' @description Summarizes the parameter settings, the runtime, the number of species and the tree statistics of the last result.
-#' @param object Simulation output of \code{\link{runSimulation}}
-#' @param x An object returned by \code{summary()}
-#' @param ... further arguments, currently not used
-#' @return An object of class "summary.EcoPhyloSim": a list with the call (\code{call}), the number of species (\code{species}), the Yule-normalized Colless index (\code{colless}), the gamma statistic (\code{gamma}) and the runtime in seconds (\code{runtime}); \code{print()} returns it invisibly.
+#' @rdname EcoPhyloSim-class
+#' @order 3
 #' @export
 summary.EcoPhyloSim <- function(object, ...){
   last <- object$Output[[length(object$Output)]]
@@ -25,7 +48,8 @@ summary.EcoPhyloSim <- function(object, ...){
                  runtime = object$Model$runtime), class = "summary.EcoPhyloSim")
 }
 
-#' @rdname summary.EcoPhyloSim
+#' @rdname EcoPhyloSim-class
+#' @order 4
 #' @export
 print.summary.EcoPhyloSim <- function(x, ...){
   cat("EcoPhyloSim simulation\n# Call: ", x$call, "\n------------------------------------\n",
@@ -36,11 +60,8 @@ print.summary.EcoPhyloSim <- function(x, ...){
   invisible(x)
 }
 
-#' @title Print objects of class EcoPhyloSim
-#' @description Prints the parameter settings and the runtime.
-#' @param x Simulation output of \code{\link{runSimulation}}
-#' @param ... further arguments, currently not used
-#' @return \code{x}, invisibly.
+#' @rdname EcoPhyloSim-class
+#' @order 2
 #' @export
 print.EcoPhyloSim <- function(x, ...){
   cat("EcoPhyloSim simulation\n# Call: ", .callString(x$Model), "\n------------------------------------\n",

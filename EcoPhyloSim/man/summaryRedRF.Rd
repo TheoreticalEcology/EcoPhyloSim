@@ -2,7 +2,7 @@
 % Please edit documentation in R/runPhylosimAnalysis.R
 \name{summaryRedRF}
 \alias{summaryRedRF}
-\title{random forest parameter prediction}
+\title{Random Forest Parameter Prediction}
 \usage{
 summaryRedRF(p, s, nCores = "auto", nTrees = 500, scale = TRUE, ...)
 }
@@ -24,8 +24,5 @@ A list with two items. Item one contains the true parameters, item two contains 
 }
 \description{
 Function to predict model parameters on the basis of summary statistics. This function is used to create a reduced set of summary statistics by fitting a random forest with p as response and s as predictors. The predicted parameters can then be used in the ABC rejection sampling function instead of the summaries.
-}
-\author{
-Tankred Ott
 }
 \keyword{internal}

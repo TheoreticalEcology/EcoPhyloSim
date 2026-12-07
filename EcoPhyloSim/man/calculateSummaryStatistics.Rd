@@ -2,13 +2,13 @@
 % Please edit documentation in R/summaryStatistics.R
 \name{calculateSummaryStatistics}
 \alias{calculateSummaryStatistics}
-\title{Summary Statistics}
+\title{Summary Statistics of a Simulation}
 \usage{
 calculateSummaryStatistics(simu, which.result = NULL,
   statistics = "descriptive", strict, simulation)
 }
 \arguments{
-\item{simu}{Simulation output of the class "EcoPhyloSim"}
+\item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}.}
 
 \item{which.result}{Integer or integer vector, the results (recorded generations) to use; by default (NULL), the last result; "all" uses all results.}
 
@@ -35,7 +35,7 @@ The descriptive set contains the following statistics, which describe the commun
 \item{gamma}{Gamma statistic of the extant species (see \code{\link[ape]{gammaStat}}); NA for fewer than 3 species.}
 \item{meanSpeciesAge}{Mean age of the species in generations, estimated from the species IDs: IDs are counted up at each speciation, so the age of species i at generation G is approximately \code{G * (1 - i / max(ID))}, assuming a constant rate of speciation. NA if only one species is left.}
 }
-corTraitEnv is NA without traits (\code{\link{NeutralMod}}), and the phylogenetic statistics and meanSpeciesAge without a phylogeny (one species, or \code{NeutralMod}). For the phylogenetic statistics, the tree contains the extant species, and polytomies are resolved with \code{ape::multi2di(random = FALSE)}. The vignette "EcoPhyloSim model" shows how these statistics respond to the processes of the model.
+corTraitEnv is NA without traits (\code{\link{NeutralMod}}), and the phylogenetic statistics and meanSpeciesAge without a phylogeny (one species, or \code{NeutralMod}). For the phylogenetic statistics, the tree contains the extant species, and polytomies are resolved with \code{ape::multi2di(random = FALSE)}. The vignette "EcoPhyloSim model: processes and community patterns" (\code{vignette("ModelDescription", package = "EcoPhyloSim")}) shows how these statistics respond to the processes of the model.
 
 The set "legacy" contains the statistics of versions before 0.3.3; it is deprecated and will be removed in version 0.4 and can only be selected as a whole:
 \describe{
@@ -59,9 +59,23 @@ The phylogenetic statistics (imbalance, dispersion, gammaStatistics, meanEdgeLen
 If \code{calculateSummaries = TRUE} in \code{\link{createCompletePar}}, \code{\link{runSimulation}} stores the descriptive statistics of the last result in its element \code{summaries} of \code{$Output}.
 }
 \examples{
+## Environmental filtering with local dispersal, results at generations 1000 and 2000
+simu <- runSimulation(createCompletePar(x = 50, y = 50, dispersal = 1,
+                                        generations = c(1000, 2000), environment = 1, seed = 1))
 
-simu <- runSimulation(createCompletePar(x=50, y=50, generations=1000, specRate=2))
-\donttest{
-summStat <- calculateSummaryStatistics(simu)
+## Descriptive statistics of the last result, and of all results
+calculateSummaryStatistics(simu)
+calculateSummaryStatistics(simu, which.result = "all")
+
+## A selection of statistics
+calculateSummaryStatistics(simu, statistics = c("richness", "corTraitEnv"))
 }
+\seealso{
+\code{summary()} of a simulation (see \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}) for a short overview, and \code{\link{simulateReferenceTable}} for the statistics of many simulations.
+
+Other summary statistics:
+\code{\link[=collessImbalance]{collessImbalance()}},
+\code{\link[=simulateReferenceTable]{simulateReferenceTable()}},
+\code{\link[=specRich]{specRich()}}
 }
+\concept{summary statistics}

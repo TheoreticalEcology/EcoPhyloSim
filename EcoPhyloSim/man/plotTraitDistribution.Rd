@@ -2,41 +2,48 @@
 % Please edit documentation in R/plotTraitDistribution.R
 \name{plotTraitDistribution}
 \alias{plotTraitDistribution}
-\title{Trait plots}
+\title{Plot the Trait Distributions of Species}
 \usage{
 plotTraitDistribution(simu, type = "hist", which.result = NULL)
 }
 \arguments{
-\item{simu}{Simulation output of the class "EcoPhyloSim", usually consisting of several lists. Needs to contain at least the three trait matrices ($traitMat;$compMat;$neutMat) and the environment matrix ($envMat)}
+\item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}. It needs the species matrix, the three trait matrices (\code{traitMat}, \code{compMat}, \code{neutMat}), the environment matrix (\code{envMat}) and the phylogeny.}
 
-\item{type}{defines whether the histograms should be plotted standalone or with the trait ~ Environment relationship and the spatial distribution. The latter is done by type = "all". Default is "hist"}
+\item{type}{"hist" (default) for the histograms only, or "all" for the traits of the individuals plotted against the environment of their cells, the spatial distribution of the traits (grey scale) and the histograms.}
 
 \item{which.result}{Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.}
 }
+\value{
+No useful value; the function is called for the plot (invisibly, it returns graphical parameters).
+}
 \description{
-Plots trait-histograms, trait ~ Environment relationship and the spatial distribution of the different traits
+Plots histograms of the environmental, competition and neutral traits of the individuals of each species, and optionally the relation of the traits to the environment and their spatial distribution.
+}
+\details{
+The histograms show the logarithm of the frequencies, one histogram per species, colored as in \code{\link{plotSpatialPhylo}}.
 }
 \examples{
-#Load data
-data(simu.neutral.global)
-data(simu.neutral.local)
-data(simu.envcom.local)
+## Neutral community and environmental filtering, both with local dispersal
+neutral <- runSimulation(createCompletePar(x = 50, y = 50, dispersal = 1,
+                                           generations = 2000, seed = 1))
+filtered <- runSimulation(createCompletePar(x = 50, y = 50, dispersal = 1,
+                                            generations = 2000, environment = 1, seed = 1))
 
+## Trait histograms of the species
+plotTraitDistribution(neutral)
 
-
-#neutral model with global dispersal
-plotTraitDistribution(simu=simu.neutral.global)
-plotTraitDistribution(simu=simu.neutral.global, type ="all")
-
-
-#neutral model with local dispersal
-plotTraitDistribution(simu=simu.neutral.local)
-plotTraitDistribution(simu=simu.neutral.local, type = "all")
-
-
-
-#environment and competition model with local dispersal
-plotTraitDistribution(simu=simu.envcom.local)
-plotTraitDistribution(simu=simu.envcom.local, type = "all")
-
+## With environmental filtering, the environmental trait follows the environment
+plotTraitDistribution(filtered, type = "all")
 }
+\seealso{
+\code{\link{getAverageTraits}} and \code{\link{getSpeciesTraits}} for the trait values.
+
+Other plots:
+\code{\link[=highlightLocalPhylo]{highlightLocalPhylo()}},
+\code{\link[=localPlots]{localPlots()}},
+\code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}},
+\code{\link[=plotSpatialPhylo]{plotSpatialPhylo()}},
+\code{\link[=rac]{rac()}},
+\code{\link[=sac]{sac()}}
+}
+\concept{plots}

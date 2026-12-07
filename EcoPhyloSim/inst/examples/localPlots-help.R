@@ -1,13 +1,12 @@
-library(EcoPhyloSim)
-xSize <- 30
-ySize <- 30
-nGenerations <- 300
+## Neutral community with local dispersal
+simu <- runSimulation(createCompletePar(x = 50, y = 50, dispersal = 1,
+                                        generations = 2000, seed = 1))
 
-par <- createCompletePar(x = xSize,
-                         y = ySize,
-                         generations = nGenerations)
+## Three random plots of 10 x 10 cells, shown in the grid, with a community table
+set.seed(1)
+plots <- localPlots(simu, plotSize = 10, nPlots = 3, community = TRUE, plot = TRUE)
+plots$communityTable # abundances of the species (columns) in the plots (rows)
 
-sim <- runSimulation(par = par)
-
-localPlots(simu = sim, plotSize = 2, nPlots = 3, plot = TRUE)
-
+## Nested plots of 2, 5 and 10 cells edge length
+nested <- localPlots(simu, plotSize = c(2, 5, 10), nPlots = 2, nested = TRUE)
+sapply(nested$subPlots, function(m) length(unique(as.vector(m)))) # species per plot

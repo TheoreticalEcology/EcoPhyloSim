@@ -2,7 +2,7 @@
 % Please edit documentation in R/runPhylosimAnalysis.R
 \name{summaryRedsaABC}
 \alias{summaryRedsaABC}
-\title{saABC parameter prediction}
+\title{SaABC Parameter Prediction}
 \usage{
 summaryRedsaABC(p, s, scale = TRUE, ...)
 }
@@ -20,8 +20,5 @@ Matrix of parameter predictions
 }
 \description{
 Function to predict model parameters on the basis of summary statistics. This function is used to create a reduced set of summary statistics using saABC with p as response and s as predictors. The predicted parameters can then be used in the ABC rejection sampling function instead of the summaries.
-}
-\author{
-Tankred Ott
 }
 \keyword{internal}

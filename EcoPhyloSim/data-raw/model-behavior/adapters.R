@@ -36,14 +36,23 @@ versions <- list(
                  rename = c(density = "negativeDD", densityCut = "negativeDDCut",
                             traitSpeciationJump = "speciationTraitJump"),
                  fitnessActsOn = c("mortality", "reproduction", "both", "recruitment")),
-  # since #220: trait evolution at birth
-  current = list(
+  # #220 until #199: trait evolution at birth
+  i220 = list(
                  params = c("x", "y", "dispersal", "specRate", "density", "densityCut", "environment",
                             "nicheWidth", "fitnessActsOn", "fitnessBaseMortalityRatio", "fission",
                             "protracted", "redQueen", "redQueenStrength", "negativeDDKernel",
                             "positiveDD", "positiveDDCut", "traitSpeciationJump", "traitEvolution",
                             "traitPull"),
                  rename = c(density = "negativeDD", densityCut = "negativeDDCut"),
+                 fitnessActsOn = c("mortality", "reproduction", "both", "recruitment")),
+  # since #199: runs is the argument generations
+  current = list(
+                 params = c("x", "y", "dispersal", "specRate", "density", "densityCut", "environment",
+                            "nicheWidth", "fitnessActsOn", "fitnessBaseMortalityRatio", "fission",
+                            "protracted", "redQueen", "redQueenStrength", "negativeDDKernel",
+                            "positiveDD", "positiveDDCut", "traitSpeciationJump", "traitEvolution",
+                            "traitPull"),
+                 rename = c(density = "negativeDD", densityCut = "negativeDDCut", runs = "generations"),
                  fitnessActsOn = c("mortality", "reproduction", "both", "recruitment"))
 )
 

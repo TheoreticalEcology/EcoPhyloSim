@@ -1,11 +1,13 @@
-#' @title Trait plots
-#' @description Plots trait-histograms, trait ~ Environment relationship and the spatial distribution of the different traits
-#' @param simu Simulation output of the class "EcoPhyloSim", usually consisting of several lists. Needs to contain at least the three trait matrices ($traitMat;$compMat;$neutMat) and the environment matrix ($envMat) 
+#' @title Plot the Trait Distributions of Species
+#' @description Plots histograms of the environmental, competition and neutral traits of the individuals of each species, and optionally the relation of the traits to the environment and their spatial distribution.
+#' @param simu A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}. It needs the species matrix, the three trait matrices (\code{traitMat}, \code{compMat}, \code{neutMat}), the environment matrix (\code{envMat}) and the phylogeny.
 #' @param which.result Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.
-#' @param type defines whether the histograms should be plotted standalone or with the trait ~ Environment relationship and the spatial distribution. The latter is done by type = "all". Default is "hist"
+#' @param type "hist" (default) for the histograms only, or "all" for the traits of the individuals plotted against the environment of their cells, the spatial distribution of the traits (grey scale) and the histograms.
+#' @details The histograms show the logarithm of the frequencies, one histogram per species, colored as in \code{\link{plotSpatialPhylo}}.
+#' @return No useful value; the function is called for the plot (invisibly, it returns graphical parameters).
+#' @seealso \code{\link{getAverageTraits}} and \code{\link{getSpeciesTraits}} for the trait values.
+#' @family plots
 #' @example /inst/examples/plotTraitDistribution-help.R
-#' 
-
 #' @export
 
 plotTraitDistribution <- function (simu, type = "hist", which.result = NULL){

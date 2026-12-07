@@ -1,15 +1,18 @@
-#' @title Class EcoPhyloSimList
+#' @title Lists of Simulations: Class EcoPhyloSimList
 #' @name EcoPhyloSimList
 #' @aliases PhylosimList
-#' @description An object of class "EcoPhyloSimList" is a list of simulation outputs of class "EcoPhyloSim" (see \code{\link{runSimulation}}), one for each parameter set. It is returned by \code{\link{runSimulationBatch}} and created from a list of "EcoPhyloSim" objects by \code{\link{createEcoPhyloSimList}}. Before version 0.3.3, the class was called "PhylosimList"; new objects also carry this class until version 0.4, and old objects keep working. Its elements are accessed by indexing, e.g. \code{simuList[[2]]}, and can be passed to all functions for "EcoPhyloSim" objects; with \code{onError = "NA"} in \code{\link{runSimulationBatch}}, failed simulations are NA.
-#' @details Methods for "EcoPhyloSimList" objects: \code{\link[=plot.EcoPhyloSimList]{plot}}, \code{\link[=print.EcoPhyloSimList]{print}} and \code{\link[=summary.EcoPhyloSimList]{summary}}.
+#' @description An object of class "EcoPhyloSimList" is a list of simulation results of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}, one for each parameter set. It is returned by \code{\link{runSimulationBatch}} and created from a list of "EcoPhyloSim" objects by \code{\link{createEcoPhyloSimList}}. Its elements are accessed by indexing, e.g. \code{simuList[[2]]}, and can be passed to all functions for "EcoPhyloSim" objects; with \code{onError = "NA"} in \code{\link{runSimulationBatch}}, failed simulations are NA.
+#'
+#' \code{print()} shows the main parameters, the number of species and the last recorded generation of each simulation; \code{summary()} adds the Yule-normalized Colless index and the gamma statistic. \code{plot()} plots each simulation with \code{\link{plotSpatialPhylo}}, one after the other; in interactive sessions, the next plot is shown after a key is pressed (see \code{\link[grDevices]{devAskNewPage}}).
+#' @details Before version 0.3.3, the class was called "PhylosimList"; new objects also carry this class until version 0.4, and old objects keep working.
+#' @param x,object A list of simulations, an object of class "EcoPhyloSimList"; for \code{print.summary.EcoPhyloSimList()}, an object returned by \code{summary()}.
+#' @param ... for \code{plot()}, further arguments passed to \code{\link{plotSpatialPhylo}}; otherwise currently not used.
+#' @return \code{print()} returns \code{x} invisibly, and \code{plot()} returns NULL invisibly. \code{summary()} returns a data frame of class "summary.EcoPhyloSimList" with one row per simulation; its \code{print()} method returns it invisibly.
+#' @family simulation
+#' @example inst/examples/classPhylosimList-help.R
 NULL
 
-#' @title Plot all objects in an object of class EcoPhyloSimList
-#' @description Plots the phylogeny tree, the spatial abundance of the evolved species and their traits of each simulation, one after the other.
-#' @param x Simulation output of \code{\link{runSimulationBatch}}
-#' @param ... further arguments, passed to \code{\link{plotSpatialPhylo}}
-#' @details In interactive sessions, the next plot is shown after a key is pressed (see \code{\link[grDevices]{devAskNewPage}}).
+#' @rdname EcoPhyloSimList
 #' @export
 plot.EcoPhyloSimList <- function(x, ...){
   old <- grDevices::devAskNewPage(length(x) > 1 && grDevices::dev.interactive())
@@ -17,11 +20,7 @@ plot.EcoPhyloSimList <- function(x, ...){
   for (i in seq_along(x)) plotSpatialPhylo(x[[i]], ...)
 }
 
-#' @title Print objects of class EcoPhyloSimList
-#' @description Prints the parameter settings, species richness and number of generations of each simulation.
-#' @param x Simulation output of \code{\link{runSimulationBatch}}
-#' @param ... further arguments, currently not used
-#' @return \code{x}, invisibly.
+#' @rdname EcoPhyloSimList
 #' @export
 print.EcoPhyloSimList <- function(x, ...){
   cat("EcoPhyloSimList of", length(x), "simulations\n")
@@ -29,18 +28,13 @@ print.EcoPhyloSimList <- function(x, ...){
   invisible(x)
 }
 
-#' @title Summary for objects of class EcoPhyloSimList
-#' @description Summarizes the parameter settings, species richness, the Yule-normalized Colless index and Gamma of each simulation.
-#' @param object Simulation output of \code{\link{runSimulationBatch}}
-#' @param x An object returned by \code{summary()}
-#' @param ... further arguments, currently not used
-#' @return A data frame of class "summary.EcoPhyloSimList" with one row per simulation; \code{print()} returns it invisibly.
+#' @rdname EcoPhyloSimList
 #' @export
 summary.EcoPhyloSimList <- function(object, ...){
   structure(.listTable(object, trees = TRUE), class = c("summary.EcoPhyloSimList", "data.frame"))
 }
 
-#' @rdname summary.EcoPhyloSimList
+#' @rdname EcoPhyloSimList
 #' @export
 print.summary.EcoPhyloSimList <- function(x, ...){
   cat("Summary of an EcoPhyloSimList of", nrow(x), "simulations\n")

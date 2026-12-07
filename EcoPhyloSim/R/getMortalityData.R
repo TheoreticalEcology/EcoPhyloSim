@@ -1,4 +1,4 @@
-#' Get mortality data for density dependence analyses
+#' Mortality Data for Analyses of Density Dependence
 #'
 #' @description Returns a table with one row per cell and census interval: the
 #'   individual alive at a recorded generation, its conspecific neighbors and
@@ -55,6 +55,7 @@
 #'     \item{died}{\code{TRUE} if the individual died before the next recorded generation}
 #'   }
 #'
+#' @family species and traits
 #' @example inst/examples/getMortalityData-help.R
 #' @export
 getMortalityData <- function(simu, radius = NULL) {

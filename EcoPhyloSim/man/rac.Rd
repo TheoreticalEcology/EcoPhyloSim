@@ -8,7 +8,7 @@ rac(simu, which.result = NULL, plot = TRUE, type = "line",
   title = "RAC")
 }
 \arguments{
-\item{simu}{Simulation output of the class "EcoPhyloSim", usually consisting of several lists. Needs at least the spatial distribution of the species stored in a matrix ($specMat)}
+\item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}; only the species matrices (\code{specMat}) are used.}
 
 \item{which.result}{Integer or integer vector, determines which results should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used. With several results, e.g. \code{c(18, 19, 20)}, or "all", these results are shown in one plot (see 'Details').}
 
@@ -22,38 +22,40 @@ rac(simu, which.result = NULL, plot = TRUE, type = "line",
 A data frame containing the ranked abundances, sorted by ascending rank; with several results, the rows of all results with a column \code{generation}. Returned invisibly if \code{plot = TRUE}.
 }
 \description{
-Plots the Rank Abundance Curve for a given community.
+Plots the rank abundance curve of a simulation result and returns the ranked abundances.
 }
 \details{
 Each species is given a rank according to their abundance (highest = rank 1). Then the species' abundance is plotted in dependency of their rank. It can be used as an indicator for the amount of equally abundant species a community can support. \cr\cr If which.result = "all" or contains several results, these results are shown in one plot. The colors of the lines are plotted as a gradient from blue (first results) to red (end result).
 }
 \examples{
+## Neutral community and environmental filtering, both with local dispersal;
+## the neutral results are saved at generations 500, 1000 and 2000
+neutral <- runSimulation(createCompletePar(x = 50, y = 50, dispersal = 1,
+                                           generations = c(500, 1000, 2000), seed = 1))
+filtered <- runSimulation(createCompletePar(x = 50, y = 50, dispersal = 1,
+                                            generations = 2000, environment = 1, seed = 1))
 
-#Load data
-data(simu.neutral.global)
-data(simu.neutral.local)
-data(simu.envcom.local)
+op <- par(mfrow = c(1, 2))
+rac(neutral, title = "Neutral")
+rac(filtered, title = "Environmental filtering")
 
+## All recorded generations in one plot, and a bar plot
+rac(neutral, which.result = "all", title = "Neutral, generations 500 to 2000")
+rac(filtered, type = "bar", title = "Environmental filtering")
+par(op)
 
-
-#Plot RAC curve for neutral model and global dispersal
-
-rac(simu = simu.neutral.global)
-rac(simu = simu.neutral.global, type = "bar")
-
-
-
-#Plot RAC curve for neutral model and local dispersal
-
-rac(simu = simu.neutral.local)
-rac(simu = simu.neutral.local, type = "bar")
-
-
-
-#Plot RAC curve for environment and competition model and local dispersal
-
-rac(simu = simu.envcom.local)
-rac(simu = simu.envcom.local, type = "bar")
-
-
+## The ranked abundances without a plot
+head(rac(filtered, plot = FALSE))
 }
+\seealso{
+\code{\link{sac}} for the species area curve.
+
+Other plots:
+\code{\link[=highlightLocalPhylo]{highlightLocalPhylo()}},
+\code{\link[=localPlots]{localPlots()}},
+\code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}},
+\code{\link[=plotSpatialPhylo]{plotSpatialPhylo()}},
+\code{\link[=plotTraitDistribution]{plotTraitDistribution()}},
+\code{\link[=sac]{sac()}}
+}
+\concept{plots}

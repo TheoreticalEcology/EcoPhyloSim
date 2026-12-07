@@ -4,23 +4,23 @@
 \alias{sac}
 \title{Species Area Curve}
 \usage{
-sac(simu, which.result = NULL, plotSize = NULL, nPlots = 50, plot = T,
-  title = "SAC", nested = FALSE, size, rep)
+sac(simu, which.result = NULL, plotSize = NULL, nPlots = 50,
+  plot = TRUE, title = "SAC", nested = FALSE, size, rep)
 }
 \arguments{
-\item{simu}{Simulation output of the class "EcoPhyloSim", usually consisting of several lists. Needs at least the spatial distribution of the species stored in a matrix ($specMat)}
+\item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}; only the species matrices (\code{specMat}) are used.}
 
 \item{which.result}{Integer or integer vector, determines which results should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used. With several results, e.g. \code{c(18, 19, 20)}, or "all", these results are shown in one plot (see 'Details').}
 
 \item{plotSize}{Integer or integer vector, edge length(s) of the subplots in grid cells (not their area). If not provided, up to 10 logarithmically spaced plot sizes between 2 and the shorter side of the grid will be used.}
 
-\item{nPlots}{Integer, number of subplots per size from which the mean species richness is calculated.}
+\item{nPlots}{Integer, number of random subplots per size from which the mean species richness is calculated.}
 
 \item{plot}{Logical determining whether to plot the SAC or not}
 
 \item{title}{String, determining the title of the plot}
 
-\item{nested}{Logical, determining whether nested subplots should be used.}
+\item{nested}{Logical, determining whether nested subplots should be used (see \code{\link{localPlots}}).}
 
 \item{size, rep}{Deprecated names of \code{plotSize} and \code{nPlots}.}
 }
@@ -28,48 +28,42 @@ sac(simu, which.result = NULL, plotSize = NULL, nPlots = 50, plot = T,
 A data frame with the plot area (plotSize^2), the mean species richness and its 5\% and 95\% quantiles; with several results, the rows of all results with a column \code{generation}. Returned invisibly if \code{plot = TRUE}.
 }
 \description{
-Plots the species area curve for a given community.
+Plots the species area curve of a simulation result, the mean number of species in square subplots as a function of their area, and returns its values.
 }
 \details{
-Displays the accumulated species richness as a function of plot size. It serves as an indicator for the clustering of a species community. A positively bent curve usually indicates clustering since an increase in plot size leads to an increase in species richness while a negatively bent curve indicates a more neutral distribution of species within the community. \cr\cr If which.result = "all" or contains several results, these results are shown in one plot. The colors of the lines are plotted as a gradient from blue (first results) to red (end result).
+The subplots are drawn at random positions with \code{\link{localPlots}}, so the curve depends on R's random number generator; use \code{set.seed()} for reproducible results. Spatial clustering of species, e.g. with local dispersal, lowers the number of species in small subplots compared with randomly distributed species (see Examples). \cr\cr If which.result = "all" or contains several results, these results are shown in one plot. The colors of the lines are plotted as a gradient from blue (first results) to red (end result).
 }
 \examples{
+## Neutral communities with global and with local dispersal; with local dispersal,
+## species are spatially clustered, so that small plots contain fewer species.
+## The local results are saved at generations 500, 1000 and 2000.
+global <- runSimulation(createCompletePar(x = 50, y = 50, generations = 2000, seed = 1))
+local <- runSimulation(createCompletePar(x = 50, y = 50, dispersal = 1,
+                                         generations = c(500, 1000, 2000), seed = 1))
 
-#Load data
-data(simu.neutral.global)
-data(simu.neutral.local)
-data(simu.envcom.local)
+set.seed(1) # the subplots are placed at random
+op <- par(mfrow = c(1, 2))
+sac(global, title = "Global dispersal")
+sac(local, title = "Local dispersal")
 
+## All recorded generations in one plot, and nested subplots of chosen sizes
+sac(local, which.result = "all", title = "Local, generations 500 to 2000")
+sac(local, plotSize = c(2, 5, 10, 20, 40), nPlots = 20, nested = TRUE,
+    title = "Local, nested subplots")
+par(op)
 
-
-#Plot SAC curve for neutral model and global dispersal
-
-sac(simu = simu.neutral.global)
-
-
-
-#Plot SAC curve for neutral model and local dispersal
-
-sac(simu = simu.neutral.local)
-
-
-
-#Plot SAC curve for environment and competition model and local dispersal
-
-sac(simu = simu.envcom.local)
-
-
-
-#Plot SAC curve with random plot size
-
-sac(simu=simu.envcom.local, plotSize = sort(sample(c(10:100), size = 10)))
-
-
-
-#Plot SAC curve with repetitions
-simu <- simu.envcom.local
-par(mfrow=c(3,1))
-sac(simu=simu.envcom.local, nPlots = 3)
-sac(simu=simu.envcom.local, nPlots = 30)
-sac(simu=simu.envcom.local, nPlots = 30)
+## Mean species richness per plot area without a plot
+sac(local, plotSize = c(5, 10, 20), plot = FALSE)
 }
+\seealso{
+\code{\link{rac}} for the rank abundance curve.
+
+Other plots:
+\code{\link[=highlightLocalPhylo]{highlightLocalPhylo()}},
+\code{\link[=localPlots]{localPlots()}},
+\code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}},
+\code{\link[=plotSpatialPhylo]{plotSpatialPhylo()}},
+\code{\link[=plotTraitDistribution]{plotTraitDistribution()}},
+\code{\link[=rac]{rac()}}
+}
+\concept{plots}

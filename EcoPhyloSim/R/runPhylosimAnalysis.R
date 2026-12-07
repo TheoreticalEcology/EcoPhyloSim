@@ -1,7 +1,7 @@
-#' @title Run PhyloSim Analysis
-#' @description This function is used to perform many (>1000) PhyloSim simulations in parallel with only one function call. The user can specify parameters that are fixed across all simulations and parameters that are variable. The results are saved to a specified folder. 
+#' @title Deprecated: Run Many Simulations and Save Them in Chunks
+#' @description Deprecated; use \code{\link{simulateReferenceTable}}. This function is used to perform many (>1000) simulations in parallel with only one function call. The user can specify parameters that are fixed across all simulations and parameters that are variable. The results are saved to a specified folder. 
 #' @param variableParams A named list, where the names are parameter names and the values are priors (functions). A call to the function must return a single value. See details.
-#' @param fixedParams A named list, where the names are parameter names and the values are parameter values for the PhyloSim model.
+#' @param fixedParams A named list, where the names are parameter names and the values are parameter values (arguments of \code{\link{createCompletePar}}).
 #' @param nRuns Integer, specifying the number of simulations to run
 #' @param outDir String, specifying the directory to which the output will be written
 #' @param summariesOnly Logical. If TRUE, only the summary statistics are saved, to the files summary_FROM-TO instead of out_FROM-TO, so that \code{\link{chunkwiseCalculateSummaries}} is not needed. Requires calculateSummaries = TRUE in fixedParams.
@@ -22,8 +22,8 @@
 #'                     1000,
 #'                     "outDirName")
 #' }
+#' @seealso \code{\link{simulateReferenceTable}}, which replaces the functions of this pipeline.
 #' @return None. Writes paramOverview.txt and the files param_FROM-TO and out_FROM-TO (summary_FROM-TO if summariesOnly = TRUE) to outDir.
-#' @author Tankred Ott
 #' @export
 # TODO: Rename this
 runPhylosimAnalysis <- function(variableParams, fixedParams, nRuns, outDir, summariesOnly=FALSE, nCores="auto", chunkSize="auto") {
@@ -65,12 +65,12 @@ runPhylosimAnalysis <- function(variableParams, fixedParams, nRuns, outDir, summ
   runSimulationChunkwise(fixedParamsList, variableParams, nRuns, chunkSize, outDir, summariesOnly, nCores)  
 }
 
-#' @title Chunkwise summary statistics calculation
-#' @description Calculates summary statistics for all "out_" files created with runPhylosimAnalysis and saves the results to "summary_" files in the same folder.
+#' @title Deprecated: Calculate Summary Statistics of Saved Chunks
+#' @description Deprecated; use \code{\link{simulateReferenceTable}}. Calculates summary statistics for all "out_" files created with runPhylosimAnalysis and saves the results to "summary_" files in the same folder.
 #' @param dir Directory from which the "out_" files should be read and to which the "summary_" files will be saved.
 #' @param nCores "auto" or number of parallel cores.
 #' @return None. Writes summary_FROM-TO files to dir.
-#' @author Tankred Ott
+#' @seealso \code{\link{simulateReferenceTable}}, which replaces the functions of this pipeline.
 #' @export
 chunkwiseCalculateSummaries <- function (dir=".", nCores="auto") {
   .abcDeprecated("chunkwiseCalculateSummaries")
@@ -106,11 +106,11 @@ chunkwiseCalculateSummaries <- function (dir=".", nCores="auto") {
   parallel::stopCluster(cl)
 }
 
-#' @title Clean up parameter and summary chunks
-#' @description Reads in summary files created with chunkwiseCalculateSummaries or with runPhylosimAnalysis(summariesOnly = TRUE), and parameter files created with runPhylosimAnalysis and removes failed simulations and those with at least one NA summary statistic (e.g. the plot statistics on grids with fewer than 15 cells in x or y, see \code{\link{calculateSummaryStatistics}}), with a message giving the number of removed simulations, if any. The resulting cleaned-up chunks are saved to the subfolder "cleaned_up".
-#' @author Tankred Ott
+#' @title Deprecated: Remove Failed Simulations from Saved Chunks
+#' @description Deprecated; use \code{\link{simulateReferenceTable}}. Reads in summary files created with chunkwiseCalculateSummaries or with runPhylosimAnalysis(summariesOnly = TRUE), and parameter files created with runPhylosimAnalysis and removes failed simulations and those with at least one NA summary statistic (e.g. the plot statistics on grids with fewer than 15 cells in x or y, see \code{\link{calculateSummaryStatistics}}), with a message giving the number of removed simulations, if any. The resulting cleaned-up chunks are saved to the subfolder "cleaned_up".
 #' @param dir Directory to which the results of runPhylosimAnalysis (and chunkwiseCalculateSummaries) were saved.
 #' @param nCores "auto" or number of parallel cores to use
+#' @seealso \code{\link{simulateReferenceTable}}, which replaces the functions of this pipeline.
 #' @return None. Writes summary_clean_FROM-TO and param_clean_FROM-TO files to dir/cleaned_up.
 #' @export
 chunkwiseCleanup <- function (dir=".", nCores="auto") {
@@ -169,12 +169,12 @@ chunkwiseCleanup <- function (dir=".", nCores="auto") {
                              " simulations that failed or have at least one NA summary statistic.")
 }
 
-#' @title combine chunks
-#' @description Combines files with a common prefix into a combined file and saves it as combined_PREFIX.
+#' @title Deprecated: Combine Saved Chunks
+#' @description Deprecated; use \code{\link{simulateReferenceTable}}. Combines files with a common prefix into a combined file and saves it as combined_PREFIX.
 #' @param dir Directory. Location of the files
 #' @param prefix Common file prefix. Possible to use RegEx like syntax here.
 #' @return None. Writes the combined list to the file combined_PREFIX in dir.
-#' @author Tankred Ott
+#' @seealso \code{\link{simulateReferenceTable}}, which replaces the functions of this pipeline.
 #' @export
 combineChunks <- function(dir=".", prefix) {
   .abcDeprecated("combineChunks")
@@ -189,13 +189,13 @@ combineChunks <- function(dir=".", prefix) {
   save(out, file = joinPath(c(dir, fileName)))
 }
 
-#' @title Extract params
-#' @description Extracts parameters from a list of PhyloSim parameter objects.
-#' @param parList List of phylosim parameter objects
+#' @title Deprecated: Extract Parameters from a List of Parameter Sets
+#' @description Deprecated; use \code{\link{simulateReferenceTable}}. Extracts parameters from a list of parameter sets.
+#' @param parList List of parameter sets created by \code{\link{createCompletePar}}
 #' @param params Vector of parameter names to extract
 #' @param outFormat Type of output that should be returned. Only "df" (data frame) is implemented; "list" gives an error.
 #' @return A data frame with one column per parameter in params.
-#' @author Tankred Ott
+#' @seealso \code{\link{simulateReferenceTable}}, which replaces the functions of this pipeline.
 #' @export
 extractParams <- function(parList, params, outFormat="df") {
   .abcDeprecated("extractParams")
@@ -217,7 +217,6 @@ extractParams <- function(parList, params, outFormat="df") {
   return(out)
 }
 
-#' @author Tankred Ott
 # This function devides the runs in chunks of chunkSize, generates a phylosim parameter object for each run by
 # combining the fixed parameters and draws from the priors of the variable parameter, runs the phylosim model in
 # parallel mode and saves the results and the parameters in outDir
@@ -269,15 +268,13 @@ runSimulationChunkwise <- function (fixedParamsList, variableParams, nRuns, chun
   cat(paste(c("Output and parameters are saved to directory", c("'", outDir, "'")), collapse = " "))
 }
 
-#' @title Prepare for Analysis
-#' @description Reads the files combined_summary_clean and combined_param_clean in the subfolder cleaned_up (created by combineChunks with prefix "summary_clean" and "param_clean") and creates data frames for later analysis.
+#' @title Deprecated: Prepare Saved Chunks for Analysis
+#' @description Deprecated; use \code{\link{simulateReferenceTable}}. Reads the files combined_summary_clean and combined_param_clean in the subfolder cleaned_up (created by combineChunks with prefix "summary_clean" and "param_clean") and creates data frames for later analysis.
 #' @param dir root directory of the analysis (as specified in runPhylosimAnalysis)
 #' @param variableParams A named list (or vector) whose names match the variable parameter names used in the corresponding \code{\link{runPhylosimAnalysis}} call. Only the names are used here to select which parameter columns to extract -- the values themselves do not need to match.
 #' @return Create a subfolder "analysis_ready" and write the files "parameters" (variable parameters), "summaries" and "summaries_scaled" containing data.frames with the corresponding data.
+#' @seealso \code{\link{simulateReferenceTable}}, which replaces the functions of this pipeline.
 #' @export
-#' @author Tankred Ott
-
-
 prepareForAnalysis <- function(dir=".", variableParams) {
   .abcDeprecated("prepareForAnalysis")
   # load Data
@@ -302,7 +299,6 @@ prepareForAnalysis <- function(dir=".", variableParams) {
   save(summaries_df_scaled, file = joinPath(c(analysisDir, "summaries_scaled"))) 
 }
 
-#' @author Tankred Ott
 # Checks if the input parameters are valid parameters for a function
 # with the parameters arguments
 validateParams <- function(input, arguments) {
@@ -317,7 +313,6 @@ validateParams <- function(input, arguments) {
   }
 }
 
-#' @author Tankred Ott
 # Check if priors are behaving as expected
 validatePriors <- function(variableParams) {
   for (i in 1:length(variableParams)) {
@@ -337,7 +332,6 @@ validatePriors <- function(variableParams) {
   }
 }
 
-#' @author Tankred Ott
 # expects a lists of parameter names and the corresponding values
 # return a list of parameters and corresponding values that stay at the default value
 getDefaultParams <- function (allParams, nonDefaultParams) {
@@ -347,7 +341,6 @@ getDefaultParams <- function (allParams, nonDefaultParams) {
   return(allParams[!replacedIndices])
 }
 
-#' @author Tankred Ott
 # Writes the parameters and corresponding values (for fixed and default, but not
 # for variable as those are priors) to a file
 writeParamOverview <- function(defaultParams, fixedParams, variableParams, f="param_overview.txt") {
@@ -364,7 +357,6 @@ writeParamOverview <- function(defaultParams, fixedParams, variableParams, f="pa
   }  
 }
 
-#' @author Tankred Ott
 # checks the chunkSize parameter corresponding to nRuns
 # Implements the automatic chunkSize adaption when chunkSize="auto"
 getValidatedChunkSize<- function (chunkSize, nRuns, maxChunkSize = 10000) {
@@ -386,7 +378,6 @@ getValidatedChunkSize<- function (chunkSize, nRuns, maxChunkSize = 10000) {
   return(chunkSize)
 }
 
-#' @author Tankred Ott
 # joins directory paths (windows and Linux)
 joinPath <- function(x, sysName = "auto") {
   if (sysName == "auto") sysName <- Sys.info()[["sysname"]]
@@ -426,7 +417,6 @@ startCluster <- function(nCores) {
   return(cl)
 }
 
-#' @author Tankred Ott
 loadLocal <- function(path) return(local(get(load(path))))
 
 # stops with an informative error if a package listed in Suggests is missing
@@ -434,7 +424,6 @@ checkSuggested <- function(pkg) {
   if (!requireNamespace(pkg, quietly = TRUE)) stop("Package '", pkg, "' is required for this function. Please install it.", call. = FALSE)
 }
 
-#' @author Tankred Ott
 getFileNames <- function(path=".", pattern="^out_[0-9]+-[0-9]+$") {
   files <- list.files(path = path, pattern = pattern)
   checkSuggested("gtools")
@@ -442,8 +431,8 @@ getFileNames <- function(path=".", pattern="^out_[0-9]+-[0-9]+$") {
   return(files)
 }
 
-#' @title Rejection sampling for PhyloSim
-#' @description Applies rejection sampling using parameter and summary files generated by the PhyloSim analysis pipeline (runPhylosimAnalysis, etc.).
+#' @title Deprecated: Rejection Sampling for Saved Chunks
+#' @description Deprecated; use \code{\link{simulateReferenceTable}} and the packages abc or abcrf. Applies rejection sampling using parameter and summary files generated by the analysis pipeline of \code{\link{runPhylosimAnalysis}}.
 #' @param p Path to a file containing the parameters in form of a data.frame/matrix, or a matrix/data.frame containing the parameters.
 #' @param s Path to a file containing the (scaled) summary statistics, or a matrix/data.frame containing the summaries.
 #' @param nDraws Number of ABC rejection sampling draws
@@ -453,7 +442,7 @@ getFileNames <- function(path=".", pattern="^out_[0-9]+-[0-9]+$") {
 #' @param sumFun Function to summarize the accepted simulated parameters, e.g. mean or median
 #' @param ... additional parameters passed to summaryRedRF (and to ranger::ranger)
 #' @return A list of matrices, one for each method in \code{which}, each containing the true parameters postfixed with "_true" and the estimated parameters postfixed with "_estimated".
-#' @author Tankred Ott
+#' @seealso \code{\link{rejectionSample}} for parameters and statistics in memory, and \code{\link{simulateReferenceTable}}, which replaces the functions of this pipeline.
 #' @export
 
 rejectionSamplePhylosimAnalysis <- function (p, s, nDraws, eQuantile=0.025, nCores="auto", which=c("none", "saABC", "rf"), sumFun=median, ...) {
@@ -495,8 +484,8 @@ rejectionSamplePhylosimAnalysis <- function (p, s, nDraws, eQuantile=0.025, nCor
   return(rsResult)
 }
 
-#' @title Rejection Sampling
-#' @description Applies rejection sampling.
+#' @title Deprecated: Rejection Sampling
+#' @description Deprecated; use \code{\link{simulateReferenceTable}} and the packages abc or abcrf. Applies rejection sampling to a table of parameters and summary statistics.
 #' @param params A data.frame of the parameters (different parameters in columns)
 #' @param summaries A data.frame of the summary statistics (different summaries in columns)
 #' @param nDraws Number of ABC rejection sampling draws
@@ -504,7 +493,7 @@ rejectionSamplePhylosimAnalysis <- function (p, s, nDraws, eQuantile=0.025, nCor
 #' @param nCores Number of parallel cores, or "auto".
 #' @param sumFun Function to summarize the accepted simulated parameters, e.g. mean or median
 #' @return A matrix containing the true parameters postfixed with "_true" and the estimated parameters postfixed with "_estimated".
-#' @author Tankred Ott
+#' @seealso \code{\link{rejectionSamplePhylosimAnalysis}} for the files of \code{\link{runPhylosimAnalysis}}, and \code{\link{simulateReferenceTable}} with the packages abc or abcrf, which replace both.
 #' @export
 rejectionSample <- function(params, summaries, nDraws = 10, eQuantile = 0.025, nCores="auto", sumFun=median){
   .abcDeprecated("rejectionSample")
@@ -541,7 +530,7 @@ rejectionSample <- function(params, summaries, nDraws = 10, eQuantile = 0.025, n
   return(OUT)
 }
 
-#' @title random forest parameter prediction
+#' @title Random Forest Parameter Prediction
 #' @description Function to predict model parameters on the basis of summary statistics. This function is used to create a reduced set of summary statistics by fitting a random forest with p as response and s as predictors. The predicted parameters can then be used in the ABC rejection sampling function instead of the summaries.
 #' @param p matrix or dataframe containing the parameters as columns
 #' @param s matrix or dataframe containing the summary statistics as columns
@@ -550,7 +539,6 @@ rejectionSample <- function(params, summaries, nDraws = 10, eQuantile = 0.025, n
 #' @param scale logical, determining whether the resulting predictions should be scaled by their standard deviation
 #' @param ... further arguments passed to ranger::ranger
 #' @return A list with two items. Item one contains the true parameters, item two contains the predicted parameters.
-#' @author Tankred Ott
 #' @keywords internal
 summaryRedRF <- function (p, s, nCores="auto", nTrees=500, scale = TRUE, ...) {
   checkSuggested("ranger")
@@ -586,14 +574,13 @@ summaryRedRF <- function (p, s, nCores="auto", nTrees=500, scale = TRUE, ...) {
 }
 
 
-#' @title saABC parameter prediction
+#' @title SaABC Parameter Prediction
 #' @description Function to predict model parameters on the basis of summary statistics. This function is used to create a reduced set of summary statistics using saABC with p as response and s as predictors. The predicted parameters can then be used in the ABC rejection sampling function instead of the summaries.
 #' @param p matrix or dataframe containing the parameters as columns
 #' @param s matrix or dataframe containing the summary statistics as columns
 #' @param scale logical, determining whether the resulting predictions should be scaled by their standard deviation
 #' @param ... currently ignored
 #' @return Matrix of parameter predictions
-#' @author Tankred Ott
 #' @keywords internal
 summaryRedsaABC <- function (p, s, scale = TRUE, ...) {
   checkSuggested("abctools")
