@@ -61,7 +61,7 @@ For everyone, including the EcoPhyloSim team: if AI tools wrote substantial part
   **Problem addressed:** one or two sentences, with references to the issues
 
   **Changes**
-  - one short bullet per change, with "Fixes #n" for each issue it resolves
+  - one short bullet per change, naming the function or argument, what it did before (what users saw) and what it does now, with "Fixes #n" for each issue it resolves
 
   **Open problems**
   - list (or "none")
