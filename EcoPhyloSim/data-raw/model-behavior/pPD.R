@@ -1,7 +1,9 @@
 # Creates the example data sets pPD.pvalues and pPD.positions for
 # plotPhylogeneticDispersion(): 28 scenarios (4 dispersal modes x 7 combinations
 # of density dependence and environmental filtering) on a 50 x 50 grid, and the
-# p-values of the "PhylMeta" null model for 200 subplots of each size 2 to 10.
+# p-values of phylogeneticDispersion() with the neutral null model for 200 subplots
+# of each size 2 to 10 (#204). The 10 neutral simulations of the null model are run
+# once per dispersal mode and shared by its 7 scenarios.
 #
 # Run at each release from the repository root, with the release commit checked
 # out (its package is installed into lib/ if missing):
@@ -36,19 +38,38 @@ pars <- lapply(seq_len(nrow(scen)), function(i)
                                       " env=", scen$environment[i]),
                     seed = 1000 + i))
 
-# a failing scenario returns its error message instead of stopping the whole run (#180)
-pvalues <- function(p) tryCatch({
-  set.seed(p$seed)
-  simu <- runSimulation(p)
-  calculatePhylogeneticDispersion(simu, plotlengths = 2:10, plots = 200,
-                                  replicates = 500, type = "PhylMeta")[[1]][[1]]
-}, error = function(e) conditionMessage(e))
-runAll <- function(pars) {
-  if (cores <= 1) return(lapply(pars, pvalues))
+# neutral simulations of the null model: as phylogeneticDispersion() would run them
+# (grid, dispersal, specRate and generations of the scenarios, defaults otherwise),
+# 10 per dispersal mode, with seeds of their own
+nNeutral <- 10
+neutralPars <- unlist(lapply(seq_along(dispersal), function(d) lapply(seq_len(nNeutral), function(j)
+  createCompletePar(x = 50, y = 50, generations = generations, specRate = 2,
+                    dispersal = if (dispersal[d] == "global") "global" else as.numeric(dispersal[d]),
+                    seed = 5000 + 100 * d + j))), recursive = FALSE)
+
+# f applied to the elements of the lists in ..., on `cores` workers that load the package of lib
+onCores <- function(f, ...) {
+  if (cores <= 1) return(Map(f, ...))
   cl <- parallel::makeCluster(cores)
   on.exit(parallel::stopCluster(cl))
   parallel::clusterEvalQ(cl, library(EcoPhyloSim))
-  parallel::parLapplyLB(cl, pars, pvalues, chunk.size = 1)
+  parallel::clusterMap(cl, f, ..., .scheduling = "dynamic", SIMPLIFY = FALSE)
+}
+neutral <- onCores(function(p) runSimulation(p, progress = FALSE), neutralPars)
+nullSimu <- split(neutral, rep(dispersal, each = nNeutral))
+
+# a failing scenario returns its error message instead of stopping the whole run (#180)
+pvalues <- function(p, nullSimu) tryCatch({
+  set.seed(p$seed)
+  simu <- runSimulation(p)
+  out <- lapply(2:10, function(size)
+    phylogeneticDispersion(simu, plotSize = size, nPlots = 200, nRep = 500, nullSimu = nullSimu)$p)
+  names(out) <- 2:10
+  out
+}, error = function(e) conditionMessage(e))
+runAll <- function(pars) {
+  nulls <- lapply(pars, function(p) nullSimu[[if (identical(p$dispersal, "global")) "global" else format(p$dispersal)]])
+  unname(onCores(pvalues, pars, nulls))
 }
 res <- runAll(pars)
 # failed scenarios are run once more with another seed
@@ -72,6 +93,7 @@ attr(pPD.pvalues, "provenance") <- c(
   date = format(Sys.time(), "%Y-%m-%d %H:%M"), commit = gitDescribe(),
   package = paste("EcoPhyloSim", packageVersion("EcoPhyloSim", lib.loc = lib)),
   R = R.version.string, platform = R.version$platform, generations = generations,
+  neutral = paste(nNeutral, "neutral simulations per dispersal mode, seeds 5000 + 100 * mode + 1:10"),
   reseeded = paste(attr(res, "reseeded"), collapse = " "))
 pPD.positions <- list(x = 1:7, y = c(4, 1, 2, 3),
                       zname = c("neutral", "1", "0.75", "0.5", "0.25", "0", "both"),

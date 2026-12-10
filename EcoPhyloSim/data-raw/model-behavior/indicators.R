@@ -60,6 +60,23 @@ cndd <- function(sim, last) {
     tryCatch(coef(glm(died ~ con + factor(species), binomial, data = d))[["con"]], error = function(e) NA)
 }
 
+# p-values of the MPD of 20 subplots of 10 x 10 cells against 99 random communities
+# drawn from the whole grid (the metacommunity null model, without space). Since
+# #204, nullModel() uses neutral simulations as null model, which would add 10 long
+# simulations per simulation, so phylogeneticDispersion(null = "metacommunity") is used;
+# with an indicatorCommit before #204, nullModel() computes the same null model
+# (with p = r / n instead of (1 + r) / (1 + n) for r of n null values <= the plot's,
+# and a value also if only one null value remains).
+mpdP <- function(sim, last) {
+  ns <- asNamespace("EcoPhyloSim")
+  if (!exists("phylogeneticDispersion", envir = ns, inherits = FALSE))
+    return(EcoPhyloSim::nullModel(sim, which.result = last, localPlotSize = 10,
+                                  numberOfPlots = 20, repetitions = 99))
+  if (!inherits(sim, c("EcoPhyloSim", "PhyloSim"))) class(sim) <- c("PhyloSim", class(sim))
+  get("phylogeneticDispersion", envir = ns)(sim, which.result = last, plotSize = 10, nPlots = 20,
+                                            nRep = 99, null = "metacommunity")$p
+}
+
 # all indicators of one simulation: time series at the censuses and, at the
 # end, curves, CNDD and the phylogenetic dispersion of local communities
 # (mean p-value of the MPD of 20 subplots of 10 x 10 cells against random
@@ -70,9 +87,7 @@ behavior <- function(sim, censuses) {
   list(census = do.call(rbind, lapply(which(sim$Model$runs %in% censuses), censusStats, sim = sim)),
        decay = distanceDecay(final$specMat),
        cndd = cndd(sim, last - 5:0),
-       mpdLocal = tryCatch(mean(EcoPhyloSim::nullModel(sim, which.result = last, localPlotSize = 10,
-                                                       numberOfPlots = 20, repetitions = 99), na.rm = TRUE),
-                           error = function(e) NA),
+       mpdLocal = tryCatch(mean(mpdP(sim, last), na.rm = TRUE), error = function(e) NA),
        sac = EcoPhyloSim::sac(sim, which.result = last,
                               size = unique(round(2^seq(0, log2(min(dim(final$specMat))), length.out = 8))),
                               rep = 20, plot = FALSE)[c("size", "sr.Mean")],

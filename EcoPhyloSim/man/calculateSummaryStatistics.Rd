@@ -45,7 +45,7 @@ The set "legacy" contains the statistics of versions before 0.3.3; it is depreca
 \item{betaDiversity}{Mean beta diversity (see \code{\link[vegan]{betadiver}}).}
 \item{gammaDiversity}{Total species richness of the community.}
 \item{imbalance}{Yule-normalized Colless index of phylogenetic imbalance.}
-\item{dispersion}{Standardized phylogenetic dispersion (SES-MPD z-score).}
+\item{dispersion}{Mean standardized effect size of the mean pairwise phylogenetic distance (MPD, not weighted by abundance) of the extant species in 20 plots of 10 x 10 cells (drawn separately from those of alphaDiversity and betaDiversity), compared with null communities drawn from the abundances in the whole grid: the mean of \code{sesMetacommunity} of \code{\link{phylogeneticDispersion}} with \code{null = "metacommunity"} and \code{nRep = 999} (since version 0.3.3; before, \code{\link[picante]{ses.mpd}} with \code{null.model = "taxa.labels"}). It is meant for comparing simulations, not as a test for phylogenetic clustering (see \code{phylogeneticDispersion()}).}
 \item{gammaStatistics}{Gamma statistic (see \code{\link[ape]{gammaStat}}) testing for deviation from a constant diversification rate.}
 \item{meanEdgeLength}{Mean branch length of the phylogeny (formerly meanNodeAge).}
 \item{varPart_1}{Variance in community composition explained by environment (see \code{\link[vegan]{varpart}}).}

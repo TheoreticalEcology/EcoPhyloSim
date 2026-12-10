@@ -2,57 +2,48 @@
 % Please edit documentation in R/nullModel.R
 \name{nullModel}
 \alias{nullModel}
-\title{Phylogenetic Dispersion of Local Plots Compared with a Null Model}
+\title{Deprecated: Phylogenetic Dispersion of Local Plots Compared with a Null Model}
 \usage{
-nullModel(simu, which.result = NULL, abundance = FALSE, localPlotSize,
-  numberOfPlots, repetitions, fun = "mpd")
+nullModel(simu, which.result = NULL, abundance = FALSE, plotSize, nPlots,
+  nRep, fun = "mpd", localPlotSize, numberOfPlots, repetitions)
 }
 \arguments{
-\item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}, e.g. from \code{\link{runSimulation}} or an element of the list returned by \code{\link{runSimulationBatch}}. For a list of simulations, see \code{\link{calculatePhylogeneticDispersion}}.}
+\item{simu}{a simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}, e.g. from \code{\link{runSimulation}} or an element of the list returned by \code{\link{runSimulationBatch}}. For several simulations, use \code{lapply()} with \code{\link{phylogeneticDispersion}}.}
 
 \item{which.result}{Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.}
 
-\item{abundance}{Logical, determining whether the null communities are drawn from the abundances of the species in all sample plots together (TRUE) or in the whole community (FALSE, default).}
+\item{abundance}{logical; only FALSE (default) is supported since version 0.3.3. TRUE (null communities drawn from the abundances in the sample plots) gives an error.}
 
-\item{localPlotSize}{edge length (in grid cells) of the square plots drawn within the metacommunity}
+\item{plotSize}{edge length (in grid cells) of the square plots drawn within the metacommunity}
 
-\item{numberOfPlots}{number of plots drawn within the metacommunity}
+\item{nPlots}{number of plots drawn within the metacommunity}
 
-\item{repetitions}{number of generated null model plots}
+\item{nRep}{number of null communities (at least 2)}
 
-\item{fun}{String, phylogenetic measure that is used. Possible inputs are "mpd" (\code{\link[picante]{mpd}}) and "pd" (\code{\link[picante]{pd}}).}
+\item{fun}{string; only "mpd" (default) is supported since version 0.3.3. "pd" gives an error.}
+
+\item{localPlotSize, numberOfPlots, repetitions}{deprecated names of \code{plotSize}, \code{nPlots} and \code{nRep}.}
 }
 \value{
-A numeric vector with a p-value for each local plot: the share of null communities whose MPD (or PD) is at most that of the plot. Small values indicate that the species of the plot are more closely related than expected (phylogenetic clustering), values near 1 that they are more distantly related (overdispersion). With fun = "mpd", plots with a single species have no MPD and get NA; null communities with a single species are left out of the null distribution, and if all of them have a single species (e.g. with localPlotSize = 1), all p-values are NA.
+A numeric vector with the p-value of each local plot, column \code{p} of \code{\link{phylogeneticDispersion}} with \code{null = "neutral"} and \code{abundanceWeighted = TRUE}. Small values indicate that the species of the plot are more closely related than expected (phylogenetic clustering), values near 1 that they are more distantly related (overdispersion). Plots with a single species get NA.
 }
 \description{
-Compares the mean pairwise phylogenetic distance (MPD) or the phylogenetic diversity (PD) of the species in random local plots of one simulation result with that of null communities drawn at random from the species abundances.
+Deprecated; use \code{\link{phylogeneticDispersion}}; \code{nullModel()} will be removed in version 0.4. Since version 0.3.3, \code{nullModel()} returns the p-values of \code{phylogeneticDispersion()} with its neutral null model, which accounts for dispersal limitation; the null model of earlier versions, null communities drawn from the abundances in the whole grid without space, reports phylogenetic clustering in many plots of neutral simulations with local dispersal (see \code{phylogeneticDispersion()}).
 }
 \details{
-The local plots are drawn with \code{\link{localPlots}}; each null community has as many individuals as a local plot (\code{localPlotSize^2}), drawn from a multinomial distribution with the species abundances as probabilities. MPD is weighted by abundance (see \code{\link[picante]{mpd}}). The plots and null communities are drawn with R's random number generator; use \code{set.seed()} for reproducible results.
+\code{nullModel(simu, which.result, plotSize = s, nPlots = n, nRep = r)} is \code{phylogeneticDispersion(simu, which.result, plotSize = s, nPlots = n, nRep = r)$p}. It runs 10 neutral simulations of the size of \code{simu}, so it takes much longer than in earlier versions. The p-values differ from those of earlier versions also with global dispersal, because of the different null model and because they are computed as \eqn{(1 + k) / (1 + m)}{(1 + k) / (1 + m)} instead of \eqn{k / m}{k / m}, where \eqn{k}{k} of \eqn{m}{m} null values are at most the observed one. Random numbers are drawn with R's random number generator; use \code{set.seed()} for reproducible results.
 }
 \examples{
 ## Environmental filtering with local dispersal
-simu <- runSimulation(createCompletePar(x = 50, y = 50, dispersal = 1,
-                                        generations = 2000, environment = 1, seed = 1))
+simu <- runSimulation(createCompletePar(x = 30, y = 30, dispersal = 1,
+                                        generations = 1000, environment = 1, seed = 1))
 
-## Compare the MPD of 10 local plots of 10 x 10 cells with 50 null communities
-## drawn from the abundances of the whole community
+## p-values of 10 local plots of 10 x 10 cells, with 50 null communities;
+## this is phylogeneticDispersion(simu, plotSize = 10, nPlots = 10, nRep = 50)$p
 set.seed(1)
-p <- nullModel(simu, localPlotSize = 10, numberOfPlots = 10, repetitions = 50)
+p <- nullModel(simu, plotSize = 10, nPlots = 10, nRep = 50)
 p # small values: closer relatives than expected; values near 1: more distant ones
-
-## Null communities drawn from the abundances in the local plots
-nullModel(simu, abundance = TRUE, localPlotSize = 10, numberOfPlots = 10, repetitions = 50)
 }
 \seealso{
-\code{\link{calculatePhylogeneticDispersion}} for several simulations and plot sizes, and \code{\link{plotPhylogeneticDispersion}} to plot its results.
-
-Other phylogeny:
-\code{\link[=calculatePhylogeneticDispersion]{calculatePhylogeneticDispersion()}},
-\code{\link[=collessImbalance]{collessImbalance()}},
-\code{\link[=highlightLocalPhylo]{highlightLocalPhylo()}},
-\code{\link[=phyloReconstruct]{phyloReconstruct()}},
-\code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}}
+\code{\link{phylogeneticDispersion}}, which replaces this function, and \code{\link{plotPhylogeneticDispersion}} to plot its results for several simulations and plot sizes.
 }
-\concept{phylogeny}

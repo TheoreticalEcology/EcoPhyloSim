@@ -36,7 +36,9 @@ Scripts that document how the behavior of EcoPhyloSim changes between versions
   Separate from these: `attribution.R` tests single changes against their parent
   commit (evidence in `changes.csv`), and `pPD.R` creates the example data sets
   `pPD.pvalues` and `pPD.positions` of `plotPhylogeneticDispersion()` (one run
-  per scenario, provenance in an attribute). `common.R` holds helpers of all scripts.
+  per scenario, provenance in an attribute; since #204 also 10 neutral
+  simulations per dispersal mode for the null model, 68 simulations in all
+  instead of 28). `common.R` holds helpers of all scripts.
 - **Runtime**: a run of mode `main` of one version takes days; mode `test` a few
   minutes. Check every edited script with a run of mode `test`.
 
@@ -149,9 +151,9 @@ results of the others in `cache/pPD-partial.rds`.
 | Changed | Rerun |
 |---|---|
 | model code (C++ or R code that `runSimulation()` uses) | none in the pull request; attribution and the run of the next release (see When a pull request changes the model, Release) |
-| `indicators.R`, or a package function it uses (`collessImbalance()`, `getMortalityData()`, `nullModel()`, `sac()`; then set a new `indicatorCommit`) | all versions (`makeData.R` detects only a new `indicatorCommit`; the raw outputs in the archives would allow recomputing the final indicators, but no script does this yet) |
+| `indicators.R`, or a package function it uses (`collessImbalance()`, `getMortalityData()`, `phylogeneticDispersion()` (`nullModel()` before #204), `sac()`; then set a new `indicatorCommit`) | all versions (`makeData.R` detects only a new `indicatorCommit`; the raw outputs in the archives would allow recomputing the final indicators, but no script does this yet) |
 | `design.R` (blocks, settings, replicates) | all versions (a run uses the scripts of its first start, and archives are not overwritten) |
-| `calculatePhylogeneticDispersion()` | `pPD.R` (also run at each release) |
+| `phylogeneticDispersion()` | `pPD.R` (also run at each release) |
 
 ## Release
 
