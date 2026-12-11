@@ -10,6 +10,7 @@
 * New function `spatialAggregation()` returns the share of pairs of cells with the same species at several distances and its value for a random placement, as a measure of the spatial scale of aggregation; at distance 1 it is the statistic `conspecificNeighbors` of `calculateSummaryStatistics()` (#205).
 * New function `sadFit()` fits models of the species abundance distribution (log-series, Preston's lognormal and the rank abundance models of `vegan::radfit()`) and returns their parameters, the AIC of the rank abundance models, and whether each fit is valid (no error or warning, finite values, and fewer parameters than species) (#205).
 * New function `traitSignal()` returns the phylogenetic signal of the mean traits of the species (Blomberg's K and the test of `picante::phylosignal()`) (#205).
+* New function `conspecificDD()` estimates conspecific density dependence of mortality, the effect of the number of conspecific neighbors in a binomial GLM fitted to the data of `getMortalityData()` (#205).
 * `runSimulation()`: new argument `progress` (default `TRUE`) shows a progress bar with the estimated remaining time in interactive sessions; runs can be interrupted with Esc or Ctrl+C or stopped by a time limit set with `setTimeLimit()`, and the end messages are no longer printed (#221).
 
 ## Changes

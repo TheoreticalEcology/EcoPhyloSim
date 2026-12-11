@@ -26,7 +26,8 @@ For each distance \code{r}, \code{sameSpecies} is the share of pairs of cells at
 }
 \examples{
 ## Neutral communities with global and with local dispersal
-global <- runSimulation(createCompletePar(x = 30, y = 30, generations = 1000, seed = 1), progress = FALSE)
+global <- runSimulation(createCompletePar(x = 30, y = 30, generations = 1000, seed = 1),
+                        progress = FALSE)
 local <- runSimulation(createCompletePar(x = 30, y = 30, dispersal = 1,
                                          generations = c(500, 1000), seed = 1), progress = FALSE)
 

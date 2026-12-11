@@ -27,6 +27,7 @@ expectedRichness(specRate = 1, dimensions = 50) # neutral expectation
 \code{\link{expectedRichness}} for the expected number of species in a neutral model with global dispersal.
 
 Other species and traits:
+\code{\link[=conspecificDD]{conspecificDD()}},
 \code{\link[=expectedRichness]{expectedRichness()}},
 \code{\link[=getAverageTraits]{getAverageTraits()}},
 \code{\link[=getMortalityData]{getMortalityData()}},

@@ -45,6 +45,7 @@ Blomberg, S. P., Garland, T., & Ives, A. R. (2003). Testing for phylogenetic sig
 \code{\link{getAverageTraits}}, \code{\link{plotTraitDistribution}}
 
 Other species and traits:
+\code{\link[=conspecificDD]{conspecificDD()}},
 \code{\link[=expectedRichness]{expectedRichness()}},
 \code{\link[=getAverageTraits]{getAverageTraits()}},
 \code{\link[=getMortalityData]{getMortalityData()}},

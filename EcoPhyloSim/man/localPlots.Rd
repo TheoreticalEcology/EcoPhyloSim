@@ -57,6 +57,7 @@ Other plots:
 \code{\link[=sac]{sac()}}
 
 Other species and traits:
+\code{\link[=conspecificDD]{conspecificDD()}},
 \code{\link[=expectedRichness]{expectedRichness()}},
 \code{\link[=getAverageTraits]{getAverageTraits()}},
 \code{\link[=getMortalityData]{getMortalityData()}},
