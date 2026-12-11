@@ -36,9 +36,7 @@ Scripts that document how the behavior of EcoPhyloSim changes between versions
   Separate from these: `attribution.R` tests single changes against their parent
   commit (evidence in `changes.csv`), and `pPD.R` creates the example data sets
   `pPD.pvalues` and `pPD.positions` of `plotPhylogeneticDispersion()` (one run
-  per scenario, provenance in an attribute; since #204 also 10 neutral
-  simulations per dispersal mode for the null model, 68 simulations in all
-  instead of 28). `common.R` holds helpers of all scripts.
+  per scenario, provenance in an attribute). `common.R` holds helpers of all scripts.
 - **Runtime**: a run of mode `main` of one version takes days; mode `test` a few
   minutes. Check every edited script with a run of mode `test`.
 

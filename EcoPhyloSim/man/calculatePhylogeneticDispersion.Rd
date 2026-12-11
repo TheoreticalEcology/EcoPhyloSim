@@ -11,7 +11,7 @@ calculatePhylogeneticDispersion(simu, plotSize = 10, nPlots = 200,
 \arguments{
 \item{simu}{a simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}, or a list of them, e.g. an \code{\link{EcoPhyloSimList}}.}
 
-\item{plotSize}{integer or vector of integers, edge length(s) of the sample plots.}
+\item{plotSize}{integer or vector of integers, edge length(s) of the sample plots in grid cells.}
 
 \item{nPlots}{integer, number of sample plots per simulation and plot size.}
 
@@ -29,10 +29,10 @@ calculatePhylogeneticDispersion(simu, plotSize = 10, nPlots = 200,
 A nested list of p-values: \code{output[[t]][[n]]} is, for result \code{t} and simulation \code{n}, a list named by plot size with a vector of one p-value per sample plot for each size in \code{plotSize}; plots with a single species get NA. For a single simulation, \code{n} is 1. The results of several simulations can be plotted with \code{\link{plotPhylogeneticDispersion}}.
 }
 \description{
-Deprecated; use \code{\link{phylogeneticDispersion}}, e.g. with \code{lapply()} over simulations and plot sizes; \code{calculatePhylogeneticDispersion()} will be removed in version 0.4. Since version 0.3.3, it returns the p-values of \code{phylogeneticDispersion()} with its neutral null model, which accounts for dispersal limitation, for one simulation or a list of simulations, e.g. from \code{\link{runSimulationBatch}}, and for several plot sizes.
+Deprecated; use \code{\link{phylogeneticDispersion}}, e.g. with \code{lapply()} over simulations and plot sizes; \code{calculatePhylogeneticDispersion()} will be removed in version 0.4. Since version 0.3.3, it returns the p-values of \code{phylogeneticDispersion()} (null communities drawn from the abundances in the whole grid, as "PhylMeta" before) for one simulation or a list of simulations, e.g. from \code{\link{runSimulationBatch}}, and for several plot sizes.
 }
 \details{
-For each simulation, 10 neutral simulations of its size are run once and used for all plot sizes and results (see \code{nullSimu} in \code{\link{phylogeneticDispersion}}), so the function takes much longer than in earlier versions. The p-values differ from those of earlier versions; see \code{\link{nullModel}}. \cr\cr The output has length max(which.result), by default the number of recorded results; elements of results not requested are NULL.
+The p-values differ slightly from those of earlier versions; see \code{\link{nullModel}}. \cr\cr The output has length max(which.result), by default the number of recorded results; elements of results not requested are NULL.
 }
 \examples{
 ## Neutral community and environmental filtering, both with local dispersal

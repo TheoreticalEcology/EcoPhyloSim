@@ -9,10 +9,10 @@ A list of length 1, wrapping a list of 28 scenarios (one for each combination of
 \source{
 created with the script \code{EcoPhyloSim/data-raw/model-behavior/pPD.R} in the package
 repository at each release: one run of 50,000 generations per scenario on a 50 x 50
-grid, with 500 null communities. From the release of version 0.3.3 on, the p-values are
-those of \code{\link{phylogeneticDispersion}} with the neutral null model; data created
-before (see \code{attr(pPD.pvalues, "provenance")}, which records the run) use the
-"PhylMeta" null model of \code{\link{calculatePhylogeneticDispersion}}, which ignores space. The data only illustrate the plot.
+grid, with 500 null communities drawn from the abundances in the whole grid (the
+"PhylMeta" null model of \code{\link{calculatePhylogeneticDispersion}} up to version 0.3.2,
+\code{\link{phylogeneticDispersion}} with \code{null = "metacommunity"} from version 0.3.3 on;
+\code{attr(pPD.pvalues, "provenance")} records the run). The data only illustrate the plot.
 }
 \description{
 P-values of the phylogenetic dispersion of local plots for 28 scenarios, used in the examples of \code{\link{plotPhylogeneticDispersion}}.

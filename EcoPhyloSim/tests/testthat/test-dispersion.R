@@ -2,7 +2,7 @@ small <- quietSimulation(x = 20, y = 20, dispersal = 1, generations = c(200, 400
 
 test_that("phylogeneticDispersion returns one row per plot and result", {
   set.seed(1)
-  d <- phylogeneticDispersion(small, plotSize = 5, nPlots = 4, nRep = 20, null = "metacommunity")
+  d <- phylogeneticDispersion(small, plotSize = 5, nPlots = 4, nRep = 20)
   expect_s3_class(d, "data.frame")
   expect_named(d, c("result", "generation", "plotSize", "plot", "x", "y", "richness", "mpd", "nullMean", "nullSd",
                     "sesMetacommunity", "ses", "p"))
@@ -45,20 +45,23 @@ test_that("phylogeneticDispersion with null = 'neutral' uses the neutral simulat
   nullSimu <- lapply(1:3, function(s) quietSimulation(x = 20, y = 20, dispersal = 1, generations = c(200, 400),
                                                       specRate = 2, seed = 10 + s))
   set.seed(1)
-  d <- phylogeneticDispersion(small, which.result = "all", plotSize = 5, nPlots = 4, nRep = 20, nullSimu = nullSimu)
+  d <- phylogeneticDispersion(small, which.result = "all", plotSize = 5, nPlots = 4, nRep = 20, null = "neutral",
+                              nullSimu = nullSimu)
   expect_identical(attr(d, "null"), "neutral")
   expect_equal(nrow(d), 8)
   expect_false(isTRUE(all.equal(d$ses, d$sesMetacommunity)))
   expect_true(all(d$p > 0 & d$p <= 1, na.rm = TRUE))
-  expect_error(phylogeneticDispersion(small, which.result = 1, nullSimu = lapply(nullSimu, function(s) {
+  expect_error(phylogeneticDispersion(small, which.result = 1, null = "neutral", nullSimu = lapply(nullSimu, function(s) {
     s$Model$generations <- c(300, 400); s })), "no result at generation 200")
   other <- quietSimulation(x = 25, y = 20, dispersal = 1, generations = 400, specRate = 2, seed = 1)
-  expect_error(phylogeneticDispersion(small, nullSimu = list(other)), "same grid")
+  expect_error(phylogeneticDispersion(small, null = "neutral", nullSimu = list(other)), "same grid")
+  expect_warning(phylogeneticDispersion(small, plotSize = 5, nPlots = 2, nRep = 5, nullSimu = nullSimu),
+                 "only used with null = \"neutral\"")
   # neutral simulations run by the function, reproducibly
   set.seed(3)
-  a <- phylogeneticDispersion(small, plotSize = 5, nPlots = 3, nRep = 20, nSim = 2)
+  a <- phylogeneticDispersion(small, plotSize = 5, nPlots = 3, nRep = 20, null = "neutral", nSim = 2)
   set.seed(3)
-  expect_identical(phylogeneticDispersion(small, plotSize = 5, nPlots = 3, nRep = 20, nSim = 2), a)
+  expect_identical(phylogeneticDispersion(small, plotSize = 5, nPlots = 3, nRep = 20, null = "neutral", nSim = 2), a)
 })
 
 test_that("phylogeneticDispersion accepts simulations saved before version 0.3.3", {
@@ -72,13 +75,31 @@ test_that("phylogeneticDispersion accepts simulations saved before version 0.3.3
   expect_equal(d$result, rep("gen400", 2))
 })
 
+test_that("the neutral reference has max(nPlots, 20) plots per simulation; nullSimu with other settings gives a warning", {
+  nullSimu <- lapply(1:2, function(s) quietSimulation(x = 20, y = 20, dispersal = 1, generations = 400, specRate = 2, seed = 40 + s))
+  set.seed(1)
+  d <- phylogeneticDispersion(small, plotSize = 5, nPlots = 1, nRep = 20, null = "neutral", nullSimu = nullSimu)
+  set.seed(1)
+  s <- EcoPhyloSim:::.mpdSes(small$Output[[2]], 5, 1, 20, TRUE)$sesMetacommunity
+  ref <- unlist(lapply(nullSimu, function(ns) EcoPhyloSim:::.mpdSes(ns$Output[[1]], 5, 20, 20, TRUE)$sesMetacommunity))
+  ref <- ref[!is.na(ref)]
+  expect_gt(length(ref), 30) # with nPlots plots per neutral simulation, at most 2 values, and p >= 1/3
+  expect_equal(d$p, (1 + sum(ref <= s)) / (1 + length(ref)))
+  other <- quietSimulation(x = 20, y = 20, dispersal = "global", generations = 400, specRate = 2, seed = 50)
+  expect_warning(phylogeneticDispersion(small, plotSize = 5, nPlots = 2, nRep = 5, null = "neutral", nullSimu = list(other)),
+                 "differ from simu in dispersal")
+  other <- quietSimulation(x = 20, y = 20, dispersal = 1, generations = 400, specRate = 3, seed = 50)
+  expect_warning(phylogeneticDispersion(small, plotSize = 5, nPlots = 2, nRep = 5, null = "neutral", nullSimu = list(other)),
+                 "differ from simu in specRate")
+})
+
 test_that("with local dispersal, p-values of neutral simulations are about uniform only with the neutral null model (#204)", {
   skip_on_cran()
   simus <- lapply(1:12, function(s) quietSimulation(x = 30, y = 30, dispersal = 1, generations = 1000, seed = 100 + s))
   p <- function(null) {
     set.seed(1)
     unlist(lapply(seq_along(simus), function(i)
-      phylogeneticDispersion(simus[[i]], null = null, nullSimu = simus[-i], nPlots = 20)$p)) # leave one out
+      phylogeneticDispersion(simus[[i]], null = null, nullSimu = if (null == "neutral") simus[-i], nPlots = 20)$p)) # leave one out
   }
   meta <- p("metacommunity")
   neutral <- p("neutral")
@@ -93,11 +114,12 @@ test_that("step 2 of phylogeneticDispersion standardizes by the plots of the neu
   nullSimu <- lapply(1:3, function(s) quietSimulation(x = 20, y = 20, dispersal = 1, generations = c(200, 400),
                                                       specRate = 2, seed = 20 + s))
   set.seed(1)
-  d <- phylogeneticDispersion(small, which.result = "all", plotSize = 5, nPlots = 4, nRep = 20, nullSimu = nullSimu)
-  # recompute: step 1 of small, then step 1 of each neutral simulation per generation, in this order
+  d <- phylogeneticDispersion(small, which.result = "all", plotSize = 5, nPlots = 4, nRep = 20, null = "neutral",
+                              nullSimu = nullSimu)
+  # recompute: step 1 of small, then step 1 of 20 plots (max(nPlots, 20)) of each neutral simulation per generation
   set.seed(1)
   own <- lapply(1:2, function(r) EcoPhyloSim:::.mpdSes(small$Output[[r]], 5, 4, 20, TRUE))
-  ref <- lapply(nullSimu, function(ns) lapply(1:2, function(r) EcoPhyloSim:::.mpdSes(ns$Output[[r]], 5, 4, 20, TRUE)$sesMetacommunity))
+  ref <- lapply(nullSimu, function(ns) lapply(1:2, function(r) EcoPhyloSim:::.mpdSes(ns$Output[[r]], 5, 20, 20, TRUE)$sesMetacommunity))
   for (r in 1:2) {
     pooled <- unlist(lapply(ref, `[[`, r))
     pooled <- pooled[!is.na(pooled)]
@@ -107,21 +129,25 @@ test_that("step 2 of phylogeneticDispersion standardizes by the plots of the neu
     expect_equal(d$ses[rows], (s - mean(pooled)) / sd(pooled))
     expect_equal(d$p[rows], vapply(s, function(v) if (is.na(v)) NA_real_ else (1 + sum(pooled <= v)) / (1 + length(pooled)), 1))
   }
-  # small sesMetacommunity, i.e. clustering, gives small p
-  ok <- !is.na(d$ses)
-  expect_false(is.unsorted(d$p[ok][order(d$ses[ok])])) # p increases with ses (ties possible)
+  # small sesMetacommunity, i.e. clustering, gives small p (within a generation, which has one reference)
+  for (g in c(200, 400)) {
+    ok <- !is.na(d$ses) & d$generation == g
+    expect_false(is.unsorted(d$p[ok][order(d$ses[ok])])) # p increases with ses (ties possible)
+  }
 })
 
 test_that("phylogeneticDispersion warns if the neutral simulations give no reference values", {
   nullSimu <- lapply(1:2, function(s) quietSimulation(x = 20, y = 20, dispersal = 1, generations = 400, specRate = 2, seed = 30 + s))
   set.seed(1)
-  expect_warning(d <- phylogeneticDispersion(small, plotSize = 1, nPlots = 3, nRep = 10, nullSimu = nullSimu), "Fewer than two plots")
+  expect_warning(d <- phylogeneticDispersion(small, plotSize = 1, nPlots = 3, nRep = 10, null = "neutral", nullSimu = nullSimu),
+                 "Fewer than two plots")
   expect_true(all(is.na(d$ses) & is.na(d$p)))
-  expect_error(phylogeneticDispersion(small, nullSimu = list(1)), "list of EcoPhyloSim objects")
+  expect_error(phylogeneticDispersion(small, null = "neutral", nullSimu = list(1)), "list of EcoPhyloSim objects")
   expect_error(phylogeneticDispersion(small, null = "metacommunity", nRep = 1), "nRep")
   # unsorted results
   set.seed(1)
-  expect_equal(phylogeneticDispersion(small, which.result = c(2, 1), plotSize = 5, nPlots = 2, nRep = 10, nSim = 2)$generation,
+  expect_equal(phylogeneticDispersion(small, which.result = c(2, 1), plotSize = 5, nPlots = 2, nRep = 10, null = "neutral",
+                                      nSim = 2)$generation,
                rep(c(400, 200), each = 2))
 })
 

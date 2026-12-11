@@ -62,8 +62,7 @@ cndd <- function(sim, last) {
 
 # p-values of the MPD of 20 subplots of 10 x 10 cells against 99 random communities
 # drawn from the whole grid (the metacommunity null model, without space). Since
-# #204, nullModel() uses neutral simulations as null model, which would add 10 long
-# simulations per simulation, so phylogeneticDispersion(null = "metacommunity") is used;
+# #204, nullModel() is deprecated, so phylogeneticDispersion(null = "metacommunity") is used;
 # with an indicatorCommit before #204, nullModel() computes the same null model
 # (with p = r / n instead of (1 + r) / (1 + n) for r of n null values <= the plot's,
 # and a value also if only one null value remains).

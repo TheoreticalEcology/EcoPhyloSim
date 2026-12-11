@@ -196,7 +196,7 @@ model.
 | `calculateSummaryStatistics()` | a set of statistics | Summaries for comparisons and calibration |
 | `localPlots()` | random subplots (an observation model) | What would a field survey see? |
 | `getMortalityData()` | death and conspecific neighbors of each individual | How strong is conspecific density dependence? |
-| `phylogeneticDispersion()` | phylogenetic dispersion of subplots against neutral simulations or random communities | Are local communities phylogenetically clustered or overdispersed? |
+| `phylogeneticDispersion()` | phylogenetic dispersion of subplots against random communities or neutral simulations | Are local communities phylogenetically clustered or overdispersed? |
 
 Table: Functions to plot and summarize a simulation, what they return and which question they answer.
 
@@ -352,35 +352,45 @@ Phylogenetic patterns of local communities are only meaningful against what
 random communities would show. `phylogeneticDispersion()` places subplots in the
 grid and compares the mean pairwise phylogenetic distance (MPD) of their species
 with that of random communities of the same size, drawn from the abundances of
-the species in the whole grid. These random communities ignore space: with local
-dispersal, related species occur close together also in a neutral model, so
-that many subplots look phylogenetically clustered. By default
-(`null = "neutral"`), the function therefore also applies this comparison to
-subplots of neutral simulations with the same grid, dispersal and speciation
-rate (`nSim`, default 10), and compares the subplots of the simulation with
-them:
+the species in the whole grid, as commonly done with field data
+(`null = "metacommunity"`, the default):
 
 ```{r dispersion}
 set.seed(1)
 disp <- phylogeneticDispersion(simu, plotSize = 10, nPlots = 20)
-head(disp[, c("plot", "richness", "mpd", "sesMetacommunity", "ses", "p")])
+head(disp[, c("plot", "richness", "mpd", "ses", "p")])
 ```
 
-`sesMetacommunity` is the standardized effect size against the random
+Small values of `p` (negative `ses`, the standardized effect size) mean that
+the species of a subplot are more closely related than expected (phylogenetic
+clustering), values of `p` near 1 that they are less closely related
+(phylogenetic overdispersion). The values depend on the size of the subplots;
+compare only values computed with the same settings.
+
+These random communities ignore space: with local dispersal, related species
+occur close together also in a neutral model, so that many subplots look
+phylogenetically clustered. With `null = "neutral"`, the function also applies
+this comparison to subplots of neutral simulations with the same grid,
+dispersal and speciation rate (`nSim`, default 10), and compares the subplots
+of the simulation with them, so that the clustering caused by dispersal
+limitation alone is accounted for:
+
+```{r dispersionNeutral}
+set.seed(1)
+dispNeutral <- phylogeneticDispersion(simu, plotSize = 10, nPlots = 20,
+                                      null = "neutral")
+head(dispNeutral[, c("plot", "richness", "sesMetacommunity", "ses", "p")])
+```
+
+Here, `sesMetacommunity` is the standardized effect size against the random
 communities of the whole grid, `ses` and `p` those against the neutral
-simulations. Small values of `p` (negative `ses`) mean that the species of a
-subplot are more closely related than expected (phylogenetic clustering), values
-of `p` near 1 that they are less closely related (phylogenetic overdispersion).
-With `null = "metacommunity"`, `ses` and `p` refer to the random communities
-of the whole grid only. The values depend on the size of the subplots; compare
-only values computed with the same settings. The neutral simulations can be
-passed in `nullSimu` to reuse them, e.g. for other plot sizes (see
-`?phylogeneticDispersion`).
+simulations. The neutral simulations can be passed in `nullSimu` to reuse them,
+e.g. for other plot sizes (see `?phylogeneticDispersion`).
 
 **Deprecated functions:** `nullModel()` and
 `calculatePhylogeneticDispersion()` will be removed in version 0.4. Since
 version 0.3.3, both return the p-values of `phylogeneticDispersion()` with the
-neutral null model: `nullModel()` for one simulation and plot size,
+default null model: `nullModel()` for one simulation and plot size,
 `calculatePhylogeneticDispersion()` for all simulations in an
 `EcoPhyloSimList` object and for several plot sizes, as a nested list.
 
@@ -396,7 +406,7 @@ uses example results stored in the package (`pPD.pvalues`, `pPD.positions`;
 see `?pPD.pvalues` for the null model with which they were computed); they
 illustrate the plot only.
 
-```{r plotphyldis, fig.width = 6, fig.height = 5, fig.cap = "plotPhylogeneticDispersion() for the example data pPD.pvalues: one simulation of 50,000 generations on 50 × 50 cells for each of four dispersal settings (rows: global or dispersal distance) and seven combinations of environmental filtering and density dependence (columns; upper labels: strength of environment, lower labels: strength of negativeDD): neither, a gradient from filtering only to density dependence only, and both; analysed with the null model of the package version that created the data ('PhylMeta' up to version 0.3.2, the neutral null model of phylogeneticDispersion() from 0.3.3; 200 subplots per size). In each square, the line shows the median p-value against the subplot size (2 to 10 cells per side), the band the interquartile range; the color shows the mean over subplot sizes of the median p-values, from clustered (turquoise) through neutral (white) to overdispersed (pink)."}
+```{r plotphyldis, fig.width = 6, fig.height = 5, fig.cap = "plotPhylogeneticDispersion() for the example data pPD.pvalues: one simulation of 50,000 generations on 50 × 50 cells for each of four dispersal settings (rows: global or dispersal distance) and seven combinations of environmental filtering and density dependence (columns; upper labels: strength of environment, lower labels: strength of negativeDD): neither, a gradient from filtering only to density dependence only, and both; analysed with null communities drawn from the whole grid ('PhylMeta' of calculatePhylogeneticDispersion() up to version 0.3.2, phylogeneticDispersion() from 0.3.3; 200 subplots per size). In each square, the line shows the median p-value against the subplot size (2 to 10 cells per side), the band the interquartile range; the color shows the mean over subplot sizes of the median p-values, from clustered (turquoise) through neutral (white) to overdispersed (pink)."}
 data("pPD.pvalues")
 data("pPD.positions")
 

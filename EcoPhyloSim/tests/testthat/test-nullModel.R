@@ -2,16 +2,15 @@
 nullModel <- function(...) suppressWarnings(EcoPhyloSim::nullModel(...))
 calculatePhylogeneticDispersion <- function(...) suppressWarnings(EcoPhyloSim::calculatePhylogeneticDispersion(...))
 
-# small, so that the neutral simulations of the null model are fast
 small <- quietSimulation(x = 20, y = 20, dispersal = 1, generations = 300, specRate = 2, seed = 1)
 
-test_that("nullModel() gives the p-values of phylogeneticDispersion() with the neutral null model (#204)", {
+test_that("nullModel() gives the p-values of phylogeneticDispersion() with the metacommunity null model (#204)", {
   set.seed(1)
   p <- nullModel(small, plotSize = 5, nPlots = 4, nRep = 20)
   set.seed(1)
   d <- phylogeneticDispersion(small, plotSize = 5, nPlots = 4, nRep = 20)
   expect_identical(p, d$p)
-  expect_identical(attr(d, "null"), "neutral")
+  expect_identical(attr(d, "null"), "metacommunity")
   expect_error(nullModel(small, plotSize = 0, nPlots = 2, nRep = 5), "plotSize")
 })
 

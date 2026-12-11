@@ -25,18 +25,19 @@ nullModel(simu, which.result = NULL, abundance = FALSE, plotSize, nPlots,
 \item{localPlotSize, numberOfPlots, repetitions}{deprecated names of \code{plotSize}, \code{nPlots} and \code{nRep}.}
 }
 \value{
-A numeric vector with the p-value of each local plot, column \code{p} of \code{\link{phylogeneticDispersion}} with \code{null = "neutral"} and \code{abundanceWeighted = TRUE}. Small values indicate that the species of the plot are more closely related than expected (phylogenetic clustering), values near 1 that they are more distantly related (overdispersion). Plots with a single species get NA.
+A numeric vector with the p-value of each local plot, column \code{p} of \code{\link{phylogeneticDispersion}} with \code{null = "metacommunity"} and \code{abundanceWeighted = TRUE}. Small values indicate that the species of the plot are more closely related than expected (phylogenetic clustering), values near 1 that they are more distantly related (overdispersion). Plots with a single species get NA.
 }
 \description{
-Deprecated; use \code{\link{phylogeneticDispersion}}; \code{nullModel()} will be removed in version 0.4. Since version 0.3.3, \code{nullModel()} returns the p-values of \code{phylogeneticDispersion()} with its neutral null model, which accounts for dispersal limitation; the null model of earlier versions, null communities drawn from the abundances in the whole grid without space, reports phylogenetic clustering in many plots of neutral simulations with local dispersal (see \code{phylogeneticDispersion()}).
+Deprecated; use \code{\link{phylogeneticDispersion}}; \code{nullModel()} will be removed in version 0.4. Since version 0.3.3, \code{nullModel()} returns the p-values of \code{phylogeneticDispersion()}, whose default null model is that of \code{nullModel()}: null communities drawn from the abundances in the whole grid.
 }
 \details{
-\code{nullModel(simu, which.result, plotSize = s, nPlots = n, nRep = r)} is \code{phylogeneticDispersion(simu, which.result, plotSize = s, nPlots = n, nRep = r)$p}. It runs 10 neutral simulations of the size of \code{simu}, so it takes much longer than in earlier versions. The p-values differ from those of earlier versions also with global dispersal, because of the different null model and because they are computed as \eqn{(1 + k) / (1 + m)}{(1 + k) / (1 + m)} instead of \eqn{k / m}{k / m}, where \eqn{k}{k} of \eqn{m}{m} null values are at most the observed one. Random numbers are drawn with R's random number generator; use \code{set.seed()} for reproducible results.
+\code{nullModel(simu, which.result, plotSize = s, nPlots = n, nRep = r)} is \code{phylogeneticDispersion(simu, which.result, plotSize = s, nPlots = n, nRep = r)$p}. The null model is the same as in earlier versions, but the p-values are computed as \eqn{(1 + k) / (1 + m)}{(1 + k) / (1 + m)} instead of \eqn{k / m}{k / m}, where \eqn{k}{k} of \eqn{m}{m} null values are at most the observed one. Random numbers are drawn with R's random number generator; use \code{set.seed()} for reproducible results.
 }
 \examples{
 ## Environmental filtering with local dispersal
 simu <- runSimulation(createCompletePar(x = 30, y = 30, dispersal = 1,
-                                        generations = 1000, environment = 1, seed = 1))
+                                        generations = 1000, environment = 1, seed = 1),
+                      progress = FALSE)
 
 ## p-values of 10 local plots of 10 x 10 cells, with 50 null communities;
 ## this is phylogeneticDispersion(simu, plotSize = 10, nPlots = 10, nRep = 50)$p

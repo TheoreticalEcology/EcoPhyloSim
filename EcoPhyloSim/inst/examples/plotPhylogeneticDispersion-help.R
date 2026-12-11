@@ -9,13 +9,11 @@ plotPhylogeneticDispersion(pvalues = pPD.pvalues, positions = pPD.positions,
 
 ## p-values of phylogeneticDispersion() for three strengths of environmental filtering
 ## (upper labels; lower labels: negativeDD) and plot sizes 3 to 7
-pars <- lapply(c(0, 0.5, 1), function(env) createCompletePar(x = 30, y = 30, dispersal = 1,
-                                                             generations = 500, environment = env, seed = 1))
+pars <- lapply(c(0, 0.5, 1), function(env)
+  createCompletePar(x = 30, y = 30, dispersal = 1, generations = 500, environment = env, seed = 1))
 simus <- runSimulationBatch(pars, progress = FALSE)
-nullSimu <- runSimulationBatch(lapply(1:5, function(i) createCompletePar(x = 30, y = 30, dispersal = 1,
-                                                                       generations = 500)), progress = FALSE)
 set.seed(1)
 frames <- lapply(simus, function(s) do.call(rbind, lapply(3:7, function(size)
-  phylogeneticDispersion(s, plotSize = size, nullSimu = nullSimu))))
+  phylogeneticDispersion(s, plotSize = size))))
 plotPhylogeneticDispersion(frames, positions = list(x = 1:3, y = 1, xname = c(0, 0, 0),
                                                     yname = "local", zname = c(0, 0.5, 1)))

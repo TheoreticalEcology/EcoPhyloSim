@@ -1,11 +1,11 @@
 #' @title Phylogenetic Dispersion of Local Plots
-#' @description Tests whether the species in random local plots of a simulation are more closely (phylogenetic clustering) or more distantly related (overdispersion) than expected, from their mean pairwise phylogenetic distance (MPD). By default, the expectation comes from neutral simulations with the same grid, dispersal and speciation rate, so that the clustering that dispersal limitation alone produces is not reported as clustering.
+#' @description Tests whether the species in random local plots of a simulation are more closely (phylogenetic clustering) or more distantly related (overdispersion) than expected, from their mean pairwise phylogenetic distance (MPD). By default, the expectation comes from random communities drawn from the abundances in the whole grid, as commonly done with field data. With \code{null = "neutral"}, it comes from neutral simulations with the same grid, dispersal and speciation rate, so that the clustering that dispersal limitation alone produces is not reported as clustering.
 #' @param simu a simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}, e.g. from \code{\link{runSimulation}}
 #' @param which.result the results to use: \code{NULL} (default) for the last, indices of results, or \code{"all"}
 #' @param plotSize edge length of the square plots in grid cells
-#' @param nPlots number of plots per result, placed at random (they can overlap)
+#' @param nPlots number of plots per result, placed at random (they can overlap); for \code{null = "neutral"}, each neutral simulation contributes \code{max(nPlots, 20)} plots to the reference (step 2 in Details)
 #' @param nRep number of null communities per result (at least 2) to which the MPD of the plots is compared (step 1 in Details)
-#' @param null the null model: \code{"neutral"} (default) or \code{"metacommunity"} (see Details). \code{"metacommunity"} is biased with local dispersal: it reports phylogenetic clustering in many plots of neutral simulations; use it only for comparison.
+#' @param null the null model: \code{"metacommunity"} (default) or \code{"neutral"} (see Details). With local dispersal, \code{"metacommunity"} also reports the phylogenetic clustering that dispersal limitation alone produces; \code{"neutral"} separates it from the effects of other processes.
 #' @param abundanceWeighted logical, whether the MPD is weighted by the abundances of the species (see \code{\link[picante]{mpd}})
 #' @param nSim number of neutral simulations for \code{null = "neutral"}, if \code{nullSimu} is not given
 #' @param nullSimu optional, neutral simulations for \code{null = "neutral"} (a list of \code{EcoPhyloSim} objects, e.g. from \code{\link{runSimulationBatch}}), with the same grid as \code{simu} and results at the generations of the selected results; useful to reuse them for several simulations or plot sizes
@@ -13,13 +13,15 @@
 #' @details The dispersion is computed in up to two steps:
 #'
 #' \enumerate{
-#'   \item \strong{Comparison with the metacommunity.} \code{nPlots} plots of \code{plotSize} x \code{plotSize} cells are placed at random with \code{\link{localPlots}}, and the MPD of the extant species in each plot is computed with \code{\link[picante]{mpd}}. \code{nRep} null communities of the same number of individuals are drawn from the abundances of the species in the whole grid (a multinomial distribution), and their MPD gives \code{nullMean} and \code{nullSd}. The standardized effect size is \code{sesMetacommunity = (mpd - nullMean) / nullSd}. For \code{null = "metacommunity"}, \code{ses} is \code{sesMetacommunity}, and \code{p} is the rank of \code{mpd} among the MPD of the null communities, \eqn{p = (1 + \#\{null \le mpd\}) / (1 + n)}{p = (1 + #(null <= mpd)) / (1 + n)} for \eqn{n} null communities.
-#'   \item \strong{Calibration with neutral simulations.} The null communities of step 1 ignore space. With local dispersal, offspring settle near their parents and new species arise from single individuals, so related species occur close together also without environmental filtering or competition, and plots look clustered in step 1. For \code{null = "neutral"}, step 1 is also applied to each neutral simulation (or each of \code{nullSimu}), at the generation of the result, with the same plot size and numbers of plots and null communities. \code{sesMetacommunity} of the plots of \code{simu} is then compared with the pooled values of the plots of the neutral simulations: \code{ses} is standardized by their mean and standard deviation, and \code{p} is the rank as in step 1. The values of step 1 are used instead of the MPD because the phylogenies, and thus the scale of the MPD, differ between simulations.
+#'   \item \strong{Comparison with the metacommunity.} \code{nPlots} plots of \code{plotSize} x \code{plotSize} cells are placed at random with \code{\link{localPlots}}, and the MPD of the extant species in each plot is computed with \code{\link[picante]{mpd}}. \code{nRep} null communities of the same number of individuals are drawn from the abundances of the species in the whole grid (a multinomial distribution), and their MPD gives \code{nullMean} and \code{nullSd}. The standardized effect size is \code{sesMetacommunity = (mpd - nullMean) / nullSd}. For \code{null = "metacommunity"}, \code{ses} is \code{sesMetacommunity}, and \code{p} is the rank of \code{mpd} among the MPD of the null communities, \eqn{p = (1 + \#\{null \le mpd\}) / (1 + n)}{p = (1 + #(null <= mpd)) / (1 + n)} for \eqn{n} null communities. This is the null model of \code{\link{nullModel}}.
+#'   \item \strong{Calibration with neutral simulations.} The null communities of step 1 ignore space. With local dispersal, offspring settle near their parents and new species arise from single individuals, so related species occur close together also without environmental filtering or competition, and plots look clustered in step 1. For \code{null = "neutral"}, step 1 is also applied to \code{max(nPlots, 20)} plots of each neutral simulation (or each of \code{nullSimu}), at the generation of the result, with the same plot size and number of null communities. \code{sesMetacommunity} of the plots of \code{simu} is then compared with the pooled values of the plots of the neutral simulations: \code{ses} is standardized by their mean and standard deviation, and \code{p} is the rank as in step 1. The values of step 1 are used instead of the MPD because the phylogenies, and thus the scale of the MPD, differ between simulations. The smallest possible \code{p} is \eqn{1 / (1 + m)}{1 / (1 + m)} for \eqn{m}{m} reference plots, e.g. 1/201 with 10 neutral simulations and 20 plots each.
 #' }
 #'
 #' The neutral simulations have the parameters \code{x}, \code{y}, \code{dispersal}, \code{specRate}, \code{protracted}, \code{fission}, \code{prunePhylogeny} and \code{convertToBinaryTree} of \code{simu}, and the defaults of \code{\link{createCompletePar}} otherwise (no environmental filtering, density dependence or red queen). They run up to the last generation of the selected results and take about as long as a neutral run of the same size, so pass them in \code{nullSimu} to reuse them.
 #'
-#' Small values of \code{p} (and negative values of \code{ses}) mean that the species in a plot are more closely related than expected (phylogenetic clustering), values of \code{p} near 1 (positive \code{ses}) that they are more distantly related (overdispersion). In neutral simulations, \code{p} is about uniformly distributed with \code{null = "neutral"} (over many simulations; the plots of one simulation share its phylogeny, so their p-values are not independent); with \code{null = "metacommunity"}, only with global dispersal. With local dispersal (\code{dispersal = 1}), the null model of \code{null = "metacommunity"}, as used by \code{\link{nullModel}} before version 0.3.3, gave p < 0.05 for 47% of the plots of 10 x 10 cells in 20 neutral simulations of 30 x 30 cells after 1000 generations (\code{null = "neutral"}: 6%), so it should not be used to test for phylogenetic clustering.
+#' Small values of \code{p} (and negative values of \code{ses}) mean that the species in a plot are more closely related than expected (phylogenetic clustering), values of \code{p} near 1 (positive \code{ses}) that they are more distantly related (overdispersion). In neutral simulations, \code{p} is about uniformly distributed with \code{null = "neutral"}; with \code{null = "metacommunity"}, only with global dispersal. With local dispersal (\code{dispersal = 1}), \code{null = "metacommunity"} gave p < 0.05 for 47% of the plots of 10 x 10 cells in 20 neutral simulations of 30 x 30 cells after 1000 generations, and \code{null = "neutral"} for 6% (script \code{Code/Issues/204.R} in the package repository, where each simulation is compared with the other 19). Comparing a simulation with and without \code{null = "neutral"} thus shows how much of the clustering found with the usual null model comes from dispersal limitation.
+#'
+#' The plots of one simulation share its phylogeny and spatial structure, so their p-values are strongly dependent: in the 20 neutral simulations with local dispersal above, 6% of all plots had p < 0.05 with \code{null = "neutral"}, but the share per simulation was 0 in 14 simulations and up to 25% in others. The share of plots with small p within one simulation is therefore not a calibrated test; compare several simulations.
 #'
 #' Plots with a single species have no MPD; their \code{mpd}, \code{ses} and \code{p} are NA. Null communities and plots of neutral simulations with a single species are left out of the null distributions; if fewer than two values remain, \code{ses} and \code{p} are NA. Plots, null communities and the seeds of the neutral simulations are drawn with R's random number generator; use \code{set.seed()} for reproducible results (also with \code{parallel}).
 #' @return A data frame with one row per plot and result: the name of the result in \code{$Output} (\code{result}), its \code{generation}, \code{plotSize}, the number of the plot (\code{plot}), the position of its center (\code{x}, \code{y}, as in \code{\link{localPlots}}), the number of species (\code{richness}), \code{mpd}, the mean and standard deviation of the MPD of the null communities of step 1 (\code{nullMean}, \code{nullSd}), \code{sesMetacommunity}, \code{ses} and \code{p}. The null model is stored in the attribute \code{"null"}.
@@ -28,11 +30,12 @@
 #' @example /inst/examples/dispersion-help.R
 #' @export
 phylogeneticDispersion <- function(simu, which.result = NULL, plotSize = 10, nPlots = 20, nRep = 100,
-                                   null = c("neutral", "metacommunity"), abundanceWeighted = TRUE,
+                                   null = c("metacommunity", "neutral"), abundanceWeighted = TRUE,
                                    nSim = 10, nullSimu = NULL, parallel = FALSE) {
   if (!.isSimu(simu)) stop("simu must be an EcoPhyloSim object; for several simulations, use lapply().", call. = FALSE)
   results <- .whichResults(simu, which.result)
   null <- match.arg(null)
+  if (null == "metacommunity" && !is.null(nullSimu)) warning("nullSimu is only used with null = \"neutral\".", call. = FALSE)
   checkmate::assert_int(plotSize, lower = 1, upper = min(dim(simu$Output[[1]]$specMat)))
   checkmate::assert_count(nPlots, positive = TRUE)
   checkmate::assert_int(nRep, lower = 2)
@@ -47,7 +50,8 @@ phylogeneticDispersion <- function(simu, which.result = NULL, plotSize = 10, nPl
       out[[k]]$p <- out[[k]]$pMetacommunity
     }
   } else {
-    neutral <- .neutralSes(simu, gens, step1, nSim, nullSimu, parallel)
+    # more reference plots than nPlots, so that small p-values are possible also for few plots
+    neutral <- .neutralSes(simu, gens, .step1(plotSize, max(nPlots, 20), nRep, abundanceWeighted), nSim, nullSimu, parallel)
     for (k in seq_along(out)) {
       ref <- neutral[[k]][!is.na(neutral[[k]])]
       if (length(ref) < 2) warning("Fewer than two plots of the neutral simulations at generation ", gens[k],
@@ -113,6 +117,14 @@ phylogeneticDispersion <- function(simu, which.result = NULL, plotSize = 10, nPl
       stop("nullSimu must be a list of EcoPhyloSim objects.", call. = FALSE)
     same <- vapply(nullSimu, function(ns) identical(dim(ns$Output[[1]]$specMat), dim(simu$Output[[1]]$specMat)), logical(1))
     if (!all(same)) stop("The simulations in nullSimu must have the same grid as simu.", call. = FALSE)
+    setting <- function(m, name) {
+      v <- format(if (is.null(m[[name]])) 0 else m[[name]])
+      if (name == "dispersal" && v == "0") "global" else v # dispersal = 0 is global dispersal
+    }
+    for (name in c("dispersal", "specRate", "protracted", "fission"))
+      if (any(vapply(nullSimu, function(ns) setting(ns$Model, name) != setting(simu$Model, name), logical(1))))
+        warning("The simulations in nullSimu differ from simu in ", name, ", so the neutral reference may not match simu.",
+                call. = FALSE)
     per <- lapply(nullSimu, ses)
   }
   lapply(seq_along(gens), function(k) unlist(lapply(per, `[[`, k)))
@@ -148,9 +160,4 @@ phylogeneticDispersion <- function(simu, which.result = NULL, plotSize = 10, nPl
     x = m$x, y = m$y, dispersal = m$dispersal, generations = sort(unique(gens)), specRate = m$specRate,
     protracted = given("protracted", 0), fission = given("fission", 0),
     prunePhylogeny = given("prunePhylogeny", TRUE), convertToBinaryTree = given("convertToBinaryTree", TRUE)))
-}
-
-# the neutral simulations themselves, to pass them as nullSimu (used by calculatePhylogeneticDispersion())
-.neutralSimulations <- function(simu, gens, nSim, parallel = FALSE) {
-  runSimulationBatch(.neutralPars(simu, gens, nSim), parallel = parallel, progress = FALSE)
 }

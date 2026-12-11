@@ -11,20 +11,15 @@ test_that("calculatePhylogeneticDispersion accepts several results", {
   expect_error(calculatePhylogeneticDispersion(simu, which.result = 3), "which.result")
 })
 
-test_that("calculatePhylogeneticDispersion gives the p-values of phylogeneticDispersion() with one set of neutral simulations per simulation (#204)", {
+test_that("calculatePhylogeneticDispersion gives the p-values of phylogeneticDispersion() (#204)", {
   simus <- lapply(1:2, function(s) quietSimulation(x = 20, y = 20, dispersal = 1, generations = c(100, 200),
                                                    specRate = 2, seed = s))
   set.seed(1)
   out <- calculatePhylogeneticDispersion(simus, plotSize = c(3, 5), nPlots = 4, nRep = 10, which.result = "all")
   set.seed(1)
-  for (k in 1:2) {
-    nullSimu <- EcoPhyloSim:::.neutralSimulations(simus[[k]], c(100, 200), nSim = 10)
-    expect_length(nullSimu, 10)
-    for (t in 1:2) for (size in c(3, 5))
-      expect_identical(out[[t]][[k]][[as.character(size)]],
-                       phylogeneticDispersion(simus[[k]], which.result = t, plotSize = size, nPlots = 4, nRep = 10,
-                                              nullSimu = nullSimu)$p)
-  }
+  for (k in 1:2) for (t in 1:2) for (size in c(3, 5))
+    expect_identical(out[[t]][[k]][[as.character(size)]],
+                     phylogeneticDispersion(simus[[k]], which.result = t, plotSize = size, nPlots = 4, nRep = 10)$p)
 })
 
 test_that("the unused arguments reduce and fun of calculatePhylogeneticDispersion are deprecated (#204)", {
