@@ -26,7 +26,7 @@ plotSpatialPhylo(simu, type = "both", plotTraits = TRUE,
 \item{...}{further arguments of \code{plot()}, passed to \code{plotSpatialPhylo()}.}
 }
 \value{
-No useful value; the functions are called for the plot (invisibly, they return graphical parameters).
+No useful value; the functions are called for the plot.
 }
 \description{
 Plots the phylogeny of the extant species, their mean traits and their spatial distribution in the grid. \code{plot(simu)} for a simulation \code{simu} is the same as \code{plotSpatialPhylo(simu)}; further arguments of \code{plot()} are passed to \code{plotSpatialPhylo()}.

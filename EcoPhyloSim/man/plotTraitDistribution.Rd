@@ -7,20 +7,20 @@
 plotTraitDistribution(simu, type = "hist", which.result = NULL)
 }
 \arguments{
-\item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}. It needs the species matrix, the three trait matrices (\code{traitMat}, \code{compMat}, \code{neutMat}), the environment matrix (\code{envMat}) and the phylogeny.}
+\item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}. It needs the species matrix, the three trait matrices (\code{traitMat}, \code{compMat}, \code{neutMat}), the environment matrix (\code{envMat}) and, for more than one species, the phylogeny.}
 
 \item{type}{"hist" (default) for the histograms only, or "all" for the traits of the individuals plotted against the environment of their cells, the spatial distribution of the traits (grey scale) and the histograms.}
 
 \item{which.result}{Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.}
 }
 \value{
-No useful value; the function is called for the plot (invisibly, it returns graphical parameters).
+No useful value; the function is called for the plot.
 }
 \description{
 Plots histograms of the environmental, competition and neutral traits of the individuals of each species, and optionally the relation of the traits to the environment and their spatial distribution.
 }
 \details{
-The histograms show the logarithm of the frequencies, one histogram per species, colored as in \code{\link{plotSpatialPhylo}}.
+The histograms show the logarithm of the frequencies, one histogram per species, colored as in \code{\link{plotSpatialPhylo}}; a community of a single species, which has no phylogeny, is drawn in grey.
 }
 \examples{
 ## Neutral community and environmental filtering, both with local dispersal

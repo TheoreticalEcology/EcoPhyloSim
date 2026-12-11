@@ -6,7 +6,7 @@
 #' @param which.result Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.
 #' @param plot Deprecated name of \code{type}.
 #' @details The tip labels of the phylogeny are colored like the species in the spatial distribution; closely related species get similar colors.
-#' @return No useful value; the functions are called for the plot (invisibly, they return graphical parameters).
+#' @return No useful value; the functions are called for the plot.
 #' @family plots
 #' @order 1
 #' @example /inst/examples/plotSpatialPhylo-help.R
@@ -16,7 +16,8 @@
 plotSpatialPhylo <- function (simu, type = "both", plotTraits = TRUE, which.result = NULL, plot){
   type <- renamedArg(type, plot, missing(type), missing(plot), "type", "plot")
   
-  oldpar<-par()
+  oldpar <- par(no.readonly = TRUE)
+  on.exit(par(oldpar), add = TRUE) # restores the user's settings also after an error
   
   which.result <- .whichResult(simu, which.result)
   simu <- simu$Output[[which.result]]
@@ -99,7 +100,6 @@ plotSpatialPhylo <- function (simu, type = "both", plotTraits = TRUE, which.resu
       mtext(outer =T ,"Phylogeny",at =0.25, cex=1.2)
     }
   }
-  par(mfrow=oldpar$mfrow, mar=oldpar$mar, oma=oldpar$oma)
 }
 
 # Colors of the species in a phylogeny, named by tip label. Colors follow the
