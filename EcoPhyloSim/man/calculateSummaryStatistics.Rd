@@ -75,7 +75,9 @@ calculateSummaryStatistics(simu, statistics = c("richness", "corTraitEnv"))
 
 Other summary statistics:
 \code{\link[=collessImbalance]{collessImbalance()}},
+\code{\link[=sadFit]{sadFit()}},
 \code{\link[=simulateReferenceTable]{simulateReferenceTable()}},
+\code{\link[=spatialAggregation]{spatialAggregation()}},
 \code{\link[=specRich]{specRich()}}
 }
 \concept{summary statistics}

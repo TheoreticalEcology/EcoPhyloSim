@@ -35,11 +35,13 @@ hist(traits$envTrait, main = "Environmental trait of a species")
 \code{\link{getAverageTraits}} for the mean traits of each species.
 
 Other species and traits:
+\code{\link[=conspecificDD]{conspecificDD()}},
 \code{\link[=expectedRichness]{expectedRichness()}},
 \code{\link[=getAverageTraits]{getAverageTraits()}},
 \code{\link[=getMortalityData]{getMortalityData()}},
 \code{\link[=getSpecies]{getSpecies()}},
 \code{\link[=localPlots]{localPlots()}},
-\code{\link[=specRich]{specRich()}}
+\code{\link[=specRich]{specRich()}},
+\code{\link[=traitSignal]{traitSignal()}}
 }
 \concept{species and traits}

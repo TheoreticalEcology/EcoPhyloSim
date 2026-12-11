@@ -57,12 +57,14 @@ Other plots:
 \code{\link[=sac]{sac()}}
 
 Other species and traits:
+\code{\link[=conspecificDD]{conspecificDD()}},
 \code{\link[=expectedRichness]{expectedRichness()}},
 \code{\link[=getAverageTraits]{getAverageTraits()}},
 \code{\link[=getMortalityData]{getMortalityData()}},
 \code{\link[=getSpecies]{getSpecies()}},
 \code{\link[=getSpeciesTraits]{getSpeciesTraits()}},
-\code{\link[=specRich]{specRich()}}
+\code{\link[=specRich]{specRich()}},
+\code{\link[=traitSignal]{traitSignal()}}
 }
 \concept{plots}
 \concept{species and traits}

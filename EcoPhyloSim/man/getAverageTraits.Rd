@@ -33,11 +33,13 @@ plot(envTrait ~ env, data = traits)
 \code{\link{getSpeciesTraits}} for the traits of the individuals of one species.
 
 Other species and traits:
+\code{\link[=conspecificDD]{conspecificDD()}},
 \code{\link[=expectedRichness]{expectedRichness()}},
 \code{\link[=getMortalityData]{getMortalityData()}},
 \code{\link[=getSpecies]{getSpecies()}},
 \code{\link[=getSpeciesTraits]{getSpeciesTraits()}},
 \code{\link[=localPlots]{localPlots()}},
-\code{\link[=specRich]{specRich()}}
+\code{\link[=specRich]{specRich()}},
+\code{\link[=traitSignal]{traitSignal()}}
 }
 \concept{species and traits}

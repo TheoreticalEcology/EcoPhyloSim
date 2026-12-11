@@ -17,9 +17,9 @@
 #' \describe{
 #'   \item{Simulation}{\code{\link{createCompletePar}}, \code{\link{runSimulation}}, \code{\link{runSimulationBatch}}, \code{\link{simulateReferenceTable}}, \code{\link{NeutralMod}} (a simple neutral model in R)}
 #'   \item{Plots}{\code{\link{plotSpatialPhylo}} (the same as \code{plot()} of a simulation), \code{\link{plotTraitDistribution}}, \code{\link{highlightLocalPhylo}}, \code{\link{rac}}, \code{\link{sac}}, \code{\link{plotPhylogeneticDispersion}}}
-#'   \item{Species and traits}{\code{\link{getSpecies}}, \code{\link{specRich}}, \code{\link{getSpeciesTraits}}, \code{\link{getAverageTraits}}, \code{\link{localPlots}}, \code{\link{getMortalityData}}, \code{\link{expectedRichness}}}
+#'   \item{Species and traits}{\code{\link{getSpecies}}, \code{\link{specRich}}, \code{\link{getSpeciesTraits}}, \code{\link{getAverageTraits}}, \code{\link{traitSignal}}, \code{\link{localPlots}}, \code{\link{getMortalityData}}, \code{\link{conspecificDD}}, \code{\link{expectedRichness}}}
 #'   \item{Phylogeny}{\code{\link{collessImbalance}}, \code{\link{phyloReconstruct}}, \code{\link{nullModel}}, \code{\link{calculatePhylogeneticDispersion}}}
-#'   \item{Summary statistics}{\code{\link{calculateSummaryStatistics}}, \code{\link{simulateReferenceTable}}, \code{summary()} of a simulation (see \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}})}
+#'   \item{Summary statistics}{\code{\link{calculateSummaryStatistics}}, \code{\link{simulateReferenceTable}}, \code{\link{spatialAggregation}}, \code{\link{sadFit}}, \code{summary()} of a simulation (see \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}})}
 #' }
 #'
 #' The package has three vignettes: "EcoPhyloSim user guide" (\code{vignette("PhyloSimManual", package = "EcoPhyloSim")}), "EcoPhyloSim model: processes and community patterns" (\code{vignette("ModelDescription", package = "EcoPhyloSim")}) and "Model history: how simulation results changed between releases" (\code{vignette("ModelHistory", package = "EcoPhyloSim")}).
