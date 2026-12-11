@@ -78,3 +78,31 @@ test_that("plotPhylogeneticDispersion() takes the data frames of phylogeneticDis
   expect_error(plotPhylogeneticDispersion(frames[[1]], positions = positions), "one data frame per simulation")
   expect_error(EcoPhyloSim:::.pvaluesFromFrames(list(frames[[1]], two[[2]])), "same generations")
 })
+
+test_that("plotTraitDistribution() plots a community of a single species", {
+  pdf(NULL)
+  on.exit(dev.off())
+  one <- suppressWarnings(quietSimulation(x = 10, y = 10, dispersal = 1, generations = 200, specRate = 0.01, seed = 1))
+  expect_length(unique(c(one$Output[[1]]$specMat)), 1)
+  expect_no_error(plotTraitDistribution(one))
+  expect_no_error(plotTraitDistribution(one, type = "all"))
+})
+
+test_that("plot functions restore the graphical parameters, also after an error", {
+  pdf(NULL)
+  on.exit(dev.off())
+  pars <- c("mfrow", "mar", "oma")
+  old <- par(pars)
+  plotTraitDistribution(simu, type = "all")
+  expect_equal(par(pars), old)
+  plotSpatialPhylo(simu)
+  expect_equal(par(pars), old)
+  localPlots(simu, plotSize = 2, nPlots = 2, plot = TRUE)
+  expect_equal(par(pars), old)
+  expect_error(plotSpatialPhylo(simu, type = "wrong"))
+  expect_equal(par(pars), old)
+  broken <- simu
+  broken$Output[[1]]$neutMat <- NULL
+  expect_error(plotTraitDistribution(broken, type = "all"))
+  expect_equal(par(pars), old)
+})
