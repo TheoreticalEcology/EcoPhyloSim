@@ -62,7 +62,8 @@ Other species and traits:
 \code{\link[=getMortalityData]{getMortalityData()}},
 \code{\link[=getSpecies]{getSpecies()}},
 \code{\link[=getSpeciesTraits]{getSpeciesTraits()}},
-\code{\link[=specRich]{specRich()}}
+\code{\link[=specRich]{specRich()}},
+\code{\link[=traitSignal]{traitSignal()}}
 }
 \concept{plots}
 \concept{species and traits}

@@ -40,6 +40,7 @@ Other species and traits:
 \code{\link[=getMortalityData]{getMortalityData()}},
 \code{\link[=getSpecies]{getSpecies()}},
 \code{\link[=localPlots]{localPlots()}},
-\code{\link[=specRich]{specRich()}}
+\code{\link[=specRich]{specRich()}},
+\code{\link[=traitSignal]{traitSignal()}}
 }
 \concept{species and traits}

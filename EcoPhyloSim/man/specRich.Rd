@@ -32,12 +32,15 @@ Other species and traits:
 \code{\link[=getMortalityData]{getMortalityData()}},
 \code{\link[=getSpecies]{getSpecies()}},
 \code{\link[=getSpeciesTraits]{getSpeciesTraits()}},
-\code{\link[=localPlots]{localPlots()}}
+\code{\link[=localPlots]{localPlots()}},
+\code{\link[=traitSignal]{traitSignal()}}
 
 Other summary statistics:
 \code{\link[=calculateSummaryStatistics]{calculateSummaryStatistics()}},
 \code{\link[=collessImbalance]{collessImbalance()}},
-\code{\link[=simulateReferenceTable]{simulateReferenceTable()}}
+\code{\link[=sadFit]{sadFit()}},
+\code{\link[=simulateReferenceTable]{simulateReferenceTable()}},
+\code{\link[=spatialAggregation]{spatialAggregation()}}
 }
 \concept{species and traits}
 \concept{summary statistics}
