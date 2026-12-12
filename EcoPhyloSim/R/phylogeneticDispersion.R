@@ -30,9 +30,9 @@ calculatePhylogeneticDispersion <- function(simu, plotSize = 10,  nPlots = 200, 
   times <- .whichResults(simu[[1]], which.result)
 
   pValues = list()
-  for (i in times) pValues[[i]] <- list()
-  for (k in seq_along(simu)) {
-    for (i in times) {
+  for (i in times) { # results outside, simulations inside: the same random draws as up to 0.3.2
+    pValues[[i]] <- list()
+    for (k in seq_along(simu)) {
       pval <- lapply(plotSize, function(size)
         phylogeneticDispersion(simu[[k]], which.result = i, plotSize = size, nPlots = nPlots, nRep = nRep)$p)
       names(pval) <- plotSize

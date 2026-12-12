@@ -17,7 +17,7 @@ test_that("calculatePhylogeneticDispersion gives the p-values of phylogeneticDis
   set.seed(1)
   out <- calculatePhylogeneticDispersion(simus, plotSize = c(3, 5), nPlots = 4, nRep = 10, which.result = "all")
   set.seed(1)
-  for (k in 1:2) for (t in 1:2) for (size in c(3, 5))
+  for (t in 1:2) for (k in 1:2) for (size in c(3, 5)) # same order as up to 0.3.2
     expect_identical(out[[t]][[k]][[as.character(size)]],
                      phylogeneticDispersion(simus[[k]], which.result = t, plotSize = size, nPlots = 4, nRep = 10)$p)
 })
