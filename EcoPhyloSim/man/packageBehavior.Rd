@@ -26,7 +26,12 @@ species, mean species age and rank correlation between species age and
 abundance (\code{meanSpeciesAge}, \code{corAgeAbundance}; the age is estimated
 from the species ID, which is counted up at each speciation), and, at the last
 census only, the mean p-value of the phylogenetic dispersion of 20 local plots
-of 10 x 10 cells (\code{mpdLocal}, \code{\link{nullModel}})}
+of 10 x 10 cells against 99 null communities drawn from the whole grid
+(\code{mpdLocal}; the metacommunity null model, which ignores space, as
+\code{\link{phylogeneticDispersion}} with \code{null = "metacommunity"}, or
+\code{\link{nullModel}} if the package that computes the indicators predates
+version 0.3.3; it is meant for comparing versions,
+not as a test for phylogenetic clustering)}
 \item{sac}{data frame with the replicate mean, sd and n of the species richness
 per plot size (\code{size}, in cells) at the last census, from \code{\link{sac}}}
 \item{rac}{data frame with the replicate mean, sd and n of the abundance per rank

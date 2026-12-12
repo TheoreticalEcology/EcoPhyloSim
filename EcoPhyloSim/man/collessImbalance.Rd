@@ -39,10 +39,9 @@ Colless, D. H. "Review of phylogenetics: the theory and practice of phylogenetic
 \code{summary()} of a simulation (see \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}) and \code{\link{calculateSummaryStatistics}}, which report the Yule-normalized index (\code{norm = "yule"}).
 
 Other phylogeny:
-\code{\link[=calculatePhylogeneticDispersion]{calculatePhylogeneticDispersion()}},
 \code{\link[=highlightLocalPhylo]{highlightLocalPhylo()}},
-\code{\link[=nullModel]{nullModel()}},
 \code{\link[=phyloReconstruct]{phyloReconstruct()}},
+\code{\link[=phylogeneticDispersion]{phylogeneticDispersion()}},
 \code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}}
 
 Other summary statistics:

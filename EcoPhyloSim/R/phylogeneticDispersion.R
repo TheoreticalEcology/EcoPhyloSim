@@ -1,90 +1,44 @@
-#' @title Phylogenetic Dispersion of Several Simulations
-#' @description Compares the phylogenetic dispersion of random local plots with null models (see \code{\link{nullModel}}) for one simulation or a list of simulations, e.g. from \code{\link{runSimulationBatch}}, and for several plot sizes.
-#' @param simu A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}, or a list of them, e.g. an \code{\link{EcoPhyloSimList}}.
-#' @param plotlengths Integer or vector of integers, edge length(s) of the sample plots used in the null models.
-#' @param plots Integer, number of sample plots per simulation and plot size.
-#' @param replicates Integer, number of null communities (or randomizations for "PhylPool" and "SamplePool").
-#' @param type String, determines which null model should be created. Possible inputs are "PhylMeta" (default), "PhylSample", "PhylPool", "SamplePool" (see details).
+#' @title Deprecated: Phylogenetic Dispersion of Several Simulations
+#' @description Deprecated; use \code{\link{phylogeneticDispersion}}, e.g. with \code{lapply()} over simulations and plot sizes; \code{calculatePhylogeneticDispersion()} will be removed in version 0.4. Since version 0.3.3, it returns the p-values of \code{phylogeneticDispersion()} (null communities drawn from the abundances in the whole grid, as "PhylMeta" before) for one simulation or a list of simulations, e.g. from \code{\link{runSimulationBatch}}, and for several plot sizes.
+#' @param simu a simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}, or a list of them, e.g. an \code{\link{EcoPhyloSimList}}.
+#' @param plotSize integer or vector of integers, edge length(s) of the sample plots in grid cells.
+#' @param nPlots integer, number of sample plots per simulation and plot size.
+#' @param nRep integer, number of null communities (at least 2).
+#' @param type string; only "PhylMeta" (default) is supported since version 0.3.3. "PhylSample", "PhylPool" and "SamplePool" give an error.
+#' @param reduce,fun deprecated and ignored (they had no effect before either).
+#' @param plotlengths,plots,replicates deprecated names of \code{plotSize}, \code{nPlots} and \code{nRep}.
 #' @param which.result Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used. You can choose one or several results (e.g. which.result = c(1, 2)), or use all results with which.result = "all".
-#' @param reduce Logical, currently not used by this function (reserved for a future implementation; has no effect on the output).
-#' @param fun String, currently not used by this function; MPD is always used.
-#' @details In the type argument "PhylMeta" is equivalent to \code{\link{nullModel}} with abundance = FALSE, "PhylSample" is equivalent to the same function with abundance = TRUE, whereas the two other options use \code{\link[picante]{ses.mpd}}. "PhylPool" uses the argument null.model = "phylogeny.pool", "SamplePool" is setting null.model to "sample.pool". \cr\cr For more information see \code{\link{nullModel}}. \cr\cr The output has length max(which.result), by default the number of recorded results; elements of results not requested are NULL.
-#' @return A nested list of p-values: \code{output[[t]][[n]]} is, for result \code{t} and simulation \code{n}, a list named by plot size with a vector of one p-value per sample plot for each size in \code{plotlengths}; plots with a single species get NA. For a single simulation, \code{n} is 1. The results of several simulations can be plotted with \code{\link{plotPhylogeneticDispersion}}.
-#' @seealso \code{\link{nullModel}} for one simulation and plot size.
-#' @family phylogeny
+#' @details The p-values differ slightly from those of earlier versions; see \code{\link{nullModel}}. \cr\cr The output has length max(which.result), by default the number of recorded results; elements of results not requested are NULL.
+#' @return A nested list of p-values: \code{output[[t]][[n]]} is, for result \code{t} and simulation \code{n}, a list named by plot size with a vector of one p-value per sample plot for each size in \code{plotSize}; plots with a single species get NA. For a single simulation, \code{n} is 1. The results of several simulations can be plotted with \code{\link{plotPhylogeneticDispersion}}.
+#' @seealso \code{\link{phylogeneticDispersion}}, which replaces this function; \code{\link{nullModel}} for one simulation and plot size.
 #' @example /inst/examples/phylogeneticDispersion-help.R
 #'
 #' @export
-
-# Version that accepts multiple types
-calculatePhylogeneticDispersion <- function(simu, plotlengths = 10,  plots = 200, replicates = 500, type = "PhylMeta",  which.result = NULL, reduce= FALSE, fun="mpd"){
-  
+calculatePhylogeneticDispersion <- function(simu, plotSize = 10,  nPlots = 200, nRep = 500, type = "PhylMeta",  which.result = NULL, reduce, fun,
+                                            plotlengths, plots, replicates){
+  if (.firstWarning("calculatePhylogeneticDispersion"))
+    .Deprecated("phylogeneticDispersion", old = "calculatePhylogeneticDispersion",
+                msg = paste("calculatePhylogeneticDispersion() is deprecated and will be removed in version 0.4; use phylogeneticDispersion().",
+                            "Since version 0.3.3, it uses the default null model of phylogeneticDispersion()."))
+  plotSize <- renamedArg(plotSize, plotlengths, missing(plotSize), missing(plotlengths), "plotSize", "plotlengths")
+  nPlots <- renamedArg(nPlots, plots, missing(nPlots), missing(plots), "nPlots", "plots")
+  nRep <- renamedArg(nRep, replicates, missing(nRep), missing(replicates), "nRep", "replicates")
+  .checkLegacyDispersion(type = type)
+  if (!missing(reduce) || !missing(fun))
+    .warnOnce("calculatePhylogeneticDispersion.reduce", "calculatePhylogeneticDispersion(): reduce and fun are deprecated and ignored.")
   if (.isSimu(simu)) simu = list(simu)
-  
-  ## TODO implement function for only 1 scenario
-  
-  nScenarios = length(simu) 
   times <- .whichResults(simu[[1]], which.result)
-  # type / scenario / plotlength / repetition
-  
+
   pValues = list()
-  
-  
-  
-  for(i in times){
-    pValues[[i]] = list()
-    timeindex = i
-    
-    for(k in 1:nScenarios){
-      pValues[[i]][[k]] = list()
-      
-      
-      phyl <- simu[[k]]$Output[[timeindex]]$phylogeny
-      if (type %in% c("PhylPool", "SamplePool")) extantPhyloDis <- .cophenetic(.dropFossil(phyl)) # PhylMeta and PhylSample compute it in nullModel()
-      
-      pval = list()
-      for (j in 1:length(plotlengths)){
-        
-        plotsize = plotlengths[j]
-        
-        
-        
-        if (type == "PhylMeta"){
-          pval[[j]] <- nullModel(simu[[k]], localPlotSize = plotsize, numberOfPlots = plots,
-                                 which.result = timeindex, repetitions = replicates,
-                                 fun = "mpd")
-        
-          }else if (type == "PhylSample"){
-          pval[[j]] <- nullModel(simu[[k]], localPlotSize = plotsize, abundance = TRUE,
-                                 numberOfPlots = plots, which.result = timeindex, 
-                                 repetitions = replicates)    
-        
-          }else if (type == "PhylPool"){
-          comMat <- localPlots(simu[[k]], plotSize = plotsize, nPlots = plots, 
-                               which.result = timeindex, community = T)$communityTable
-          
-          pval[[j]] <- picante::ses.mpd(samp = comMat, dis = extantPhyloDis, 
-                                        null.model = "phylogeny.pool", abundance.weighted = TRUE,
-                                        runs = replicates)$mpd.obs.p      
-        
-          }else if (type == "SamplePool"){
-          comMat <- localPlots(simu[[k]], plotSize = plotsize, nPlots = plots, 
-                               which.result = timeindex, community = T)$communityTable
-         
-          pval[[j]] <- picante::ses.mpd(samp = comMat, dis = extantPhyloDis, 
-                                        null.model = "sample.pool", abundance.weighted = TRUE, 
-                                        runs = replicates)$mpd.obs.p
-        }
-        
-      }
-      names(pval)<-plotlengths
-      
+  for (i in times) { # results outside, simulations inside: the same random draws as up to 0.3.2
+    pValues[[i]] <- list()
+    for (k in seq_along(simu)) {
+      pval <- lapply(plotSize, function(size)
+        phylogeneticDispersion(simu[[k]], which.result = i, plotSize = size, nPlots = nPlots, nRep = nRep)$p)
+      names(pval) <- plotSize
       pValues[[i]][[k]] <- pval
-   
     }
-    
   }
-  
   return(pValues)
 }
 

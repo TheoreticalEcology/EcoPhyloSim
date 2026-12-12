@@ -2,64 +2,53 @@
 % Please edit documentation in R/phylogeneticDispersion.R
 \name{calculatePhylogeneticDispersion}
 \alias{calculatePhylogeneticDispersion}
-\title{Phylogenetic Dispersion of Several Simulations}
+\title{Deprecated: Phylogenetic Dispersion of Several Simulations}
 \usage{
-calculatePhylogeneticDispersion(simu, plotlengths = 10, plots = 200,
-  replicates = 500, type = "PhylMeta", which.result = NULL,
-  reduce = FALSE, fun = "mpd")
+calculatePhylogeneticDispersion(simu, plotSize = 10, nPlots = 200,
+  nRep = 500, type = "PhylMeta", which.result = NULL, reduce, fun,
+  plotlengths, plots, replicates)
 }
 \arguments{
-\item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}, or a list of them, e.g. an \code{\link{EcoPhyloSimList}}.}
+\item{simu}{a simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}, or a list of them, e.g. an \code{\link{EcoPhyloSimList}}.}
 
-\item{plotlengths}{Integer or vector of integers, edge length(s) of the sample plots used in the null models.}
+\item{plotSize}{integer or vector of integers, edge length(s) of the sample plots in grid cells.}
 
-\item{plots}{Integer, number of sample plots per simulation and plot size.}
+\item{nPlots}{integer, number of sample plots per simulation and plot size.}
 
-\item{replicates}{Integer, number of null communities (or randomizations for "PhylPool" and "SamplePool").}
+\item{nRep}{integer, number of null communities (at least 2).}
 
-\item{type}{String, determines which null model should be created. Possible inputs are "PhylMeta" (default), "PhylSample", "PhylPool", "SamplePool" (see details).}
+\item{type}{string; only "PhylMeta" (default) is supported since version 0.3.3. "PhylSample", "PhylPool" and "SamplePool" give an error.}
 
 \item{which.result}{Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used. You can choose one or several results (e.g. which.result = c(1, 2)), or use all results with which.result = "all".}
 
-\item{reduce}{Logical, currently not used by this function (reserved for a future implementation; has no effect on the output).}
+\item{reduce, fun}{deprecated and ignored (they had no effect before either).}
 
-\item{fun}{String, currently not used by this function; MPD is always used.}
+\item{plotlengths, plots, replicates}{deprecated names of \code{plotSize}, \code{nPlots} and \code{nRep}.}
 }
 \value{
-A nested list of p-values: \code{output[[t]][[n]]} is, for result \code{t} and simulation \code{n}, a list named by plot size with a vector of one p-value per sample plot for each size in \code{plotlengths}; plots with a single species get NA. For a single simulation, \code{n} is 1. The results of several simulations can be plotted with \code{\link{plotPhylogeneticDispersion}}.
+A nested list of p-values: \code{output[[t]][[n]]} is, for result \code{t} and simulation \code{n}, a list named by plot size with a vector of one p-value per sample plot for each size in \code{plotSize}; plots with a single species get NA. For a single simulation, \code{n} is 1. The results of several simulations can be plotted with \code{\link{plotPhylogeneticDispersion}}.
 }
 \description{
-Compares the phylogenetic dispersion of random local plots with null models (see \code{\link{nullModel}}) for one simulation or a list of simulations, e.g. from \code{\link{runSimulationBatch}}, and for several plot sizes.
+Deprecated; use \code{\link{phylogeneticDispersion}}, e.g. with \code{lapply()} over simulations and plot sizes; \code{calculatePhylogeneticDispersion()} will be removed in version 0.4. Since version 0.3.3, it returns the p-values of \code{phylogeneticDispersion()} (null communities drawn from the abundances in the whole grid, as "PhylMeta" before) for one simulation or a list of simulations, e.g. from \code{\link{runSimulationBatch}}, and for several plot sizes.
 }
 \details{
-In the type argument "PhylMeta" is equivalent to \code{\link{nullModel}} with abundance = FALSE, "PhylSample" is equivalent to the same function with abundance = TRUE, whereas the two other options use \code{\link[picante]{ses.mpd}}. "PhylPool" uses the argument null.model = "phylogeny.pool", "SamplePool" is setting null.model to "sample.pool". \cr\cr For more information see \code{\link{nullModel}}. \cr\cr The output has length max(which.result), by default the number of recorded results; elements of results not requested are NULL.
+The p-values differ slightly from those of earlier versions; see \code{\link{nullModel}}. \cr\cr The output has length max(which.result), by default the number of recorded results; elements of results not requested are NULL.
 }
 \examples{
 ## Neutral community and environmental filtering, both with local dispersal
-pars <- list(createCompletePar(x = 50, y = 50, dispersal = 1, generations = 2000, seed = 1),
-             createCompletePar(x = 50, y = 50, dispersal = 1, generations = 2000,
+pars <- list(createCompletePar(x = 30, y = 30, dispersal = 1, generations = 1000, seed = 1),
+             createCompletePar(x = 30, y = 30, dispersal = 1, generations = 1000,
                                environment = 1, seed = 1))
 simuList <- runSimulationBatch(pars, progress = FALSE)
 
 ## p-values of 10 local plots for plot sizes 5 and 10, with 50 null communities each
 set.seed(1)
-pValues <- calculatePhylogeneticDispersion(simuList, plotlengths = c(5, 10), plots = 10,
-                                           replicates = 50)
+pValues <- calculatePhylogeneticDispersion(simuList, plotSize = c(5, 10), nPlots = 10,
+                                           nRep = 50)
 
 ## Mean p-value per simulation (columns) and plot size (rows) of the last result
 sapply(pValues[[1]], function(simulation) sapply(simulation, mean, na.rm = TRUE))
-
-## A single simulation
-calculatePhylogeneticDispersion(simuList[[2]], plotlengths = 10, plots = 10, replicates = 50)
 }
 \seealso{
-\code{\link{nullModel}} for one simulation and plot size.
-
-Other phylogeny:
-\code{\link[=collessImbalance]{collessImbalance()}},
-\code{\link[=highlightLocalPhylo]{highlightLocalPhylo()}},
-\code{\link[=nullModel]{nullModel()}},
-\code{\link[=phyloReconstruct]{phyloReconstruct()}},
-\code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}}
+\code{\link{phylogeneticDispersion}}, which replaces this function; \code{\link{nullModel}} for one simulation and plot size.
 }
-\concept{phylogeny}

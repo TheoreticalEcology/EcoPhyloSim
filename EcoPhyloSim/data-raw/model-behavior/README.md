@@ -149,9 +149,9 @@ results of the others in `cache/pPD-partial.rds`.
 | Changed | Rerun |
 |---|---|
 | model code (C++ or R code that `runSimulation()` uses) | none in the pull request; attribution and the run of the next release (see When a pull request changes the model, Release) |
-| `indicators.R`, or a package function it uses (`collessImbalance()`, `getMortalityData()`, `nullModel()`, `sac()`; then set a new `indicatorCommit`) | all versions (`makeData.R` detects only a new `indicatorCommit`; the raw outputs in the archives would allow recomputing the final indicators, but no script does this yet) |
+| `indicators.R`, or a package function it uses (`collessImbalance()`, `getMortalityData()`, `phylogeneticDispersion()` (`nullModel()` before #204), `sac()`; then set a new `indicatorCommit`) | all versions (`makeData.R` detects only a new `indicatorCommit`; the raw outputs in the archives would allow recomputing the final indicators, but no script does this yet) |
 | `design.R` (blocks, settings, replicates) | all versions (a run uses the scripts of its first start, and archives are not overwritten) |
-| `calculatePhylogeneticDispersion()` | `pPD.R` (also run at each release) |
+| `phylogeneticDispersion()` | `pPD.R` (also run at each release) |
 
 ## Release
 
