@@ -27,7 +27,7 @@
 #' @return A data frame with one row per plot and result: the name of the result in \code{$Output} (\code{result}), its \code{generation}, \code{plotSize}, the number of the plot (\code{plot}), the position of its center (\code{x}, \code{y}, as in \code{\link{localPlots}}), the number of species (\code{richness}), \code{mpd}, the mean and standard deviation of the MPD of the null communities of step 1 (\code{nullMean}, \code{nullSd}), \code{sesMetacommunity}, \code{ses} and \code{p}. The null model is stored in the attribute \code{"null"}.
 #' @seealso \code{\link{localPlots}}, \code{\link{highlightLocalPhylo}} to show the species of a plot in the phylogeny, \code{\link{plotPhylogeneticDispersion}} to plot the p-values of several simulations and plot sizes
 #' @family phylogeny
-#' @example /inst/examples/dispersion-help.R
+#' @example /inst/examples/phylogeneticDispersion-help.R
 #' @export
 phylogeneticDispersion <- function(simu, which.result = NULL, plotSize = 10, nPlots = 20, nRep = 100,
                                    null = c("metacommunity", "neutral"), abundanceWeighted = TRUE,
