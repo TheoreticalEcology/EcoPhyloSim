@@ -27,6 +27,7 @@ calculatePhylogeneticDispersion <- function(simu, plotSize = 10,  nPlots = 200, 
   if (!missing(reduce) || !missing(fun))
     .warnOnce("calculatePhylogeneticDispersion.reduce", "calculatePhylogeneticDispersion(): reduce and fun are deprecated and ignored.")
   if (.isSimu(simu)) simu = list(simu)
+  simu <- lapply(simu, function(s) if (.isSimu(s)) s else structure(s, class = c("EcoPhyloSim", class(s)))) # also simulations without class, as before 0.3.3
   times <- .whichResults(simu[[1]], which.result)
 
   pValues = list()

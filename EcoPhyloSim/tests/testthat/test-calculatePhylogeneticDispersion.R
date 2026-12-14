@@ -9,6 +9,10 @@ test_that("calculatePhylogeneticDispersion accepts several results", {
   expect_length(out, 2)
   for (t in 1:2) expect_length(out[[t]][[1]][["3"]], 5)
   expect_error(calculatePhylogeneticDispersion(simu, which.result = 3), "which.result")
+  set.seed(1)
+  out <- calculatePhylogeneticDispersion(list(simu), plotSize = 3, nPlots = 5, nRep = 5)
+  set.seed(1)
+  expect_identical(calculatePhylogeneticDispersion(list(unclass(simu)), plotSize = 3, nPlots = 5, nRep = 5), out) # unclassed lists, as before 0.3.3
 })
 
 test_that("calculatePhylogeneticDispersion gives the p-values of phylogeneticDispersion() (#204)", {

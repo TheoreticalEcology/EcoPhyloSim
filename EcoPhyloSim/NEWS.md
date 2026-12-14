@@ -12,7 +12,7 @@
 
 ## Changes
 
-* `nullModel()` and `calculatePhylogeneticDispersion()` are deprecated (removal in 0.4); they return the p-values of `phylogeneticDispersion()` with the same null model, computed as (1 + k) / (1 + n) instead of k / n for k of n null values at most the observed one (#204, #212).
+* `nullModel()` and `calculatePhylogeneticDispersion()` are deprecated (removal in 0.4); they return the p-values of `phylogeneticDispersion()` with the same null model, computed as (1 + k) / (1 + n) instead of k / n for k of n null values at most the observed one; a result with a single species gives NA instead of an error (#204, #212).
 * Removed options give an error: `abundance = TRUE` and `fun = "pd"` of `nullModel()`, and the types other than "PhylMeta" of `calculatePhylogeneticDispersion()`, whose unused arguments `reduce` and `fun` are deprecated; `nRep` must be at least 2 (#204, #212).
 * `plotPhylogeneticDispersion()` also takes a list of data frames of `phylogeneticDispersion()`, one per simulation; its unused arguments `xmin` and `ymin` are deprecated (#204, #212).
 * The legacy `dispersion` statistic of `calculateSummaryStatistics()` is the mean `sesMetacommunity` of `phylogeneticDispersion(null = "metacommunity", abundanceWeighted = FALSE)` instead of `picante::ses.mpd()` with `null.model = "taxa.labels"`; its values differ, also because the null communities no longer keep the number of species of the plot (#204).
