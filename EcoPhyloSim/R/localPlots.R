@@ -102,11 +102,10 @@ localPlots <- function(simu, which.result=NULL, plotSize, nPlots, community = FA
   }
   
   if(plot == T){
-    oldpar <- par()$mar
-    par(mar=c(1,1,1,1))
+    oldpar <- par(mar=c(1,1,1,1))
+    on.exit(par(oldpar), add = TRUE)
     .imageGrid(matrix, yaxt='n', xaxt='n', bty="n")
     .imageGrid(plotmat, col=c(rgb(0,0,0,0),rgb(0,0,1,0.7)), add=T)
-    par(mar=oldpar)
   } 
   
   out <- if (community) list(subPlots=subPlots, communityTable=communityTable, envPlots=envPlots, compPlots=compPlots, positions=positions)

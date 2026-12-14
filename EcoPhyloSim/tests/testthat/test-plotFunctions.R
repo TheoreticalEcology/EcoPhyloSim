@@ -51,3 +51,31 @@ test_that(".imageGrid() draws x (columns) horizontally in the aspect ratio of th
   expect_equal(usr[1:2], c(0.5, 30.5))
   expect_equal(diff(usr[1:2]) / diff(usr[3:4]), par("pin")[1] / par("pin")[2])
 })
+
+test_that("plotTraitDistribution() plots a community of a single species", {
+  pdf(NULL)
+  on.exit(dev.off())
+  one <- suppressWarnings(quietSimulation(x = 10, y = 10, dispersal = 1, generations = 200, specRate = 0.01, seed = 1))
+  expect_length(unique(c(one$Output[[1]]$specMat)), 1)
+  expect_no_error(plotTraitDistribution(one))
+  expect_no_error(plotTraitDistribution(one, type = "all"))
+})
+
+test_that("plot functions restore the graphical parameters, also after an error", {
+  pdf(NULL)
+  on.exit(dev.off())
+  pars <- c("mfrow", "mar", "oma")
+  old <- par(pars)
+  plotTraitDistribution(simu, type = "all")
+  expect_equal(par(pars), old)
+  plotSpatialPhylo(simu)
+  expect_equal(par(pars), old)
+  localPlots(simu, plotSize = 2, nPlots = 2, plot = TRUE)
+  expect_equal(par(pars), old)
+  expect_error(plotSpatialPhylo(simu, type = "wrong"))
+  expect_equal(par(pars), old)
+  broken <- simu
+  broken$Output[[1]]$neutMat <- NULL
+  expect_error(plotTraitDistribution(broken, type = "all"))
+  expect_equal(par(pars), old)
+})
