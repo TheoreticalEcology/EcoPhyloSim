@@ -1,9 +1,13 @@
 # Grid of 8 x 10 cells with the abundances 40, 20, 10, 5, 2, 1, 1, 1
 abundances <- c(40, 20, 10, 5, 2, 1, 1, 1)
 grid <- matrix(rep(seq_along(abundances), abundances), nrow = 8)
-# Grid with the abundances of the example of sadFit(); rad.zipfbrot() warns for them
-warningAbundances <- c(347, 195, 161, 154, 17, 12, 11, 1, 1, 1)
-warningGrid <- matrix(rep(seq_along(warningAbundances), warningAbundances), nrow = 30)
+# Whether rad.zipfbrot() warns or fails for given abundances depends on the platform, so the tests of
+# warnings, infinite values and errors replace it during the test with one of these functions
+zipfbrot <- vegan::rad.zipfbrot
+warningFit <- function(x, ...) { warning("mock warning"); zipfbrot(x, ...) }
+infiniteFit <- function(x, ...) { m <- zipfbrot(x, ...); m$coefficients[1] <- Inf; m }
+# like rad.zipfbrot(), prints an error that it catches with try(); then fails
+errorFit <- function(x, ...) { try(stop("mock error")); stop("mock error") }
 
 test_that("sadFit() returns the fits of vegan", {
   fits <- sadFit(fakeSimulation(grid))
@@ -45,16 +49,25 @@ test_that("sadFit() marks failed fits", {
   expect_true(all(fits$valid[fits$model %in% c("logseries", "lognormal", "zipf")]))
 })
 
-test_that("sadFit() marks fits with warnings and does not show them", {
-  expect_warning(vegan::rad.zipfbrot(warningAbundances))
-  expect_silent(fits <- sadFit(fakeSimulation(warningGrid)))
+test_that("sadFit() marks fits with warnings, infinite values or errors and does not show them", {
+  local_mocked_bindings(rad.zipfbrot = warningFit, .package = "vegan")
+  expect_silent(fits <- sadFit(fakeSimulation(grid)))
   mandelbrot <- fits[fits$model == "mandelbrot", ]
   expect_false(any(mandelbrot$valid))
-  expect_false(anyNA(mandelbrot$value))
+  m <- suppressWarnings(vegan::rad.zipfbrot(abundances))
+  expect_equal(mandelbrot$value, unname(c(coef(m), AIC(m))))
   expect_true(all(fits$valid[fits$model != "mandelbrot"]))
-  # rad.zipfbrot() prints an error that it catches
-  expect_silent(fits <- sadFit(fakeSimulation(matrix(rep(1:3, c(500, 499, 1)), 20, 50))))
-  expect_true(all(is.na(fits$value[fits$model == "mandelbrot"])))
+  local_mocked_bindings(rad.zipfbrot = infiniteFit, .package = "vegan")
+  fits <- sadFit(fakeSimulation(grid))
+  mandelbrot <- fits[fits$model == "mandelbrot", ]
+  expect_false(any(mandelbrot$valid))
+  expect_equal(mandelbrot$value[1], Inf)
+  local_mocked_bindings(rad.zipfbrot = errorFit, .package = "vegan")
+  expect_silent(fits <- sadFit(fakeSimulation(grid)))
+  mandelbrot <- fits[fits$model == "mandelbrot", ]
+  expect_false(any(mandelbrot$valid))
+  expect_true(all(is.na(mandelbrot$value)))
+  expect_true(all(fits$valid[fits$model != "mandelbrot"]))
 })
 
 test_that("sadFit() works with several results", {
@@ -81,7 +94,8 @@ test_that("sadFit() checks its arguments", {
 })
 
 test_that("sadFit() keeps a message sink and prints nothing under knitr", {
-  simu <- fakeSimulation(matrix(rep(1:3, c(500, 499, 1)), 20, 50))
+  local_mocked_bindings(rad.zipfbrot = errorFit, .package = "vegan")
+  simu <- fakeSimulation(grid)
   connection <- textConnection(NULL, "w")
   sink(connection, type = "message")
   sadFit(simu)
@@ -91,22 +105,13 @@ test_that("sadFit() keeps a message sink and prints nothing under knitr", {
   expect_equal(sinkAfter, as.integer(connection))
   # the error printed by rad.zipfbrot() is not shown, and option try.outFile is restored
   expect_silent(sadFit(simu))
+  expect_length(capture.output(invisible(sadFit(simu)), type = "message"), 0)
   tryOutFile <- getOption("try.outFile")
   sadFit(simu)
   expect_identical(getOption("try.outFile"), tryOutFile)
   skip_if_not_installed("knitr")
   out <- knitr::knit(text = "```{r}\ninvisible(sadFit(simu))\n```", quiet = TRUE, envir = environment())
   expect_false(grepl("Error", out))
-})
-
-test_that("sadFit() marks fits with a warning but finite values", {
-  warned <- c(13, 13, 15, 15, 16, 16, 17, 18, 18, 18, 18, 21, 23)
-  expect_warning(m <- vegan::rad.zipfbrot(warned))
-  expect_true(all(is.finite(coef(m))))
-  fits <- sadFit(fakeSimulation(matrix(rep(seq_along(warned), warned), 13, 17)))
-  mandelbrot <- fits[fits$model == "mandelbrot", ]
-  expect_false(any(mandelbrot$valid))
-  expect_equal(mandelbrot$value, unname(c(coef(m), AIC(m))))
 })
 
 test_that("sadFit() and which.result with indices", {
@@ -116,17 +121,20 @@ test_that("sadFit() and which.result with indices", {
   expect_equal(fits$generation, rep(c(200, 100), each = 17))
 })
 
-test_that("sadFit() closes its connection, and vegan prints the error that sadFit() hides", {
-  simu <- fakeSimulation(matrix(rep(1:3, c(500, 499, 1)), 20, 50))
-  connections <- nrow(showConnections())
-  sadFit(simu)
-  expect_equal(nrow(showConnections()), connections)
-  # precondition of the tests above: rad.zipfbrot() prints an error for these abundances
+test_that("sadFit() closes its connection, and the mock prints the error that sadFit() hides", {
+  # keeps a reference to the connection, so that it is not closed by the garbage collector
+  used <- NULL
+  local_mocked_bindings(rad.zipfbrot = function(x, ...) { used <<- getOption("try.outFile"); stop("mock error") },
+                        .package = "vegan")
+  sadFit(fakeSimulation(grid))
+  expect_error(isOpen(used), "invalid connection")
+  local_mocked_bindings(rad.zipfbrot = errorFit, .package = "vegan")
+  # precondition of the tests above: without sadFit(), the error is printed
   printed <- character()
   connection <- textConnection("printed", "w", local = TRUE)
   op <- options(try.outFile = connection)
-  invisible(vegan::rad.zipfbrot(c(500, 499, 1)))
+  try(vegan::rad.zipfbrot(abundances), silent = TRUE)
   options(op)
   close(connection)
-  expect_true(any(grepl("Error", printed)))
+  expect_true(any(grepl("mock error", printed)))
 })
