@@ -11,7 +11,7 @@
 #' @details The p-values differ slightly from those of earlier versions; see \code{\link{nullModel}}. \cr\cr The output has length max(which.result), by default the number of recorded results; elements of results not requested are NULL.
 #' @return A nested list of p-values: \code{output[[t]][[n]]} is, for result \code{t} and simulation \code{n}, a list named by plot size with a vector of one p-value per sample plot for each size in \code{plotSize}; plots with a single species get NA. For a single simulation, \code{n} is 1. The results of several simulations can be plotted with \code{\link{plotPhylogeneticDispersion}}.
 #' @seealso \code{\link{phylogeneticDispersion}}, which replaces this function; \code{\link{nullModel}} for one simulation and plot size.
-#' @example /inst/examples/phylogeneticDispersion-help.R
+#' @example /inst/examples/calculatePhylogeneticDispersion-help.R
 #'
 #' @export
 calculatePhylogeneticDispersion <- function(simu, plotSize = 10,  nPlots = 200, nRep = 500, type = "PhylMeta",  which.result = NULL, reduce, fun,
