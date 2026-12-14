@@ -37,7 +37,7 @@ The descriptive set contains the following statistics, which describe the commun
 }
 corTraitEnv is NA without traits (\code{\link{NeutralMod}}), and the phylogenetic statistics and meanSpeciesAge without a phylogeny (one species, or \code{NeutralMod}). For the phylogenetic statistics, the tree contains the extant species, and polytomies are resolved with \code{ape::multi2di(random = FALSE)}. The vignette "EcoPhyloSim model: processes and community patterns" (\code{vignette("ModelDescription", package = "EcoPhyloSim")}) shows how these statistics respond to the processes of the model.
 
-The set "legacy" contains the statistics of versions before 0.3.3; it is deprecated and will be removed in version 0.4 and can only be selected as a whole:
+The set "legacy" contains the statistics of versions before 0.3.3 (dispersion is computed differently since 0.3.3, see below); it is deprecated and will be removed in version 0.4 and can only be selected as a whole:
 \describe{
 \item{racAuc}{Area under the Rank Abundance Curve (see \code{\link{rac}}).}
 \item{sacAuc}{Area under the Species Area Curve (see \code{\link{sac}}).}

@@ -23,7 +23,7 @@
 #'
 #' The plots of one simulation share its phylogeny and spatial structure, so their p-values are strongly dependent: in the 20 neutral simulations with local dispersal above, 6% of all plots had p < 0.05 with \code{null = "neutral"}, but the share per simulation was 0 in 14 simulations and up to 25% in others. The share of plots with small p within one simulation is therefore not a calibrated test; compare several simulations.
 #'
-#' Plots with a single species have no MPD; their \code{mpd}, \code{ses} and \code{p} are NA. Null communities and plots of neutral simulations with a single species are left out of the null distributions; if fewer than two values remain, \code{ses} and \code{p} are NA. Plots, null communities and the seeds of the neutral simulations are drawn with R's random number generator; use \code{set.seed()} for reproducible results (also with \code{parallel}).
+#' Plots with a single species have no MPD; their \code{mpd}, \code{ses} and \code{p} are NA. A result with a single species, which has no phylogeny (see \code{\link{runSimulation}}), gives such rows for all its plots, without null communities. Null communities and plots of neutral simulations with a single species are left out of the null distributions; if fewer than two values remain, \code{ses} and \code{p} are NA. Plots, null communities and the seeds of the neutral simulations are drawn with R's random number generator; use \code{set.seed()} for reproducible results (also with \code{parallel}).
 #' @return A data frame with one row per plot and result: the name of the result in \code{$Output} (\code{result}), its \code{generation}, \code{plotSize}, the number of the plot (\code{plot}), the position of its center (\code{x}, \code{y}, as in \code{\link{localPlots}}), the number of species (\code{richness}), \code{mpd}, the mean and standard deviation of the MPD of the null communities of step 1 (\code{nullMean}, \code{nullSd}), \code{sesMetacommunity}, \code{ses} and \code{p}. The null model is stored in the attribute \code{"null"}.
 #' @seealso \code{\link{localPlots}}, \code{\link{highlightLocalPhylo}} to show the species of a plot in the phylogeny, \code{\link{plotPhylogeneticDispersion}} to plot the p-values of several simulations and plot sizes
 #' @family phylogeny
@@ -83,11 +83,17 @@ phylogeneticDispersion <- function(simu, which.result = NULL, plotSize = 10, nPl
 # step 1 of phylogeneticDispersion() for one result: MPD of random plots compared with null communities
 # drawn from the abundances in the whole grid
 .mpdSes <- function(result, plotSize, nPlots, nRep, weighted) {
-  dis <- .cophenetic(.dropFossil(result$phylogeny))
+  # a single species (phylogeny 0) has no MPD: rows of NA, so that other results are still computed
+  single <- is.double(result$phylogeny)
+  if (!single) dis <- .cophenetic(.dropFossil(result$phylogeny))
   lp <- localPlots(list(Output = list(result)), plotSize = plotSize, nPlots = nPlots, community = TRUE)
   com <- as.matrix(lp$communityTable)
   pos <- do.call(rbind, lp$positions)
   richness <- rowSums(com > 0)
+  if (single)
+    return(data.frame(plot = seq_len(nrow(com)), x = pos[, 1], y = pos[, 2], richness = unname(richness),
+                      mpd = NA_real_, nullMean = NA_real_, nullSd = NA_real_, sesMetacommunity = NA_real_,
+                      pMetacommunity = NA_real_))
   mpd <- picante::mpd(com, dis, abundance.weighted = weighted)
   mpd[richness < 2] <- NA # one species: no pairs (explicit, in case picante returns 0)
   abundance <- table(result$specMat)

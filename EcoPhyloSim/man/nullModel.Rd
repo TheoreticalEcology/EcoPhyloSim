@@ -31,7 +31,7 @@ A numeric vector with the p-value of each local plot, column \code{p} of \code{\
 Deprecated; use \code{\link{phylogeneticDispersion}}; \code{nullModel()} will be removed in version 0.4. Since version 0.3.3, \code{nullModel()} returns the p-values of \code{phylogeneticDispersion()}, whose default null model is that of \code{nullModel()}: null communities drawn from the abundances in the whole grid.
 }
 \details{
-\code{nullModel(simu, which.result, plotSize = s, nPlots = n, nRep = r)} is \code{phylogeneticDispersion(simu, which.result, plotSize = s, nPlots = n, nRep = r)$p}. The null model is the same as in earlier versions, but the p-values are computed as \eqn{(1 + k) / (1 + m)}{(1 + k) / (1 + m)} instead of \eqn{k / m}{k / m}, where \eqn{k}{k} of \eqn{m}{m} null values are at most the observed one. Random numbers are drawn with R's random number generator; use \code{set.seed()} for reproducible results.
+\code{nullModel(simu, which.result, plotSize = s, nPlots = n, nRep = r)} is \code{phylogeneticDispersion(simu, which.result, plotSize = s, nPlots = n, nRep = r)$p}. The null model is the same as in earlier versions, but the p-values are computed as \eqn{(1 + k) / (1 + m)}{(1 + k) / (1 + m)} instead of \eqn{k / m}{k / m}, where \eqn{k}{k} of \eqn{m}{m} null values are at most the observed one; null communities with a single species are left out, and with fewer than two others p is NA. \code{nRep} must be at least 2. Random numbers are drawn with R's random number generator; use \code{set.seed()} for reproducible results.
 }
 \examples{
 ## Environmental filtering with local dispersal

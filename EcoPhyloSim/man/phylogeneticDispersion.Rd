@@ -50,7 +50,7 @@ Small values of \code{p} (and negative values of \code{ses}) mean that the speci
 
 The plots of one simulation share its phylogeny and spatial structure, so their p-values are strongly dependent: in the 20 neutral simulations with local dispersal above, 6\% of all plots had p < 0.05 with \code{null = "neutral"}, but the share per simulation was 0 in 14 simulations and up to 25\% in others. The share of plots with small p within one simulation is therefore not a calibrated test; compare several simulations.
 
-Plots with a single species have no MPD; their \code{mpd}, \code{ses} and \code{p} are NA. Null communities and plots of neutral simulations with a single species are left out of the null distributions; if fewer than two values remain, \code{ses} and \code{p} are NA. Plots, null communities and the seeds of the neutral simulations are drawn with R's random number generator; use \code{set.seed()} for reproducible results (also with \code{parallel}).
+Plots with a single species have no MPD; their \code{mpd}, \code{ses} and \code{p} are NA. A result with a single species, which has no phylogeny (see \code{\link{runSimulation}}), gives such rows for all its plots, without null communities. Null communities and plots of neutral simulations with a single species are left out of the null distributions; if fewer than two values remain, \code{ses} and \code{p} are NA. Plots, null communities and the seeds of the neutral simulations are drawn with R's random number generator; use \code{set.seed()} for reproducible results (also with \code{parallel}).
 }
 \examples{
 ## Neutral model with local dispersal: related species occur close together

@@ -11,7 +11,26 @@ test_that("nullModel() gives the p-values of phylogeneticDispersion() with the m
   d <- phylogeneticDispersion(small, plotSize = 5, nPlots = 4, nRep = 20)
   expect_identical(p, d$p)
   expect_identical(attr(d, "null"), "metacommunity")
+  set.seed(1)
+  expect_identical(nullModel(unclass(small), plotSize = 5, nPlots = 4, nRep = 20), p) # unclassed lists, as before 0.3.3
   expect_error(nullModel(small, plotSize = 0, nPlots = 2, nRep = 5), "plotSize")
+})
+
+test_that("nullModel() gives p = (1 + k) / (1 + n) for k of n null communities with an MPD at most that of the plot (#204)", {
+  set.seed(3)
+  p <- nullModel(small, plotSize = 5, nPlots = 4, nRep = 20)
+  # the same draws as before version 0.3.3: first the plots, then the null communities
+  set.seed(3)
+  com <- localPlots(small, plotSize = 5, nPlots = 4, community = TRUE)$communityTable
+  result <- small$Output[[1]]
+  dis <- stats::cophenetic(ape::drop.fossil(result$phylogeny))
+  abundance <- table(result$specMat)
+  names(abundance) <- paste0("s", names(abundance))
+  nullCom <- t(stats::rmultinom(20, size = 25, prob = abundance))
+  nullMpd <- picante::mpd(nullCom, dis, abundance.weighted = TRUE)
+  nullMpd <- nullMpd[rowSums(nullCom > 0) >= 2]
+  k <- vapply(picante::mpd(com, dis, abundance.weighted = TRUE), function(v) sum(nullMpd <= v), numeric(1))
+  expect_equal(p, unname(ifelse(rowSums(com > 0) < 2, NA, (1 + k) / (1 + length(nullMpd)))))
 })
 
 test_that("the old argument names of nullModel() and calculatePhylogeneticDispersion() still work, with a warning (#212 D9)", {

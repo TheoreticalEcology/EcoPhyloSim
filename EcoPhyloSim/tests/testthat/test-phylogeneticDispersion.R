@@ -41,6 +41,28 @@ test_that("phylogeneticDispersion gives NA for plots with a single species", {
   expect_true(all(is.na(d$mpd) & is.na(d$ses) & is.na(d$p)))
 })
 
+test_that("a result with a single species gives NA rows and does not stop the other results", {
+  single <- small
+  single$Output[[1]]$specMat[] <- single$Output[[1]]$specMat[1]
+  single$Output[[1]]$phylogeny <- 0 # as runSimulation() stores a result with a single species
+  set.seed(1)
+  d <- phylogeneticDispersion(single, which.result = "all", plotSize = 5, nPlots = 3, nRep = 20)
+  first <- d[d$generation == 200, ]
+  expect_equal(nrow(first), 3)
+  expect_true(all(first$richness == 1))
+  expect_true(all(is.na(first[, c("mpd", "nullMean", "nullSd", "sesMetacommunity", "ses", "p")])))
+  expect_false(anyNA(d$p[d$generation == 400]))
+  nullSimu <- lapply(1:2, function(s) quietSimulation(x = 20, y = 20, dispersal = 1, generations = c(200, 400),
+                                                      specRate = 2, seed = 20 + s))
+  n <- phylogeneticDispersion(single, which.result = "all", plotSize = 5, nPlots = 3, nRep = 20, null = "neutral",
+                              nullSimu = nullSimu)
+  expect_true(all(is.na(n$p[n$generation == 200])))
+  expect_false(anyNA(n$p[n$generation == 400]))
+  noPhylo <- small
+  noPhylo$Output[[2]]$phylogeny <- NULL # as NeutralMod() results
+  expect_error(phylogeneticDispersion(noPhylo, plotSize = 5, nPlots = 3, nRep = 20), "no phylogeny")
+})
+
 test_that("phylogeneticDispersion with null = 'neutral' uses the neutral simulations at the same generations", {
   nullSimu <- lapply(1:3, function(s) quietSimulation(x = 20, y = 20, dispersal = 1, generations = c(200, 400),
                                                       specRate = 2, seed = 10 + s))
@@ -91,6 +113,17 @@ test_that("the neutral reference has max(nPlots, 20) plots per simulation; nullS
   other <- quietSimulation(x = 20, y = 20, dispersal = 1, generations = 400, specRate = 3, seed = 50)
   expect_warning(phylogeneticDispersion(small, plotSize = 5, nPlots = 2, nRep = 5, null = "neutral", nullSimu = list(other)),
                  "differ from simu in specRate")
+  prot <- quietSimulation(x = 20, y = 20, dispersal = 1, generations = 400, specRate = 2, protracted = 2, seed = 51)
+  expect_warning(phylogeneticDispersion(small, plotSize = 5, nPlots = 2, nRep = 5, null = "neutral", nullSimu = list(prot)),
+                 "differ from simu in protracted")
+  fis <- quietSimulation(x = 20, y = 20, dispersal = 1, generations = 400, specRate = 2, fission = 1, seed = 52)
+  expect_warning(phylogeneticDispersion(small, plotSize = 5, nPlots = 2, nRep = 5, null = "neutral", nullSimu = list(fis)),
+                 "differ from simu in fission")
+  # dispersal = 0 is global dispersal
+  global <- quietSimulation(x = 20, y = 20, dispersal = "global", generations = 400, specRate = 2, seed = 53)
+  zero <- quietSimulation(x = 20, y = 20, dispersal = 0, generations = 400, specRate = 2, seed = 54)
+  expect_no_warning(phylogeneticDispersion(global, plotSize = 5, nPlots = 2, nRep = 5, null = "neutral",
+                                           nullSimu = list(zero)))
 })
 
 test_that("with local dispersal, p-values of neutral simulations are about uniform only with the neutral null model (#204)", {
