@@ -14,7 +14,7 @@ test_that("traitSignal() returns K and p of picante::phylosignal()", {
   simu <- fakeTraitSimulation(list(fakeTraitResult()))
   set.seed(1)
   out <- traitSignal(simu, nRep = 99)
-  expect_named(out, c("trait", "K", "p"))
+  expect_named(out, c("result", "generation", "trait", "K", "p"))
   expect_equal(out$trait, c("envTrait", "compTrait", "neutralTrait"))
   phy <- simu$Output[[1]]$phylogeny
   set.seed(1)
@@ -59,7 +59,7 @@ test_that("traitSignal() works with several results", {
   simu <- fakeTraitSimulation(list(fakeTraitResult(), fakeTraitResult(envTrait = c(5, 1, 4, 2, 3))))
   set.seed(3)
   out <- traitSignal(simu, which.result = "all", nRep = 19)
-  expect_named(out, c("generation", "trait", "K", "p"))
+  expect_named(out, c("result", "generation", "trait", "K", "p"))
   expect_equal(out$generation, rep(c(10, 20), each = 3))
   set.seed(5); first <- traitSignal(simu, which.result = 1, nRep = 19); last <- traitSignal(simu, nRep = 19)
   set.seed(5); all <- traitSignal(simu, which.result = "all", nRep = 19)
@@ -115,7 +115,8 @@ test_that("traitSignal() resolves polytomies and drops extinct species", {
   result <- fakeTraitResult()
   # polytomy of s3, s4 and s5, and the extinct species s9
   result$phylogeny <- ape::read.tree(text = "(((s1:1,s2:1):2,(s3:2,s4:2,s5:2):1):1,s9:2);")
-  expect_error(picante::phylosignal(setNames(1:5, paste0("s", 1:5)), result$phylogeny, reps = 9))
+  # phylosignal() prints a message about the dropped tip before it fails
+  capture.output(expect_error(picante::phylosignal(setNames(1:5, paste0("s", 1:5)), result$phylogeny, reps = 9)))
   set.seed(6)
   out <- traitSignal(fakeTraitSimulation(list(result)), nRep = 19)
   phy <- ape::multi2di(ape::keep.tip(result$phylogeny, paste0("s", 1:5)), random = FALSE)

@@ -12,7 +12,7 @@ sadFit(simu, which.result = NULL)
 \item{which.result}{the results to use: \code{NULL} (default) for the last, indices of results, or \code{"all"}}
 }
 \value{
-A data frame with the columns \code{model}, \code{parameter}, \code{value} and \code{valid}, one row per parameter and AIC; with several results, the rows of all results with a column \code{generation}.
+A data frame with one row per parameter and AIC of each selected result, and the columns \code{result} (name of the result in \code{simu$Output}), \code{generation}, \code{model}, \code{parameter}, \code{value} and \code{valid}.
 }
 \description{
 Fits models of the species abundance distribution (SAD) to the abundances of the species, with the functions of the package vegan.
@@ -21,10 +21,10 @@ Fits models of the species abundance distribution (SAD) to the abundances of the
 The abundance of a species is its number of individuals. The models are:
 \describe{
 \item{logseries}{Fisher's log-series, with Fisher's \code{alpha} (\code{\link[vegan]{fisherfit}})}
-\item{prestonLognormal}{Preston's lognormal, fitted to the octaves of abundance, with the \code{mode} and \code{width} on the log2 scale and the number of species in the modal octave \code{S0} (\code{\link[vegan]{prestondistr}})}
+\item{prestonLognormal}{Preston's lognormal, fitted by maximum likelihood to the log2 abundances (left-truncated normal), with the \code{mode} and \code{width} on the log2 scale and the expected number of species at the mode \code{S0} (\code{\link[vegan]{prestondistr}})}
 \item{brokenstick, preemption, lognormal, zipf, mandelbrot}{the rank abundance models of \code{\link[vegan]{radfit}}, with their parameters as named there and their \code{AIC}. The broken stick model has no parameters.}
 }
-The AIC is given only for the rank abundance models, which are fitted to the same data and can be compared with each other; the log-series and Preston's lognormal are fitted to other data (the number of species and individuals, and the octaves).
+The AIC is given only for the rank abundance models, which are fitted to the same data and can be compared with each other; the log-series and Preston's lognormal are fitted to other data (the number of species and individuals, and the log2 abundances).
 
 \code{valid} is \code{FALSE} if the fit failed (its values are then \code{NA}), gave a warning, or has values (parameters or AIC) that are not finite, or if the model has at least as many parameters as there are species. It does not check whether the optimizer converged, as vegan does not report this for all models, nor whether the fit is meaningful (e.g. if all species have one individual). The warnings and error messages of the fitting functions are not shown. Fits fail for few species, e.g. Preston's lognormal for one species or for species of equal abundance.
 }

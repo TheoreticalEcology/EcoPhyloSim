@@ -7,6 +7,8 @@
 #'
 #' \code{estimate} is the coefficient of \code{con} on the logit scale: positive values mean that mortality increases with the number of conspecific neighbors (negative density dependence), negative values that it decreases. To judge an estimate, compare it with a simulation without density dependence. Its standard error \code{se} is that of the GLM, which treats all observations as independent; it does not account for surviving individuals that appear in several intervals, or for neighbors that share their surroundings. For the relation between \code{estimate} and the parameters of the model, see the details of \code{\link{getMortalityData}}.
 #'
+#' With environmental filtering (\code{environment > 0}), \code{estimate} can be below 0 without any density dependence: individuals in suitable cells die less often, and conspecifics cluster in such cells; the intercepts of the species do not remove this. For such simulations, fit the model to the data of \code{\link{getMortalityData}} with the environmental fitness of the model as a covariate (see the examples).
+#'
 #' \code{estimate} and \code{se} are \code{NA} if the individuals of the one-generation intervals belong to fewer than two species, if all or none of them died, if the effect of \code{con} cannot be separated from that of the species (e.g. if \code{con} is the same for all individuals), or if the fit fails or gives a warning (e.g. if it does not converge, or if \code{con} separates the individuals that died from those that survived); the warnings are not shown.
 #' @return A data frame with one row, an estimate pooled over all one-generation intervals of the selected results (not one row per result), and the columns \code{estimate}, \code{se} and \code{n} (number of observations, i.e. individuals times intervals).
 #' @seealso \code{\link{getMortalityData}} for the data, e.g. for models with a random effect for individuals
@@ -14,7 +16,7 @@
 #' @example inst/examples/conspecificDD-help.R
 #' @export
 conspecificDD <- function(simu, which.result = "all", radius = NULL) {
-  if (!.isSimu(simu)) stop("simu must be an EcoPhyloSim object; for several simulations, use lapply().", call. = FALSE)
+  .assertSimu(simu)
   checkmate::assert_count(radius, positive = TRUE, null.ok = TRUE)
   results <- sort(unique(.whichResults(simu, which.result)))
   if (is.null(simu$Output[[results[1]]]$traitMat))

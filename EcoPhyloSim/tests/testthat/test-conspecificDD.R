@@ -66,7 +66,8 @@ test_that("conspecificDD() does not use intervals of more than one generation (#
 test_that("conspecificDD() is positive with conspecific negative density dependence (#205)", {
   neutral <- quietSimulation(x = 20, y = 20, dispersal = 1, generations = c(50, 100:103), seed = 1)
   expect_gt(conspecificDD(simu)$estimate, 0.2)
-  expect_lt(abs(conspecificDD(neutral)$estimate), 0.2)
+  neutralFit <- conspecificDD(neutral)
+  expect_lt(abs(neutralFit$estimate), 2 * neutralFit$se) # within two standard errors of 0
 })
 
 test_that("conspecificDD() is NA for degenerate fits, without warnings (#205)", {

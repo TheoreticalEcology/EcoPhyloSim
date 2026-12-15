@@ -11,7 +11,7 @@ errorFit <- function(x, ...) { try(stop("mock error")); stop("mock error") }
 
 test_that("sadFit() returns the fits of vegan", {
   fits <- sadFit(fakeSimulation(grid))
-  expect_named(fits, c("model", "parameter", "value", "valid"))
+  expect_named(fits, c("result", "generation", "model", "parameter", "value", "valid"))
   expect_equal(unique(fits$model), c("logseries", "prestonLognormal", "brokenstick", "preemption",
                                      "lognormal", "zipf", "mandelbrot"))
   expect_equal(nrow(fits), 17)
@@ -74,9 +74,9 @@ test_that("sadFit() works with several results", {
   simu <- fakeSimulation(list(grid, matrix(rep(1:2, 40), nrow = 8)))
   simu$Model$generations <- c(100, 200)
   fits <- sadFit(simu, which.result = "all")
-  expect_named(fits, c("generation", "model", "parameter", "value", "valid"))
+  expect_named(fits, c("result", "generation", "model", "parameter", "value", "valid"))
   expect_equal(fits$generation, rep(c(100, 200), each = 17))
-  part <- function(g) { d <- fits[fits$generation == g, -1]; rownames(d) <- NULL; d }
+  part <- function(g) { d <- fits[fits$generation == g, ]; rownames(d) <- NULL; d }
   expect_equal(part(100), sadFit(simu, which.result = 1))
   expect_equal(sadFit(simu), sadFit(simu, which.result = 2))
   expect_equal(part(200), sadFit(simu))

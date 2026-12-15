@@ -7,14 +7,14 @@
 traitSignal(simu, which.result = NULL, nRep = 999)
 }
 \arguments{
-\item{simu}{a simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}; the species, trait and environment matrices and the phylogeny are used}
+\item{simu}{a simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}; the species and trait matrices and the phylogeny are used}
 
 \item{which.result}{the results to use: \code{NULL} (default) for the last, indices of results, or \code{"all"}}
 
 \item{nRep}{number of random permutations of the trait values among the tips for the test}
 }
 \value{
-A data frame with the columns \code{trait} (\code{envTrait}, \code{compTrait}, \code{neutralTrait}), \code{K} and \code{p}; with several results, the rows of all results with a column \code{generation}.
+A data frame with one row per trait of each selected result, and the columns \code{result} (name of the result in \code{simu$Output}), \code{generation}, \code{trait} (\code{envTrait}, \code{compTrait}, \code{neutralTrait}), \code{K} and \code{p}.
 }
 \description{
 Computes Blomberg's K and its test for the mean traits of the species, with \code{\link[picante]{phylosignal}}.

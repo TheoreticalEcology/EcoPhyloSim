@@ -24,6 +24,8 @@ The function fits the binomial GLM \code{died ~ con + factor(species)} to the ce
 
 \code{estimate} is the coefficient of \code{con} on the logit scale: positive values mean that mortality increases with the number of conspecific neighbors (negative density dependence), negative values that it decreases. To judge an estimate, compare it with a simulation without density dependence. Its standard error \code{se} is that of the GLM, which treats all observations as independent; it does not account for surviving individuals that appear in several intervals, or for neighbors that share their surroundings. For the relation between \code{estimate} and the parameters of the model, see the details of \code{\link{getMortalityData}}.
 
+With environmental filtering (\code{environment > 0}), \code{estimate} can be below 0 without any density dependence: individuals in suitable cells die less often, and conspecifics cluster in such cells; the intercepts of the species do not remove this. For such simulations, fit the model to the data of \code{\link{getMortalityData}} with the environmental fitness of the model as a covariate (see the examples).
+
 \code{estimate} and \code{se} are \code{NA} if the individuals of the one-generation intervals belong to fewer than two species, if all or none of them died, if the effect of \code{con} cannot be separated from that of the species (e.g. if \code{con} is the same for all individuals), or if the fit fails or gives a warning (e.g. if it does not converge, or if \code{con} separates the individuals that died from those that survived); the warnings are not shown.
 }
 \examples{
@@ -44,6 +46,20 @@ conspecificDD(neutral)
 ## Only the last four results (generations 1002 to 1005), and a smaller neighborhood
 conspecificDD(dd, which.result = 4:7)
 conspecificDD(dd, which.result = 4:7, radius = 1)
+
+## Environmental filtering without density dependence: the estimate is below 0, as
+## conspecifics cluster in suitable cells, where individuals die less often
+env <- runSimulation(createCompletePar(x = 30, y = 30, dispersal = 1, environment = 1,
+                                       generations = c(500, 1000:1005), seed = 1),
+                     progress = FALSE)
+conspecificDD(env)
+
+## With the environmental fitness of the model as a covariate, the effect of con is close to 0
+d <- getMortalityData(env)
+d <- d[d$interval == 1, ]
+d$fitness <- exp(-0.5 * ((d$envTrait - d$env) / env$Model$nicheWidth)^2)
+fit <- glm(died ~ con + fitness + factor(species), family = binomial, data = d)
+summary(fit)$coefficients[c("con", "fitness"), ]
 }
 \seealso{
 \code{\link{getMortalityData}} for the data, e.g. for models with a random effect for individuals

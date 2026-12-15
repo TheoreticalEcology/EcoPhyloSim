@@ -1,6 +1,6 @@
 #' @title Phylogenetic Signal of the Traits
 #' @description Computes Blomberg's K and its test for the mean traits of the species, with \code{\link[picante]{phylosignal}}.
-#' @param simu a simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}; the species, trait and environment matrices and the phylogeny are used
+#' @param simu a simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}; the species and trait matrices and the phylogeny are used
 #' @param which.result the results to use: \code{NULL} (default) for the last, indices of results, or \code{"all"}
 #' @param nRep number of random permutations of the trait values among the tips for the test
 #' @details The traits are the means of the individuals of each extant species (\code{\link{getAverageTraits}}). The tree contains the extant species, and polytomies are resolved with \code{ape::multi2di(random = FALSE)}, as for the phylogenetic statistics of \code{\link{calculateSummaryStatistics}}.
@@ -10,22 +10,16 @@
 #' The neutral trait has no effect on the model, but it is inherited and drifts along the tree, so it can also show a signal; it is the reference for a trait without selection, not for a trait without signal.
 #'
 #' \code{K} and \code{p} are \code{NA} for results with fewer than 3 species, without phylogeny or traits (e.g. from \code{\link{NeutralMod}}), for a trait with the same value in all species, and if \code{phylosignal()} fails (e.g. for tips with branches of length zero) or gives a K that is not finite.
-#' @return A data frame with the columns \code{trait} (\code{envTrait}, \code{compTrait}, \code{neutralTrait}), \code{K} and \code{p}; with several results, the rows of all results with a column \code{generation}.
+#' @return A data frame with one row per trait of each selected result, and the columns \code{result} (name of the result in \code{simu$Output}), \code{generation}, \code{trait} (\code{envTrait}, \code{compTrait}, \code{neutralTrait}), \code{K} and \code{p}.
 #' @references Blomberg, S. P., Garland, T., & Ives, A. R. (2003). Testing for phylogenetic signal in comparative data: behavioral traits are more labile. Evolution, 57(4), 717-745. \doi{10.1554/0014-3820(2003)057[0717:TFPSIC]2.0.CO;2}
 #' @seealso \code{\link{getAverageTraits}}, \code{\link{plotTraitDistribution}}
 #' @family species and traits
 #' @example inst/examples/traitSignal-help.R
 #' @export
 traitSignal <- function(simu, which.result = NULL, nRep = 999) {
-  if (!.isSimu(simu)) stop("simu must be an EcoPhyloSim object; for several simulations, use lapply().", call. = FALSE)
+  .assertSimu(simu)
   checkmate::assert_count(nRep, positive = TRUE)
-  results <- .whichResults(simu, which.result)
-  out <- lapply(results, function(i) .traitSignal(simu$Output[[i]], nRep))
-  if (length(results) == 1) return(out[[1]])
-  gens <- modelGenerations(simu$Model)[results]
-  out <- do.call(rbind, Map(function(g, d) cbind(generation = g, d), gens, out))
-  rownames(out) <- NULL
-  out
+  .perResult(simu, .whichResults(simu, which.result), function(result) .traitSignal(result, nRep))
 }
 
 # Phylogenetic signal of the three traits of one result
