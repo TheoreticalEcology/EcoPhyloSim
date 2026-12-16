@@ -37,7 +37,7 @@ Using AI tools as a personal aid during development is a matter of individual ch
 
 If you are unsure whether your contribution complies with this policy, ask yourself: can you explain every line of your proposed change and its consequences for the rest of the codebase? If not, please do not submit it as a pull request — an issue describing the problem or idea is a better starting point.
 
-For everyone, including the EcoPhyloSim team: if AI tools wrote substantial parts of your code or text, please mention this briefly in your issue, pull request, comment or commit (one sentence is enough, e.g., "Code drafted with an AI assistant, checked and tested by me."; in commits, use a trailer such as `Assisted-by: <tool> (<model>)`). Instructions for AI coding agents, including those used by the EcoPhyloSim team, are in [AGENTS.md](AGENTS.md).
+For everyone, including the EcoPhyloSim team: if AI tools wrote substantial parts of your code or text, please end the description of your new issue or pull request with a line `---` followed by `<sub>🤖 This contribution was supported by AI assistance and reviewed by the author before posting.</sub>`. Squash commit texts end with the same sentence as plain text; comments and other commits need no such note. Instructions for AI coding agents, including those used by the EcoPhyloSim team, are in [AGENTS.md](AGENTS.md).
 
 ## Pull request workflow
 
