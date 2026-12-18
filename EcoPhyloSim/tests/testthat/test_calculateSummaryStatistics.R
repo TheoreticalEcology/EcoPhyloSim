@@ -21,7 +21,7 @@ test_that("calculateSummaryStatistics uses the last result if generations has se
   expect_error(calculateSummaryStatistics(simu, which.result = 3), "which.result")
 })
 
-test_that("the legacy statistics are deprecated and unchanged (#212)", {
+test_that("the legacy statistics are deprecated and computed by .legacySummaries() (#212)", {
   simu <- quietSimulation(x = 20, y = 20, specRate = 2, generations = 200, seed = 1, negativeDD = 0.5, environment = 0.5)
   set.seed(1)
   expect_warning(legacy <- calculateSummaryStatistics(simu, statistics = "legacy"), "deprecated")
@@ -89,4 +89,26 @@ test_that("calculateSummaryStatistics gives NA for the plot statistics on grids 
   simu <- quietSimulation(x = 10, y = 10, specRate = 2, generations = c(50, 100), seed = 1, calculateSummaries = TRUE)
   expect_equal(simu$Output[[2]]$summaries$richness, specRich(simu))
   expect_true(is.na(simu$Output[[1]]$summaries))
+})
+
+test_that("the legacy dispersion is the mean sesMetacommunity of phylogeneticDispersion() (#204)", {
+  simu <- quietSimulation(x = 20, y = 20, specRate = 2, generations = 200, seed = 1)
+  local_mocked_bindings(phylogeneticDispersion = function(...) {
+    args <<- list(...)
+    data.frame(sesMetacommunity = c(-1, NA, 2))
+  })
+  args <- NULL
+  legacy <- suppressWarnings(calculateSummaryStatistics(simu, statistics = "legacy"))
+  expect_equal(legacy$dispersion, 0.5)
+  expect_equal(args[c("plotSize", "nPlots", "nRep", "null", "abundanceWeighted")],
+               list(plotSize = 10, nPlots = 20, nRep = 999, null = "metacommunity", abundanceWeighted = FALSE))
+  expect_equal(args$which.result, 1)
+})
+
+test_that("the legacy dispersion also works for an unclassed simulation list, as before #204", {
+  simu <- quietSimulation(x = 20, y = 20, specRate = 2, generations = 200, seed = 1)
+  set.seed(1); classed <- suppressWarnings(calculateSummaryStatistics(simu, statistics = "legacy"))$dispersion
+  set.seed(1); unclassed <- suppressWarnings(calculateSummaryStatistics(unclass(simu), statistics = "legacy"))$dispersion
+  expect_false(is.na(classed))
+  expect_equal(unclassed, classed)
 })

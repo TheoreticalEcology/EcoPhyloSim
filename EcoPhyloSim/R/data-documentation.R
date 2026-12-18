@@ -30,15 +30,16 @@ NULL
 
 #' Example P-Values of Phylogenetic Dispersion
 #'
-#' P-values of the phylogenetic dispersion null model for 28 scenarios, used in the examples of \code{\link{plotPhylogeneticDispersion}}.
+#' P-values of the phylogenetic dispersion of local plots for 28 scenarios, used in the examples of \code{\link{plotPhylogeneticDispersion}}.
 #'
 #' @name pPD.pvalues
-#' @format A list of length 1, wrapping a list of 28 scenarios (one for each combination of the 7 x-axis and 4 y-axis positions in \code{\link{pPD.positions}}). Each scenario is itself a list of 9 elements, named "2" to "10", corresponding to the sample plot sizes (argument \code{plotlengths}) used when the data was generated with \code{\link{calculatePhylogeneticDispersion}}. Each of these holds a numeric vector of p-values, one for each of the 200 sample plots drawn for that scenario/plot-size combination.
+#' @format A list of length 1, wrapping a list of 28 scenarios (one for each combination of the 7 x-axis and 4 y-axis positions in \code{\link{pPD.positions}}). Each scenario is itself a list of 9 elements, named "2" to "10", corresponding to the sample plot sizes. Each of these holds a numeric vector of p-values, one for each of the 200 sample plots drawn for that scenario/plot-size combination.
 #' @source created with the script \code{EcoPhyloSim/data-raw/model-behavior/pPD.R} in the package
 #' repository at each release: one run of 50,000 generations per scenario on a 50 x 50
-#' grid, and the "PhylMeta" null model of \code{\link{calculatePhylogeneticDispersion}}
-#' with 500 replicates; \code{attr(pPD.pvalues, "provenance")} records the run. The
-#' data only illustrate the plot.
+#' grid, with 500 null communities drawn from the abundances in the whole grid (the
+#' "PhylMeta" null model of \code{\link{calculatePhylogeneticDispersion}} up to version 0.3.2,
+#' \code{\link{phylogeneticDispersion}} with \code{null = "metacommunity"} from version 0.3.3 on;
+#' \code{attr(pPD.pvalues, "provenance")} records the run). The data only illustrate the plot.
 NULL
 
 
@@ -87,7 +88,12 @@ NULL
 #'   abundance (\code{meanSpeciesAge}, \code{corAgeAbundance}; the age is estimated
 #'   from the species ID, which is counted up at each speciation), and, at the last
 #'   census only, the mean p-value of the phylogenetic dispersion of 20 local plots
-#'   of 10 x 10 cells (\code{mpdLocal}, \code{\link{nullModel}})}
+#'   of 10 x 10 cells against 99 null communities drawn from the whole grid
+#'   (\code{mpdLocal}; the metacommunity null model, which ignores space, as
+#'   \code{\link{phylogeneticDispersion}} with \code{null = "metacommunity"}, or
+#'   \code{\link{nullModel}} if the package that computes the indicators predates
+#'   version 0.3.3; it is meant for comparing versions,
+#'   not as a test for phylogenetic clustering)}
 #'   \item{sac}{data frame with the replicate mean, sd and n of the species richness
 #'   per plot size (\code{size}, in cells) at the last census, from \code{\link{sac}}}
 #'   \item{rac}{data frame with the replicate mean, sd and n of the abundance per rank

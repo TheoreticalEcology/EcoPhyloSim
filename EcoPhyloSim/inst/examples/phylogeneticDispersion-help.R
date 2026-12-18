@@ -1,16 +1,40 @@
-## Neutral community and environmental filtering, both with local dispersal
-pars <- list(createCompletePar(x = 50, y = 50, dispersal = 1, generations = 2000, seed = 1),
-             createCompletePar(x = 50, y = 50, dispersal = 1, generations = 2000,
-                               environment = 1, seed = 1))
-simuList <- runSimulationBatch(pars, progress = FALSE)
+## Neutral model with local dispersal: related species occur close together
+simu <- runSimulation(createCompletePar(x = 30, y = 30, dispersal = 1,
+                                        generations = 1000, seed = 1), progress = FALSE)
 
-## p-values of 10 local plots for plot sizes 5 and 10, with 50 null communities each
+## Compared with null communities drawn from the whole grid (the default),
+## many plots look phylogenetically clustered (small p)
 set.seed(1)
-pValues <- calculatePhylogeneticDispersion(simuList, plotlengths = c(5, 10), plots = 10,
-                                           replicates = 50)
+meta <- phylogeneticDispersion(simu)
+mean(meta$p < 0.05, na.rm = TRUE)
+head(meta)
 
-## Mean p-value per simulation (columns) and plot size (rows) of the last result
-sapply(pValues[[1]], function(simulation) sapply(simulation, mean, na.rm = TRUE))
+## Other metrics: mean nearest taxon distance and Faith's PD, one row per metric and plot;
+## their null communities keep the number of species of each plot, so the shares of
+## small p are not comparable with those of MPD
+set.seed(1)
+metrics <- phylogeneticDispersion(simu, metric = c("mpd", "mntd", "pd"))
+tapply(metrics$p < 0.05, metrics$metric, mean, na.rm = TRUE)
 
-## A single simulation
-calculatePhylogeneticDispersion(simuList[[2]], plotlengths = 10, plots = 10, replicates = 50)
+## Compared with neutral simulations of the same grid, dispersal and speciation
+## rate, the clustering due to dispersal limitation is accounted for: over many
+## neutral simulations, 5% of the plots have p < 0.05. The plots of one simulation
+## share its phylogeny, so this share varies between simulations (about half of
+## the plots in this one, where the metacommunity null model gives 70%)
+set.seed(1)
+neutral <- phylogeneticDispersion(simu, null = "neutral", nSim = 5)
+mean(neutral$p < 0.05, na.rm = TRUE)
+
+\donttest{
+## Neutral simulations can be reused, e.g. for a simulation with
+## environmental filtering, or for other plot sizes
+pars <- lapply(1:5, function(i) createCompletePar(x = 30, y = 30, dispersal = 1,
+                                                    generations = 1000))
+nullSimu <- runSimulationBatch(pars, progress = FALSE)
+env <- runSimulation(createCompletePar(x = 30, y = 30, dispersal = 1, environment = 1,
+                                       generations = 1000, seed = 2), progress = FALSE)
+set.seed(1)
+d <- phylogeneticDispersion(env, null = "neutral", nullSimu = nullSimu)
+summary(d$ses)
+d5 <- phylogeneticDispersion(env, plotSize = 5, null = "neutral", nullSimu = nullSimu)
+}

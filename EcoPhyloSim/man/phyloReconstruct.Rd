@@ -34,10 +34,9 @@ par(op)
 }
 \seealso{
 Other phylogeny:
-\code{\link[=calculatePhylogeneticDispersion]{calculatePhylogeneticDispersion()}},
 \code{\link[=collessImbalance]{collessImbalance()}},
 \code{\link[=highlightLocalPhylo]{highlightLocalPhylo()}},
-\code{\link[=nullModel]{nullModel()}},
+\code{\link[=phylogeneticDispersion]{phylogeneticDispersion()}},
 \code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}}
 }
 \concept{phylogeny}

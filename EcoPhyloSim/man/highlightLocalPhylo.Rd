@@ -58,10 +58,9 @@ Other plots:
 \code{\link[=sac]{sac()}}
 
 Other phylogeny:
-\code{\link[=calculatePhylogeneticDispersion]{calculatePhylogeneticDispersion()}},
 \code{\link[=collessImbalance]{collessImbalance()}},
-\code{\link[=nullModel]{nullModel()}},
 \code{\link[=phyloReconstruct]{phyloReconstruct()}},
+\code{\link[=phylogeneticDispersion]{phylogeneticDispersion()}},
 \code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}}
 }
 \concept{phylogeny}
