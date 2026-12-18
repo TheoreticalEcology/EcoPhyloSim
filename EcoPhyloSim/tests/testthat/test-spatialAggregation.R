@@ -16,6 +16,7 @@ test_that("spatialAggregation gives the known values of simple grids (#205)", {
   m <- matrix(c(1, 2, 3, 4, 1), 4, 5, byrow = TRUE)
   wrap <- spatialAggregation(fakeSimulation(m))
   expect_equal(wrap$distance, c(1L, 2L))
+  expect_equal(spatialAggregation(fakeSimulation(m), distances = c(2, 1))$sameSpecies, rev(wrap$sameSpecies))
   expect_equal(wrap$sameSpecies, c((1 + 1 / 5) / 2, (1 + 0) / 2))
   expect_equal(wrap$expected, rep((8 * 7 + 3 * 4 * 3) / (20 * 19), 2))
   expect_equal(spatialAggregation(fakeSimulation(t(m)))$sameSpecies, wrap$sameSpecies)

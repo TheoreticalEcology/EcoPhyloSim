@@ -1,6 +1,6 @@
 #' @title Trait Dispersion within Local Plots
 #' @description Tests whether the individuals in random local plots have more similar (trait clustering) or more different traits (trait overdispersion) than individuals drawn at random from the whole grid, for each of the three traits.
-#' @param simu a simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}; the trait matrices are used
+#' @param simu a simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}; the species matrix (for the grid and the plots) and the trait matrices are used
 #' @param which.result the results to use: \code{NULL} (default) for the last, indices of results, or \code{"all"}
 #' @param plotSize edge length of the square plots in grid cells, at least 2
 #' @param nPlots number of plots per result, placed at random as in \code{\link{localPlots}} (they can overlap)

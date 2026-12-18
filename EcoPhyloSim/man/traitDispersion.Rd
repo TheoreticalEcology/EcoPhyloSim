@@ -8,7 +8,7 @@ traitDispersion(simu, which.result = NULL, plotSize = 10, nPlots = 20,
   nRep = 100)
 }
 \arguments{
-\item{simu}{a simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}; the trait matrices are used}
+\item{simu}{a simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}; the species matrix (for the grid and the plots) and the trait matrices are used}
 
 \item{which.result}{the results to use: \code{NULL} (default) for the last, indices of results, or \code{"all"}}
 

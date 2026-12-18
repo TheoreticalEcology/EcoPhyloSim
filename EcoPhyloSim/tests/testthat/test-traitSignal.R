@@ -136,3 +136,17 @@ test_that("traitSignal() is NA with a phylogeny but without traits", {
   out <- traitSignal(fakeTraitSimulation(list(result)), nRep = 9)
   expect_true(all(is.na(out$K)) && all(is.na(out$p)))
 })
+
+test_that("traitSignal() pairs species and traits when they appear in another order (#205)", {
+  result <- fakeTraitResult()
+  result$specMat <- matrix(rep(c(3, 1, 5, 2, 4), 5), 5, 5)
+  result$traitMat <- matrix(c(1, 2, 3, 4, 5)[result$specMat], 5)
+  result$compMat <- matrix(c(5, 3, 1, 2, 4)[result$specMat], 5)
+  set.seed(3)
+  out <- traitSignal(fakeTraitSimulation(list(result)), nRep = 19)
+  phy <- result$phylogeny
+  set.seed(3)
+  env <- picante::phylosignal(setNames(1:5, paste0("s", 1:5))[phy$tip.label], phy, reps = 19)
+  comp <- picante::phylosignal(setNames(c(5, 3, 1, 2, 4), paste0("s", 1:5))[phy$tip.label], phy, reps = 19)
+  expect_equal(out$K[1:2], c(env$K, comp$K))
+})
