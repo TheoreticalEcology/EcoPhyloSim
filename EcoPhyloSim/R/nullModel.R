@@ -31,11 +31,11 @@ nullModel <- function(simu, which.result=NULL, abundance = FALSE, plotSize, nPlo
 
 # options of nullModel() and calculatePhylogeneticDispersion() that phylogeneticDispersion() does not have (#204)
 .checkLegacyDispersion <- function(abundance = FALSE, fun = "mpd", type = "PhylMeta") {
-  removed <- function(what) stop(what, " is no longer supported since version 0.3.3; ",
-                                 "use phylogeneticDispersion() (MPD; null = \"neutral\" accounts for dispersal limitation), or an earlier version of EcoPhyloSim.",
+  removed <- function(what, hint = "") stop(what, " is no longer supported since version 0.3.3; ",
+                                 "use phylogeneticDispersion() (", hint, "null = \"neutral\" accounts for dispersal limitation), or an earlier version of EcoPhyloSim.",
                                  call. = FALSE)
   if (!isFALSE(abundance)) removed("abundance = TRUE")
-  if (!identical(fun, "mpd")) removed(paste0("fun = \"", fun, "\""))
+  if (!identical(fun, "mpd")) removed(paste0("fun = \"", fun, "\""), "metric = \"pd\", whose null communities keep the number of species of the plot; ")
   if (!identical(type, "PhylMeta")) removed(paste0("type = \"", type, "\""))
 }
 

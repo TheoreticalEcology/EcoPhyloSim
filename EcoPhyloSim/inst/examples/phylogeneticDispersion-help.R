@@ -9,6 +9,13 @@ meta <- phylogeneticDispersion(simu)
 mean(meta$p < 0.05, na.rm = TRUE)
 head(meta)
 
+## Other metrics: mean nearest taxon distance and Faith's PD, one row per metric and plot;
+## their null communities keep the number of species of each plot, so the shares of
+## small p are not comparable with those of MPD
+set.seed(1)
+metrics <- phylogeneticDispersion(simu, metric = c("mpd", "mntd", "pd"))
+tapply(metrics$p < 0.05, metrics$metric, mean, na.rm = TRUE)
+
 ## Compared with neutral simulations of the same grid, dispersal and speciation
 ## rate, the clustering due to dispersal limitation is accounted for: over many
 ## neutral simulations, 5% of the plots have p < 0.05. The plots of one simulation

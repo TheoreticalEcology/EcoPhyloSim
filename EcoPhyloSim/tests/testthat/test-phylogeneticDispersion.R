@@ -4,7 +4,7 @@ test_that("phylogeneticDispersion returns one row per plot and result", {
   set.seed(1)
   d <- phylogeneticDispersion(small, plotSize = 5, nPlots = 4, nRep = 20)
   expect_s3_class(d, "data.frame")
-  expect_named(d, c("result", "generation", "plotSize", "plot", "x", "y", "richness", "mpd", "nullMean", "nullSd",
+  expect_named(d, c("result", "generation", "plotSize", "metric", "plot", "x", "y", "richness", "value", "nullMean", "nullSd",
                     "sesMetacommunity", "ses", "p"))
   expect_equal(nrow(d), 4)
   expect_equal(d$plotSize, rep(5, 4))
@@ -28,9 +28,9 @@ test_that("step 1 of phylogeneticDispersion compares the MPD of the plots with n
   com <- localPlots(small, plotSize = 5, nPlots = 5, community = TRUE)$communityTable
   dis <- stats::cophenetic(ape::drop.fossil(small$Output[[2]]$phylogeny))
   mpd <- picante::mpd(com, dis, abundance.weighted = FALSE)
-  expect_equal(d$mpd, unname(ifelse(rowSums(com > 0) < 2, NA, mpd)))
+  expect_equal(d$value, unname(ifelse(rowSums(com > 0) < 2, NA, mpd)))
   expect_equal(d$richness, unname(rowSums(com > 0)))
-  expect_equal(d$sesMetacommunity, (d$mpd - d$nullMean) / d$nullSd)
+  expect_equal(d$sesMetacommunity, (d$value - d$nullMean) / d$nullSd)
   expect_true(all(d$p > 0 & d$p <= 1, na.rm = TRUE))
 })
 
@@ -38,7 +38,7 @@ test_that("phylogeneticDispersion gives NA for plots with a single species", {
   set.seed(1)
   d <- phylogeneticDispersion(small, plotSize = 1, nPlots = 3, nRep = 10, null = "metacommunity")
   expect_true(all(d$richness == 1))
-  expect_true(all(is.na(d$mpd) & is.na(d$ses) & is.na(d$p)))
+  expect_true(all(is.na(d$value) & is.na(d$ses) & is.na(d$p)))
 })
 
 test_that("a result with a single species gives NA rows and does not stop the other results", {
@@ -49,8 +49,12 @@ test_that("a result with a single species gives NA rows and does not stop the ot
   d <- phylogeneticDispersion(single, which.result = "all", plotSize = 5, nPlots = 3, nRep = 20)
   first <- d[d$generation == 200, ]
   expect_equal(nrow(first), 3)
+  set.seed(1)
+  all3 <- phylogeneticDispersion(single, which.result = "all", plotSize = 5, nPlots = 3, nRep = 20, metric = c("mpd", "mntd", "pd"))
+  expect_true(all(is.na(all3[all3$generation == 200, c("value", "nullMean", "nullSd", "sesMetacommunity", "ses", "p")])))
+  expect_false(anyNA(all3$p[all3$generation == 400]))
   expect_true(all(first$richness == 1))
-  expect_true(all(is.na(first[, c("mpd", "nullMean", "nullSd", "sesMetacommunity", "ses", "p")])))
+  expect_true(all(is.na(first[, c("value", "nullMean", "nullSd", "sesMetacommunity", "ses", "p")])))
   expect_false(anyNA(d$p[d$generation == 400]))
   nullSimu <- lapply(1:2, function(s) quietSimulation(x = 20, y = 20, dispersal = 1, generations = c(200, 400),
                                                       specRate = 2, seed = 20 + s))
@@ -102,8 +106,8 @@ test_that("the neutral reference has max(nPlots, 20) plots per simulation; nullS
   set.seed(1)
   d <- phylogeneticDispersion(small, plotSize = 5, nPlots = 1, nRep = 20, null = "neutral", nullSimu = nullSimu)
   set.seed(1)
-  s <- EcoPhyloSim:::.mpdSes(small$Output[[2]], 5, 1, 20, TRUE)$sesMetacommunity
-  ref <- unlist(lapply(nullSimu, function(ns) EcoPhyloSim:::.mpdSes(ns$Output[[1]], 5, 20, 20, TRUE)$sesMetacommunity))
+  s <- EcoPhyloSim:::.metricSes(small$Output[[2]], 5, 1, 20, TRUE)$sesMetacommunity
+  ref <- unlist(lapply(nullSimu, function(ns) EcoPhyloSim:::.metricSes(ns$Output[[1]], 5, 20, 20, TRUE)$sesMetacommunity))
   ref <- ref[!is.na(ref)]
   expect_gt(length(ref), 30) # with nPlots plots per neutral simulation, at most 2 values, and p >= 1/3
   expect_equal(d$p, (1 + sum(ref <= s)) / (1 + length(ref)))
@@ -151,8 +155,8 @@ test_that("step 2 of phylogeneticDispersion standardizes by the plots of the neu
                               nullSimu = nullSimu)
   # recompute: step 1 of small, then step 1 of 20 plots (max(nPlots, 20)) of each neutral simulation per generation
   set.seed(1)
-  own <- lapply(1:2, function(r) EcoPhyloSim:::.mpdSes(small$Output[[r]], 5, 4, 20, TRUE))
-  ref <- lapply(nullSimu, function(ns) lapply(1:2, function(r) EcoPhyloSim:::.mpdSes(ns$Output[[r]], 5, 20, 20, TRUE)$sesMetacommunity))
+  own <- lapply(1:2, function(r) EcoPhyloSim:::.metricSes(small$Output[[r]], 5, 4, 20, TRUE))
+  ref <- lapply(nullSimu, function(ns) lapply(1:2, function(r) EcoPhyloSim:::.metricSes(ns$Output[[r]], 5, 20, 20, TRUE)$sesMetacommunity))
   for (r in 1:2) {
     pooled <- unlist(lapply(ref, `[[`, r))
     pooled <- pooled[!is.na(pooled)]
@@ -200,7 +204,7 @@ test_that("errors in neutral simulations are passed on; a single species gives N
   expect_error(EcoPhyloSim:::.sesAt(400, function(result) stop("some bug"))(small), "some bug")
   single <- small
   single$Output[[2]]$phylogeny <- 0 # as runSimulation() stores a result with a single species
-  expect_equal(EcoPhyloSim:::.sesAt(400, function(result) stop("not called"))(single), list(NA_real_))
+  expect_equal(EcoPhyloSim:::.sesAt(400, function(result) stop("not called"))(single), list(NULL))
 })
 
 test_that(".seeded() draws the plots of a neutral simulation from its own seed", {
@@ -222,4 +226,68 @@ test_that("the neutral simulations have the grid, dispersal and speciation of si
     expect_equal(c(q$environment, q$negativeDD), c(0, 0))
   }
   expect_false(identical(p[[1]]$seed, p[[2]]$seed))
+})
+
+test_that("phylogeneticDispersion computes several metrics, MPD with the same random draws as alone (#204)", {
+  set.seed(3)
+  mpd <- phylogeneticDispersion(small, plotSize = 5, nPlots = 4, nRep = 20)
+  set.seed(3)
+  d <- phylogeneticDispersion(small, plotSize = 5, nPlots = 4, nRep = 20, metric = c("mpd", "mntd", "pd"))
+  expect_equal(d$metric, rep(c("mpd", "mntd", "pd"), each = 4))
+  expect_equal(d[d$metric == "mpd", ], mpd, ignore_attr = TRUE)
+  expect_error(phylogeneticDispersion(small, metric = "psv"), "metric")
+  # the values of MNTD and PD are those of picante
+  set.seed(3)
+  com <- localPlots(small, plotSize = 5, nPlots = 4, community = TRUE)$communityTable
+  phy <- ape::drop.fossil(small$Output[[2]]$phylogeny)
+  two <- rowSums(com > 0) >= 2
+  expect_equal(d$value[d$metric == "mntd"], unname(ifelse(two, picante::mntd(com, stats::cophenetic(phy), abundance.weighted = TRUE), NA)))
+  expect_equal(d$value[d$metric == "pd"], unname(ifelse(two, suppressWarnings(picante::pd(com, phy, include.root = FALSE)$PD), NA)))
+  expect_true(all(d$p > 0 & d$p <= 1, na.rm = TRUE))
+  # null communities of each plot, drawn after the plots and the multinomial null communities of MPD
+  set.seed(3)
+  com <- as.matrix(localPlots(small, plotSize = 5, nPlots = 4, community = TRUE)$communityTable)
+  abundance <- table(small$Output[[2]]$specMat)
+  names(abundance) <- paste0("s", names(abundance))
+  invisible(stats::rmultinom(20, size = 25, prob = abundance))
+  n <- EcoPhyloSim:::.richnessNull(com, abundance, nRep = 20)
+  nullPd <- matrix(picante::pd(n, phy, include.root = FALSE)$PD, ncol = 20, byrow = TRUE)
+  pd <- d[d$metric == "pd" & two, ]
+  expect_equal(pd$nullMean, apply(nullPd, 1, mean))
+  expect_equal(pd$p, vapply(seq_len(nrow(pd)), function(i) (1 + sum(nullPd[i, ] <= pd$value[i])) / 21, numeric(1)))
+})
+
+test_that("the null communities of MNTD and PD keep the number of species and the abundances of each plot (#204)", {
+  com <- matrix(c(5, 0, 2, 0, 1,
+                  0, 0, 3, 0, 0,
+                  1, 1, 1, 1, 0), nrow = 3, byrow = TRUE, dimnames = list(NULL, paste0("s", 1:5)))
+  abundance <- stats::setNames(c(40, 30, 20, 9, 1), paste0("s", 1:5))
+  set.seed(1)
+  n <- EcoPhyloSim:::.richnessNull(com, abundance, nRep = 50)
+  expect_equal(dim(n), c(100, 5)) # the plot with one species is left out
+  expect_equal(rowSums(n > 0), rep(c(3, 4), each = 50))
+  expect_true(all(apply(n[1:50, ], 1, function(r) identical(unname(sort(r[r > 0])), c(1, 2, 5)))))
+  expect_true(all(apply(n[51:100, ], 1, function(r) identical(unname(sort(r[r > 0])), c(1, 1, 1, 1)))))
+  # species with a larger abundance in the grid are drawn more often
+  expect_gt(sum(n[, "s1"] > 0), sum(n[, "s5"] > 0))
+})
+
+test_that("phylogeneticDispersion calibrates each metric with the neutral simulations (#204)", {
+  nullSimu <- lapply(1:2, function(s) quietSimulation(x = 20, y = 20, dispersal = 1, generations = c(200, 400),
+                                                      specRate = 2, seed = 30 + s))
+  set.seed(4)
+  d <- phylogeneticDispersion(small, plotSize = 5, nPlots = 3, nRep = 20, null = "neutral", nullSimu = nullSimu,
+                              metric = c("mpd", "pd"))
+  expect_equal(d$metric, rep(c("mpd", "pd"), each = 3))
+  # the plots of simu and of the neutral simulations are drawn one after the other, as in this test
+  set.seed(4)
+  own <- EcoPhyloSim:::.metricSes(small$Output[[2]], 5, 3, 20, TRUE, c("mpd", "pd"))
+  ref <- do.call(rbind, lapply(nullSimu, function(ns) EcoPhyloSim:::.metricSes(ns$Output[[2]], 5, 20, 20, TRUE, c("mpd", "pd"))))
+  pd <- d[d$metric == "pd", ]
+  r <- ref$sesMetacommunity[ref$metric == "pd" & !is.na(ref$sesMetacommunity)]
+  expect_equal(pd$sesMetacommunity, own$sesMetacommunity[own$metric == "pd"])
+  expect_equal(pd$ses, (pd$sesMetacommunity - mean(r)) / stats::sd(r))
+  expect_true(all(pd$p > 0 & pd$p <= 1, na.rm = TRUE))
+  expect_false(isTRUE(all.equal(pd$ses, pd$sesMetacommunity)))
+  expect_error(plotPhylogeneticDispersion(list(d)), "several metrics")
 })

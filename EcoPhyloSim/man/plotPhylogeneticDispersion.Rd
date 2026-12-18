@@ -9,7 +9,7 @@ plotPhylogeneticDispersion(pvalues, positions = NULL, title = "P-values",
   ymin = 0.5, means = 1)
 }
 \arguments{
-\item{pvalues}{a list with one data frame of \code{\link{phylogeneticDispersion}} per simulation, each with the rows of all plot sizes (e.g. combined with \code{rbind()}), in the order of \code{positions}; or the nested list of the deprecated \code{\link{calculatePhylogeneticDispersion}}: \code{pvalues[[t]][[n]]} is, for result \code{t} and simulation \code{n}, a list named by plot size with a vector of p-values (see \code{\link{pPD.pvalues}}).}
+\item{pvalues}{a list with one data frame of \code{\link{phylogeneticDispersion}} per simulation, each with the rows of all plot sizes (e.g. combined with \code{rbind()}) and a single metric, in the order of \code{positions}; or the nested list of the deprecated \code{\link{calculatePhylogeneticDispersion}}: \code{pvalues[[t]][[n]]} is, for result \code{t} and simulation \code{n}, a list named by plot size with a vector of p-values (see \code{\link{pPD.pvalues}}).}
 
 \item{positions}{List, determines where the plots should be placed and how they should be labeled. The list needs to have the entries x, y, xname, yname and zname (see \code{\link{pPD.positions}} for an example).}
 

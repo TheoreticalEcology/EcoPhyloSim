@@ -1,6 +1,6 @@
 #' @title Plot Phylogenetic Dispersion of Several Scenarios
 #' @description Plots the p-values of \code{\link{phylogeneticDispersion}} (or of the deprecated \code{\link{calculatePhylogeneticDispersion}}) for several simulations (scenarios) in a grid of panels, e.g. to compare combinations of dispersal, environmental filtering and density dependence.
-#' @param pvalues a list with one data frame of \code{\link{phylogeneticDispersion}} per simulation, each with the rows of all plot sizes (e.g. combined with \code{rbind()}), in the order of \code{positions}; or the nested list of the deprecated \code{\link{calculatePhylogeneticDispersion}}: \code{pvalues[[t]][[n]]} is, for result \code{t} and simulation \code{n}, a list named by plot size with a vector of p-values (see \code{\link{pPD.pvalues}}).
+#' @param pvalues a list with one data frame of \code{\link{phylogeneticDispersion}} per simulation, each with the rows of all plot sizes (e.g. combined with \code{rbind()}) and a single metric, in the order of \code{positions}; or the nested list of the deprecated \code{\link{calculatePhylogeneticDispersion}}: \code{pvalues[[t]][[n]]} is, for result \code{t} and simulation \code{n}, a list named by plot size with a vector of p-values (see \code{\link{pPD.pvalues}}).
 #' @param positions List, determines where the plots should be placed and how they should be labeled. The list needs to have the entries x, y, xname, yname and zname (see \code{\link{pPD.positions}} for an example).
 #' @param title String, determines the title of the plot
 #' @param which.result integer, determines which result should be used. By default (NULL), the last result is used. For data frames, results are the generations in them, in increasing order.
@@ -143,6 +143,8 @@ plotPhylogeneticDispersion <- function(pvalues, positions=NULL, title = "P-value
 .pvaluesFromFrames <- function(frames) {
   if (!all(vapply(frames, function(d) is.data.frame(d) && all(c("generation", "plotSize", "p") %in% names(d)), logical(1))))
     stop("pvalues must be a list of data frames of phylogeneticDispersion(), one per simulation.", call. = FALSE)
+  if (any(vapply(frames, function(d) length(unique(d$metric)) > 1, logical(1))))
+    stop("The data frames contain several metrics; select one, e.g. with subset(d, metric == \"mpd\").", call. = FALSE)
   gens <- sort(unique(unlist(lapply(frames, `[[`, "generation"))))
   sizes <- sort(unique(unlist(lapply(frames, `[[`, "plotSize"))))
   lapply(gens, function(g) lapply(frames, function(d) {

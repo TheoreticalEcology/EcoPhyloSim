@@ -358,7 +358,7 @@ the species in the whole grid, as commonly done with field data
 ```{r dispersion}
 set.seed(1)
 disp <- phylogeneticDispersion(simu, plotSize = 10, nPlots = 20)
-head(disp[, c("plot", "richness", "mpd", "ses", "p")])
+head(disp[, c("plot", "richness", "value", "ses", "p")])
 ```
 
 Small values of `p` (negative `ses`, the standardized effect size) mean that
@@ -366,6 +366,22 @@ the species of a subplot are more closely related than expected (phylogenetic
 clustering), values of `p` near 1 that they are less closely related
 (phylogenetic overdispersion). The values depend on the size of the subplots;
 compare only values computed with the same settings.
+
+Besides MPD (`metric = "mpd"`, the default), the function computes the mean
+nearest taxon distance (`"mntd"`), which is more sensitive to clustering near
+the tips of the phylogeny, and Faith's phylogenetic diversity (`"pd"`). Both
+depend strongly on the number of species, so their random communities keep the
+number of species of each subplot. Several metrics can be computed at once,
+with one row per metric and subplot. Because the random communities and the
+weighting by abundance differ, the shares of small p-values are not comparable
+between metrics:
+
+```{r dispersionMetrics}
+set.seed(1)
+dispMetrics <- phylogeneticDispersion(simu, plotSize = 10, nPlots = 20,
+                                      metric = c("mpd", "mntd", "pd"))
+aggregate(p ~ metric, data = dispMetrics, FUN = function(p) mean(p < 0.05))
+```
 
 These random communities ignore space: with local dispersal, related species
 occur close together also in a neutral model, so that many subplots look
