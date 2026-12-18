@@ -47,6 +47,7 @@
 ## Documentation
 
 * Help pages: the examples run small simulations instead of loading stored data, a new help page describes the simulation object (`?"EcoPhyloSim-class"`), related functions link to each other, and `plot()` is documented with `plotSpatialPhylo()` (#212).
+* Package website at https://theoreticalecology.github.io/EcoPhyloSim/ with the help pages, vignettes and NEWS, built with pkgdown for each release (#238).
 
 # EcoPhyloSim 0.3.2
 

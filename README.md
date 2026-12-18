@@ -34,12 +34,12 @@ The example uses the names of the development version; with release 0.3.2, use `
 
     plot(simu)
 
-![](Readme_files/figure-markdown_strict/unnamed-chunk-2-1.png)
+![Phylogeny, mean traits and spatial distribution of the species of the simulation](Readme_files/figure-markdown_strict/unnamed-chunk-2-1.png)
 
     #Look at the species area relation
     sac(simu, nPlots = 100, plot= TRUE)
 
-![](Readme_files/figure-markdown_strict/unnamed-chunk-2-2.png)
+![Species-area curve of the simulation](Readme_files/figure-markdown_strict/unnamed-chunk-2-2.png)
 
 ### Contributing
 
