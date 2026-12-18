@@ -64,6 +64,7 @@ Other species and traits:
 \code{\link[=getSpecies]{getSpecies()}},
 \code{\link[=getSpeciesTraits]{getSpeciesTraits()}},
 \code{\link[=specRich]{specRich()}},
+\code{\link[=traitDispersion]{traitDispersion()}},
 \code{\link[=traitSignal]{traitSignal()}}
 }
 \concept{plots}

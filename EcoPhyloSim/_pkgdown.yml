@@ -53,6 +53,7 @@ reference:
   - phyloReconstruct
   - phylogeneticDispersion
   - traitSignal
+  - traitDispersion
   - conspecificDD
 - title: Plots
   contents:

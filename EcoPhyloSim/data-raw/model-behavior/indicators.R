@@ -3,8 +3,18 @@
 # with specMat, traitMat, envMat, compMat, neutMat, phylogeny).
 
 # share of cells at distance r (along rows and columns, torus) with the same
-# species; r = 1 gives the share of the 4 neighbors of the same species
+# species; r = 1 gives the share of the 4 neighbors of the same species. Since
+# #205, spatialAggregation() computes it (with these distances, which differ from
+# its default on grids with 66 or more cells per side); with an indicatorCommit
+# before #205 (or a grid with a side of one cell), the same values are computed here.
 distanceDecay <- function(m, r = unique(pmin(c(1, 2, 4, 8, 16, 32), floor(min(dim(m)) / 2)))) {
+  ns <- asNamespace("EcoPhyloSim")
+  if (exists("spatialAggregation", envir = ns, inherits = FALSE) && min(dim(m)) >= 2) {
+    sim <- structure(list(Model = list(generations = 1), Output = list(list(specMat = m))),
+                     class = c("EcoPhyloSim", "PhyloSim"))
+    d <- get("spatialAggregation", envir = ns)(sim, distances = r)
+    return(data.frame(distance = as.numeric(d$distance), sameSpecies = d$sameSpecies))
+  }
   shift <- function(m, dr, dc) m[(seq_len(nrow(m)) + dr - 1) %% nrow(m) + 1,
                                  (seq_len(ncol(m)) + dc - 1) %% ncol(m) + 1]
   data.frame(distance = r, sameSpecies = sapply(r, function(d)
@@ -49,11 +59,22 @@ censusStats <- function(sim, i) {
 
 # conspecific density dependence of mortality over the last consecutive
 # generations: coefficient of the number of conspecifics within radius 2 in a
-# logistic regression of death, with a species effect
+# logistic regression of death, with a species effect. Since #205,
+# conspecificDD(radius = 2) computes it, which also gives NA if the fit warns
+# (e.g. no convergence) or if all or no individuals died, and NA instead of an
+# error (the old code below fails, e.g. without traits); with an indicatorCommit
+# before #205, it is computed here.
 cndd <- function(sim, last) {
+  ns <- asNamespace("EcoPhyloSim")
+  if (exists("conspecificDD", envir = ns, inherits = FALSE)) {
+    if (!inherits(sim, c("EcoPhyloSim", "PhyloSim"))) class(sim) <- c("PhyloSim", class(sim))
+    return(tryCatch(get("conspecificDD", envir = ns)(sim, which.result = last, radius = 2)$estimate,
+                    error = function(e) NA_real_))
+  }
   sub <- sim
   sub$Output <- sim$Output[last]
   sub$Model$runs <- sim$Model$runs[last]
+  sub$Model$generations <- sim$Model$generations[last] # also read by later versions (#199)
   d <- EcoPhyloSim::getMortalityData(sub, radius = 2)
   d <- d[d$interval == 1, ]
   if (length(unique(d$species)) < 2) NA else

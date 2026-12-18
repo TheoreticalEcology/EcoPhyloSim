@@ -34,6 +34,7 @@ Other species and traits:
 \code{\link[=getSpecies]{getSpecies()}},
 \code{\link[=getSpeciesTraits]{getSpeciesTraits()}},
 \code{\link[=localPlots]{localPlots()}},
+\code{\link[=traitDispersion]{traitDispersion()}},
 \code{\link[=traitSignal]{traitSignal()}}
 
 Other summary statistics:

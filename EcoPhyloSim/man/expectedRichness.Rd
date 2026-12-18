@@ -43,6 +43,7 @@ Other species and traits:
 \code{\link[=getSpeciesTraits]{getSpeciesTraits()}},
 \code{\link[=localPlots]{localPlots()}},
 \code{\link[=specRich]{specRich()}},
+\code{\link[=traitDispersion]{traitDispersion()}},
 \code{\link[=traitSignal]{traitSignal()}}
 }
 \concept{species and traits}
