@@ -5,6 +5,7 @@ This page is for the EcoPhyloSim team (maintainers and collaborators with write 
 ## Issues and pull requests
 
 - Set the target release as the milestone of the issue or pull request.
+- After merging a pull request or committing a fix, add a short comment to each issue it closes: what users see now, the pull request or commit, and the version that will contain the change.
 - Team members may merge their own pull requests. If in doubt, request a review from another team member first.
 - As an exception to the pull request workflow, trivial changes and changes outside the package folder `EcoPhyloSim/` (e.g., `.github/`; in `EcoPhyloSim/` only `NEWS.md` and the version bump after a release) can be committed directly to `master`.
 

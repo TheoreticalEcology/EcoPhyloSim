@@ -32,7 +32,7 @@ browseVignettes("EcoPhyloSim")
 
 The example uses the names of the development version; with release 0.3.2, use `runs` instead of `generations` and `rep` instead of `nPlots`.
 
-```{r}
+```{r, fig.alt = c("Phylogeny, mean traits and spatial distribution of the species of the simulation", "Species-area curve of the simulation")}
 set.seed(123)
 library(EcoPhyloSim)
 
@@ -52,3 +52,5 @@ sac(simu, nPlots = 100, plot= TRUE)
 ### Contributing
 
 Questions, bug reports and contributions are welcome. Please read the [contributing guidelines](CONTRIBUTING.md) before opening an issue or pull request, in particular the policy on AI-generated contributions (see also the [instructions for AI coding agents](AGENTS.md)).
+
+[Legal notice / Privacy](https://florianhartig.github.io/impressum/)
