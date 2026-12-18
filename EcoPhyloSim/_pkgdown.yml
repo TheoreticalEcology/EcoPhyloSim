@@ -47,9 +47,14 @@ reference:
   - expectedRichness
   - rac
   - sac
+  - spatialAggregation
+  - sadFit
   - collessImbalance
   - phyloReconstruct
   - phylogeneticDispersion
+  - traitSignal
+  - traitDispersion
+  - conspecificDD
 - title: Plots
   contents:
   - plotSpatialPhylo

@@ -181,8 +181,8 @@ knitr::include_graphics("runsimulation.svg")
 
 This chapter explains the functions that plot and summarize the output of a
 simulation. All of them take an `EcoPhyloSim` object and use its last recorded
-generation unless `which.result` is given, except `getMortalityData()`, which
-uses all recorded generations; some also accept an `EcoPhyloSimList`.
+generation unless `which.result` is given, except `getMortalityData()` and
+`conspecificDD()`, which use all recorded generations; some also accept an `EcoPhyloSimList`.
 The table gives an overview; the chapter Community patterns of the vignette
 "EcoPhyloSim model" shows how these patterns respond to the processes of the
 model.

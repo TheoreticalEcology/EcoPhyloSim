@@ -66,6 +66,28 @@ getSpeciesTraits <- function (simu, speciesID, which.result = NULL, sim, whichRu
   as.integer(which.result)
 }
 
+# error for functions that take one simulation
+.assertSimu <- function(simu) {
+  if (!.isSimu(simu)) stop("simu must be an EcoPhyloSim object; for several simulations, use lapply().", call. = FALSE)
+}
+
+# names of the selected results in $Output; without names (e.g. objects made by hand or before
+# 0.3.3), as runSimulation() names the results
+.resultNames <- function(simu, results) {
+  if (is.null(names(simu$Output))) {
+    paste0("gen", format(modelGenerations(simu$Model)[results], scientific = FALSE, trim = TRUE))
+  } else {
+    names(simu$Output)[results]
+  }
+}
+
+# applies fun to the selected results and binds the data frames, with the columns result (name in
+# $Output) and generation first, also for one result (section 2 of #212)
+.perResult <- function(simu, results, fun) {
+  id <- data.frame(result = .resultNames(simu, results), generation = modelGenerations(simu$Model)[results])
+  .bindRows(lapply(results, function(i) fun(simu$Output[[i]])), id = id)
+}
+
 # Internal helper: removes extinct tips as ape::drop.fossil(), but with root-to-tip
 # distances in linear time; drop.fossil() builds the matrix of all node distances,
 # which crashes R on Windows above 23170 tips (fixes #168)

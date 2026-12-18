@@ -68,3 +68,37 @@ test_that("the bundled simulations have the classes of version 0.3.3", {
     expect_named(simu$Output, "gen10000")
   }
 })
+
+# The columns result and generation of sadFit(), spatialAggregation() and traitSignal(), added by
+# the internal helper .perResult() (section 2 of #212)
+resultGrid <- matrix(rep(1:4, c(40, 20, 15, 5)), nrow = 8)
+resultFunctions <- list(sadFit = sadFit, spatialAggregation = spatialAggregation,
+                        traitSignal = function(simu, ...) traitSignal(simu, ..., nRep = 9),
+                        calculateSummaryStatistics = function(simu, ...)
+                          calculateSummaryStatistics(simu, ..., statistics = "richness"))
+
+test_that("result and generation are the first columns, also for one result", {
+  one <- fakeSimulation(resultGrid)
+  several <- fakeSimulation(list(resultGrid, resultGrid))
+  several$Model$generations <- c(10, 1e5)
+  for (f in resultFunctions) {
+    out <- rbind(f(one), f(several, which.result = "all"))
+    expect_equal(names(out)[1:2], c("result", "generation"))
+    # without names of the results, as runSimulation() names them (not "gen1e+05")
+    expect_equal(unique(out$result), c("gen1", "gen10", "gen100000"))
+    expect_equal(unique(out$generation), c(1, 10, 1e5))
+  }
+})
+
+test_that("result holds the names of the results in their selected order", {
+  simu <- fakeSimulation(list(resultGrid, resultGrid))
+  simu$Model$generations <- c(10, 20)
+  names(simu$Output) <- c("a", "b")
+  for (f in resultFunctions) {
+    expect_equal(unique(f(simu, which.result = "all")$result), c("a", "b"))
+    reversed <- f(simu, which.result = c(2, 1))
+    expect_equal(unique(reversed$result), c("b", "a"))
+    expect_equal(unique(reversed$generation), c(20, 10))
+    expect_equal(unique(f(simu)$result), "b")
+  }
+})

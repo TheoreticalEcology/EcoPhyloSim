@@ -58,7 +58,7 @@ calculateSummaryStatistics <- function(simu, which.result = NULL, statistics = "
   rows <- lapply(which.result, function(i) {
     stats <- if (legacy) .legacySummaries(simu, which.result = i)
              else lapply(.descriptiveStats[statistics], function(f) f(simu$Output[[i]], gens[i]))
-    data.frame(result = if (is.null(names(simu$Output))) paste0("gen", gens[i]) else names(simu$Output)[i],
+    data.frame(result = .resultNames(simu, i),
                generation = gens[i], stats, check.names = FALSE)
   })
   out <- do.call(rbind, rows)
@@ -86,11 +86,7 @@ calculateSummaryStatistics <- function(simu, which.result = NULL, statistics = "
     p <- as.vector(table(result$specMat)) / length(result$specMat)
     -sum(p * log(p))
   },
-  conspecificNeighbors = function(result, generation) {
-    m <- result$specMat
-    shift <- function(dr, dc) m[(seq_len(nrow(m)) + dr - 1) %% nrow(m) + 1, (seq_len(ncol(m)) + dc - 1) %% ncol(m) + 1]
-    mean(c(m == shift(1, 0), m == shift(0, 1)))
-  },
+  conspecificNeighbors = function(result, generation) .sameSpecies(result$specMat, 1), # as spatialAggregation() at distance 1
   corTraitEnv = function(result, generation) {
     if (is.null(result$traitMat) || is.null(result$envMat)) return(NA_real_) # e.g. NeutralMod()
     suppressWarnings(stats::cor(c(result$traitMat), c(result$envMat)))

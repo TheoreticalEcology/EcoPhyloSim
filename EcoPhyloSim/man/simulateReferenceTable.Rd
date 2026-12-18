@@ -56,6 +56,8 @@ Other simulation:
 Other summary statistics:
 \code{\link[=calculateSummaryStatistics]{calculateSummaryStatistics()}},
 \code{\link[=collessImbalance]{collessImbalance()}},
+\code{\link[=sadFit]{sadFit()}},
+\code{\link[=spatialAggregation]{spatialAggregation()}},
 \code{\link[=specRich]{specRich()}}
 }
 \concept{simulation}
