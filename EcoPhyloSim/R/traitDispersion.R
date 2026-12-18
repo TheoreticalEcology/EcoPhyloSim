@@ -42,12 +42,18 @@ traitDispersion <- function(simu, which.result = NULL, plotSize = 10, nPlots = 2
       nullMean <- rep(mean(nullValues), nPlots)
       nullSd <- rep(stats::sd(nullValues), nPlots)
       # all null communities equal (e.g. a constant trait or a plot of the whole grid): no test
-      if (isTRUE(nullSd[1] > 0)) {
+      if (!.sameValues(nullValues)) {
         ses <- (value - nullMean) / nullSd
         p <- .rankP(value, nullValues)
+      } else if (!anyNA(nullValues)) {
+        nullSd[] <- 0 # the same on all platforms
       }
     }
     data.frame(trait = trait, plot = seq_len(nPlots), x = pos[, 1], y = pos[, 2], value = value,
                nullMean = nullMean, nullSd = nullSd, ses = ses, p = p)
   }))
 }
+
+# whether all values are equal up to rounding (the same individuals in another order can give slightly
+# different standard deviations on some platforms, e.g. macOS); TRUE also with NA
+.sameValues <- function(x) !isTRUE(diff(range(x)) > sqrt(.Machine$double.eps) * max(abs(x)))

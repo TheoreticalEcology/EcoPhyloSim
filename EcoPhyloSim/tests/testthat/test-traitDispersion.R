@@ -45,7 +45,7 @@ test_that("traitDispersion() with a plot of the whole grid and with several resu
   # all cells: the null communities are the same individuals, so ses and p are NA
   out <- traitDispersion(traitSimulation(gradient, checkerboard, noise), plotSize = 10, nPlots = 1, nRep = 9)
   expect_equal(out$value, c(sd(c(gradient)), sd(c(checkerboard)), sd(c(noise))))
-  expect_equal(out$nullSd, c(0, 0, 0))
+  expect_identical(out$nullSd, c(0, 0, 0))
   expect_true(all(is.na(out$ses)))
   expect_true(all(is.na(out$p)))
   simu <- traitSimulation(gradient, checkerboard, noise)
@@ -68,4 +68,14 @@ test_that("traitDispersion() is NA without traits and checks its arguments (#205
   expect_error(traitDispersion(simu, plotSize = 11), "plotSize")
   expect_error(traitDispersion(simu, nRep = 1), "nRep")
   expect_error(traitDispersion(simu, nPlots = 0), "nPlots")
+})
+
+test_that(".sameValues() treats values that differ by rounding as equal (#205)", {
+  # the standard deviations of the same individuals in another order differ by rounding on macOS
+  expect_true(.sameValues(c(0.3, 0.3 + 1e-16, 0.3 - 1e-16)))
+  expect_true(.sameValues(c(1e5, 1e5 * (1 + 1e-15))))
+  expect_true(.sameValues(c(0, 0, 0)))
+  expect_true(.sameValues(c(0.3, NA)))
+  expect_false(.sameValues(c(0.3, 0.30001)))
+  expect_false(.sameValues(c(0, 1e-12)))
 })
