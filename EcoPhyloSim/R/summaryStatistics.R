@@ -58,7 +58,7 @@ calculateSummaryStatistics <- function(simu, which.result = NULL, statistics = "
   rows <- lapply(which.result, function(i) {
     stats <- if (legacy) .legacySummaries(simu, which.result = i)
              else lapply(.descriptiveStats[statistics], function(f) f(simu$Output[[i]], gens[i]))
-    data.frame(result = if (is.null(names(simu$Output))) paste0("gen", gens[i]) else names(simu$Output)[i],
+    data.frame(result = .resultNames(simu, i),
                generation = gens[i], stats, check.names = FALSE)
   })
   out <- do.call(rbind, rows)

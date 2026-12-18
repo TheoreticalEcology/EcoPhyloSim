@@ -71,17 +71,20 @@ getSpeciesTraits <- function (simu, speciesID, which.result = NULL, sim, whichRu
   if (!.isSimu(simu)) stop("simu must be an EcoPhyloSim object; for several simulations, use lapply().", call. = FALSE)
 }
 
-# applies fun to the selected results and binds the data frames, with the columns result (name in
-# $Output) and generation first, also for one result (section 2 of #212)
-.perResult <- function(simu, results, fun) {
-  gens <- modelGenerations(simu$Model)[results]
-  # without names (e.g. objects made by hand), as runSimulation() names the results
-  resultNames <- if (is.null(names(simu$Output))) {
-    paste0("gen", format(gens, scientific = FALSE, trim = TRUE))
+# names of the selected results in $Output; without names (e.g. objects made by hand or before
+# 0.3.3), as runSimulation() names the results
+.resultNames <- function(simu, results) {
+  if (is.null(names(simu$Output))) {
+    paste0("gen", format(modelGenerations(simu$Model)[results], scientific = FALSE, trim = TRUE))
   } else {
     names(simu$Output)[results]
   }
-  id <- data.frame(result = resultNames, generation = gens)
+}
+
+# applies fun to the selected results and binds the data frames, with the columns result (name in
+# $Output) and generation first, also for one result (section 2 of #212)
+.perResult <- function(simu, results, fun) {
+  id <- data.frame(result = .resultNames(simu, results), generation = modelGenerations(simu$Model)[results])
   .bindRows(lapply(results, function(i) fun(simu$Output[[i]])), id = id)
 }
 

@@ -44,7 +44,7 @@
 phylogeneticDispersion <- function(simu, which.result = NULL, plotSize = 10, nPlots = 20, nRep = 100,
                                    null = c("metacommunity", "neutral"), metric = "mpd", abundanceWeighted = TRUE,
                                    nSim = 10, nullSimu = NULL, parallel = FALSE) {
-  if (!.isSimu(simu)) stop("simu must be an EcoPhyloSim object; for several simulations, use lapply().", call. = FALSE)
+  .assertSimu(simu)
   results <- .whichResults(simu, which.result)
   null <- match.arg(null)
   checkmate::assert_subset(metric, names(.metrics()), empty.ok = FALSE)
@@ -80,7 +80,7 @@ phylogeneticDispersion <- function(simu, which.result = NULL, plotSize = 10, nPl
       }
     }
   }
-  resultNames <- if (is.null(names(simu$Output))) paste0("gen", gens) else names(simu$Output)[results] # objects before 0.3.3
+  resultNames <- .resultNames(simu, results)
   out <- lapply(seq_along(out), function(k) {
     d <- out[[k]]
     d$pMetacommunity <- NULL

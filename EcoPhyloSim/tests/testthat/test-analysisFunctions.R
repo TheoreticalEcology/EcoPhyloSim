@@ -73,7 +73,9 @@ test_that("the bundled simulations have the classes of version 0.3.3", {
 # the internal helper .perResult() (section 2 of #212)
 resultGrid <- matrix(rep(1:4, c(40, 20, 15, 5)), nrow = 8)
 resultFunctions <- list(sadFit = sadFit, spatialAggregation = spatialAggregation,
-                        traitSignal = function(simu, ...) traitSignal(simu, ..., nRep = 9))
+                        traitSignal = function(simu, ...) traitSignal(simu, ..., nRep = 9),
+                        calculateSummaryStatistics = function(simu, ...)
+                          calculateSummaryStatistics(simu, ..., statistics = "richness"))
 
 test_that("result and generation are the first columns, also for one result", {
   one <- fakeSimulation(resultGrid)
