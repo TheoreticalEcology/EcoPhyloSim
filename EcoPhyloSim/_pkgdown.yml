@@ -1,0 +1,91 @@
+url: https://theoreticalecology.github.io/EcoPhyloSim/
+template:
+  bootstrap: 5
+
+# the package is in the subfolder EcoPhyloSim/ of the repository
+repo:
+  url:
+    home: https://github.com/TheoreticalEcology/EcoPhyloSim/
+    source: https://github.com/TheoreticalEcology/EcoPhyloSim/blob/HEAD/EcoPhyloSim/
+    issue: https://github.com/TheoreticalEcology/EcoPhyloSim/issues/
+    user: https://github.com/
+
+footer:
+  structure:
+    left: [developed_by, legal]
+    right: built_with
+  components:
+    legal: "[Legal notice / Privacy](https://florianhartig.github.io/impressum/)"
+
+reference:
+- title: Package overview
+  contents:
+  - EcoPhyloSim
+- title: Running simulations
+  contents:
+  - runSimulation
+  - runSimulationBatch
+  - simulateReferenceTable
+  - NeutralMod
+- title: Parameters
+  contents:
+  - createCompletePar
+- title: Simulation results and classes
+  contents:
+  - EcoPhyloSim-class
+  - EcoPhyloSimList
+  - createEcoPhyloSimList
+  - getSpecies
+  - getSpeciesTraits
+  - getAverageTraits
+  - getMortalityData
+  - localPlots
+- title: Analysis
+  contents:
+  - calculateSummaryStatistics
+  - specRich
+  - expectedRichness
+  - rac
+  - sac
+  - spatialAggregation
+  - sadFit
+  - collessImbalance
+  - phyloReconstruct
+  - phylogeneticDispersion
+  - traitSignal
+  - conspecificDD
+- title: Plots
+  contents:
+  - plotSpatialPhylo
+  - plotTraitDistribution
+  - plotPhylogeneticDispersion
+  - highlightLocalPhylo
+- title: Data sets
+  contents:
+  - simu.envcom.local
+  - simu.neutral.local
+  - simu.neutral.global
+  - pPD.positions
+  - pPD.pvalues
+  - packageBehavior
+  - modelHistory
+- title: Deprecated functions
+  contents:
+  - getSpeciesTrait
+  - runPhylosimAnalysis
+  - prepareForAnalysis
+  - combineChunks
+  - chunkwiseCleanup
+  - chunkwiseCalculateSummaries
+  - extractParams
+  - rejectionSample
+  - rejectionSamplePhylosimAnalysis
+  - nullModel
+  - calculatePhylogeneticDispersion
+
+articles:
+- title: Articles
+  contents:
+  - PhyloSimManual
+  - ModelDescription
+  - ModelHistory

@@ -20,7 +20,6 @@
   <!-- input -->
   <ellipse class="obj" cx="380" cy="34" rx="200" ry="26"/>
   <text x="380" y="31" text-anchor="middle">EcoPhyloSim</text>
-  <text class="note" x="380" y="46" text-anchor="middle">(calculatePhylogeneticDispersion() also takes an EcoPhyloSimList)</text>
   <path d="M380,60 V72 M125,72 H625" stroke="#4a5568" stroke-width="1.3" fill="none"/>
   <path class="edge" d="M125,72 V86"/>
   <path class="edge" d="M360,72 V86"/>
@@ -69,13 +68,10 @@
   <text class="code" x="620" y="201" text-anchor="middle">highlightLocalPhylo()</text>
   <path class="edge" d="M505,137 H495 V257 H503"/>
   <rect class="fun" x="505" y="240" width="230" height="34" rx="15"/>
-  <text class="code" x="620" y="261" text-anchor="middle">nullModel()</text>
-  <path class="edge" d="M620,274 V298"/>
-  <rect class="fun" x="505" y="300" width="230" height="34" rx="15"/>
-  <text class="code" x="620" y="321" text-anchor="middle">calculatePhylogeneticDispersion()</text>
-  <path class="edge" d="M620,334 V353"/>
+  <text class="code" x="620" y="261" text-anchor="middle">phylogeneticDispersion()</text>
+  <path class="edge" d="M620,274 V353"/>
   <ellipse class="obj" cx="620" cy="375" rx="60" ry="20"/>
-  <text x="620" y="379" text-anchor="middle">p-values</text>
+  <text x="620" y="379" text-anchor="middle">data frame</text>
   <path class="edge" d="M620,395 V408"/>
   <rect class="fun" x="505" y="410" width="230" height="34" rx="15"/>
   <text class="code" x="620" y="431" text-anchor="middle">plotPhylogeneticDispersion()</text>

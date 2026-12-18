@@ -1,7 +1,8 @@
 # Creates the example data sets pPD.pvalues and pPD.positions for
 # plotPhylogeneticDispersion(): 28 scenarios (4 dispersal modes x 7 combinations
 # of density dependence and environmental filtering) on a 50 x 50 grid, and the
-# p-values of the "PhylMeta" null model for 200 subplots of each size 2 to 10.
+# p-values of phylogeneticDispersion() (null communities drawn from the whole grid,
+# the former "PhylMeta" null model, #204) for 200 subplots of each size 2 to 10.
 #
 # Run at each release from the repository root, with the release commit checked
 # out (its package is installed into lib/ if missing):
@@ -40,8 +41,9 @@ pars <- lapply(seq_len(nrow(scen)), function(i)
 pvalues <- function(p) tryCatch({
   set.seed(p$seed)
   simu <- runSimulation(p)
-  calculatePhylogeneticDispersion(simu, plotlengths = 2:10, plots = 200,
-                                  replicates = 500, type = "PhylMeta")[[1]][[1]]
+  out <- lapply(2:10, function(size) phylogeneticDispersion(simu, plotSize = size, nPlots = 200, nRep = 500)$p)
+  names(out) <- 2:10
+  out
 }, error = function(e) conditionMessage(e))
 runAll <- function(pars) {
   if (cores <= 1) return(lapply(pars, pvalues))

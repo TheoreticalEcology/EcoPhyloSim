@@ -73,7 +73,7 @@ runTask <- function(task) {
       if (status != 0 || !file.exists(tmp[2])) stop("simulation failed (exit status ", status, "), see ", log)
       unlink(log)
       sim <- readRDS(tmp[2])
-      set.seed(task$seed) # R-side randomness of the indicators (sac(), nullModel())
+      set.seed(task$seed) # R-side randomness of the indicators (sac(), phylogeneticDispersion() or nullModel())
       r <- behavior(sim, censusTimes(task$generations))
       # raw output, kept only locally (not in the archive tables), enough to recompute the
       # indicators at the end: all maps of the last six censuses (CNDD) and the last phylogeny

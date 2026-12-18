@@ -23,7 +23,7 @@ Main functions by group:
 \item{Simulation}{\code{\link{createCompletePar}}, \code{\link{runSimulation}}, \code{\link{runSimulationBatch}}, \code{\link{simulateReferenceTable}}, \code{\link{NeutralMod}} (a simple neutral model in R)}
 \item{Plots}{\code{\link{plotSpatialPhylo}} (the same as \code{plot()} of a simulation), \code{\link{plotTraitDistribution}}, \code{\link{highlightLocalPhylo}}, \code{\link{rac}}, \code{\link{sac}}, \code{\link{plotPhylogeneticDispersion}}}
 \item{Species and traits}{\code{\link{getSpecies}}, \code{\link{specRich}}, \code{\link{getSpeciesTraits}}, \code{\link{getAverageTraits}}, \code{\link{traitSignal}}, \code{\link{localPlots}}, \code{\link{getMortalityData}}, \code{\link{conspecificDD}}, \code{\link{expectedRichness}}}
-\item{Phylogeny}{\code{\link{collessImbalance}}, \code{\link{phyloReconstruct}}, \code{\link{nullModel}}, \code{\link{calculatePhylogeneticDispersion}}}
+\item{Phylogeny}{\code{\link{collessImbalance}}, \code{\link{phyloReconstruct}}, \code{\link{phylogeneticDispersion}}, \code{\link{nullModel}} and \code{\link{calculatePhylogeneticDispersion}} (deprecated)}
 \item{Summary statistics}{\code{\link{calculateSummaryStatistics}}, \code{\link{simulateReferenceTable}}, \code{\link{spatialAggregation}}, \code{\link{sadFit}}, \code{summary()} of a simulation (see \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}})}
 }
 
@@ -49,6 +49,7 @@ calculateSummaryStatistics(simu)
 Useful links:
 \itemize{
   \item \url{https://github.com/TheoreticalEcology/EcoPhyloSim}
+  \item \url{https://theoreticalecology.github.io/EcoPhyloSim/}
   \item Report bugs at \url{https://github.com/TheoreticalEcology/EcoPhyloSim/issues}
 }
 
