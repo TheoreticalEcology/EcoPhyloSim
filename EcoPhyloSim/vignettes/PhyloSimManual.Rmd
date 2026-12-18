@@ -9,6 +9,9 @@ output:
     fig_caption: true
 bibliography: Vignette_bib.bib
 link-citations: true
+resource_files:
+  - runsimulation.svg
+  - plots.svg
 vignette: >
   %\VignetteIndexEntry{EcoPhyloSim user guide}
   %\VignetteEngine{knitr::rmarkdown}
