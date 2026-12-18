@@ -21,7 +21,7 @@ Follow [CONTRIBUTING.md](CONTRIBUTING.md). If your user is not a member of the E
 
 ## Disclosure and tone
 
-- If AI wrote substantial parts of a new issue or pull request, end its description with the AI note from CONTRIBUTING.md; squash commit texts end with the same sentence as plain text. Comments and other commits carry no AI note.
+- If AI wrote substantial parts of a new issue or pull request, end its description with the AI note from CONTRIBUTING.md; squash commit texts end with the same sentence as plain text. Comments and other commits do not need an AI note.
 - Write neutrally: describe the change or problem only, without private information or references to your conversation with your user.
 
 ## Working in the repository
