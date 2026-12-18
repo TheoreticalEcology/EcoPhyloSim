@@ -49,8 +49,7 @@ reference:
   - sac
   - collessImbalance
   - phyloReconstruct
-  - nullModel
-  - calculatePhylogeneticDispersion
+  - phylogeneticDispersion
 - title: Plots
   contents:
   - plotSpatialPhylo
@@ -77,6 +76,8 @@ reference:
   - extractParams
   - rejectionSample
   - rejectionSamplePhylosimAnalysis
+  - nullModel
+  - calculatePhylogeneticDispersion
 
 articles:
 - title: Articles

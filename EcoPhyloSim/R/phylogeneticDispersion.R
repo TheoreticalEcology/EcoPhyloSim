@@ -67,7 +67,7 @@ phylogeneticDispersion <- function(simu, which.result = NULL, plotSize = 10, nPl
     # more reference plots than nPlots, so that small p-values are possible also for few plots
     neutral <- .neutralSes(simu, gens, .step1(plotSize, max(nPlots, 20), nRep, abundanceWeighted, metric), nSim, nullSimu, parallel)
     for (k in seq_along(out)) {
-      out[[k]]$ses <- out[[k]]$p <- NA_real_
+      out[[k]][c("ses", "p")] <- NA_real_
       for (m in metric) {
         ref <- neutral[[k]]$sesMetacommunity[neutral[[k]]$metric == m]
         ref <- ref[!is.na(ref)]

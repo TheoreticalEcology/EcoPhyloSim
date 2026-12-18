@@ -279,6 +279,7 @@ test_that("phylogeneticDispersion calibrates each metric with the neutral simula
   d <- phylogeneticDispersion(small, plotSize = 5, nPlots = 3, nRep = 20, null = "neutral", nullSimu = nullSimu,
                               metric = c("mpd", "pd"))
   expect_equal(d$metric, rep(c("mpd", "pd"), each = 3))
+  expect_equal(tail(names(d), 2), c("ses", "p")) # same column order as with null = "metacommunity"
   # the plots of simu and of the neutral simulations are drawn one after the other, as in this test
   set.seed(4)
   own <- EcoPhyloSim:::.metricSes(small$Output[[2]], 5, 3, 20, TRUE, c("mpd", "pd"))

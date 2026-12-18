@@ -42,7 +42,3 @@ calculatePhylogeneticDispersion <- function(simu, plotSize = 10,  nPlots = 200, 
   }
   return(pValues)
 }
-
-
-
-
