@@ -198,7 +198,10 @@ model.
 | `specRich()`, `collessImbalance()` | single statistics | How many species? How balanced is the tree? |
 | `calculateSummaryStatistics()` | a set of statistics | Summaries for comparisons and calibration |
 | `localPlots()` | random subplots (an observation model) | What would a field survey see? |
-| `getMortalityData()` | death and conspecific neighbors of each individual | How strong is conspecific density dependence? |
+| `getMortalityData()`, `conspecificDD()` | death and conspecific neighbors of each individual, and an estimate of their relation | How strong is conspecific density dependence? |
+| `sadFit()` | fits of models of the species abundance distribution | Which model describes the abundances? |
+| `spatialAggregation()` | share of cells with the same species at several distances | Over which distances are species aggregated? |
+| `traitSignal()`, `traitDispersion()` | phylogenetic signal of the traits, and their dispersion in subplots | Are traits conserved in the phylogeny? Are they clustered locally? |
 | `phylogeneticDispersion()` | phylogenetic dispersion of subplots against random communities or neutral simulations | Are local communities phylogenetically clustered or overdispersed? |
 
 Table: Functions to plot and summarize a simulation, what they return and which question they answer.
@@ -347,6 +350,72 @@ simuM <- runSimulation(createCompletePar(x = 30, y = 30, dispersal = 1, negative
 ```{r mortality}
 mort <- getMortalityData(simuM)
 head(mort)
+```
+
+`conspecificDD()` estimates conspecific density dependence from these data in
+one step: the effect of the number of conspecific neighbors on mortality
+(logit scale) in a binomial GLM with one intercept per species, pooled over all
+one-generation intervals between the recorded generations. Positive values mean that individuals with
+more conspecific neighbors die more often; compare the estimate with that of a
+simulation without density dependence (`?conspecificDD` explains why
+environmental filtering alone can give negative values):
+
+```{r cndd}
+conspecificDD(simuM)
+```
+
+## Abundances, space and traits
+
+Further functions describe single patterns of the community. Like
+`calculateSummaryStatistics()`, they return a data frame whose first columns
+`result` and `generation` name the result; by default they use the last one.
+
+**Species abundance distribution:** `sadFit()` fits the log-series,
+Preston's lognormal and the rank abundance models of `vegan::radfit()` to the
+abundances of the species. `valid` marks the fits that can be used (no error or
+warning, finite values and fewer parameters than species), e.g. to compare the
+rank abundance models by their AIC:
+
+```{r sadfit}
+sad <- sadFit(simu)
+sad[sad$parameter == "AIC", c("model", "value", "valid")]
+```
+
+**Spatial aggregation:** `spatialAggregation()` gives, for several distances,
+the share of pairs of cells that hold the same species (`sameSpecies`) and its
+value if the individuals were placed at random (`expected`). With local
+dispersal, conspecifics are aggregated, and the share falls with distance; at
+distance 1 it is `conspecificNeighbors` of `calculateSummaryStatistics()`:
+
+```{r aggregation}
+spatialAggregation(simu)
+```
+
+**Phylogenetic signal of the traits:** `traitSignal()` computes Blomberg's K
+of the mean traits of the species on the phylogeny, with the p-value of the
+randomization test of `picante::phylosignal()`. K is about 1 if the traits
+evolve like a Brownian motion along the tree, and larger if related species are
+more similar than that:
+
+```{r traitsignal}
+set.seed(1) # traitSignal() and traitDispersion() draw random numbers
+traitSignal(simu)
+```
+
+**Trait dispersion in local plots:** `traitDispersion()` compares the standard
+deviation of each trait among the individuals of random subplots with that of
+individuals drawn at random from the whole grid. A negative standardized
+effect size (`ses`) means more similar traits than expected (clustering). As
+offspring settle near their parents, local dispersal alone clusters all traits;
+the neutral trait, which has no effect in the model, shows this baseline. Here
+the environmental trait is much more clustered than the neutral trait, because
+environmental filtering sorts it along the environmental gradient (this
+comparison needs the same trait evolution settings for all traits, as by
+default; see `?traitDispersion`):
+
+```{r traitdispersion}
+td <- traitDispersion(simu)
+aggregate(cbind(ses, p) ~ trait, data = td, FUN = mean)
 ```
 
 ## Null models

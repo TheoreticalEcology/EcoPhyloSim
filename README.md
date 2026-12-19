@@ -6,13 +6,12 @@ explicit biogeographical and phylogenetic data.
 ### Installation
 
 You can install directly from gh, using the ‘remotes’ package;
-this installs the release 0.3.2; for the development version, drop
-`ref` and use `subdir = "EcoPhyloSim"` (the package folder was renamed
-after 0.3.2):
+this installs the release 0.3.3; for the development version, drop
+`ref`:
 
     remotes::install_github(repo = "TheoreticalEcology/EcoPhyloSim", 
-                             subdir = "PhyloSim",  
-                             ref = "v0.3.2",
+                             subdir = "EcoPhyloSim",  
+                             ref = "v0.3.3",
                              dependencies = T, 
                              build_vignettes = T)
 
@@ -20,8 +19,6 @@ after 0.3.2):
     browseVignettes("EcoPhyloSim")
 
 ### Example
-
-The example uses the names of the development version; with release 0.3.2, use `runs` instead of `generations` and `rep` instead of `nPlots`.
 
     set.seed(123)
     library(EcoPhyloSim)
