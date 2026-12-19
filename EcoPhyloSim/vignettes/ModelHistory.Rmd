@@ -54,8 +54,8 @@ rq03 <- vapply(c(0.5, 1, 2, 4, 8), function(r) round(30 * if (r == 2)
   val("0.3", "speciationRate", "failed", redQueen = 0.01, specRate = r)), 0)
 # observations on the behavior of a release (problems of the code are issues)
 notes <- list("0.3.3" = c(
-  "All differences from 0.3.2 are in settings with protracted speciation or fission; the other settings give the same results per seed.",
-  sprintf("Protracted speciation now completes when the lineage of the founding individual survives the incipient stage, not only the founding individual itself (#143): with `protracted = 5`, richness rises from about %s to %s species, close to the %s species without protracted speciation.",
+  "All differences from 0.3.2 in the design are in settings with protracted speciation or fission; the other settings give the same results per seed. The design has no settings with local dispersal values between multiples of 0.5 (#141) or with global dispersal and the environment acting on recruitment (#207), which also change results per seed.",
+  sprintf("Protracted speciation now completes when the lineage of the founding individual survives the incipient stage, not only the founding individual itself (#143): with `protracted = 5`, richness rises from about %s to %s species, compared with %s species without protracted speciation.",
           val("0.3.2", "speciation", "richness", protracted = 5, digits = 2),
           val("0.3.3", "speciation", "richness", protracted = 5, digits = 2),
           val("0.3.3", "speciation", "richness", protracted = 0, redQueen = 0, digits = 2)),
@@ -198,7 +198,7 @@ measured <- function(v) {
 }
 # what a release means for users, in short, written after its run (first element: overview at the top)
 inShort <- list(
-  "0.3.3" = "Protracted speciation was corrected (#143): richness no longer collapses with long incipient stages; fission changes slightly (#208); all other settings give the same results per seed. Arguments and functions were renamed (#199); old names work with a deprecation warning.",
+  "0.3.3" = "Protracted speciation was corrected (#143): richness no longer collapses with long incipient stages; fission changes slightly (#208), and local dispersal values between multiples of 0.5 now act as set (#141); the other settings of the design give the same results per seed. Arguments and functions were renamed (#199, #212); old names work with a deprecation warning.",
   "0.3.2" = "Density dependence was redefined (#172): results with `negativeDD > 0` change, most strongly in combination with environmental filtering; the other results keep their distributions, apart from two borderline differences.",
   "0.3.1" = "Fixes of fission, of the environment (user-defined matrices, default gradient on odd grid widths) and of global dispersal, and a smaller phylogeny in the output; the other patterns of the design are unchanged (fission could not be compared).",
   "0.3" = "New speciation options (fission, protracted speciation, Red Queen) and user-defined environments; with the default options, simulations give the same communities as 0.2. Simulations with the Red Queen advantage often fail.")

@@ -1329,8 +1329,9 @@ reduced rate: `r round(ewensRatio(1), 2)`), `r round(rich(2) / rich(0), 2)` for
 $p = 2$ (`r round(ewensRatio(2), 2)`) and `r round(rich(5) / rich(0), 2)` for
 $p = 5$ (`r round(ewensRatio(5), 2)`). The gamma statistic decreases with
 `protracted` (from `r val("speciation", "gamma", protracted = 0, redQueen = 0, digits = 2)` to
-`r val("speciation", "gamma", protracted = 5, redQueen = 0, digits = 2)`), in line with
-branching that slows down towards the present. (In releases before 0.3.3,
+`r val("speciation", "gamma", protracted = 5, redQueen = 0, digits = 2)`), a shift towards the
+slowdown of branching expected for protracted speciation, although it stays
+positive. (In releases before 0.3.3,
 only the founding individual could complete speciation, and richness fell
 roughly as with a rate reduced by $\exp(-p)$,
 [#143](https://github.com/TheoreticalEcology/EcoPhyloSim/issues/143); see the
@@ -1452,8 +1453,10 @@ par(op)
 ```
 
 ::: {.result}
-**Result.** Protracted speciation lies on the curves of point speciation for
-Shannon diversity and conspecific neighbors; as expected, its gamma statistic
+**Result.** Protracted speciation lies near the curves of point speciation for
+conspecific neighbors and, at low speciation rates, for Shannon diversity; at
+`specRate` 4 and 8 it gives somewhat higher Shannon diversity (more even
+abundances) at the same richness. As expected, its gamma statistic
 is somewhat lower at the same richness, most clearly at high speciation rates. Fission and the Red Queen do not lie on the curves: at the same richness, both give
 higher Shannon diversity, i.e. more even abundances, more balanced trees
 (lower Colless index) and a lower gamma statistic than point speciation. They
