@@ -9,3 +9,9 @@ If you use EcoPhyloSim in a publication, please cite the package:
 ```{r, echo = FALSE, comment = ""}
 print(citation("EcoPhyloSim"), style = "text")
 ```
+
+## Publications using EcoPhyloSim
+
+- Hurlbert, A. H., Cabral, J. S., Etienne, R. S., Hagen, O., Huang, S., Jang, Y.-T., Janzen, T., Machac, A., Neves, P. S., Pontarp, M., Storch, D., Xu, L. & Hartig, F. (2026). Evaluating the robustness of process-pattern links using phylogenies: insights from a comparison of eight simulation models. Systematic Biology, syag050. <https://doi.org/10.1093/sysbio/syag050>
+
+  Simulates phylogenies with eight eco-evolutionary models, among them an earlier version of EcoPhyloSim, while varying competition, dispersal, environmental filtering, niche conservatism and speciation, and tests whether 52 tree-shape metrics identify these processes across models.
