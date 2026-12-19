@@ -10,6 +10,23 @@ repo:
     issue: https://github.com/TheoreticalEcology/EcoPhyloSim/issues/
     user: https://github.com/
 
+navbar:
+  structure:
+    left: [reference, vignettes, publications, news]
+  components:
+    vignettes:
+      text: Vignettes
+      menu:
+      - text: EcoPhyloSim user guide (main vignette)
+        href: articles/PhyloSimManual.html
+      - text: "EcoPhyloSim model: processes and community patterns"
+        href: articles/ModelDescription.html
+      - text: "Model history: how simulation results changed between releases"
+        href: articles/ModelHistory.html
+    publications:
+      text: Publications
+      href: articles/publications.html
+
 footer:
   structure:
     left: [developed_by, legal]
@@ -90,3 +107,4 @@ articles:
   - PhyloSimManual
   - ModelDescription
   - ModelHistory
+  - articles/publications

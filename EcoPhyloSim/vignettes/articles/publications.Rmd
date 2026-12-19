@@ -1,0 +1,11 @@
+---
+title: "Publications"
+---
+
+## Citing EcoPhyloSim
+
+If you use EcoPhyloSim in a publication, please cite the package:
+
+```{r, echo = FALSE, comment = ""}
+print(citation("EcoPhyloSim"), style = "text")
+```
