@@ -53,7 +53,16 @@ rq03 <- vapply(c(0.5, 1, 2, 4, 8), function(r) round(30 * if (r == 2)
   val("0.3", "speciation", "failed", redQueen = 0.01) else
   val("0.3", "speciationRate", "failed", redQueen = 0.01, specRate = r)), 0)
 # observations on the behavior of a release (problems of the code are issues)
-notes <- list("0.3.2" = c(
+notes <- list("0.3.3" = c(
+  "All differences from 0.3.2 are in settings with protracted speciation or fission; the other settings give the same results per seed.",
+  sprintf("Protracted speciation now completes when the lineage of the founding individual survives the incipient stage, not only the founding individual itself (#143): with `protracted = 5`, richness rises from about %s to %s species, close to the %s species without protracted speciation.",
+          val("0.3.2", "speciation", "richness", protracted = 5, digits = 2),
+          val("0.3.3", "speciation", "richness", protracted = 5, digits = 2),
+          val("0.3.3", "speciation", "richness", protracted = 0, redQueen = 0, digits = 2)),
+  sprintf("Fission gives slightly more species (#208; with `fission = 2`, %s instead of %s).",
+          val("0.3.3", "fission", "richness", fission = 2, digits = 3),
+          val("0.3.2", "fission", "richness", fission = 2, digits = 3))),
+  "0.3.2" = c(
   "The run of this release used commit dbdf3fc of pull request #209, whose model code equals that of the tag v0.3.2.",
   sprintf("Density dependence combined with environmental filtering now increases richness (at `environment = 0.5`, from about %s species without density dependence to %s with `negativeDD = 0.5`); in 0.3.1, it reduced richness (from %s to %s).",
           val("0.3.2", "envDensity", "richness", density = 0, environment = 0.5, digits = 3),
@@ -189,6 +198,7 @@ measured <- function(v) {
 }
 # what a release means for users, in short, written after its run (first element: overview at the top)
 inShort <- list(
+  "0.3.3" = "Protracted speciation was corrected (#143): richness no longer collapses with long incipient stages; fission changes slightly (#208); all other settings give the same results per seed. Arguments and functions were renamed (#199); old names work with a deprecation warning.",
   "0.3.2" = "Density dependence was redefined (#172): results with `negativeDD > 0` change, most strongly in combination with environmental filtering; the other results keep their distributions, apart from two borderline differences.",
   "0.3.1" = "Fixes of fission, of the environment (user-defined matrices, default gradient on odd grid widths) and of global dispersal, and a smaller phylogeny in the output; the other patterns of the design are unchanged (fission could not be compared).",
   "0.3" = "New speciation options (fission, protracted speciation, Red Queen) and user-defined environments; with the default options, simulations give the same communities as 0.2. Simulations with the Red Queen advantage often fail.")
@@ -395,7 +405,7 @@ Release 0.3, run in the same way, is up to about 30% faster than 0.2 in most
 settings (block totals from 18% faster to 7% slower); single settings vary more
 (e.g. 39% slower in a setting identical to the reference setting). The neutral
 model on 20 × 20 cells at `specRate = 8` is not compared, as only 1 of 30
-simulations of 0.2 finished. The runtime of 0.3.1 is not compared, as its run used fewer simulations in parallel.
+simulations of 0.2 finished. The runtimes of 0.3.1 and 0.3.3 are not compared, as their runs used fewer simulations in parallel; the speed-up of 0.3.3 (#207) is described in the NEWS of the package.
 
 # Releases in detail
 

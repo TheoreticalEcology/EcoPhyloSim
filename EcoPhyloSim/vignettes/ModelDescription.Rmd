@@ -531,8 +531,8 @@ lines, bands and symbols show. Colors separate a second parameter: ordered
 values from dark to light, unordered groups in distinct colors, global
 dispersal in grey. The tree statistics (Colless index, gamma) and
 the correlation between species age and abundance need at least three species;
-where runs ended with fewer, their means are over fewer replicates (down to 2
-of `r reps` for protracted speciation over 5 generations).
+where runs ended with fewer, their means are over fewer replicates (down to 25
+of `r reps` in the neutral model with `specRate = 0.5` on 20 × 20 cells).
 
 Each setting was simulated for `r fmt(gens[["dispersal"]])` generations, the
 settings of the section Density dependence for `r fmt(gens[["density"]])` and the
@@ -1321,17 +1321,20 @@ ewensRatio <- function(p) ewens(theta(2, 2500) * exp(-p), 2500) / ewens(theta(2,
 ```
 
 ::: {.result}
-**Result.** These runs were made with release 0.3.2, in which only the
-founding individual could complete speciation
-([#143](https://github.com/TheoreticalEcology/EcoPhyloSim/issues/143)), so they
-do not show the expectation above; they are replaced at the next release. Richness decreases with `protracted`
-roughly as predicted by a speciation rate reduced by $\exp(-p)$, slightly
-more: relative to
+**Result.** As expected, richness decreases with `protracted`, but much less
+than with a speciation rate reduced by $\exp(-p)$: relative to
 `protracted = 0`, it is
 `r round(rich(1) / rich(0), 2)` for $p = 1$ (Ewens sampling formula, which assumes global dispersal, with the
-reduced rate: `r round(ewensRatio(1), 2)`) and `r round(rich(2) / rich(0), 2)` for
-$p = 2$ (`r round(ewensRatio(2), 2)`). With $p = 5$, most runs end with a single
-species. The Red Queen advantage more than doubles richness
+reduced rate: `r round(ewensRatio(1), 2)`), `r round(rich(2) / rich(0), 2)` for
+$p = 2$ (`r round(ewensRatio(2), 2)`) and `r round(rich(5) / rich(0), 2)` for
+$p = 5$ (`r round(ewensRatio(5), 2)`). The gamma statistic decreases with
+`protracted` (from `r val("speciation", "gamma", protracted = 0, redQueen = 0, digits = 2)` to
+`r val("speciation", "gamma", protracted = 5, redQueen = 0, digits = 2)`), in line with
+branching that slows down towards the present. (In releases before 0.3.3,
+only the founding individual could complete speciation, and richness fell
+roughly as with a rate reduced by $\exp(-p)$,
+[#143](https://github.com/TheoreticalEcology/EcoPhyloSim/issues/143); see the
+vignette "Model history".) The Red Queen advantage more than doubles richness
 (`r val("speciation", "richness", redQueen = 0.01, digits = 3)` and
 `r val("speciation", "richness", redQueen = 0.1, digits = 3)` species instead of
 `r val("speciation", "richness", redQueen = 0, protracted = 0, digits = 3)`) and
@@ -1449,10 +1452,9 @@ par(op)
 ```
 
 ::: {.result}
-**Result.** The runs for protracted speciation were made with release 0.3.2,
-before [#143](https://github.com/TheoreticalEcology/EcoPhyloSim/issues/143)
-(see Protracted speciation and Red Queen); they lie on the curves of point
-speciation and are replaced at the next release. Fission and the Red Queen do not: at the same richness, both give
+**Result.** Protracted speciation lies on the curves of point speciation for
+Shannon diversity and conspecific neighbors; as expected, its gamma statistic
+is somewhat lower at the same richness, most clearly at high speciation rates. Fission and the Red Queen do not lie on the curves: at the same richness, both give
 higher Shannon diversity, i.e. more even abundances, more balanced trees
 (lower Colless index) and a lower gamma statistic than point speciation. They
 differ in spatial structure: at the same richness, fission gives fewer
@@ -1685,7 +1687,7 @@ but fission, the Red Queen advantage, environmental filtering combined with
 density dependence or acting on reproduction, and very strong selection
 (`fitnessBaseMortalityRatio = 50`) give lower values than point speciation at
 the same richness, and it is low wherever there are few species (low speciation rates,
-protracted speciation, positive density dependence).
+positive density dependence); protracted speciation lowers it somewhat.
 
 ### Species ages
 
