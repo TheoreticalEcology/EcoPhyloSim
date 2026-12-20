@@ -16,7 +16,7 @@ Scripts that document how the behavior of EcoPhyloSim changes between versions
   not depend on the number of cores, and seeds do not change when a parameter is
   added to `base`. `design.R` also sets the censuses and `indicatorCommit`.
 - **Versions** (`versions` in `adapters.R`, whose names are called adapters):
-  the releases 0.2, 0.3, 0.3.1 and 0.3.2, and `current`, any commit since #199;
+  the releases 0.2, 0.3, 0.3.1, 0.3.2 and 0.3.3, and `current`, any commit since #199;
   earlier commits since #220 run with `i220`, earlier ones since #114 (a30af0e) run with `i114`, earlier ones since #172 (2331720) run with `0.3.2`, earlier ones with `0.3.1`. The indicators of all runs are computed with
   one fixed installation of EcoPhyloSim (`indicatorCommit` in `design.R`), so
   that they differ between versions only through the model.
@@ -126,15 +126,17 @@ automatically; `archive.R` names their archive `test-<version>_<commit>`.
     Rscript EcoPhyloSim/data-raw/model-behavior/archive.R EcoPhyloSim/data-raw/model-behavior/cache/main_0.3_73ebaa3
     Rscript EcoPhyloSim/data-raw/model-behavior/run.R main <cores> 0.3.1 v0.3.1
     Rscript EcoPhyloSim/data-raw/model-behavior/run.R main <cores> 0.3.2 v0.3.2
+    Rscript EcoPhyloSim/data-raw/model-behavior/run.R main <cores> 0.3.3 v0.3.3
     Rscript EcoPhyloSim/data-raw/model-behavior/pPD.R <cores>
-    Rscript EcoPhyloSim/data-raw/model-behavior/makeData.R packageBehavior 0.3.2_<commit of v0.3.2>
+    Rscript EcoPhyloSim/data-raw/model-behavior/makeData.R packageBehavior 0.3.3_<commit of v0.3.3>
 
 Runs with failed simulations (0.2, 0.3) are not archived automatically, hence
 the `archive.R` lines. The run of record of
 0.3.2 used commit dbdf3fc of #209 (scripts at 8c23d06, data sets built at
 3905334), whose model code equals that of the tag v0.3.2 (archive
 `0.3.2_dbdf3fc`); these commits are not on `master` (`git fetch origin
-pull/209/head`). `archive.R` does not overwrite archives, so move existing ones
+pull/209/head`). The run of record of 0.3.3 used commit ec5c337, whose
+model code equals that of the tag v0.3.3 (archive `0.3.3_ec5c337`). `archive.R` does not overwrite archives, so move existing ones
 away first and delete the old files in `runs/`; run `pPD.R` with the release
 commit checked out.
 
