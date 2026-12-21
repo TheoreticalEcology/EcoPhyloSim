@@ -114,10 +114,11 @@
 #'   simulation output for that generation: \code{Species} (species identity per grid
 #'   cell), \code{EnvTrait} (environmental trait per individual), \code{NeutralTrait}
 #'   (neutral trait per individual), \code{CompetitionTrait} (competition trait per
-#'   individual), \code{Environment} (environmental value per grid cell) and
-#'   \code{Phylogeny} (Newick string). \code{\link{runSimulation}} reshapes and renames
+#'   individual), \code{Environment} (environmental value per grid cell),
+#'   \code{BirthGeneration} (generation of the birth per individual, 0 for the initial
+#'   individuals) and \code{Phylogeny} (Newick string). \code{\link{runSimulation}} reshapes and renames
 #'   these into the final \code{EcoPhyloSim} object (\code{specMat}, \code{traitMat},
-#'   \code{neutMat}, \code{compMat}, \code{envMat}, \code{phylogeny}, \code{phyloTXT}).
+#'   \code{neutMat}, \code{compMat}, \code{envMat}, \code{birthMat}, \code{phylogeny}, \code{phyloTXT}).
 #' @keywords internal
 callModel <- function(x, y, dispersal, runs, specRate, dens, env, neutral, mort, mortStrength, repro, dispersalCutoff, densityCutoff, envStrength, compStrength, fission, redQueen, redQueenStrength, protracted, airmatR, prunePhylogeny, nicheWidth, recruit = FALSE, densityKernel = 1L, densityWidth = 0.1, densityTable = as.numeric( c()), positiveStrength = 0, positiveCutoff = 1L, positiveKernel = 3L, positiveWidth = 0.1, traitSpeciationJump = as.numeric( c(0, 0, 0)), traitEvolution = as.numeric( c(0.01, 0.01, 0.01)), traitPull = as.numeric( c(0.2, 0.2, 0.2)), burnIn = 0L, burnInTraitSpeciationJump = as.numeric( c()), burnInTraitEvolution = as.numeric( c()), burnInTraitPull = as.numeric( c()), progress = FALSE) {
     .Call(`_EcoPhyloSim_callModel`, x, y, dispersal, runs, specRate, dens, env, neutral, mort, mortStrength, repro, dispersalCutoff, densityCutoff, envStrength, compStrength, fission, redQueen, redQueenStrength, protracted, airmatR, prunePhylogeny, nicheWidth, recruit, densityKernel, densityWidth, densityTable, positiveStrength, positiveCutoff, positiveKernel, positiveWidth, traitSpeciationJump, traitEvolution, traitPull, burnIn, burnInTraitSpeciationJump, burnInTraitEvolution, burnInTraitPull, progress)

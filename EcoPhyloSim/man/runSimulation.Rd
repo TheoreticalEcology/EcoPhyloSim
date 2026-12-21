@@ -12,7 +12,7 @@ runSimulation(par, progress = TRUE)
 \item{progress}{logical, whether to show a progress bar with the estimated remaining time in interactive sessions (not while knitting a document). The estimate assumes a constant time per generation and is too short if later generations take longer, e.g. while the number of species grows. In either case, the run can be interrupted (e.g., with Esc or Ctrl+C), and a time limit set with \code{\link{setTimeLimit}} stops it with an error.}
 }
 \value{
-An object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}: a list with the parameters (\code{Model}) and, for each recorded generation, the matrices of the species, the environment and the three traits of the individuals, and the phylogeny (\code{Output}).
+An object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}: a list with the parameters (\code{Model}) and, for each recorded generation, the matrices of the species, the environment, the three traits and the birth generations of the individuals, and the phylogeny (\code{Output}).
 }
 \description{
 Runs the model of species community assembly with the parameters created by \code{\link{createCompletePar}}: speciation, dispersal, environmental filtering and density dependence on a grid of cells, each occupied by one individual.

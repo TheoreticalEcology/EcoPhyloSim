@@ -47,13 +47,57 @@ test_that("getMortalityData counts conspecific neighbors on the torus", {
 test_that("getMortalityData gives deaths and individual IDs", {
   dat <- getMortalityData(simu)
   d1 <- dat[dat$census == 10, ]; d2 <- dat[dat$census == 11, ]
-  expect_equal(d1$died, c(simu$Output[[2]]$traitMat != simu$Output[[1]]$traitMat))
+  expect_equal(d1$died, c(simu$Output[[2]]$birthMat > 10))
   expect_equal(d1$envTrait, c(simu$Output[[1]]$traitMat))
   expect_equal(d1$species, c(simu$Output[[1]]$specMat))
   expect_true(any(d1$died) && any(!d1$died))
   expect_equal(d2$id[!d1$died], d1$id[!d1$died]) # survivors keep their ID
   expect_false(any(d2$id[d1$died] %in% d1$id)) # new individuals get new IDs
   expect_false(anyDuplicated(d2$id) > 0)
+})
+
+test_that("birthMat gives the generation of the birth of each individual (#237)", {
+  for (i in 1:3) {
+    b <- simu$Output[[i]]$birthMat
+    expect_true(is.integer(b) && identical(dim(b), dim(simu$Output[[i]]$specMat)))
+    expect_true(all(b >= 0 & b <= par$generations[i]))
+    expect_true(any(b == par$generations[i])) # births in the last generation
+  }
+  # cells not replaced keep their birth generation
+  kept <- simu$Output[[2]]$birthMat <= 10
+  expect_equal(simu$Output[[2]]$birthMat[kept], simu$Output[[1]]$birthMat[kept])
+  # global dispersal (simu has local dispersal)
+  glo <- quietSimulation(x = 10, y = 10, dispersal = "global", generations = c(5, 6), seed = 1)
+  expect_true(all(glo$Output[[2]]$birthMat >= 0 & glo$Output[[2]]$birthMat <= 6))
+  expect_true(any(glo$Output[[2]]$birthMat == 6))
+})
+
+test_that("getMortalityData detects deaths without trait evolution (#237)", {
+  # neutral and non-neutral, global and local dispersal; the trait method detected no death in these settings
+  for (dispersal in list("global", 1)) for (negativeDD in c(0, 1)) {
+    s <- quietSimulation(x = 30, y = 30, dispersal = dispersal, negativeDD = negativeDD, negativeDDKernel = "species",
+                         generations = 100:102, seed = 1, traitEvolution = c(0, 0.01, 0.01))
+    expect_silent(d <- getMortalityData(s))
+    expect_gt(mean(d$died), 0.5) # about 1 - exp(-1) = 0.63 for random deaths, one death event per cell and generation
+  }
+})
+
+test_that("getMortalityData does not count a trait jump at speciation as a death (#237)", {
+  s <- quietSimulation(x = 30, y = 30, dispersal = "global", generations = 100:102, seed = 1, specRate = 20,
+                       traitSpeciationJump = c(0.2, 0, 0))
+  died <- getMortalityData(s)$died
+  byTraits <- c(s$Output[[2]]$traitMat != s$Output[[1]]$traitMat, s$Output[[3]]$traitMat != s$Output[[2]]$traitMat)
+  expect_false(any(died & !byTraits)) # every birth changes the trait (traitEvolution > 0)
+  expect_true(any(byTraits & !died)) # survivors whose trait jumped at speciation
+})
+
+test_that("getMortalityData uses the traits for simulations without birthMat (#237)", {
+  old <- simu
+  for (i in 1:3) old$Output[[i]]$birthMat <- NULL
+  expect_silent(dat <- getMortalityData(old))
+  expect_equal(dat$died[dat$census == 10], c(simu$Output[[2]]$traitMat != simu$Output[[1]]$traitMat))
+  old$Model$traitEvolution <- c(0, 0.01, 0.01)
+  expect_warning(getMortalityData(old), "birth generations")
 })
 
 test_that("getMortalityData works with lists and needs two recorded generations", {
