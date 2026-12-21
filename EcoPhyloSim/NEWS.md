@@ -1,5 +1,9 @@
 # EcoPhyloSim (development version)
 
+## Changes
+
+* The ABC functions deprecated in 0.3.3 were removed: `runPhylosimAnalysis()`, `chunkwiseCalculateSummaries()`, `chunkwiseCleanup()`, `combineChunks()`, `prepareForAnalysis()`, `extractParams()`, `rejectionSample()` and `rejectionSamplePhylosimAnalysis()`, and the internal `summaryRedRF()` and `summaryRedsaABC()`; abctools, ranger, data.table and gtools are no longer in Suggests. Use `simulateReferenceTable()` with the packages abc or abcrf instead (#206).
+
 # EcoPhyloSim 0.3.3
 
 Simulation results differ from 0.3.2 with local dispersal values between multiples of 0.5 (#141), protracted speciation (#143) and fission (#208); with global dispersal and the environment acting on recruitment, results for a given seed differ, but not their distribution (#207). Other settings give the same simulation results for a given seed; the p-values of `nullModel()` and `calculatePhylogeneticDispersion()` and the legacy dispersion statistic change (#204). The vignette "Model history" compares the results of all releases. Many functions and arguments were renamed for a consistent interface (table below); the old names work with a deprecation warning until version 0.4.

@@ -96,3 +96,13 @@ runSimulationBatch <- function(pars, parallel = FALSE, backup = FALSE, strip = N
   
   return(out)
 }
+
+# starts a PSOCK cluster whose workers use the library paths of the session (#120) and registers it for foreach.
+# The paths are passed as a call, not as a package function, which the worker could only
+# unserialize after loading EcoPhyloSim from its default library (fixes #190)
+startCluster <- function(nCores) {
+  cl <- parallel::makeCluster(nCores)
+  parallel::clusterCall(cl, eval, call(".libPaths", .libPaths()))
+  doParallel::registerDoParallel(cl)
+  return(cl)
+}

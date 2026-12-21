@@ -557,10 +557,6 @@ fit <- abc::abc(target = unlist(obs[stats]), param = as.matrix(ref[ok, names(pri
 summary(fit)
 ```
 
-The functions of earlier versions for ABC (`runPhylosimAnalysis()`,
-`rejectionSamplePhylosimAnalysis()` and related functions) are deprecated and
-will be removed in version 0.4.
-
 ## Neural simulation-based inference
 
 Neural methods train a neural network on the simulations, to approximate the

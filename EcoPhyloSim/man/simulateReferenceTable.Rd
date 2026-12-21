@@ -42,7 +42,7 @@ ref2 <- simulateReferenceTable(prior, fixed, progress = FALSE,
                                statistics = function(simu) c(richness = specRich(simu)))
 }
 \seealso{
-\code{\link{calculateSummaryStatistics}}; the vignette "EcoPhyloSim user guide" (\code{vignette("PhyloSimManual", package = "EcoPhyloSim")}) has an example with the package abc. \code{simulateReferenceTable()} replaces the deprecated functions \code{\link{runPhylosimAnalysis}} and \code{\link{rejectionSample}}.
+\code{\link{calculateSummaryStatistics}}; the vignette "EcoPhyloSim user guide" (\code{vignette("PhyloSimManual", package = "EcoPhyloSim")}) has an example with the package abc.
 
 Other simulation:
 \code{\link{EcoPhyloSim-class}},

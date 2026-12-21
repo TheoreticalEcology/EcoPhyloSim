@@ -90,14 +90,6 @@ reference:
 - title: Deprecated functions
   contents:
   - getSpeciesTrait
-  - runPhylosimAnalysis
-  - prepareForAnalysis
-  - combineChunks
-  - chunkwiseCleanup
-  - chunkwiseCalculateSummaries
-  - extractParams
-  - rejectionSample
-  - rejectionSamplePhylosimAnalysis
   - nullModel
   - calculatePhylogeneticDispersion
 
