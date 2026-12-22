@@ -83,12 +83,13 @@ getMortalityData <- function(simu, radius = NULL) {
   id <- seq_along(row)
   tabs <- vector("list", length(out) - 1)
   gens <- modelGenerations(simu$Model)
-  if (any(vapply(out[-1], function(o) is.null(o$birthMat), logical(1))) && isTRUE(simu$Model$traitEvolution[1] == 0))
+  if (any(vapply(out, function(o) is.null(o$birthMat), logical(1))) && isTRUE(simu$Model$traitEvolution[1] == 0))
     warning("simu has no birth generations (birthMat, from an earlier version), so deaths are detected by trait changes, which misses deaths with traitEvolution[1] = 0.", call. = FALSE)
   for (i in seq_along(tabs)) {
     o <- out[[i]]
     born <- out[[i + 1]]$birthMat
-    died <- if (is.null(born)) c(out[[i + 1]]$traitMat != o$traitMat) else c(born > gens[i]) # fixes #237 (trait changes miss deaths without trait evolution)
+    # a survivor keeps its birth generation; fixes #237 (trait changes miss deaths without trait evolution)
+    died <- if (is.null(born) || is.null(o$birthMat)) c(out[[i + 1]]$traitMat != o$traitMat) else c(born != o$birthMat)
     tabs[[i]] <- data.frame(census = gens[i], interval = gens[i + 1] - gens[i],
                             id = id, x = col, y = row, species = c(o$specMat),
                             con = as.integer(rowSums(matrix(o$specMat[nb] == c(o$specMat), nrow = length(row)))),

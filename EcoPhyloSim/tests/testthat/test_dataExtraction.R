@@ -54,6 +54,11 @@ test_that("getMortalityData gives deaths and individual IDs", {
   expect_equal(d2$id[!d1$died], d1$id[!d1$died]) # survivors keep their ID
   expect_false(any(d2$id[d1$died] %in% d1$id)) # new individuals get new IDs
   expect_false(anyDuplicated(d2$id) > 0)
+  # deaths come from birthMat alone, not from Model$generations (here no longer matching Output)
+  expect_true(any(simu$Output[[3]]$birthMat == 11)) # survivors born after the stale census 10
+  sub <- simu
+  sub$Output <- simu$Output[2:3]
+  expect_equal(getMortalityData(sub)$died, d2$died)
 })
 
 test_that("birthMat gives the generation of the birth of each individual (#237)", {
@@ -98,6 +103,14 @@ test_that("getMortalityData uses the traits for simulations without birthMat (#2
   expect_equal(dat$died[dat$census == 10], c(simu$Output[[2]]$traitMat != simu$Output[[1]]$traitMat))
   old$Model$traitEvolution <- c(0, 0.01, 0.01)
   expect_warning(getMortalityData(old), "birth generations")
+  # only the first result without birthMat: traits for the first interval, birthMat for the second
+  mixed <- simu
+  mixed$Output[[1]]$birthMat <- NULL
+  dat <- getMortalityData(mixed)
+  expect_equal(dat$died[dat$census == 10], c(simu$Output[[2]]$traitMat != simu$Output[[1]]$traitMat))
+  expect_equal(dat$died[dat$census == 11], c(simu$Output[[3]]$birthMat != simu$Output[[2]]$birthMat))
+  mixed$Model$traitEvolution <- c(0, 0.01, 0.01)
+  expect_warning(getMortalityData(mixed), "birth generations")
 })
 
 test_that("getMortalityData works with lists and needs two recorded generations", {
