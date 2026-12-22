@@ -6,7 +6,7 @@
 #' @param type Type of plot, "line" (default) or "bar" (only for a single result).
 #' @param title String, determining the title of the plot.
 #' @details Each species is given a rank according to their abundance (highest = rank 1). Then the species' abundance is plotted in dependency of their rank. It can be used as an indicator for the amount of equally abundant species a community can support. \cr\cr If which.result = "all" or contains several results, these results are shown in one plot. The colors of the lines are plotted as a gradient from blue (first results) to red (end result).
-#' @return A data frame containing the ranked abundances, sorted by ascending rank; with several results, the rows of all results with a column \code{generation}. Returned invisibly if \code{plot = TRUE}.
+#' @return A data frame with the columns \code{result} (the name of the result in \code{simu$Output}, e.g. "gen1000"), \code{generation}, \code{Rank}, \code{Abundance} and \code{Species}, sorted by ascending rank within each result; with several results, the rows of all results. Returned invisibly if \code{plot = TRUE}. In version 0.3.3, \code{result} was missing and \code{generation} was only added for several results.
 #' @seealso \code{\link{sac}} for the species area curve.
 #' @family plots
 #' @example inst/examples/plotRAC-help.R
@@ -65,8 +65,9 @@ rac <- function(simu, which.result = NULL, plot = TRUE, type = "line", title = "
       }
     }
   }
-  if (length(simulations) == 1) out <- RAC[[simulations]]
-  else out <- do.call(rbind, lapply(simulations, function(i) cbind(generation = modelGenerations(simu$Model)[i], RAC[[i]])))
+  # columns result and generation first, also for one result (section 2 of #212)
+  id <- data.frame(result = .resultNames(simu, simulations), generation = modelGenerations(simu$Model)[simulations])
+  out <- .bindRows(RAC[simulations], id = id)
   if (plot) invisible(out) else out
 }
 

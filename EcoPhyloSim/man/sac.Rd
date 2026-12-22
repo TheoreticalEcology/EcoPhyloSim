@@ -25,7 +25,7 @@ sac(simu, which.result = NULL, plotSize = NULL, nPlots = 50,
 \item{size, rep}{Deprecated names of \code{plotSize} and \code{nPlots}.}
 }
 \value{
-A data frame with the plot area (plotSize^2), the mean species richness and its 5\% and 95\% quantiles; with several results, the rows of all results with a column \code{generation}. Returned invisibly if \code{plot = TRUE}.
+A data frame with the columns \code{result} (the name of the result in \code{simu$Output}, e.g. "gen1000"), \code{generation}, \code{size} (the plot area, plotSize^2), \code{sr.Mean} (the mean species richness) and \code{sr.UpperCI}, \code{sr.LowerCI} (its 95\% and 5\% quantiles); with several results, the rows of all results. Returned invisibly if \code{plot = TRUE}. In version 0.3.3, \code{result} was missing and \code{generation} was only added for several results.
 }
 \description{
 Plots the species area curve of a simulation result, the mean number of species in square subplots as a function of their area, and returns its values.

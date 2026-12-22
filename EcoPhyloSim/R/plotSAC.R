@@ -10,7 +10,7 @@
 #' @param nested Logical, determining whether nested subplots should be used (see \code{\link{localPlots}}).
 #' @param size,rep Deprecated names of \code{plotSize} and \code{nPlots}.
 #' @details The subplots are drawn at random positions with \code{\link{localPlots}}, so the curve depends on R's random number generator; use \code{set.seed()} for reproducible results. Spatial clustering of species, e.g. with local dispersal, lowers the number of species in small subplots compared with randomly distributed species (see Examples). \cr\cr If which.result = "all" or contains several results, these results are shown in one plot. The colors of the lines are plotted as a gradient from blue (first results) to red (end result).
-#' @return A data frame with the plot area (plotSize^2), the mean species richness and its 5% and 95% quantiles; with several results, the rows of all results with a column \code{generation}. Returned invisibly if \code{plot = TRUE}.
+#' @return A data frame with the columns \code{result} (the name of the result in \code{simu$Output}, e.g. "gen1000"), \code{generation}, \code{size} (the plot area, plotSize^2), \code{sr.Mean} (the mean species richness) and \code{sr.UpperCI}, \code{sr.LowerCI} (its 95% and 5% quantiles); with several results, the rows of all results. Returned invisibly if \code{plot = TRUE}. In version 0.3.3, \code{result} was missing and \code{generation} was only added for several results.
 #' @seealso \code{\link{rac}} for the rank abundance curve.
 #' @family plots
 #' @example /inst/examples/plotSAC-help.R
@@ -75,7 +75,7 @@ sac <- function(simu, which.result = NULL, plotSize = NULL, nPlots = 50, plot = 
     res_t <- data.frame(size = size^2, sr.Mean = meanSpeciesRichness,
                         sr.UpperCI = sapply(speciesRichnesslist, stats::quantile, probs = 0.95, na.rm = TRUE, names = FALSE),
                         sr.LowerCI = sapply(speciesRichnesslist, stats::quantile, probs = 0.05, na.rm = TRUE, names = FALSE))
-    tables[[t]] <- if (length(simulations) == 1) res_t else cbind(generation = modelGenerations(simu$Model)[res], res_t)
+    tables[[t]] <- res_t
     if(plot == T){
       if(t == 1){
         if(length(simulations)==1){
@@ -103,7 +103,9 @@ sac <- function(simu, which.result = NULL, plotSize = NULL, nPlots = 50, plot = 
       }
     }
   }
-  out <- do.call(rbind, tables)
+  # columns result and generation first, also for one result (section 2 of #212)
+  id <- data.frame(result = .resultNames(simu, simulations), generation = modelGenerations(simu$Model)[simulations])
+  out <- .bindRows(tables, id = id)
   if (plot) invisible(out) else out
 }
 

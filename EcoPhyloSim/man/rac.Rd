@@ -19,7 +19,7 @@ rac(simu, which.result = NULL, plot = TRUE, type = "line",
 \item{title}{String, determining the title of the plot.}
 }
 \value{
-A data frame containing the ranked abundances, sorted by ascending rank; with several results, the rows of all results with a column \code{generation}. Returned invisibly if \code{plot = TRUE}.
+A data frame with the columns \code{result} (the name of the result in \code{simu$Output}, e.g. "gen1000"), \code{generation}, \code{Rank}, \code{Abundance} and \code{Species}, sorted by ascending rank within each result; with several results, the rows of all results. Returned invisibly if \code{plot = TRUE}. In version 0.3.3, \code{result} was missing and \code{generation} was only added for several results.
 }
 \description{
 Plots the rank abundance curve of a simulation result and returns the ranked abundances.
