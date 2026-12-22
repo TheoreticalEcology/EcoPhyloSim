@@ -31,8 +31,6 @@ Imports:
     doParallel,
     picante,
     foreach,
-    spatstat.geom,
-    spatstat.explore,
     vegan,
     checkmate
 Suggests:

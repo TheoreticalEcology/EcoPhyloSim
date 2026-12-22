@@ -1,6 +1,7 @@
 # Regression test of the values returned by the analysis functions for one small simulation (#212).
 # Only numbers are stored, without names or structure, so that interface changes (#199, #202)
 # may adapt the calls and the extraction below (keeping the order of values), but not the snapshot.
+# Exception: the entry summaryStatistics holds the descriptive set since the legacy set was removed (#203).
 
 local_edition(3)
 
@@ -22,7 +23,7 @@ test_that("outputs of the analysis functions are numerically unchanged", {
   out <- list(
     rac = values(rac(simu, which.result = 2, plot = FALSE)),
     racFirst = values(rac(simu, which.result = 1, plot = FALSE)),
-    summaryStatistics = seeded(suppressWarnings(calculateSummaryStatistics(simu, which.result = 2, statistics = "legacy"))[-(1:2)]),
+    summaryStatistics = values(calculateSummaryStatistics(simu, which.result = 2)[-(1:2)]), # descriptive set; the legacy set was removed (#203)
     colless = collessImbalance(simu, which.result = 2), # the other numbers of summary() are in summaryStatistics
     averageTraits = c(as.numeric(rownames(traits)), values(traits[c("env", "envTrait", "compTrait", "neutralTrait")])),
     speciesTraits = values(getSpeciesTraits(simu, speciesID = 360, which.result = 2)), # 13 individuals

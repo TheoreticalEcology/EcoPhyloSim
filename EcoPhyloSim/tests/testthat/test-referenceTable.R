@@ -31,3 +31,8 @@ test_that("runSimulationBatch(strip = \"summaries\") returns a data frame (#212)
   pars <- lapply(1:2, function(s) createCompletePar(x = 10, y = 10, generations = 20, seed = s))
   expect_warning(runSimulationBatch(pars, strip = "summaries", progress = FALSE), "calculateSummaries")
 })
+
+test_that("simulateReferenceTable() checks the names of statistics before the simulations run (#203)", {
+  local_mocked_bindings(runSimulationBatch = function(...) stop("simulations ran"))
+  expect_error(simulateReferenceTable(data.frame(x = 10), statistics = "legacy"), "statistics")
+})
