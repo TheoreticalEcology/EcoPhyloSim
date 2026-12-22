@@ -61,8 +61,6 @@ test_that("checkPar() checks burnIn", {
   expect_equal(p$burnIn, list(generations = 10, traitEvolution = 0.05))
   expect_error(createCompletePar(burnIn = list(generations = 0, traitEvolution = 0.05)), "burnIn$generations", fixed = TRUE)
   expect_error(createCompletePar(burnIn = 1000), "burnIn")
-  # parameter lists stored by runPhylosimAnalysis() have "NULL" for NULL
-  expect_null(createCompletePar(burnIn = "NULL")$burnIn)
   expect_error(createCompletePar(burnIn = list(generations = 10, specRate = 2)), "burnIn")
   expect_error(createCompletePar(burnIn = list(generations = 10, traitEvolution = 2)), "burnIn$traitEvolution", fixed = TRUE)
   expect_message(createCompletePar(generations = 100, burnIn = list(generations = 100, traitEvolution = 0.05)), "never used")

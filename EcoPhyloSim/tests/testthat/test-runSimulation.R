@@ -65,7 +65,7 @@ test_that("runSimulation shows progress only on request (#221)", {
 
 test_that("runSimulation stops early at a time limit (#221)", {
   skip_on_cran()
-  par <- createCompletePar(x = 20, y = 20, generations = 100, specRate = 2, seed = 1)
+  par <- createCompletePar(x = 20, y = 20, generations = 100, specRate = 2, seed = 1, calculateSummaries = TRUE)
   simu <- runSimulation(par)
   # the C++ run checks for interrupts and time limits, so it stops early with the time limit error
   set.seed(2)
@@ -77,7 +77,7 @@ test_that("runSimulation stops early at a time limit (#221)", {
   expect_identical(res, gettext("reached elapsed time limit", domain = "R"))
   expect_lt(time, 3)
   expect_identical(.Random.seed, seed)
-  expect_identical(runSimulation(par)$Output, simu$Output)
+  expect_identical(runSimulation(par)$Output, simu$Output) # also the summaries, independent of R's random state (#135)
 })
 
 test_that("runSimulationBatch(progress = FALSE) is silent (#212)", {

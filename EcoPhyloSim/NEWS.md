@@ -2,7 +2,7 @@
 
 ## Changes
 
-* The ABC functions deprecated in 0.3.3 were removed: `runPhylosimAnalysis()`, `chunkwiseCalculateSummaries()`, `chunkwiseCleanup()`, `combineChunks()`, `prepareForAnalysis()`, `extractParams()`, `rejectionSample()` and `rejectionSamplePhylosimAnalysis()`, and the internal `summaryRedRF()` and `summaryRedsaABC()`; abctools, ranger, data.table and gtools are no longer in Suggests. Use `simulateReferenceTable()` with the packages abc or abcrf instead (#206).
+* The ABC functions deprecated in 0.3.3 were removed: `runPhylosimAnalysis()`, `chunkwiseCalculateSummaries()`, `chunkwiseCleanup()`, `combineChunks()`, `prepareForAnalysis()`, `extractParams()`, `rejectionSample()` and `rejectionSamplePhylosimAnalysis()`, and the internal `summaryRedRF()` and `summaryRedsaABC()`; abctools, ranger, data.table and gtools are no longer in Suggests, and `createCompletePar()` no longer accepts the parameter lists saved by these functions (with `burnIn = "NULL"`). Use `simulateReferenceTable()` with the packages abc or abcrf instead (#206).
 * The set "legacy" of summary statistics (`calculateSummaryStatistics(statistics = "legacy")` and `createCompletePar(calculateSummaries = "legacy")`), deprecated in 0.3.3, was removed; spatstat.geom and spatstat.explore, used only by its Clark-Evans index, are no longer imported. Use the descriptive statistics, the default of `calculateSummaryStatistics()` (#203).
 
 # EcoPhyloSim 0.3.3
