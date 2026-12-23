@@ -8,7 +8,7 @@ rac(simu, which.result = NULL, plot = TRUE, type = "line",
   title = "RAC")
 }
 \arguments{
-\item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}; only the species matrices (\code{specMat}) are used.}
+\item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}; only the species matrices (\code{specMat}) and the recorded generations are used.}
 
 \item{which.result}{Integer or integer vector, determines which results should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used. With several results, e.g. \code{c(18, 19, 20)}, or "all", these results are shown in one plot (see 'Details').}
 

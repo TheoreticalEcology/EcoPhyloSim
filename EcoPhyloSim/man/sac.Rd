@@ -8,7 +8,7 @@ sac(simu, which.result = NULL, plotSize = NULL, nPlots = 50,
   plot = TRUE, title = "SAC", nested = FALSE, size, rep)
 }
 \arguments{
-\item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}; only the species matrices (\code{specMat}) are used.}
+\item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}; only the species matrices (\code{specMat}) and the recorded generations are used.}
 
 \item{which.result}{Integer or integer vector, determines which results should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used. With several results, e.g. \code{c(18, 19, 20)}, or "all", these results are shown in one plot (see 'Details').}
 
@@ -25,7 +25,7 @@ sac(simu, which.result = NULL, plotSize = NULL, nPlots = 50,
 \item{size, rep}{Deprecated names of \code{plotSize} and \code{nPlots}.}
 }
 \value{
-A data frame with the columns \code{result} (the name of the result in \code{simu$Output}, e.g. "gen1000"), \code{generation}, \code{size} (the plot area, plotSize^2), \code{sr.Mean} (the mean species richness) and \code{sr.UpperCI}, \code{sr.LowerCI} (its 95\% and 5\% quantiles); with several results, the rows of all results. Returned invisibly if \code{plot = TRUE}. In version 0.3.3, \code{result} was missing and \code{generation} was only added for several results.
+A data frame with the columns \code{result} (the name of the result in \code{simu$Output}, e.g. "gen1000"), \code{generation}, \code{size} (the plot area, plotSize^2), \code{sr.Mean} (the mean species richness) and \code{sr.UpperCI}, \code{sr.LowerCI} (the 95\% and 5\% quantiles of the species richness across the subplots); with several results, the rows of all results. Returned invisibly if \code{plot = TRUE}. In version 0.3.3, \code{result} was missing and \code{generation} was only added for several results.
 }
 \description{
 Plots the species area curve of a simulation result, the mean number of species in square subplots as a function of their area, and returns its values.

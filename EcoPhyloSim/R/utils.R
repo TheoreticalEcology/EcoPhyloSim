@@ -3,7 +3,7 @@
 #' @param simu A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}.
 #' @param which.result Integer or integer vector, the results (recorded generations) to use; by default (NULL), the last result; "all" uses all results.
 #' @param sim Deprecated name of \code{simu}.
-#' @return For one result, a vector of the species IDs; for several results, a data frame with the columns \code{result} (the name of the result in \code{simu$Output}, e.g. "gen1000"), \code{generation} and \code{species}.
+#' @return For one result, a vector of the species IDs; for several results, a data frame with the columns \code{result} (the name of the result in \code{simu$Output}, e.g. "gen1000"), \code{generation} and \code{species}. In version 0.3.3, \code{result} was missing.
 #' @family species and traits
 #' @example inst/examples/utils-getSpecies-help.R
 #' @export
