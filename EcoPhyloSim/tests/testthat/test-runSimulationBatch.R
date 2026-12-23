@@ -155,3 +155,32 @@ test_that("runSimulationBatch() checks which.result before the simulations run (
   expect_error(runSimulationBatch(data.frame(specRate = 1), list(x = 10, y = 10, generations = 20),
                                   statistics = "richness", which.result = 3), "which.result")
 })
+
+test_that("runSimulationBatch(onError = \"NA\") keeps the other simulations if one fails (#158)", {
+  p <- createCompletePar(x = 10, y = 10, generations = 10, seed = 1)
+  bad <- p
+  bad$x <- 0
+  # invalid parameter sets stop the call before the first simulation, also with onError = "NA"
+  expect_error(runSimulationBatch(list(p, bad, p), onError = "NA", progress = FALSE), "Must be >= 1")
+  real <- runSimulation
+  local_mocked_bindings(runSimulation = function(par, progress = TRUE) {
+    if (par$seed == 2) stop("simulation failed")
+    real(par, progress)
+  })
+  pars <- lapply(1:3, function(s) createCompletePar(x = 10, y = 10, generations = 10, seed = s))
+  expect_error(runSimulationBatch(pars, progress = FALSE), "simulation failed")
+  expect_warning(out <- runSimulationBatch(pars, onError = "NA", progress = FALSE), "1 of 3 simulations failed")
+  expect_s3_class(out, "EcoPhyloSimList")
+  expect_length(out, 3)
+  expect_s3_class(out[[1]], "EcoPhyloSim")
+  expect_true(is.na(out[[2]]))
+  expect_match(attr(out[[2]], "error"), "simulation failed")
+  skip_on_cran() # starts a cluster; the workers do not see the mock, so the statistics fail instead
+  # the workers load the installed package, which is the one tested only in R CMD check (not with load_all)
+  skip_if_not(file.exists(file.path(find.package("EcoPhyloSim"), "Meta", "package.rds")), "EcoPhyloSim is not installed")
+  stat <- function(simu) if (simu$Model$seed == 2) stop("statistics failed") else c(S = 1)
+  expect_warning(tab <- runSimulationBatch(pars, statistics = stat, parallel = 1, onError = "NA", progress = FALSE),
+                 "1 of 3 simulations failed")
+  expect_equal(tab$S, c(1, NA, 1))
+  expect_match(tab$error[2], "statistics failed")
+})
