@@ -45,14 +45,14 @@ the focal cell, on a torus.
 An individual counts as dead if its cell was replaced at least once until the
 next recorded generation, i.e., if the individual in the cell at the next
 recorded generation was born after the census (see \code{birthMat} in
-\code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}). Simulations from earlier versions
-have no \code{birthMat}; for them, deaths are detected by a change of
-\code{traitMat}, which misses replacements by offspring with the same trait,
-e.g., with \code{traitEvolution[1] = 0}, and counts a trait jump at speciation
-as a death. On average, a cell is replaced about once
-per generation, so the recorded generations should be consecutive, e.g.,
-\code{generations = 10000:10010} (for the number of generations needed, see
-\code{negativeDDKernel} and \code{burnIn} in \code{\link{createCompletePar}}).
+\code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}). On average, a cell is replaced
+about once per generation, so the recorded generations should be consecutive,
+e.g., \code{generations = 10000:10010} (for the number of generations needed,
+see \code{negativeDDKernel} and \code{burnIn} in \code{\link{createCompletePar}}).
+Simulations from earlier versions have no \code{birthMat}; for them, deaths are
+detected by a change of \code{traitMat}, which misses replacements by offspring
+with the same trait, e.g., with \code{traitEvolution[1] = 0}, and counts a trait
+jump at speciation as a death.
 
 With the default \code{negativeDDKernel = "absolute"} (see
 \code{\link{createCompletePar}}), density dependence acts through the

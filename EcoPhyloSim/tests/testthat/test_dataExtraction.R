@@ -113,7 +113,7 @@ test_that("getMortalityData uses the traits for simulations without birthMat (#2
   expect_warning(getMortalityData(mixed), "birth generations")
 })
 
-test_that("getMortalityData works with lists and needs two recorded generations", {
+test_that("getMortalityData works with lists and needs two recorded generations and traits", {
   lst <- getMortalityData(list(a = simu, b = simu))
   expect_equal(names(lst)[1], "run")
   expect_equal(lst$run, rep(c("a", "b"), each = 600))
@@ -122,6 +122,9 @@ test_that("getMortalityData works with lists and needs two recorded generations"
   expect_error(getMortalityData(one), "two recorded generations")
   expect_error(getMortalityData(5), "PhyloSim object")
   expect_error(getMortalityData(list()), "PhyloSim object")
+  neutral <- NeutralMod(x = 10, y = 10, generations = c(10, 11), seed = 1, progress = FALSE)
+  expect_error(getMortalityData(neutral), "no birth generations and no traits")
+  expect_error(getMortalityData(list(simu, neutral)), "no birth generations and no traits")
 })
 
 test_that("getAverageTraits gives one row per species for both orderings (#200)", {
