@@ -158,7 +158,8 @@ str(simu$Output[[1]], max.level = 1)
 
 ## Several simulations
 
-`runSimulationBatch()` runs a list of parameter sets, optionally in parallel, and returns an object of
+`runSimulationBatch()` runs several parameter sets (a list, or a data frame with one
+row per simulation), optionally in parallel, and returns an object of
 class `EcoPhyloSimList`, which is essentially a list of `EcoPhyloSim` objects. In the
 following example, two slightly different parameter sets are run one after
 the other; for larger batches, `parallel = 2` runs them on two cores.
