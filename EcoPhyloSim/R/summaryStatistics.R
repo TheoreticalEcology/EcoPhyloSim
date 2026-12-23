@@ -20,7 +20,7 @@
 #'
 #' If \code{calculateSummaries = TRUE} in \code{\link{createCompletePar}}, \code{\link{runSimulation}} stores the descriptive statistics of the last result in its element \code{summaries} of \code{$Output}.
 #' @return A data frame with one row per result: the name of the result in \code{$Output} (\code{result}), its \code{generation}, and one column per statistic.
-#' @seealso \code{summary()} of a simulation (see \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}) for a short overview, and \code{\link{simulateReferenceTable}} for the statistics of many simulations.
+#' @seealso \code{summary()} of a simulation (see \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}) for a short overview, and \code{\link{runSimulationBatch}} with \code{statistics} for the statistics of many simulations.
 #' @family summary statistics
 #' @example /inst/examples/summaryStatistics-help.R
 #' @export

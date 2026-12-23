@@ -116,7 +116,6 @@ Other simulation:
 \code{\link[=NeutralMod]{NeutralMod()}},
 \code{\link[=createEcoPhyloSimList]{createEcoPhyloSimList()}},
 \code{\link[=runSimulation]{runSimulation()}},
-\code{\link[=runSimulationBatch]{runSimulationBatch()}},
-\code{\link[=simulateReferenceTable]{simulateReferenceTable()}}
+\code{\link[=runSimulationBatch]{runSimulationBatch()}}
 }
 \concept{simulation}

@@ -50,8 +50,8 @@ spatialAggregation(local, which.result = "all", distances = 1:3)
 Other summary statistics:
 \code{\link[=calculateSummaryStatistics]{calculateSummaryStatistics()}},
 \code{\link[=collessImbalance]{collessImbalance()}},
+\code{\link[=runSimulationBatch]{runSimulationBatch()}},
 \code{\link[=sadFit]{sadFit()}},
-\code{\link[=simulateReferenceTable]{simulateReferenceTable()}},
 \code{\link[=specRich]{specRich()}}
 }
 \concept{summary statistics}

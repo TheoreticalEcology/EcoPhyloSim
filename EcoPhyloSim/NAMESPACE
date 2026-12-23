@@ -42,7 +42,6 @@ export(runSimulation)
 export(runSimulationBatch)
 export(sac)
 export(sadFit)
-export(simulateReferenceTable)
 export(spatialAggregation)
 export(specRich)
 export(traitDispersion)
@@ -80,7 +79,6 @@ importFrom(stats,
   dist,
   ecdf,
   median,
-  na.omit,
   quantile,
   rmultinom,
   sd,

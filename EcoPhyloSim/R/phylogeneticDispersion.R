@@ -182,7 +182,7 @@ phylogeneticDispersion <- function(simu, which.result = NULL, plotSize = 10, nPl
 .neutralSes <- function(simu, gens, step1, nSim, nullSimu, parallel) {
   ses <- .sesAt(gens, step1)
   if (is.null(nullSimu)) {
-    per <- runSimulationBatch(.neutralPars(simu, gens, nSim), parallel = parallel, strip = .seeded(ses), progress = FALSE)
+    per <- .runBatch(.neutralPars(simu, gens, nSim), fun = .seeded(ses), parallel = parallel, progress = FALSE)
   } else {
     if (.isSimu(nullSimu)) nullSimu <- list(nullSimu)
     if (!is.list(nullSimu) || !length(nullSimu) || !all(vapply(nullSimu, .isSimu, logical(1))))

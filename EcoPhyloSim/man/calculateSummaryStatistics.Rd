@@ -52,12 +52,12 @@ calculateSummaryStatistics(simu, which.result = "all")
 calculateSummaryStatistics(simu, statistics = c("richness", "corTraitEnv"))
 }
 \seealso{
-\code{summary()} of a simulation (see \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}) for a short overview, and \code{\link{simulateReferenceTable}} for the statistics of many simulations.
+\code{summary()} of a simulation (see \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}) for a short overview, and \code{\link{runSimulationBatch}} with \code{statistics} for the statistics of many simulations.
 
 Other summary statistics:
 \code{\link[=collessImbalance]{collessImbalance()}},
+\code{\link[=runSimulationBatch]{runSimulationBatch()}},
 \code{\link[=sadFit]{sadFit()}},
-\code{\link[=simulateReferenceTable]{simulateReferenceTable()}},
 \code{\link[=spatialAggregation]{spatialAggregation()}},
 \code{\link[=specRich]{specRich()}}
 }

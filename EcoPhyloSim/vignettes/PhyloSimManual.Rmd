@@ -171,7 +171,9 @@ pars2 <- createCompletePar(x = 50, y = 50, dispersal = 1, generations = 1000,
 simuBatch <- runSimulationBatch(list(pars1, pars2), parallel = FALSE)
 ```
 
-The single simulations can be accessed by indexing, e.g. `simuBatch[[1]]`.
+The single simulations can be accessed by indexing, e.g. `simuBatch[[1]]`. With
+`statistics`, `runSimulationBatch()` returns a table of summary statistics
+instead (see "A reference table of simulations" below).
 
 ```{r runfig, echo = FALSE, out.width = "80%", fig.cap = "Functions (boxes) and objects (ellipses) to run simulations. A single EcoPhyloSim object is taken from an EcoPhyloSimList by indexing."}
 knitr::include_graphics("runsimulation.svg")
@@ -516,12 +518,13 @@ reach equilibrium.
 
 ## A reference table of simulations
 
-`simulateReferenceTable()` runs one simulation for each row of a data frame of
-parameters, e.g. values drawn from a prior, and returns the parameters together
-with the summary statistics of each simulation. The seeds are drawn from R's
-random number generator, so `set.seed()` makes the table reproducible, also
-with `parallel`; each row can be rerun with its `seed`. `statistics` also takes
-a function of a simulation, e.g. to use other statistics or raw outputs.
+`runSimulationBatch()` with a data frame of parameters runs one simulation for
+each row, e.g. values drawn from a prior, and with `statistics` returns the
+parameters together with the summary statistics of each simulation. The seeds
+are drawn from R's random number generator, so `set.seed()` makes the table
+reproducible, also with `parallel`; each row can be rerun with its `seed`.
+`statistics` also takes a function of a simulation, e.g. to use other
+statistics or raw outputs, and `saveSimulations` keeps the simulations on disk.
 
 ```{r abc, eval = FALSE}
 set.seed(1)
@@ -530,7 +533,8 @@ prior <- data.frame(specRate = runif(n, 0.5, 8), negativeDD = runif(n, 0, 1),
                     environment = runif(n, 0, 1))
 # runs long enough to reach equilibrium (see the vignette "EcoPhyloSim model")
 fixed <- list(x = 50, y = 50, dispersal = 1, generations = 50000)
-ref <- simulateReferenceTable(prior, fixed, parallel = 2)
+ref <- runSimulationBatch(prior, fixed, statistics = "descriptive", onError = "NA",
+                          parallel = 2)
 ```
 
 Such tables need thousands of simulations, each run to equilibrium, so they take
@@ -563,7 +567,7 @@ likelihood estimation) [@cranmer2020]. They can learn informative summaries
 from high-dimensional outputs, and a network trained once can be applied to new
 data sets without new simulations (amortized inference). Python libraries such
 as sbi [@tejero2020] and BayesFlow [@radev2023] implement these methods; the
-training data can be produced with `simulateReferenceTable()`, whose
+training data can be produced with `runSimulationBatch()`, whose
 `statistics` can also be a function that returns raw outputs (as list columns
 of a data frame), and exported from R.
 

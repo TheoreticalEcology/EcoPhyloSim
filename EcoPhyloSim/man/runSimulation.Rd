@@ -44,7 +44,6 @@ Other simulation:
 \code{\link[=NeutralMod]{NeutralMod()}},
 \code{\link[=createCompletePar]{createCompletePar()}},
 \code{\link[=createEcoPhyloSimList]{createEcoPhyloSimList()}},
-\code{\link[=runSimulationBatch]{runSimulationBatch()}},
-\code{\link[=simulateReferenceTable]{simulateReferenceTable()}}
+\code{\link[=runSimulationBatch]{runSimulationBatch()}}
 }
 \concept{simulation}

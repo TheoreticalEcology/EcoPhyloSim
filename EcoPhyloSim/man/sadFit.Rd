@@ -49,7 +49,7 @@ fits2[fits2$model == "logseries", ]
 Other summary statistics:
 \code{\link[=calculateSummaryStatistics]{calculateSummaryStatistics()}},
 \code{\link[=collessImbalance]{collessImbalance()}},
-\code{\link[=simulateReferenceTable]{simulateReferenceTable()}},
+\code{\link[=runSimulationBatch]{runSimulationBatch()}},
 \code{\link[=spatialAggregation]{spatialAggregation()}},
 \code{\link[=specRich]{specRich()}}
 }
