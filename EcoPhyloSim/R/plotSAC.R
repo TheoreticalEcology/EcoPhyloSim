@@ -103,9 +103,7 @@ sac <- function(simu, which.result = NULL, plotSize = NULL, nPlots = 50, plot = 
       }
     }
   }
-  # columns result and generation first, also for one result (section 2 of #212)
-  id <- data.frame(result = .resultNames(simu, simulations), generation = modelGenerations(simu$Model)[simulations])
-  out <- .bindRows(tables, id = id)
+  out <- .bindRows(tables, id = .resultId(simu, simulations))
   if (plot) invisible(out) else out
 }
 

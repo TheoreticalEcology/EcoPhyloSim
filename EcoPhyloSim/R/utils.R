@@ -81,11 +81,15 @@ getSpeciesTraits <- function (simu, speciesID, which.result = NULL, sim, whichRu
   }
 }
 
-# applies fun to the selected results and binds the data frames, with the columns result (name in
-# $Output) and generation first, also for one result (section 2 of #212)
+# columns result (name in $Output) and generation, one row per selected result, to put first in the
+# data frames of analysis functions, also for one result (section 2 of #212)
+.resultId <- function(simu, results) {
+  data.frame(result = .resultNames(simu, results), generation = modelGenerations(simu$Model)[results])
+}
+
+# applies fun to the selected results and binds the data frames, with the columns of .resultId() first
 .perResult <- function(simu, results, fun) {
-  id <- data.frame(result = .resultNames(simu, results), generation = modelGenerations(simu$Model)[results])
-  .bindRows(lapply(results, function(i) fun(simu$Output[[i]])), id = id)
+  .bindRows(lapply(results, function(i) fun(simu$Output[[i]])), id = .resultId(simu, results))
 }
 
 # Internal helper: removes extinct tips as ape::drop.fossil(), but with root-to-tip
