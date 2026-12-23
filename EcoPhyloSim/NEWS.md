@@ -1,6 +1,6 @@
 # EcoPhyloSim (development version)
 
-* `rac()` and `sac()` return the columns `result` and `generation` first, also for a single result, as `calculateSummaryStatistics()` and the other functions that return a data frame. Before, `result` was missing and `generation` was only added for several results; code that selects columns by position must be adapted (#202).
+* `rac()` and `sac()` return the columns `result` and `generation` first, also for a single result, as `calculateSummaryStatistics()` does; so does `getSpecies()` for several results. Before, `result` was missing, and `rac()` and `sac()` added `generation` only for several results; code that selects columns by position must be adapted (#202).
 
 # EcoPhyloSim 0.3.3
 

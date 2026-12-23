@@ -14,7 +14,7 @@ getSpecies(simu, which.result = NULL, sim)
 \item{sim}{Deprecated name of \code{simu}.}
 }
 \value{
-For one result, a vector of the species IDs; for several results, a data frame with the columns \code{generation} and \code{species}.
+For one result, a vector of the species IDs; for several results, a data frame with the columns \code{result} (the name of the result in \code{simu$Output}, e.g. "gen1000"), \code{generation} and \code{species}.
 }
 \description{
 Extracts the IDs of the species present in a result of a simulation.

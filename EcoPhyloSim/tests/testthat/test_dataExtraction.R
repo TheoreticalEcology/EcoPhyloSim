@@ -80,7 +80,10 @@ test_that("getSpecies() and getSpeciesTraits() use the last result by default (#
   s <- quietSimulation(x = 20, y = 20, dispersal = 1, generations = c(100, 200), specRate = 2, seed = 1)
   expect_setequal(getSpecies(s), unique(as.vector(s$Output[[2]]$specMat)))
   all <- getSpecies(s, which.result = "all")
+  expect_named(all, c("result", "generation", "species")) # #202
+  expect_equal(unique(all$result), c("gen100", "gen200"))
   expect_equal(unique(all$generation), c(100, 200))
+  expect_equal(all$species[all$generation == 200], getSpecies(s))
   expect_warning(old <- getSpecies(sim = s), "deprecated")
   expect_equal(old, getSpecies(s))
   sp <- getSpecies(s)[1]
