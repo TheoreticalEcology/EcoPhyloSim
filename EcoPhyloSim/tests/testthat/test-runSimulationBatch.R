@@ -67,7 +67,7 @@ test_that("runSimulationBatch(saveSimulations) saves each simulation and does no
 
 test_that("runSimulationBatch() checks parameters and statistics before the simulations run (#203, #206)", {
   local_mocked_bindings(.runBatch = function(...) stop("simulations ran"))
-  expect_error(runSimulationBatch(data.frame(x = 10), statistics = "legacy"), "statistics")
+  expect_error(runSimulationBatch(data.frame(x = 10), statistics = "legacy"), "subset")
   expect_error(runSimulationBatch(data.frame(specRate = c(1, -1)), statistics = "richness"), "specRate")
   pars <- list(createCompletePar(x = 10, y = 10), createCompletePar(x = 10, y = 10))
   pars[[2]]$specRate <- -1
@@ -117,12 +117,22 @@ test_that("runSimulationBatch() keeps the rows, files and simulations of failed 
                                             statistics = function(simu) stop("boom"), onError = "NA",
                                             progress = FALSE), "2 of 2")
   expect_named(none, c("specRate", "seed", "error"))
+  local_mocked_bindings(runSimulation = function(...) stop("simulation failed"))
+  expect_warning(none <- runSimulationBatch(prior, list(x = 10, y = 10, generations = 20), statistics = "richness",
+                                            onError = "NA", progress = FALSE), "2 of 2")
+  expect_named(none, c("specRate", "seed", "error", "result", "generation", "richness"))
+  local_mocked_bindings(runSimulation = real)
   # statistics that return no values fail with a clear message
   expect_error(runSimulationBatch(prior[1, , drop = FALSE], list(x = 10, y = 10, generations = 20),
                                   statistics = function(simu) NULL, progress = FALSE), "no values")
   expect_error(runSimulationBatch(prior[1, , drop = FALSE], list(x = 10, y = 10, generations = 20),
                                   statistics = function(simu) data.frame(a = numeric(0)), progress = FALSE),
                "no values")
+  # as do unnamed values and names of other columns of the table
+  expect_error(runSimulationBatch(prior[1, , drop = FALSE], list(x = 10, y = 10, generations = 20),
+                                  statistics = specRich, progress = FALSE), "named")
+  expect_error(runSimulationBatch(prior[1, , drop = FALSE], list(x = 10, y = 10, generations = 20),
+                                  statistics = function(simu) c(seed = 1), progress = FALSE), "other columns.*seed")
 })
 
 test_that("runSimulationBatch() returns a list if the statistics cannot be combined (#206)", {
@@ -183,4 +193,32 @@ test_that("runSimulationBatch(onError = \"NA\") keeps the other simulations if o
                  "1 of 3 simulations failed")
   expect_equal(tab$S, c(1, NA, 1))
   expect_match(tab$error[2], "statistics failed")
+})
+
+test_that("runSimulationBatch() gives the messages about each parameter set once (#206)", {
+  fixed <- list(x = 10, y = 10, generations = 20, environment = 0.5, nicheWidth = 5)
+  count <- function(pars, ...) length(testthat::capture_messages(runSimulationBatch(pars, ..., progress = FALSE)))
+  expect_equal(count(data.frame(specRate = 1:2), fixed = fixed), 2)
+  pars <- suppressMessages(lapply(1:2, function(s) do.call(createCompletePar, c(fixed, seed = s))))
+  expect_equal(count(pars), 2)
+})
+
+test_that("runSimulationBatch() gives the same table and files in parallel, and stops the workers (#206)", {
+  skip_on_cran() # starts a cluster
+  skip_if_not(file.exists(file.path(find.package("EcoPhyloSim"), "Meta", "package.rds")), "EcoPhyloSim is not installed")
+  dir <- tempfile()
+  on.exit(unlink(dir, recursive = TRUE), add = TRUE)
+  prior <- data.frame(specRate = 1:3)
+  fixed <- list(x = 10, y = 10, generations = 20)
+  run <- function(...) {
+    set.seed(1)
+    runSimulationBatch(prior, fixed, progress = FALSE, ...)
+  }
+  connections <- nrow(showConnections())
+  tab <- run(statistics = "descriptive", parallel = 2, saveSimulations = dir)
+  expect_identical(tab[names(tab) != "file"], run(statistics = "descriptive"))
+  expect_equal(vapply(tab$file, function(f) specRich(readRDS(f)), 1, USE.NAMES = FALSE), tab$richness)
+  expect_error(run(statistics = function(simu) stop("boom"), parallel = 2), "boom")
+  expect_equal(nrow(showConnections()), connections)
+  expect_equal(unlist(foreach::`%dopar%`(foreach::foreach(i = 1:2), i)), 1:2) # not the stopped cluster
 })

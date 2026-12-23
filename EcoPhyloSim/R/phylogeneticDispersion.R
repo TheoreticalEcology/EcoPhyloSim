@@ -214,7 +214,7 @@ phylogeneticDispersion <- function(simu, which.result = NULL, plotSize = 10, nPl
   })
 }
 
-# f with R's random numbers set to the seed of the simulation, so that the plots do not depend on the core
+# f with R's random numbers set to the seed of the simulation, so that the results do not depend on the core
 .seeded <- function(f) {
   force(f)
   function(ns) {

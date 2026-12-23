@@ -526,6 +526,8 @@ are drawn from R's random number generator, so `set.seed()` makes the table
 reproducible, also with `parallel`; each row can be rerun with its `seed`.
 `statistics` also takes a function of a simulation, e.g. to use other
 statistics or raw outputs, and `saveSimulations` keeps the simulations on disk.
+With `onError = "NA"`, a failed simulation does not stop the run, but gives a row
+with `NA` statistics and the message in the column `error`.
 
 ```{r abc, eval = FALSE}
 set.seed(1)
