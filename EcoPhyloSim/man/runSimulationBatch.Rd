@@ -23,7 +23,7 @@ runSimulationBatch(pars, fixed = list(), statistics = NULL,
 
 \item{parallel}{FALSE (default) for sequential runs, or an integer giving the number of cores used for parallel computing. If parallel = TRUE or "auto", n-1 cores are used.}
 
-\item{onError}{"stop" (default) to stop with an error if a simulation fails (sequential runs finish the remaining simulations first), or "NA" to keep going, with a warning that lists the failed simulations: without \code{statistics}, a failed simulation is NA with the error message as attribute "error"; with \code{statistics}, its row has the error message in the column \code{error} and NA statistics. Errors in \code{statistics} count as failures of the simulation.}
+\item{onError}{"stop" (default) to stop with an error if a simulation fails (after the remaining simulations have finished), or "NA" to keep going, with a warning that lists the failed simulations: without \code{statistics}, a failed simulation is NA with the error message as attribute "error"; with \code{statistics}, its row has the error message in the column \code{error} and NA statistics. Errors in \code{statistics} count as failures of the simulation.}
 
 \item{progress}{Logical, if TRUE (default), reports the start and the total runtime as messages and, for sequential runs in interactive sessions (not while knitting a document), shows a progress bar over the simulations.}
 }
