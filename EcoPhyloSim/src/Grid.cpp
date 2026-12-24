@@ -260,6 +260,7 @@ void GlobalEnvironment::reproduce(unsigned int generation) {
             m_Individuals[x_coordinate][y_coordinate].reportDeath(generation);
 
             m_Individuals[x_coordinate][y_coordinate] = m_Individuals[x_parent][y_parent]; // overloaded operator, copy !
+            m_Individuals[x_coordinate][y_coordinate].m_BirthGeneration = generation;
             // report birth and evolve is NOT automatic
             m_Individuals[x_coordinate][y_coordinate].evolve(m_traitEvolution, m_traitPull);
         }
@@ -415,6 +416,7 @@ void GlobalEnvironment::reproduce(unsigned int generation) {
             y_parent = parents[new_parent].second;
 
             m_Individuals[x_coordinate][y_coordinate] = m_Individuals[x_parent][y_parent];  // overloaded operator, deep copy ! 
+            m_Individuals[x_coordinate][y_coordinate].m_BirthGeneration = generation;
 
 
             // TODO: old comment was: 'report birth and evolve is automatic' -> this is wrong, neither evolve nor report birth are automatic. Evolve is below, what about report birth
@@ -565,6 +567,7 @@ void LocalEnvironment::reproduce(unsigned int generation) {
         y_parent = parentY(new_parent);
 
         m_Individuals[x_coordinate][y_coordinate] = m_Individuals[x_parent][y_parent];  // overloaded operator, deep copy ! // report birth and evolve is automatic
+        m_Individuals[x_coordinate][y_coordinate].m_BirthGeneration = generation;
 
         m_Individuals[x_coordinate][y_coordinate].evolve(m_traitEvolution, m_traitPull);
 

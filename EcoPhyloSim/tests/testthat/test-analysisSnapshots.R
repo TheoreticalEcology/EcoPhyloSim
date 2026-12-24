@@ -21,13 +21,13 @@ test_that("outputs of the analysis functions are numerically unchanged", {
   traits <- getAverageTraits(simu, which.result = 2, orderPhylo = TRUE) # orderPhylo = FALSE changes with #200
   seeded <- function(expr) {set.seed(1); values(expr)}
   out <- list(
-    rac = values(rac(simu, which.result = 2, plot = FALSE)),
-    racFirst = values(rac(simu, which.result = 1, plot = FALSE)),
+    rac = values(rac(simu, which.result = 2, plot = FALSE)[-(1:2)]), # without result and generation (#202)
+    racFirst = values(rac(simu, which.result = 1, plot = FALSE)[-(1:2)]),
     summaryStatistics = values(calculateSummaryStatistics(simu, which.result = 2)[-(1:2)]), # descriptive set; the legacy set was removed (#203)
     colless = collessImbalance(simu, which.result = 2), # the other numbers of summary() are in summaryStatistics
     averageTraits = c(as.numeric(rownames(traits)), values(traits[c("env", "envTrait", "compTrait", "neutralTrait")])),
     speciesTraits = values(getSpeciesTraits(simu, speciesID = 360, which.result = 2)), # 13 individuals
-    sac = seeded(sac(simu, which.result = 2, plotSize = c(2, 5, 10), nPlots = 10, plot = FALSE)),
+    sac = seeded(sac(simu, which.result = 2, plotSize = c(2, 5, 10), nPlots = 10, plot = FALSE)[-(1:2)]),
     # since #204, nullModel() is phylogeneticDispersion()$p; its options abundance = TRUE and fun = "pd",
     # and the types "PhylPool" and "SamplePool" of calculatePhylogeneticDispersion(), were removed
     nullModel = seeded(suppressWarnings(nullModel(simu, which.result = 2, plotSize = 5, nPlots = 10,

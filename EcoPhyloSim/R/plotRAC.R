@@ -1,12 +1,12 @@
 #' @title Rank Abundance Curve
 #' @description Plots the rank abundance curve of a simulation result and returns the ranked abundances.
-#' @param simu A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}; only the species matrices (\code{specMat}) are used.
+#' @param simu A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}; only the species matrices (\code{specMat}) and the recorded generations are used.
 #' @param which.result Integer or integer vector, determines which results should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used. With several results, e.g. \code{c(18, 19, 20)}, or "all", these results are shown in one plot (see 'Details').
 #' @param plot Logical, whether to plot the RAC (default TRUE). Before version 0.3.3, \code{plot} gave the type of plot; \code{plot = "line"} or \code{"bar"} still works with a deprecation warning.
 #' @param type Type of plot, "line" (default) or "bar" (only for a single result).
 #' @param title String, determining the title of the plot.
 #' @details Each species is given a rank according to their abundance (highest = rank 1). Then the species' abundance is plotted in dependency of their rank. It can be used as an indicator for the amount of equally abundant species a community can support. \cr\cr If which.result = "all" or contains several results, these results are shown in one plot. The colors of the lines are plotted as a gradient from blue (first results) to red (end result).
-#' @return A data frame containing the ranked abundances, sorted by ascending rank; with several results, the rows of all results with a column \code{generation}. Returned invisibly if \code{plot = TRUE}.
+#' @return A data frame with the columns \code{result} (the name of the result in \code{simu$Output}, e.g. "gen1000"), \code{generation}, \code{Rank}, \code{Abundance} and \code{Species}, sorted by ascending rank within each result; with several results, the rows of all results. Returned invisibly if \code{plot = TRUE}. In version 0.3.3, \code{result} was missing and \code{generation} was only added for several results.
 #' @seealso \code{\link{sac}} for the species area curve.
 #' @family plots
 #' @example inst/examples/plotRAC-help.R
@@ -65,8 +65,7 @@ rac <- function(simu, which.result = NULL, plot = TRUE, type = "line", title = "
       }
     }
   }
-  if (length(simulations) == 1) out <- RAC[[simulations]]
-  else out <- do.call(rbind, lapply(simulations, function(i) cbind(generation = modelGenerations(simu$Model)[i], RAC[[i]])))
+  out <- .bindRows(RAC[simulations], id = .resultId(simu, simulations))
   if (plot) invisible(out) else out
 }
 

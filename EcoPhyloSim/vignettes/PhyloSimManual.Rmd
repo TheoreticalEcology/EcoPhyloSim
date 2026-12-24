@@ -146,6 +146,7 @@ in `generations`, here two. Each of them contains:
 | `specMat` | species of each cell (matrix with $y$ rows and $x$ columns) |
 | `traitMat`, `compMat`, `neutMat` | environmental, competition and neutral trait of each cell |
 | `envMat` | environment of each cell |
+| `birthMat` | generation in which the individual of each cell was born (0 for the initial individuals) |
 | `phylogeny` | phylogeny of the species (class `phylo` of the package ape; 0 if only one species is left) |
 | `phyloTXT` | the phylogeny as Newick text |
 | `summaries` | summary statistics if `calculateSummaries = TRUE`, stored in the element of the last recorded generation only |

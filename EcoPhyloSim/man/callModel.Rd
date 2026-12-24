@@ -156,10 +156,11 @@ A list with one element per entry in \code{runs}, each containing the raw
 simulation output for that generation: \code{Species} (species identity per grid
 cell), \code{EnvTrait} (environmental trait per individual), \code{NeutralTrait}
 (neutral trait per individual), \code{CompetitionTrait} (competition trait per
-individual), \code{Environment} (environmental value per grid cell) and
-\code{Phylogeny} (Newick string). \code{\link{runSimulation}} reshapes and renames
+individual), \code{Environment} (environmental value per grid cell),
+\code{BirthGeneration} (generation of the birth per individual, 0 for the initial
+individuals) and \code{Phylogeny} (Newick string). \code{\link{runSimulation}} reshapes and renames
 these into the final \code{EcoPhyloSim} object (\code{specMat}, \code{traitMat},
-\code{neutMat}, \code{compMat}, \code{envMat}, \code{phylogeny}, \code{phyloTXT}).
+\code{neutMat}, \code{compMat}, \code{envMat}, \code{birthMat}, \code{phylogeny}, \code{phyloTXT}).
 }
 \description{
 Low-level engine that runs the actual PhyloSim simulation. This function is called
