@@ -34,6 +34,7 @@ An object of class "EcoPhyloSim" is the result of a simulation with \code{\link{
 \item{envMat}{matrix of the environment of the cells.}
 \item{compMat}{matrix of the competition traits of the individuals.}
 \item{neutMat}{matrix of the neutral traits of the individuals.}
+\item{birthMat}{matrix of the generations in which the individuals were born, 0 for the individuals from the start of the simulation; used by \code{\link{getMortalityData}}. Missing in simulations from versions up to 0.3.3 and of \code{\link{NeutralMod}}.}
 \item{phylogeny}{the phylogeny, an object of class "phylo" (see \code{\link{runSimulation}} for its time scale and the extinct species it contains), or 0 if the community contains only one species.}
 \item{phyloTXT}{the phylogeny in Newick format.}
 \item{summaries}{for the last result, the summary statistics if \code{calculateSummaries} was set in \code{\link{createCompletePar}} (see \code{\link{calculateSummaryStatistics}}); NA for the other results and without \code{calculateSummaries}.}

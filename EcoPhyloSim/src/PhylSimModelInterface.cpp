@@ -135,10 +135,11 @@ using namespace Rcpp;
 //'   simulation output for that generation: \code{Species} (species identity per grid
 //'   cell), \code{EnvTrait} (environmental trait per individual), \code{NeutralTrait}
 //'   (neutral trait per individual), \code{CompetitionTrait} (competition trait per
-//'   individual), \code{Environment} (environmental value per grid cell) and
-//'   \code{Phylogeny} (Newick string). \code{\link{runSimulation}} reshapes and renames
+//'   individual), \code{Environment} (environmental value per grid cell),
+//'   \code{BirthGeneration} (generation of the birth per individual, 0 for the initial
+//'   individuals) and \code{Phylogeny} (Newick string). \code{\link{runSimulation}} reshapes and renames
 //'   these into the final \code{EcoPhyloSim} object (\code{specMat}, \code{traitMat},
-//'   \code{neutMat}, \code{compMat}, \code{envMat}, \code{phylogeny}, \code{phyloTXT}).
+//'   \code{neutMat}, \code{compMat}, \code{envMat}, \code{birthMat}, \code{phylogeny}, \code{phyloTXT}).
 //' @keywords internal
 // [[Rcpp::export]]
 List callModel(int x, int y, int dispersal, IntegerVector runs, double specRate, bool dens, bool env, bool neutral,
@@ -273,6 +274,7 @@ List callModel(int x, int y, int dispersal, IntegerVector runs, double specRate,
         Rcpp::NumericVector envOut(x * y);
         Rcpp::NumericVector neutralOut(x * y);
         Rcpp::NumericVector compOut(x * y);
+        Rcpp::IntegerVector birthOut(x * y);
         Rcpp::CharacterVector phyloOut = "";
 
 
@@ -299,6 +301,7 @@ List callModel(int x, int y, int dispersal, IntegerVector runs, double specRate,
                     envOut[indCounter] = phylSimModel.m_Global->m_Environment[i * y + j];
                     neutralOut[indCounter] = phylSimModel.m_Global->m_Individuals[i][j].m_NeutralMarker;
                     compOut[indCounter] = phylSimModel.m_Global->m_Individuals[i][j].m_CompetitionMarker;
+                    birthOut[indCounter] = phylSimModel.m_Global->m_Individuals[i][j].m_BirthGeneration;
                     indCounter++;
                 }
             }
@@ -328,6 +331,7 @@ List callModel(int x, int y, int dispersal, IntegerVector runs, double specRate,
                     envOut[indCounter] = phylSimModel.m_Local->m_Environment[i * y + j];
                     neutralOut[indCounter] = phylSimModel.m_Local->m_Individuals[i][j].m_NeutralMarker;
                     compOut[indCounter] = phylSimModel.m_Local->m_Individuals[i][j].m_CompetitionMarker;
+                    birthOut[indCounter] = phylSimModel.m_Local->m_Individuals[i][j].m_BirthGeneration;
                     indCounter++;
                 }
             }
@@ -350,6 +354,7 @@ List callModel(int x, int y, int dispersal, IntegerVector runs, double specRate,
                                                     Rcpp::Named("NeutralTrait") = neutralOut,
                                                     Rcpp::Named("CompetitionTrait") = compOut,
                                                     Rcpp::Named("Environment") = envOut,
+                                                    Rcpp::Named("BirthGeneration") = birthOut,
                                                     Rcpp::Named("Phylogeny") = phyloOut);
 
         outList.push_back(listResults);
