@@ -31,18 +31,12 @@ Imports:
     doParallel,
     picante,
     foreach,
-    spatstat.geom,
-    spatstat.explore,
     vegan,
     checkmate
 Suggests:
     knitr,
     rmarkdown,
     testthat (>= 3.1.7),
-    abctools,
-    ranger,
-    data.table,
-    gtools,
     abc
 LinkingTo: Rcpp (>= 1.0.10)
 Roxygen: list(old_usage = TRUE, markdown = TRUE)

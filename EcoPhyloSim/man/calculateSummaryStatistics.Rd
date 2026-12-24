@@ -12,7 +12,7 @@ calculateSummaryStatistics(simu, which.result = NULL,
 
 \item{which.result}{Integer or integer vector, the results (recorded generations) to use; by default (NULL), the last result; "all" uses all results.}
 
-\item{statistics}{Character, the name of a set of statistics ("descriptive", the default, or "legacy") or a vector of names of statistics of the descriptive set (see Details).}
+\item{statistics}{Character, "descriptive" (the default) for all statistics listed in Details, or a vector of their names.}
 
 \item{strict}{Deprecated. Use \code{complete.cases()} on the returned data frame instead.}
 
@@ -37,25 +37,6 @@ The descriptive set contains the following statistics, which describe the commun
 }
 corTraitEnv is NA without traits (\code{\link{NeutralMod}}), and the phylogenetic statistics and meanSpeciesAge without a phylogeny (one species, or \code{NeutralMod}). For the phylogenetic statistics, the tree contains the extant species, and polytomies are resolved with \code{ape::multi2di(random = FALSE)}. The vignette "EcoPhyloSim model: processes and community patterns" (\code{vignette("ModelDescription", package = "EcoPhyloSim")}) shows how these statistics respond to the processes of the model.
 
-The set "legacy" contains the statistics of versions before 0.3.3 (dispersion is computed differently since 0.3.3, see below); it is deprecated and will be removed in version 0.4 and can only be selected as a whole:
-\describe{
-\item{racAuc}{Area under the Rank Abundance Curve (see \code{\link{rac}}).}
-\item{sacAuc}{Area under the Species Area Curve (see \code{\link{sac}}).}
-\item{alphaDiversity}{Mean local (alpha) species richness.}
-\item{betaDiversity}{Mean beta diversity (see \code{\link[vegan]{betadiver}}).}
-\item{gammaDiversity}{Total species richness of the community.}
-\item{imbalance}{Yule-normalized Colless index of phylogenetic imbalance.}
-\item{dispersion}{Mean standardized effect size of the mean pairwise phylogenetic distance (MPD, not weighted by abundance) of the extant species in 20 plots of 10 x 10 cells (drawn separately from those of alphaDiversity and betaDiversity), compared with null communities drawn from the abundances in the whole grid: the mean of \code{sesMetacommunity} of \code{\link{phylogeneticDispersion}} with \code{null = "metacommunity"} and \code{nRep = 999} (since version 0.3.3; before, \code{\link[picante]{ses.mpd}} with \code{null.model = "taxa.labels"}). It is meant for comparing simulations, not as a test for phylogenetic clustering (see \code{phylogeneticDispersion()}).}
-\item{gammaStatistics}{Gamma statistic (see \code{\link[ape]{gammaStat}}) testing for deviation from a constant diversification rate.}
-\item{meanEdgeLength}{Mean branch length of the phylogeny (formerly meanNodeAge).}
-\item{varPart_1}{Variance in community composition explained by environment (see \code{\link[vegan]{varpart}}).}
-\item{varPart_2}{Variance in community composition explained by competition (see \code{\link[vegan]{varpart}}).}
-\item{ce}{Clark-Evans index of spatial clustering.}
-\item{nb8}{Index of local species clustering among neighboring grid cells.}
-\item{envSorting}{Share of the variance of the environment across all cells that is explained by species identity, 1 - sum((e - e_s)^2) / sum((e - mean(e))^2), where e is the environment of a cell and e_s the mean environment of the cells occupied by its species. 0 if all species occupy the same mix of environments, 1 if each species occupies a single environmental value; NA if the environment is constant. Without environmental sorting, the expected value is about (S - 1) / (N - 1) for S species in N cells, so it increases with the number of species; with local dispersal, spatial clustering alone gives values above 0.}
-}
-The phylogenetic statistics (imbalance, dispersion, gammaStatistics, meanEdgeLength) use only the extant species; for imbalance and gammaStatistics, polytomies are resolved with \code{ape::multi2di(random = FALSE)}. sacAuc, alphaDiversity, betaDiversity, dispersion, varPart_1 and varPart_2 use random numbers; use \code{set.seed()} for reproducible results (\code{\link{runSimulation}} sets R's seed from the \code{seed} parameter). These six statistics use square plots of fixed size, independent of the grid size (plot sizes 1 to 15 cells for sacAuc, 20 random plots of 10 x 10 cells for the others); on grids with fewer than 15 cells in x or y, they are NA, with a message. On Windows, dispersion is NA, with a message, for trees with more than 23170 extant species (in a binary tree), where the phylogenetic distances cannot be computed.
-
 If \code{calculateSummaries = TRUE} in \code{\link{createCompletePar}}, \code{\link{runSimulation}} stores the descriptive statistics of the last result in its element \code{summaries} of \code{$Output}.
 }
 \examples{
@@ -71,12 +52,12 @@ calculateSummaryStatistics(simu, which.result = "all")
 calculateSummaryStatistics(simu, statistics = c("richness", "corTraitEnv"))
 }
 \seealso{
-\code{summary()} of a simulation (see \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}) for a short overview, and \code{\link{simulateReferenceTable}} for the statistics of many simulations.
+\code{summary()} of a simulation (see \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}) for a short overview, and \code{\link{runSimulationBatch}} with \code{statistics} for the statistics of many simulations.
 
 Other summary statistics:
 \code{\link[=collessImbalance]{collessImbalance()}},
+\code{\link[=runSimulationBatch]{runSimulationBatch()}},
 \code{\link[=sadFit]{sadFit()}},
-\code{\link[=simulateReferenceTable]{simulateReferenceTable()}},
 \code{\link[=spatialAggregation]{spatialAggregation()}},
 \code{\link[=specRich]{specRich()}}
 }

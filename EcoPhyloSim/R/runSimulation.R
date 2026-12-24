@@ -15,7 +15,7 @@ runSimulation <- function(par, progress = TRUE)
 {
   par <- checkPar(par)
   checkmate::assert_flag(progress)
-  localSeed(par$seed) # also seeds the summary statistics (#135)
+  localSeed(par$seed) # seeds R's random number generator for this call and restores it afterwards (#135)
   
   # GENERAL SETTINGS
   

@@ -40,8 +40,8 @@ Other species and traits:
 Other summary statistics:
 \code{\link[=calculateSummaryStatistics]{calculateSummaryStatistics()}},
 \code{\link[=collessImbalance]{collessImbalance()}},
+\code{\link[=runSimulationBatch]{runSimulationBatch()}},
 \code{\link[=sadFit]{sadFit()}},
-\code{\link[=simulateReferenceTable]{simulateReferenceTable()}},
 \code{\link[=spatialAggregation]{spatialAggregation()}}
 }
 \concept{species and traits}

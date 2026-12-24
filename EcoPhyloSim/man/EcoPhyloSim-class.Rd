@@ -61,7 +61,6 @@ Other simulation:
 \code{\link[=createCompletePar]{createCompletePar()}},
 \code{\link[=createEcoPhyloSimList]{createEcoPhyloSimList()}},
 \code{\link[=runSimulation]{runSimulation()}},
-\code{\link[=runSimulationBatch]{runSimulationBatch()}},
-\code{\link[=simulateReferenceTable]{simulateReferenceTable()}}
+\code{\link[=runSimulationBatch]{runSimulationBatch()}}
 }
 \concept{simulation}

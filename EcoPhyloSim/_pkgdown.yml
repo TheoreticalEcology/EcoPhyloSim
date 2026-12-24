@@ -42,7 +42,6 @@ reference:
   contents:
   - runSimulation
   - runSimulationBatch
-  - simulateReferenceTable
   - NeutralMod
 - title: Parameters
   contents:
@@ -90,14 +89,6 @@ reference:
 - title: Deprecated functions
   contents:
   - getSpeciesTrait
-  - runPhylosimAnalysis
-  - prepareForAnalysis
-  - combineChunks
-  - chunkwiseCleanup
-  - chunkwiseCalculateSummaries
-  - extractParams
-  - rejectionSample
-  - rejectionSamplePhylosimAnalysis
   - nullModel
   - calculatePhylogeneticDispersion
 

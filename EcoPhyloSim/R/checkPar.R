@@ -50,7 +50,6 @@ checkPar <- function(par) {
   checkmate::assert_choice(par[["fission"]], 0:2, .var.name = "fission", add = coll)
   checkmate::assert_count(par[["protracted"]], .var.name = "protracted", add = coll)
   b <- par[["burnIn"]]
-  if (identical(b, "NULL")) { b <- NULL; par["burnIn"] <- list(NULL) } # parameter lists stored by runPhylosimAnalysis()
   if (is.list(b)) b <- par[["burnIn"]] <- Filter(Negate(is.null), b) # NULL means the target value
   if (is.list(b) && !is.null(b$runs) && is.null(b$generations)) {
     .warnOnce("burnIn$runs", "'burnIn$runs' is deprecated; use 'burnIn$generations' instead.")
@@ -81,8 +80,8 @@ checkPar <- function(par) {
                             .var.name = "envLayers", add = coll)
   checkmate::assert_string(par[["scenario"]], null.ok = TRUE, .var.name = "scenario", add = coll)
   if (!checkmate::test_flag(par[["calculateSummaries"]]) &&
-      !checkmate::test_choice(par[["calculateSummaries"]], c("descriptive", "legacy"))) {
-    coll$push("Variable 'calculateSummaries': Must be TRUE, FALSE, \"descriptive\" or \"legacy\".")
+      !checkmate::test_choice(par[["calculateSummaries"]], "descriptive")) {
+    coll$push("Variable 'calculateSummaries': Must be TRUE, FALSE or \"descriptive\".")
   }
   checkmate::assert_flag(par[["convertToBinaryTree"]], .var.name = "convertToBinaryTree", add = coll)
   checkmate::assert_flag(par[["prunePhylogeny"]], .var.name = "prunePhylogeny", add = coll)
@@ -189,20 +188,6 @@ renamedArg <- function(new, old, newMissing, oldMissing, newName, oldName, fun =
     paste0(" of ", as.character(fun), "()") else ""
   .warnOnce(paste0(oldName, fun), "Argument '", oldName, "'", fun, " is deprecated; use '", newName, "' instead.")
   old
-}
-
-# Deprecated argument names of createCompletePar() and their new names (#212)
-deprecatedArgs <- c(density = "negativeDD", densityCut = "negativeDDCut", runs = "generations", airmat = "envLayers")
-
-# Parameter list with deprecated argument names of createCompletePar() renamed, with their warnings (#144, #212)
-renameDeprecated <- function(params, fun = "runPhylosimAnalysis") {
-  params <- as.list(params) # also named vectors, as allowed by prepareForAnalysis()
-  for (old in intersect(names(params), names(deprecatedArgs))) {
-    new <- deprecatedArgs[[old]]
-    params[[new]] <- renamedArg(params[[new]], params[[old]], is.null(params[[new]]), FALSE, new, old, fun)
-    params[[old]] <- NULL
-  }
-  params
 }
 
 # fitnessActsOn as a set of stages; "both" means mortality and reproduction

@@ -4,15 +4,19 @@
 
 * Each result in `simu$Output` has a new matrix `birthMat`, the generation in which the individual of each cell was born (#237).
 
-## Changed behaviour
+## Changes
 
+* The ABC functions deprecated in 0.3.3 were removed: `runPhylosimAnalysis()`, `chunkwiseCalculateSummaries()`, `chunkwiseCleanup()`, `combineChunks()`, `prepareForAnalysis()`, `extractParams()`, `rejectionSample()` and `rejectionSamplePhylosimAnalysis()`, and the internal `summaryRedRF()` and `summaryRedsaABC()`; abctools, ranger, data.table and gtools are no longer in Suggests, and `createCompletePar()` and `runSimulation()` no longer accept the parameter lists saved by these functions (with `burnIn = "NULL"`). Use `runSimulationBatch()` with `statistics` and the packages abc or abcrf instead (#206).
+* The set "legacy" of summary statistics (`calculateSummaryStatistics(statistics = "legacy")` and `createCompletePar(calculateSummaries = "legacy")`), deprecated in 0.3.3, was removed; spatstat.geom and spatstat.explore, used only by its Clark-Evans index, are no longer imported. Use the descriptive statistics, the default of `calculateSummaryStatistics()` (#203).
+* `simulateReferenceTable()`, new in 0.3.3, was merged into `runSimulationBatch()`, which now also takes a data frame of parameters (with `fixed`) and with `statistics` returns a table of parameters, seeds, errors and statistics. The argument `params` is now `pars`; for a table, `statistics` must be given (`simulateReferenceTable()` used `"descriptive"` by default); and a failed simulation stops the call unless `onError = "NA"` (#206).
+* `runSimulationBatch()`: the arguments `strip` and `backup` were removed without deprecation; use `statistics` instead of `strip` (`"descriptive"` for `"summaries"`, computed for each simulation, so `calculateSummaries` need not be set in `createCompletePar()`; a function must return a named numeric vector or a data frame, e.g. `c(richness = specRich(simu))`) and `saveSimulations` instead of `backup` (a folder with one file `sim_<i>.rds` per simulation; existing files are not overwritten). New argument `keepSimulations`. `parallel` is no longer the second argument. All parameter sets are checked before the first simulation, so an invalid one stops the call also with `onError = "NA"` (#206).
 * `rac()` and `sac()` return the columns `result` and `generation` first, also for a single result, as `calculateSummaryStatistics()` does; so does `getSpecies()` for several results. Before, `result` was missing, and `rac()` and `sac()` added `generation` only for several results; code that selects columns by position must be adapted (#202).
 
 ## Bug fixes
 
 * `getMortalityData()` and `conspecificDD()` detect deaths with `birthMat` instead of trait changes, which missed deaths with `traitEvolution[1] = 0` (all of them with the default `traitSpeciationJump = 0`) and counted a trait jump at speciation as a death (#237).
-
 * `getMortalityData()` stops with a clear error for simulations without traits, e.g. of `NeutralMod()`, instead of an error from `data.frame()` (#241).
+* `runSimulationBatch()`: saving the simulations (before with `backup = TRUE`, now with `saveSimulations`) no longer writes all simulations without `scenario` to the same file `.rds`, a `scenario` in only some of the parameter sets no longer gives an error after all simulations have run, or the name NA to simulations without one, and the parallel workers are stopped also if a simulation fails with `onError = "stop"`. After a parallel run, `%dopar%` of the package foreach works again (sequentially) instead of using the stopped workers (#206).
 
 # EcoPhyloSim 0.3.3
 

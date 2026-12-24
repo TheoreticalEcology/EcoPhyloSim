@@ -56,7 +56,7 @@ createCompletePar(x = 50, y = 50, dispersal = "global",
 
 \item{scenario}{String, further information you want to add to the parameter set in order to refer to a model run more conveniently.}
 
-\item{calculateSummaries}{Logical, whether \code{\link{runSimulation}} calculates the summary statistics of the last result (see \code{\link{calculateSummaryStatistics}}) and stores them in its element \code{summaries}; TRUE uses the descriptive set; "descriptive" or "legacy" selects the set.}
+\item{calculateSummaries}{Logical, whether \code{\link{runSimulation}} calculates the summary statistics of the last result (see \code{\link{calculateSummaryStatistics}}) and stores them in its element \code{summaries}; TRUE and "descriptive" use the descriptive set.}
 
 \item{convertToBinaryTree}{Logical, determining if the phylogeny should be converted into a binary tree}
 
@@ -116,7 +116,6 @@ Other simulation:
 \code{\link[=NeutralMod]{NeutralMod()}},
 \code{\link[=createEcoPhyloSimList]{createEcoPhyloSimList()}},
 \code{\link[=runSimulation]{runSimulation()}},
-\code{\link[=runSimulationBatch]{runSimulationBatch()}},
-\code{\link[=simulateReferenceTable]{simulateReferenceTable()}}
+\code{\link[=runSimulationBatch]{runSimulationBatch()}}
 }
 \concept{simulation}

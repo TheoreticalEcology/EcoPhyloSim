@@ -4,30 +4,37 @@
 \alias{runSimulationBatch}
 \title{Run Several Simulations, Optionally in Parallel}
 \usage{
-runSimulationBatch(pars, parallel = FALSE, backup = FALSE, strip = NULL,
-  onError = c("stop", "NA"), progress = TRUE)
+runSimulationBatch(pars, fixed = list(), statistics = NULL,
+  which.result = NULL, keepSimulations = FALSE, saveSimulations = NULL,
+  parallel = FALSE, onError = c("stop", "NA"), progress = TRUE)
 }
 \arguments{
-\item{pars}{A list of parameter sets as created by \code{\link{createCompletePar}}}
+\item{pars}{a list of parameter sets created by \code{\link{createCompletePar}}, or a data frame with one row per simulation, whose columns are arguments of \code{\link{createCompletePar}}, e.g. values drawn from a prior.}
+
+\item{fixed}{list of further arguments of \code{\link{createCompletePar}}, the same for all simulations; only if \code{pars} is a data frame.}
+
+\item{statistics}{\code{NULL} (default) to return the simulations, or the statistics of each simulation: a value of the argument \code{statistics} of \code{\link{calculateSummaryStatistics}} (e.g. "descriptive"), or a function of a simulation that returns a named numeric vector or a data frame with the same columns for all simulations, e.g. \code{function(simu) c(richness = specRich(simu))} (outputs with several values, e.g. abundances, as a list column made with \code{I()}). Its names must differ from those of the other columns of the table (see Value).}
+
+\item{which.result}{the results used by \code{\link{calculateSummaryStatistics}} if \code{statistics} names statistics (ignored otherwise); with several results, the table has one row per result.}
+
+\item{keepSimulations}{logical; with \code{statistics}, if TRUE, also returns the simulations, otherwise (default) each simulation is discarded after its statistics are computed. Ignored without \code{statistics}.}
+
+\item{saveSimulations}{\code{NULL} (default), or the path of a folder (created if needed) in which each simulation is saved with \code{saveRDS()} as \emph{sim_i}.rds, where i is its position in \code{pars}, e.g. for long runs (with \code{onError = "NA"}, so that the other results are also returned if a simulation fails). The function stops before the first simulation if one of these files already exists.}
 
 \item{parallel}{FALSE (default) for sequential runs, or an integer giving the number of cores used for parallel computing. If parallel = TRUE or "auto", n-1 cores are used.}
 
-\item{backup}{Logical, determining whether the results of the individual scenario runs should be saved with saveRDS() as \emph{scenario}.rds in the working directory (advised if the simulation takes a long time, or if the individual scenarios vary greatly in runtime. Default is FALSE)}
-
-\item{strip}{NULL, "summaries" or a function. With "summaries", only the summary statistics stored by \code{\link{runSimulation}} with \code{calculateSummaries} in \code{createCompletePar()} are returned (from the last result); with a function, its value for each simulation, computed where the simulation runs, so that only this value is kept in memory.}
-
-\item{onError}{"stop" (default) to stop with an error if a simulation fails (sequential runs finish the remaining simulations first), or "NA" to return NA for each failed simulation, with the error message as attribute "error" and a warning that lists the failed simulations.}
+\item{onError}{"stop" (default) to stop with an error if a simulation fails (after the remaining simulations have finished), or "NA" to keep going, with a warning that lists the failed simulations: without \code{statistics}, a failed simulation is NA with the error message as attribute "error"; with \code{statistics}, its row has the error message in the column \code{error} and NA statistics. Errors in \code{statistics} count as failures of the simulation.}
 
 \item{progress}{Logical, if TRUE (default), reports the start and the total runtime as messages and, for sequential runs in interactive sessions (not while knitting a document), shows a progress bar over the simulations.}
 }
 \value{
-An object of class \code{\link{EcoPhyloSimList}}; with \code{strip = "summaries"}, a data frame with one row per simulation and the columns \code{simulation} (its position in \code{pars}), \code{result}, \code{generation} and the statistics (NA for a simulation that failed); with a function as \code{strip}, a plain list with one element per simulation.
+Without \code{statistics}, an object of class \code{\link{EcoPhyloSimList}}. With \code{statistics}, a data frame with one row per simulation (with \code{which.result}, or a function that returns a data frame, one row per row of its statistics) and the columns of \code{pars} (for a list, \code{simulation}, the position in \code{pars}), \code{scenario} (if the parameter sets have one), the \code{seed} of each simulation, \code{error} (NA, or the error message of a simulation that failed), \code{file} (with \code{saveSimulations}; NA if the simulation failed before it could be saved, while a simulation whose statistics failed is saved) and the statistics, which for named statistics start with the columns \code{result} and \code{generation}. If all simulations fail, the names returned by a function are not known, so their columns are missing. If the statistics of the simulations cannot be combined into one data frame, a list with a warning. With \code{keepSimulations = TRUE}, a list with the elements \code{table} and \code{simulations}.
 }
 \description{
-Runs \code{\link{runSimulation}} for each of a list of parameter sets, sequentially or in parallel on several cores, e.g. to compare scenarios or to run replicates.
+Runs \code{\link{runSimulation}} for each of several parameter sets, sequentially or in parallel on several cores, e.g. to compare scenarios, to run replicates, or to create a table of parameters and summary statistics, such as a reference table for approximate Bayesian computation (packages abc or abcrf) or training data for simulation-based inference.
 }
 \details{
-This function uses the \pkg{foreach} and \pkg{doParallel} packages to run the simulations in parallel on several cores. If the parameter sets have a \code{scenario} (see \code{\link{createCompletePar}}), the elements of the result are named after it. \cr\cr For a reference table of parameters and summary statistics, e.g. for approximate Bayesian computation, see \code{\link{simulateReferenceTable}}. \cr\cr The phylogeny is passed to R in the newick format and parsed to an object of class "phylo" with the function \code{\link[ape]{read.tree}} from the \pkg{ape} package.
+This function uses the \pkg{foreach} and \pkg{doParallel} packages to run the simulations in parallel on several cores; a parallel run replaces a registered \pkg{foreach} backend by the sequential one. If the parameter sets have a \code{scenario} (see \code{\link{createCompletePar}}), the simulations are named after it. \cr\cr All parameter sets and the names of statistics are checked before the first simulation runs, so that invalid values stop the function at once. If \code{pars} is a data frame without a column \code{seed}, the seeds are drawn from R's random number generator, so that \code{set.seed()} before the call makes the results reproducible, also with \code{parallel} (with a list, \code{createCompletePar()} has already drawn them); each simulation can be rerun with \code{runSimulation(createCompletePar(...))} and its seed. \cr\cr The statistics are computed where the simulation runs, with R's random number generator set again to the seed of the simulation (so that a function given as \code{statistics} that uses random numbers gives reproducible results), and, unless \code{keepSimulations = TRUE}, only they are kept in memory. A function given as \code{statistics} that is run on parallel cores must be self-contained (use \code{pkg::fun} for functions of other packages). \cr\cr The phylogeny is passed to R in the newick format and parsed to an object of class "phylo" with the function \code{\link[ape]{read.tree}} from the \pkg{ape} package.
 }
 \examples{
 ## Two parameter sets: neutral community and environmental filtering,
@@ -46,22 +53,40 @@ sac(simuList[[1]], title = "Neutral")
 sac(simuList[[2]], title = "Environmental filtering")
 par(op)
 
+## A table of parameters drawn from a prior and the descriptive statistics of
+## each simulation, e.g. as a reference table for approximate Bayesian computation
+set.seed(1)
+prior <- data.frame(specRate = runif(3, 1, 5), negativeDD = runif(3, 0, 1))
+ref <- runSimulationBatch(prior, fixed = list(x = 20, y = 20, generations = 200),
+                          statistics = "descriptive", progress = FALSE)
+ref
+
 \donttest{
 ## Three replicates of a smaller neutral simulation with different seeds, run on
 ## two cores; only the number of species of each simulation is kept
 replicates <- lapply(1:3, function(seed) createCompletePar(x = 30, y = 30, generations = 1000,
                                                            seed = seed))
-runSimulationBatch(replicates, parallel = 2, strip = specRich)
+runSimulationBatch(replicates, parallel = 2,
+                   statistics = function(simu) c(richness = specRich(simu)))
 }
 }
 \seealso{
+\code{\link{calculateSummaryStatistics}}; the vignette "EcoPhyloSim user guide" (\code{vignette("PhyloSimManual", package = "EcoPhyloSim")}) has an example of a reference table with the package abc.
+
 Other simulation:
 \code{\link{EcoPhyloSim-class}},
 \code{\link{EcoPhyloSimList}},
 \code{\link[=NeutralMod]{NeutralMod()}},
 \code{\link[=createCompletePar]{createCompletePar()}},
 \code{\link[=createEcoPhyloSimList]{createEcoPhyloSimList()}},
-\code{\link[=runSimulation]{runSimulation()}},
-\code{\link[=simulateReferenceTable]{simulateReferenceTable()}}
+\code{\link[=runSimulation]{runSimulation()}}
+
+Other summary statistics:
+\code{\link[=calculateSummaryStatistics]{calculateSummaryStatistics()}},
+\code{\link[=collessImbalance]{collessImbalance()}},
+\code{\link[=sadFit]{sadFit()}},
+\code{\link[=spatialAggregation]{spatialAggregation()}},
+\code{\link[=specRich]{specRich()}}
 }
 \concept{simulation}
+\concept{summary statistics}

@@ -65,7 +65,7 @@ test_that("runSimulation shows progress only on request (#221)", {
 
 test_that("runSimulation stops early at a time limit (#221)", {
   skip_on_cran()
-  par <- createCompletePar(x = 20, y = 20, generations = 100, specRate = 2, seed = 1)
+  par <- createCompletePar(x = 20, y = 20, generations = 100, specRate = 2, seed = 1, calculateSummaries = TRUE)
   simu <- runSimulation(par)
   # the C++ run checks for interrupts and time limits, so it stops early with the time limit error
   set.seed(2)
@@ -77,7 +77,7 @@ test_that("runSimulation stops early at a time limit (#221)", {
   expect_identical(res, gettext("reached elapsed time limit", domain = "R"))
   expect_lt(time, 3)
   expect_identical(.Random.seed, seed)
-  expect_identical(runSimulation(par)$Output, simu$Output)
+  expect_identical(runSimulation(par)$Output, simu$Output) # also the summaries, independent of R's random state (#135)
 })
 
 test_that("runSimulationBatch(progress = FALSE) is silent (#212)", {
@@ -85,4 +85,20 @@ test_that("runSimulationBatch(progress = FALSE) is silent (#212)", {
                createCompletePar(x = 10, y = 10, generations = 2, seed = 2))
   expect_message(runSimulationBatch(pars), "without parallelization")
   expect_silent(runSimulationBatch(pars, progress = FALSE))
+})
+
+test_that("cluster workers load EcoPhyloSim from the first library of the session (#190)", {
+  skip_on_cran() # copies the installed package and starts a cluster
+  pkg <- find.package("EcoPhyloSim")
+  skip_if_not(file.exists(file.path(pkg, "Meta", "package.rds")), "EcoPhyloSim is not installed")
+  lib <- tempfile("lib")
+  dir.create(lib)
+  oldLib <- .libPaths()
+  on.exit({.libPaths(oldLib); unlink(lib, recursive = TRUE)})
+  file.copy(pkg, lib, recursive = TRUE)
+  .libPaths(c(lib, oldLib))
+  cl <- startCluster(1)
+  on.exit(parallel::stopCluster(cl), add = TRUE, after = FALSE)
+  workerPath <- parallel::clusterEvalQ(cl, getNamespaceInfo(loadNamespace("EcoPhyloSim"), "path"))[[1]]
+  expect_equal(normalizePath(workerPath), normalizePath(file.path(lib, "EcoPhyloSim")))
 })

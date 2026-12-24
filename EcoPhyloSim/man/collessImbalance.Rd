@@ -46,8 +46,8 @@ Other phylogeny:
 
 Other summary statistics:
 \code{\link[=calculateSummaryStatistics]{calculateSummaryStatistics()}},
+\code{\link[=runSimulationBatch]{runSimulationBatch()}},
 \code{\link[=sadFit]{sadFit()}},
-\code{\link[=simulateReferenceTable]{simulateReferenceTable()}},
 \code{\link[=spatialAggregation]{spatialAggregation()}},
 \code{\link[=specRich]{specRich()}}
 }
