@@ -19,8 +19,8 @@ conspecificDD <- function(simu, which.result = "all", radius = NULL) {
   .assertSimu(simu)
   checkmate::assert_count(radius, positive = TRUE, null.ok = TRUE)
   results <- sort(unique(.whichResults(simu, which.result)))
-  if (is.null(simu$Output[[results[1]]]$traitMat))
-    stop("simu has no traits, which are needed to detect deaths (e.g. a simulation of NeutralMod()).", call. = FALSE)
+  if (is.null(simu$Output[[results[1]]]$birthMat) && is.null(simu$Output[[results[1]]]$traitMat))
+    stop("simu has no birth generations and no traits, which are needed to detect deaths (e.g. a simulation of NeutralMod()).", call. = FALSE)
   generations <- modelGenerations(simu$Model)[results]
   if (!any(diff(generations) == 1))
     stop("At least two of the selected results must be from consecutive generations, e.g. generations = c(1000, 1001).", call. = FALSE)

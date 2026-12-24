@@ -1,8 +1,18 @@
 # EcoPhyloSim (development version)
 
+## New features
+
+* Each result in `simu$Output` has a new matrix `birthMat`, the generation in which the individual of each cell was born (#237).
+
 ## Changed behaviour
 
 * `rac()` and `sac()` return the columns `result` and `generation` first, also for a single result, as `calculateSummaryStatistics()` does; so does `getSpecies()` for several results. Before, `result` was missing, and `rac()` and `sac()` added `generation` only for several results; code that selects columns by position must be adapted (#202).
+
+## Bug fixes
+
+* `getMortalityData()` and `conspecificDD()` detect deaths with `birthMat` instead of trait changes, which missed deaths with `traitEvolution[1] = 0` (all of them with the default `traitSpeciationJump = 0`) and counted a trait jump at speciation as a death (#237).
+
+* `getMortalityData()` stops with a clear error for simulations without traits, e.g. of `NeutralMod()`, instead of an error from `data.frame()` (#241).
 
 # EcoPhyloSim 0.3.3
 

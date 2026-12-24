@@ -79,7 +79,7 @@ runTask <- function(task) {
       # indicators at the end: all maps of the last six censuses (CNDD) and the last phylogeny
       last <- length(sim$Output)
       lastSix <- max(1, last - 5):last
-      maps <- c("specMat", "traitMat", "envMat", "compMat", "neutMat")
+      maps <- c("specMat", "traitMat", "envMat", "compMat", "neutMat", "birthMat")
       raw <- list(runs = sim$Model$runs[lastSix], Output = lapply(lastSix, function(i)
         sim$Output[[i]][intersect(c(maps, if (i == last) "phylogeny"), names(sim$Output[[i]]))]))
       dir.create(file.path(dirname(task$file), "raw"), showWarnings = FALSE)
