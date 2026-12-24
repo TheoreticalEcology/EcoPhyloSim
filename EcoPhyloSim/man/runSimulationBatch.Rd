@@ -21,7 +21,7 @@ runSimulationBatch(pars, fixed = list(), statistics = NULL,
 
 \item{saveSimulations}{\code{NULL} (default), or the path of a folder (created if needed) in which each simulation is saved with \code{saveRDS()} as \emph{sim_i}.rds, where i is its position in \code{pars}, e.g. for long runs (with \code{onError = "NA"}, so that the other results are also returned if a simulation fails). The function stops before the first simulation if one of these files already exists.}
 
-\item{parallel}{FALSE (default) for sequential runs, or an integer giving the number of cores used for parallel computing. If parallel = TRUE or "auto", n-1 cores are used.}
+\item{parallel}{FALSE (default) for sequential runs, or an integer giving the number of cores used for parallel computing. If parallel = TRUE or "auto", n-1 cores are used (at least one).}
 
 \item{onError}{"stop" (default) to stop with an error if a simulation fails (after the remaining simulations have finished), or "NA" to keep going, with a warning that lists the failed simulations: without \code{statistics}, a failed simulation is NA with the error message as attribute "error"; with \code{statistics}, its row has the error message in the column \code{error} and NA statistics. Errors in \code{statistics} count as failures of the simulation.}
 

@@ -52,18 +52,26 @@ getSpeciesTraits <- function (simu, speciesID, which.result = NULL, sim, whichRu
 
 # one selected result: NULL gives the last
 .whichResult <- function(simu, which.result) {
-  if (is.null(which.result)) return(length(simu$Output))
-  checkmate::assert_int(which.result, lower = 1, upper = length(simu$Output))
+  n <- .nResults(simu)
+  if (is.null(which.result)) return(n)
+  checkmate::assert_int(which.result, lower = 1, upper = n)
   as.integer(which.result)
 }
 
 # selected results: NULL gives the last, "all" all results (#212)
 .whichResults <- function(simu, which.result) {
-  n <- length(simu$Output)
+  n <- .nResults(simu)
   if (is.null(which.result)) return(n)
   if (identical(which.result, "all")) return(seq_len(n))
   checkmate::assert_integerish(which.result, lower = 1, upper = n, any.missing = FALSE, min.len = 1)
   as.integer(which.result)
+}
+
+# number of results of a simulation, with an error e.g. for an EcoPhyloSimList; simulations made by
+# hand may have no class
+.nResults <- function(simu) {
+  if (!is.list(simu) || is.null(simu$Output)) .assertSimu(simu)
+  length(simu$Output)
 }
 
 # error for functions that take one simulation

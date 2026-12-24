@@ -2,6 +2,9 @@
 # createCompletePar() and runSimulation(), so that lists changed by hand are
 # also checked before they reach the C++ code (#118).
 checkPar <- function(par) {
+  if (!is.list(par) || is.data.frame(par) || is.null(names(par)) || !is.null(par[["Output"]]) || all(vapply(par, is.list, NA)))
+    stop("The parameters of a simulation must be a list made by createCompletePar(); runSimulationBatch() takes several.",
+         call. = FALSE)
   # parameter lists created before negative and positive density dependence were separated,
   # before runs was renamed to generations (#92), before #220 or before airmat was renamed (#111)
   for (old in names(renamedParams)) {

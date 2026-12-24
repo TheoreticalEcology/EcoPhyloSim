@@ -12,10 +12,10 @@
 
 plotTraitDistribution <- function (simu, type = "hist", which.result = NULL){
   
+  which.result <- .whichResult(simu, which.result)
   oldpar <- par(no.readonly = TRUE)
   on.exit(par(oldpar), add = TRUE) # restores the user's settings also after an error
   
-  which.result <- .whichResult(simu, which.result)
   dat <- simu$Output[[which.result]]
   
   names <- unique(as.numeric(dat$specMat))

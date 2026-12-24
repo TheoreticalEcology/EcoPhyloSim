@@ -153,3 +153,22 @@ test_that("getSpecies() and getSpeciesTraits() use the last result by default (#
   expect_warning(one <- getSpeciesTrait(s, sp, "environment", 2), "deprecated")
   expect_equal(one, tr$envTrait)
 })
+
+test_that("functions for one simulation stop with a clear error for other input (#212)", {
+  simu <- fakeSimulation(matrix(1:4, 2))
+  batch <- createEcoPhyloSimList(list(simu, simu))
+  pdf(NULL)
+  on.exit(dev.off())
+  for (f in c("rac", "sac", "specRich", "getSpecies", "getSpeciesTraits", "getAverageTraits", "collessImbalance",
+              "phyloReconstruct", "plotSpatialPhylo", "plotTraitDistribution", "calculateSummaryStatistics"))
+    for (input in list(batch, 5, NULL)) expect_error(get(f)(input), "must be an EcoPhyloSim object", info = f)
+  expect_equal(specRich(unclass(simu)), 4) # simulations made by hand may have no class
+  expect_error(phyloReconstruct(simu), "neutral traits")
+  for (input in list(simu, list(simu), list(1, 2), 5)) expect_error(createEcoPhyloSimList(input), "at least two simulations")
+  failed <- structure(NA, error = "failed") # as returned by runSimulationBatch(onError = "NA")
+  expect_length(createEcoPhyloSimList(list(unclass(simu), failed)), 2)
+  expect_equal(suppressWarnings(getAverageTraits(unclass(simu), orderPhylo = FALSE))$envTrait, 1:4) # no neutral traits
+  for (input in list(5, list(createCompletePar(), createCompletePar()),
+                     list(a = createCompletePar(), b = createCompletePar()), data.frame(specRate = 1:2), simu))
+    expect_error(runSimulation(input), "createCompletePar")
+})

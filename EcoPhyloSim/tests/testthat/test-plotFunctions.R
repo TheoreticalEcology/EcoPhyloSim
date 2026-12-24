@@ -91,7 +91,7 @@ test_that("plotTraitDistribution() plots a community of a single species", {
 test_that("plot functions restore the graphical parameters, also after an error", {
   pdf(NULL)
   on.exit(dev.off())
-  pars <- c("mfrow", "mar", "oma")
+  pars <- c("mfrow", "mar", "oma", "xpd")
   old <- par(pars)
   plotTraitDistribution(simu, type = "all")
   expect_equal(par(pars), old)
@@ -101,6 +101,14 @@ test_that("plot functions restore the graphical parameters, also after an error"
   expect_equal(par(pars), old)
   expect_error(plotSpatialPhylo(simu, type = "wrong"))
   expect_equal(par(pars), old)
+  positions <- list(x = 1, y = 1, xname = 1, yname = 1, zname = 1)
+  pvalues <- list(list(list("2" = 0.5, "3" = 0.5)))
+  expect_null(plotPhylogeneticDispersion(pvalues, positions = positions))
+  expect_equal(par(pars), old)
+  expect_error(plotPhylogeneticDispersion(pvalues, positions = positions, xmax = NA))
+  expect_equal(par(pars), old)
+  expect_error(plotPhylogeneticDispersion(pvalues, positions = positions, which.result = 2), "which.result")
+  expect_error(plotPhylogeneticDispersion(pvalues, positions = positions, means = 2), "means")
   broken <- simu
   broken$Output[[1]]$neutMat <- NULL
   expect_error(plotTraitDistribution(broken, type = "all"))

@@ -17,7 +17,7 @@ phyloReconstruct(simu, which.result = NULL, ...)
 An object of class "phylo" with tips named "s" followed by the species ID, as in the phylogeny of the simulation.
 }
 \description{
-Reconstructs a phylogeny of the species of a simulation result by hierarchical clustering (\code{\link[stats]{hclust}}) of their mean neutral traits, e.g. to compare it with the true phylogeny of the simulation.
+Reconstructs a phylogeny of the species of a simulation result by hierarchical clustering (\code{\link[stats]{hclust}}) of their mean neutral traits, e.g. to compare it with the true phylogeny of the simulation. It needs neutral traits (not available from \code{\link{NeutralMod}}) and at least two species.
 }
 \examples{
 ## Neutral community with global dispersal
