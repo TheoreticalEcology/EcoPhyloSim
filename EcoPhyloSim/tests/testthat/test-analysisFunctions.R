@@ -27,14 +27,20 @@ test_that("rac ranks species by abundance", {
   expect_equal(rac(fake, plot = FALSE), out)
   all <- rac(fake, which.result = "all", plot = FALSE) # #212: data also for several results
   expect_equal(all$generation, c(1, 2, 2, 2, 2))
-  last <- all[all$generation == 2, -1]
+  last <- all[all$generation == 2, ]
   rownames(last) <- NULL
   expect_equal(last, out)
+  # #202: result and generation are the first columns, also for a single result
+  expect_equal(names(out)[1:2], c("result", "generation"))
+  expect_equal(unique(out$result), "gen2")
+  expect_equal(unique(out$generation), 2)
 })
 
 test_that("sac counts every cell as a new species if all cells differ", {
   sq <- fakeSimulation(matrix(1:16, 4, 4)) # every cell a different species
   out <- sac(sq, plotSize = 1:4, plot = FALSE)
+  expect_equal(names(out), c("result", "generation", "size", "sr.Mean", "sr.UpperCI", "sr.LowerCI")) # #202
+  expect_equal(out$generation, rep(1, 4))
   expect_equal(out$size, (1:4)^2)
   expect_equal(out$sr.Mean, (1:4)^2)
   out <- sac(fakeSimulation(matrix(1:24, 4, 6)), plot = FALSE) # default sizes up to the shorter side (#151)
@@ -48,6 +54,7 @@ test_that("sac plots several results that do not start with the first", {
   multi <- fakeSimulation(list(matrix(1, 4, 4), matrix(1:16, 4, 4), matrix(1:16, 4, 4)))
   out <- sac(multi, which.result = 2:3, plotSize = 1:2) # data also for several results (#212)
   expect_equal(out$generation, c(2, 2, 3, 3))
+  expect_equal(out$result, c("gen2", "gen2", "gen3", "gen3"))
   expect_equal(out$sr.Mean, c(1, 4, 1, 4))
 })
 

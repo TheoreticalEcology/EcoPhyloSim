@@ -3,16 +3,16 @@
 #' @param simu A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}.
 #' @param which.result Integer or integer vector, the results (recorded generations) to use; by default (NULL), the last result; "all" uses all results.
 #' @param sim Deprecated name of \code{simu}.
-#' @return For one result, a vector of the species IDs; for several results, a data frame with the columns \code{generation} and \code{species}.
+#' @return For one result, a vector of the species IDs; for several results, a data frame with the columns \code{result} (the name of the result in \code{simu$Output}, e.g. "gen1000"), \code{generation} and \code{species}. In version 0.3.3, \code{result} was missing.
 #' @family species and traits
 #' @example inst/examples/utils-getSpecies-help.R
 #' @export
 getSpecies <- function (simu, which.result = NULL, sim) {
   simu <- renamedArg(simu, sim, missing(simu), missing(sim), "simu", "sim")
   which.result <- .whichResults(simu, which.result)
-  ids <- lapply(which.result, function(i) unique(as.vector(simu$Output[[i]]$specMat)))
-  if (length(which.result) == 1) return(ids[[1]])
-  data.frame(generation = rep(modelGenerations(simu$Model)[which.result], lengths(ids)), species = unlist(ids))
+  ids <- function(o) unique(as.vector(o$specMat))
+  if (length(which.result) == 1) return(ids(simu$Output[[which.result]]))
+  .perResult(simu, which.result, function(o) data.frame(species = ids(o)))
 }
 
 #' @title Deprecated: Traits of the Individuals of a Species
@@ -81,11 +81,15 @@ getSpeciesTraits <- function (simu, speciesID, which.result = NULL, sim, whichRu
   }
 }
 
-# applies fun to the selected results and binds the data frames, with the columns result (name in
-# $Output) and generation first, also for one result (section 2 of #212)
+# columns result (name in $Output) and generation, one row per selected result, to put first in the
+# data frames of analysis functions, also for one result (section 2 of #212)
+.resultId <- function(simu, results) {
+  data.frame(result = .resultNames(simu, results), generation = modelGenerations(simu$Model)[results])
+}
+
+# applies fun to the selected results and binds the data frames, with the columns of .resultId() first
 .perResult <- function(simu, results, fun) {
-  id <- data.frame(result = .resultNames(simu, results), generation = modelGenerations(simu$Model)[results])
-  .bindRows(lapply(results, function(i) fun(simu$Output[[i]])), id = id)
+  .bindRows(lapply(results, function(i) fun(simu$Output[[i]])), id = .resultId(simu, results))
 }
 
 # Internal helper: removes extinct tips as ape::drop.fossil(), but with root-to-tip
