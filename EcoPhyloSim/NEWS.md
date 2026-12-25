@@ -29,9 +29,6 @@
 ## Documentation
 
 * User guide: the overview figures are easier to read and also show the data frame of parameters and the table of statistics of `runSimulationBatch()` and the analysis functions added in 0.3.3 (#212).
-
-## Documentation
-
 * New package title and description, also shown by `citation("EcoPhyloSim")` and in `?EcoPhyloSim` (#212).
 
 # EcoPhyloSim 0.3.3

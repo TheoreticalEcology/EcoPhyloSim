@@ -37,9 +37,9 @@ knitr::opts_chunk$set(
 <div class="abstract">
 **Abstract.** EcoPhyloSim simulates the joint ecological and evolutionary dynamics
 of a species community in space. Individuals on a grid die and are replaced by
-offspring that disperse locally or globally, inherit and evolve traits, and are
-selected by the environment and by competition with their neighbors, while new
-species arise by speciation. The simulation records the spatial distribution of
+offspring that disperse locally or globally, inherit and evolve traits, and can
+be selected by the environment and by competition with their neighbors, while
+new species arise by speciation. The simulation records the spatial distribution of
 the species, their traits and their phylogeny, and the package provides
 functions to plot and summarize these outputs, such as species–area curves,
 rank–abundance curves and measures of phylogenetic structure. This vignette
