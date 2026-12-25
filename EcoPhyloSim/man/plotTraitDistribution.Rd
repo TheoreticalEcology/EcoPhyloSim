@@ -20,7 +20,7 @@ No useful value; the function is called for the plot.
 Plots histograms of the environmental, competition and neutral traits of the individuals of each species, and optionally the relation of the traits to the environment and their spatial distribution.
 }
 \details{
-The histograms show the logarithm of the frequencies, one histogram per species, colored as in \code{\link{plotSpatialPhylo}}; a community of a single species, which has no phylogeny, is drawn in grey.
+The histograms, one per species with the same bins for all species, show log(1 + frequency), so that bins with a single individual are visible, and are colored as in \code{\link{plotSpatialPhylo}}; a community of a single species, which has no phylogeny, is drawn in grey.
 }
 \examples{
 ## Neutral community and environmental filtering, both with local dispersal

@@ -3,7 +3,7 @@
 #' @param simu A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}. It needs the species matrix, the three trait matrices (\code{traitMat}, \code{compMat}, \code{neutMat}), the environment matrix (\code{envMat}) and, for more than one species, the phylogeny.
 #' @param which.result Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.
 #' @param type "hist" (default) for the histograms only, or "all" for the traits of the individuals plotted against the environment of their cells, the spatial distribution of the traits (grey scale) and the histograms.
-#' @details The histograms show the logarithm of the frequencies, one histogram per species, colored as in \code{\link{plotSpatialPhylo}}; a community of a single species, which has no phylogeny, is drawn in grey.
+#' @details The histograms, one per species with the same bins for all species, show log(1 + frequency), so that bins with a single individual are visible, and are colored as in \code{\link{plotSpatialPhylo}}; a community of a single species, which has no phylogeny, is drawn in grey.
 #' @return No useful value; the function is called for the plot.
 #' @seealso \code{\link{getAverageTraits}} and \code{\link{getSpeciesTraits}} for the trait values.
 #' @family plots
@@ -23,7 +23,7 @@ plotTraitDistribution <- function (simu, type = "hist", which.result = NULL){
   # a single species has no phylogeny and is drawn in grey
   cols <- if (length(names) > 1) unname(speciesColors(.dropFossil(dat$phylogeny), alpha = 0.5)[paste0("s", names)]) else NA
   cols[is.na(cols)] <- grey(0.5, alpha = 0.5)
-  ymax <- max(1, log(max(table(dat$specMat)))) # no histogram bin can exceed the largest abundance
+  ymax <- max(1, log1p(max(table(dat$specMat)))) # no histogram bin can exceed the largest abundance
   colmat <- dat$specMat
   for(i in 1:length(names)){
     colmat[colmat==names[i]] <- cols[i]}
@@ -49,10 +49,12 @@ plotTraitDistribution <- function (simu, type = "hist", which.result = NULL){
                "Neutral Histogram" = dat$neutMat)
   for (main in names(mats)) {
     traits <- mats[[main]]
+    breaks <- pretty(range(traits), 50) # the same for all species; else a single individual gives a very wide bar
     for (i in seq_along(names)) {
-      f <- hist(traits[dat$specMat == names[i]], plot = FALSE)
-      f$counts <- log(f$counts)
-      if (i == 1) plot(f, ylim = c(0, ymax), xlim = range(traits), col = cols[i], ylab = "log(Frequency)",
+      f <- hist(traits[dat$specMat == names[i]], breaks = breaks, plot = FALSE)
+      f$counts <- log1p(f$counts)
+      f$equidist <- TRUE # else plot() shows densities if rounding makes narrow bins unequal
+      if (i == 1) plot(f, ylim = c(0, ymax), xlim = range(traits), col = cols[i], ylab = "log(1 + Frequency)",
                        xlab = "Value", main = main, border = 0)
       else plot(f, add = TRUE, col = cols[i], border = 0)
     }

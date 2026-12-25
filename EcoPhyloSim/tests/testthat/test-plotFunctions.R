@@ -37,6 +37,20 @@ test_that(".imageGrid() draws x (columns) horizontally in the aspect ratio of th
   expect_equal(diff(usr[1:2]) / diff(usr[3:4]), par("pin")[1] / par("pin")[2])
 })
 
+test_that("plotTraitDistribution() shows all individuals, also in bins with a single one (#212)", {
+  pdf(NULL)
+  on.exit(dev.off())
+  dev.control("enable")
+  simu$Output[[1]]$neutMat <- 0.5 + 1e-7 * simu$Output[[1]]$neutMat # very narrow range
+  plotTraitDistribution(simu)
+  calls <- lapply(recordPlot()[[1]], `[[`, 2)
+  bars <- Filter(function(x) x[[1]]$name == "C_rect", calls)
+  heights <- unlist(lapply(bars, `[[`, 5))
+  expect_equal(sum(expm1(heights)), 3 * 20 * 20) # log(1 + n) for three traits
+  expect_true(any(abs(heights - log(2)) < 1e-10))
+  expect_lt(max(unlist(lapply(bars, function(x) x[[4]] - x[[2]]))), 0.1) # narrow bars also for a single individual
+})
+
 test_that("plotTraitDistribution() plots a community of a single species", {
   pdf(NULL)
   on.exit(dev.off())

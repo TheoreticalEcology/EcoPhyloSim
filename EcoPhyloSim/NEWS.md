@@ -23,6 +23,7 @@
 * `runSimulationBatch()`: saving the simulations (before with `backup = TRUE`, now with `saveSimulations`) no longer writes all simulations without `scenario` to the same file `.rds`, a `scenario` in only some of the parameter sets no longer gives an error after all simulations have run, or the name NA to simulations without one, and the parallel workers are stopped also if a simulation fails with `onError = "stop"`. After a parallel run, `%dopar%` of the package foreach works again (sequentially) instead of using the stopped workers (#206).
 * Functions for one simulation, e.g. `specRich()`, `rac()` or `plotSpatialPhylo()`, stop with a clear error for other input, e.g. an `EcoPhyloSimList`; before, some returned meaningless values (`specRich()`: 0) or an unrelated error. `phyloReconstruct()` and `runSimulation()` also have clearer errors for wrong input, and `createEcoPhyloSimList()` needs a list of at least two simulations; before, it also accepted a single simulation or other objects (#212).
 * `runSimulationBatch()`: errors about invalid parameters name the row or element of `pars`, and invalid values of `parallel`, e.g. `"2"`, `NA` or 1.5 (before run on one core), give a clear error, also in `phylogeneticDispersion(null = "neutral")` (#212).
+* `plotTraitDistribution()`: the histograms showed log(frequency), which is 0 for a bin with a single individual, so that such bins were missing in the plot; they now show log(1 + frequency), with the same bins for all species (#212).
 
 ## Documentation
 
