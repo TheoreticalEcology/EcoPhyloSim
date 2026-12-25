@@ -134,6 +134,11 @@ test_that("getAverageTraits gives one row per species for both orderings (#200)"
   expect_equal(rownames(tr), as.character(species))
   expect_equal(unname(tr$envTrait), sapply(species, function(sp) mean(s$Output[[2]]$traitMat[s$Output[[2]]$specMat == sp])))
   expect_equal(sort(rownames(getAverageTraits(s))), sort(rownames(tr)))
+  expect_named(tr, c("result", "generation", "species", "env", "envTrait", "compTrait", "neutralTrait")) # #212
+  expect_equal(unique(tr[1:2]), data.frame(result = "gen200", generation = 200), ignore_attr = TRUE)
+  one <- getAverageTraits(s$Output[[2]], orderPhylo = FALSE) # a single result has no name and generation
+  expect_true(all(is.na(one[1:2])))
+  expect_equal(one[-(1:2)], tr[-(1:2)])
 })
 
 test_that("getSpecies() and getSpeciesTraits() use the last result by default (#212)", {
@@ -146,7 +151,9 @@ test_that("getSpecies() and getSpeciesTraits() use the last result by default (#
   expect_equal(all$species[all$generation == 200], getSpecies(s))
   sp <- getSpecies(s)[1]
   tr <- getSpeciesTraits(s, sp)
-  expect_named(tr, c("envTrait", "compTrait", "neutralTrait"))
+  expect_named(tr, c("result", "generation", "envTrait", "compTrait", "neutralTrait")) # #212
+  expect_equal(unique(tr[1:2]), data.frame(result = "gen200", generation = 200))
+  expect_equal(dim(getSpeciesTraits(s, max(s$Output[[2]]$specMat) + 1)), c(0, 5)) # species that does not occur
   expect_equal(tr$envTrait, s$Output[[2]]$traitMat[s$Output[[2]]$specMat == sp])
 })
 

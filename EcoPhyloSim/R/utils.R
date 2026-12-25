@@ -18,7 +18,7 @@ getSpecies <- function (simu, which.result = NULL) {
 #' @param simu A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}.
 #' @param speciesID Integer, species ID
 #' @param which.result Integer, the result (recorded generation) to use; by default (NULL), the last result.
-#' @return A data frame with one row per individual of the species and the columns \code{envTrait}, \code{compTrait} and \code{neutralTrait}.
+#' @return A data frame with one row per individual of the species and the columns \code{result} (the name of the result in \code{simu$Output}, e.g. "gen1000"), \code{generation}, \code{envTrait}, \code{compTrait} and \code{neutralTrait}.
 #' @seealso \code{\link{getAverageTraits}} for the mean traits of each species.
 #' @family species and traits
 #' @example inst/examples/utils-getSpeciesTraits-help.R
@@ -26,8 +26,10 @@ getSpecies <- function (simu, which.result = NULL) {
 getSpeciesTraits <- function (simu, speciesID, which.result = NULL) {
   which.result <- .whichResult(simu, which.result)
   o <- simu$Output[[which.result]]
+  if (is.null(o$traitMat)) stop("The result has no traits, e.g. because it comes from NeutralMod().", call. = FALSE)
   sel <- which(o$specMat == speciesID)
-  data.frame(envTrait = o$traitMat[sel], compTrait = o$compMat[sel], neutralTrait = o$neutMat[sel])
+  data.frame(.resultId(simu, which.result)[rep(1, length(sel)), ], envTrait = o$traitMat[sel],
+             compTrait = o$compMat[sel], neutralTrait = o$neutMat[sel], row.names = NULL)
 }
 
 # one selected result: NULL gives the last

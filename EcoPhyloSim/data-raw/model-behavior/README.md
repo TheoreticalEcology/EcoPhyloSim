@@ -145,7 +145,7 @@ with `indicatorCommit` (see Release, step 3). `makeData.R packageBehavior
 | Changed | Rerun |
 |---|---|
 | model code (C++ or R code that `runSimulation()` uses) | none in the pull request; attribution and the run of the next release (see When a pull request changes the model, Release) |
-| `indicators.R`, or a package function it uses (`collessImbalance()`, `getMortalityData()`, `phylogeneticDispersion()` (`nullModel()` before #204), `sac()`, `spatialAggregation()` and `conspecificDD()` (since #205); then set a new `indicatorCommit`) | all versions (`makeData.R` detects only a new `indicatorCommit`; the raw outputs in the archives would allow recomputing the final indicators, but no script does this yet) |
+| `indicators.R`, or a package function it uses (`collessImbalance()`, `getMortalityData()`, `phylogeneticDispersion()` (`nullModel()` before #204), `sac()`, `spatialAggregation()` and `conspecificDD()` (since #205); then set a new `indicatorCommit`; if it includes #212, first adapt the call of `sac()` in `indicators.R` to the new names of its arguments and columns) | all versions (`makeData.R` detects only a new `indicatorCommit`; the raw outputs in the archives would allow recomputing the final indicators, but no script does this yet) |
 | `design.R` (blocks, settings, replicates) | all versions (a run uses the scripts of its first start, and archives are not overwritten) |
 
 ## Release

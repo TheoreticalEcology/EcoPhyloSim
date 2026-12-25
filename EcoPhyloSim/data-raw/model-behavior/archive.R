@@ -62,7 +62,7 @@ census <- perSimulation(function(r) if (!is.null(r$census)) {
 })
 
 curves <- perSimulation(function(r) rbind(
-  if (!is.null(r$sac)) data.frame(curve = "sac", x = r$sac$size, value = r$sac$sr.Mean),
+  if (!is.null(r$sac)) data.frame(curve = "sac", x = c(r$sac$size, r$sac$area), value = c(r$sac$sr.Mean, r$sac$richness)), # old or new names (#212)
   if (!is.null(r$rac)) data.frame(curve = "rac", x = seq_along(r$rac), value = r$rac),
   if (!is.null(r$decay)) data.frame(curve = "decay", x = r$decay$distance, value = r$decay$sameSpecies)))
 

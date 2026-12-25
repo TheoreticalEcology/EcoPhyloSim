@@ -26,7 +26,7 @@ test_that("outputs of the analysis functions are numerically unchanged", {
     summaryStatistics = values(calculateSummaryStatistics(simu, which.result = 2)[-(1:2)]), # descriptive set; the legacy set was removed (#203)
     colless = collessImbalance(simu, which.result = 2), # the other numbers of summary() are in summaryStatistics
     averageTraits = c(as.numeric(rownames(traits)), values(traits[c("env", "envTrait", "compTrait", "neutralTrait")])),
-    speciesTraits = values(getSpeciesTraits(simu, speciesID = 360, which.result = 2)), # 13 individuals
+    speciesTraits = values(getSpeciesTraits(simu, speciesID = 360, which.result = 2)[-(1:2)]), # 13 individuals
     sac = seeded(sac(simu, which.result = 2, plotSize = c(2, 5, 10), nPlots = 10, plot = FALSE)[-(1:2)]),
     nullModel = seeded(phylogeneticDispersion(simu, which.result = 2, plotSize = 5, nPlots = 10,
                                               nRep = 50)$p), # nullModel() until it was removed (#212)

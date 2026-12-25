@@ -14,7 +14,7 @@ getSpeciesTraits(simu, speciesID, which.result = NULL)
 \item{which.result}{Integer, the result (recorded generation) to use; by default (NULL), the last result.}
 }
 \value{
-A data frame with one row per individual of the species and the columns \code{envTrait}, \code{compTrait} and \code{neutralTrait}.
+A data frame with one row per individual of the species and the columns \code{result} (the name of the result in \code{simu$Output}, e.g. "gen1000"), \code{generation}, \code{envTrait}, \code{compTrait} and \code{neutralTrait}.
 }
 \description{
 Extracts the traits of the individuals of a species from a result of a simulation.

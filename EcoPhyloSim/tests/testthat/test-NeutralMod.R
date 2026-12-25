@@ -10,6 +10,7 @@ test_that("NeutralMod returns an EcoPhyloSim object with a species matrix", {
   expect_equal(specRich(simu), length(unique(c(simu$Output[[2]]$specMat))))
   square <- NeutralMod(x = 10, y = 10, generations = 5, specRate = 2, seed = 1, progress = FALSE)
   expect_silent(sac(square, plot = FALSE))
+  expect_error(getSpeciesTraits(square, 1), "no traits") # #212
   expect_error(NeutralMod(x = 1, y = 1, progress = FALSE), "at least 2 cells")
 })
 
