@@ -2,12 +2,9 @@
 % Please edit documentation in R/createPhylosimList.R
 \name{createEcoPhyloSimList}
 \alias{createEcoPhyloSimList}
-\alias{createPhylosimList}
 \title{Combine Simulations into an EcoPhyloSimList}
 \usage{
 createEcoPhyloSimList(simu)
-
-createPhylosimList(simu)
 }
 \arguments{
 \item{simu}{List of at least two objects of class "EcoPhyloSim", e.g. created by \code{\link{runSimulation}}; failed simulations of \code{runSimulationBatch(onError = "NA")} are also accepted.}
@@ -16,7 +13,7 @@ createPhylosimList(simu)
 An object of class \code{\link{EcoPhyloSimList}}.
 }
 \description{
-Creates an object of class \code{\link{EcoPhyloSimList}}, the class returned by \code{\link{runSimulationBatch}}, from a list of simulations of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}. \code{createPhylosimList()} is deprecated; use \code{createEcoPhyloSimList()}.
+Creates an object of class \code{\link{EcoPhyloSimList}}, the class returned by \code{\link{runSimulationBatch}}, from a list of simulations of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}.
 }
 \details{
 The function makes the methods for "EcoPhyloSimList" objects, e.g. \code{print()} and \code{summary()}, available for simulations that were run separately.

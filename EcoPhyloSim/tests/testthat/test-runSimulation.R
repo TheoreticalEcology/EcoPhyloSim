@@ -5,7 +5,7 @@ test_that("Simulation is running correctly",{
   simu<-runSimulation(par)
   
   expect_output(str(par), "List of 33")
-  expect_s3_class(simu, c("EcoPhyloSim", "PhyloSim"), exact = TRUE)
+  expect_s3_class(simu, "EcoPhyloSim", exact = TRUE)
   
   })
 
@@ -15,7 +15,7 @@ test_that("SimulationBatch is running correctly",{
   parlist<-list(par1,par2)
   simuBatch<-runSimulationBatch(parlist)
 
-  expect_s3_class(simuBatch, c("EcoPhyloSimList", "PhylosimList"), exact = TRUE)
+  expect_s3_class(simuBatch, "EcoPhyloSimList", exact = TRUE)
   expect_is(simuBatch[[1]], "EcoPhyloSim")
   expect_is(simuBatch[[2]], "EcoPhyloSim")
 
@@ -35,8 +35,16 @@ test_that("runSimulation warns if only one species is left", {
   expect_identical(simu$Output[[1]]$phylogeny, 0)
 })
 
-test_that("objects of the old classes PhyloSim and PhylosimList and createPhylosimList() still work (#92, #212)", {
-  oldSimu <- structure(unclass(simu.neutral.global), class = "PhyloSim")
+test_that("objects of the old classes PhyloSim and PhylosimList still work (#92, #212)", {
+  oldSimu <- structure(unclass(simu.neutral.global), class = "PhyloSim") # has no birthMat
+  new <- c("generations", "negativeDD", "negativeDDCut")
+  names(oldSimu$Model)[match(new, names(oldSimu$Model))] <- c("runs", "density", "densityCut")
+  names(oldSimu$Output) <- NULL
+  pdf(NULL)
+  on.exit(dev.off())
+  expect_silent(plot(oldSimu))
+  expect_silent(curve <- rac(oldSimu))
+  expect_equal(curve, rac(simu.neutral.global, plot = FALSE))
   old <- structure(list(oldSimu, oldSimu), class = "PhylosimList")
   expect_output(print(old), "EcoPhyloSimList")
   expect_output(print(summary(old)), "EcoPhyloSimList")
@@ -46,8 +54,8 @@ test_that("objects of the old classes PhyloSim and PhylosimList and createPhylos
   expect_equal(summary(oldSimu)$species, specRich(oldSimu))
   expect_output(print(oldSimu), "EcoPhyloSim")
   expect_output(print(summary(oldSimu)), "Number of Species")
-  expect_warning(l <- createPhylosimList(list(simu.neutral.global, simu.neutral.local)), "deprecated")
-  expect_s3_class(l, c("EcoPhyloSimList", "PhylosimList"), exact = TRUE)
+  l <- createEcoPhyloSimList(list(simu.neutral.global, simu.neutral.local))
+  expect_s3_class(l, "EcoPhyloSimList", exact = TRUE)
   expect_output(print(createEcoPhyloSimList(list(simu.neutral.global, simu.neutral.global))), "10000")
 })
 

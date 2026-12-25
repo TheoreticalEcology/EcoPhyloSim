@@ -37,7 +37,7 @@ NULL
 #' @source created with the script \code{EcoPhyloSim/data-raw/model-behavior/pPD.R} in the package
 #' repository at each release: one run of 50,000 generations per scenario on a 50 x 50
 #' grid, with 500 null communities drawn from the abundances in the whole grid (the
-#' "PhylMeta" null model of \code{\link{calculatePhylogeneticDispersion}} up to version 0.3.2,
+#' "PhylMeta" null model of \code{calculatePhylogeneticDispersion()} up to version 0.3.2,
 #' \code{\link{phylogeneticDispersion}} with \code{null = "metacommunity"} from version 0.3.3 on;
 #' \code{attr(pPD.pvalues, "provenance")} records the run). The data only illustrate the plot.
 NULL
@@ -91,7 +91,7 @@ NULL
 #'   of 10 x 10 cells against 99 null communities drawn from the whole grid
 #'   (\code{mpdLocal}; the metacommunity null model, which ignores space, as
 #'   \code{\link{phylogeneticDispersion}} with \code{null = "metacommunity"}, or
-#'   \code{\link{nullModel}} if the package that computes the indicators predates
+#'   \code{nullModel()} if the package that computes the indicators predates
 #'   version 0.3.3; it is meant for comparing versions,
 #'   not as a test for phylogenetic clustering)}
 #'   \item{sac}{data frame with the replicate mean, sd and n of the species richness

@@ -7,16 +7,15 @@
 #' @param subplot If no \code{simu} is given, a community table of the local communities, with plots in rows and species in columns (as \code{communityTable} of \code{\link{localPlots}}).
 #' @param phylogeny If no \code{simu} is given, the phylogeny of the metacommunity, an object of class "phylo".
 #' @param title string, the title of each plot; by default (NULL), the size and number of the local community.
-#' @param size,n Deprecated names of \code{plotSize} and \code{nPlots}.
 #' @details Instead of a simulation, a community table (\code{subplot}) and a phylogeny (\code{phylogeny}) can be given.
 #' @return None (invisible NULL); the function is called for its plots.
 #' @family plots
 #' @family phylogeny
 #' @example /inst/examples/plotHighlightLocalPhylo-help.R
 #' @export
-highlightLocalPhylo <- function(simu,which.result=NULL, plotSize, nPlots, subplot = NULL, phylogeny=NULL, title = NULL, size, n){
-  size <- renamedArg(plotSize, size, missing(plotSize), missing(size), "plotSize", "size")
-  n <- renamedArg(nPlots, n, missing(nPlots), missing(n), "nPlots", "n")
+highlightLocalPhylo <- function(simu,which.result=NULL, plotSize, nPlots, subplot = NULL, phylogeny=NULL, title = NULL){
+  size <- plotSize
+  n <- nPlots
   
   
   if(is.null(subplot)){

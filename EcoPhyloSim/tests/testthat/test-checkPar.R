@@ -108,18 +108,13 @@ test_that("density dependence options and fitnessActsOn stages are checked (#144
   expect_null(EcoPhyloSim:::checkPar(p)$speciationTraitJump)
 })
 
-test_that("positive density dependence is checked, and old argument names still work", {
+test_that("positive density dependence is checked", {
   expect_error(smallPar(positiveDD = 1.5), "positiveDD")
   expect_error(smallPar(positiveDDKernel = "trait"), "positiveDDKernel")
   expect_error(smallPar(positiveDD = 0.5, positiveDDCut = 5), "positiveDDCut")
   expect_error(smallPar(positiveDD = 0.5, fitnessActsOn = "reproduction"), "not implemented")
   expect_message(smallPar(negativeDD = 0.5, positiveDD = 0.5, positiveDDKernel = "absolute"), "offset")
   expect_silent(smallPar(negativeDD = 0.5, negativeDDCut = 2, positiveDD = 0.5))
-  expect_warning(p <- smallPar(density = 0.5, densityCut = 2), "deprecated")
-  expect_equal(p, smallPar(negativeDD = 0.5, negativeDDCut = 2))
-  expect_warning(p <- createCompletePar(x = 10, y = 10, runs = 2, seed = 1), "deprecated")
-  expect_equal(p, smallPar())
-  expect_error(createCompletePar(runs = 2, generations = 2), "deprecated")
 })
 
 test_that("parameter lists and simulations with the old name runs still work (#92)", {
@@ -190,18 +185,6 @@ test_that("callModel() stops on invalid input (#13)", {
   expect_error(call(traitEvolution = c(0, 0, 1.5)), "traitEvolution")
   expect_error(call(traitPull = 0.2), "traitPull")
   expect_error(call(recruit = TRUE, mort = FALSE, densityKernel = 3, densityTable = c(1, 0.5, 0.3, 0.2, 0)), NA)
-})
-
-test_that("deprecation warnings come once per session (#212)", {
-  old <- options(EcoPhyloSim.warnOnce = NULL)
-  on.exit(options(old), add = TRUE)
-  rm(list = ls(EcoPhyloSim:::.warned), envir = EcoPhyloSim:::.warned)
-  expect_warning(createCompletePar(x = 10, y = 10, runs = 10), "deprecated")
-  expect_no_warning(createCompletePar(x = 10, y = 10, runs = 10))
-  expect_warning(createCompletePar(x = 10, y = 10, density = 0.5), "deprecated") # other names still warn
-  expect_warning(NeutralMod(x = 10, y = 10, runs = 2, progress = FALSE), "of NeutralMod") # other functions too
-  expect_warning(es(1, 100), "deprecated")
-  expect_no_warning(es(1, 100))
 })
 
 test_that("calculateSummaries is TRUE, FALSE or \"descriptive\" (#203)", {

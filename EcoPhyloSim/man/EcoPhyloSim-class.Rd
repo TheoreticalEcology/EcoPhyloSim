@@ -41,7 +41,7 @@ An object of class "EcoPhyloSim" is the result of a simulation with \code{\link{
 }
 Results of \code{\link{NeutralMod}} contain only \code{specMat}.
 
-Before version 0.3.3, the class was called "PhyloSim"; new objects also carry this class until version 0.4, and old objects keep working with all functions of the package.
+Before version 0.3.3, the class was called "PhyloSim"; old objects keep working with all functions of the package.
 }
 \examples{
 simu <- runSimulation(createCompletePar(x = 50, y = 50, dispersal = 1,

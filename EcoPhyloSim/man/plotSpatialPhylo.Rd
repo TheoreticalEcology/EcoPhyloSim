@@ -6,7 +6,7 @@
 \title{Plot the Phylogeny, Traits and Spatial Distribution of Species}
 \usage{
 plotSpatialPhylo(simu, type = "both", plotTraits = TRUE,
-  which.result = NULL, plot)
+  which.result = NULL)
 
 \method{plot}{EcoPhyloSim}(x, ...)
 }
@@ -18,8 +18,6 @@ plotSpatialPhylo(simu, type = "both", plotTraits = TRUE,
 \item{plotTraits}{Logical, whether to plot the mean environment and the mean traits of each species in an extra panel (see \code{\link{getAverageTraits}}), as points whose size is proportional to the value.}
 
 \item{which.result}{Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.}
-
-\item{plot}{Deprecated name of \code{type}.}
 
 \item{x}{A simulation, an object of class "EcoPhyloSim" (for \code{plot()}).}
 

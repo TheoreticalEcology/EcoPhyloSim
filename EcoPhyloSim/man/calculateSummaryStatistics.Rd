@@ -5,7 +5,7 @@
 \title{Summary Statistics of a Simulation}
 \usage{
 calculateSummaryStatistics(simu, which.result = NULL,
-  statistics = "descriptive", strict, simulation)
+  statistics = "descriptive")
 }
 \arguments{
 \item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}.}
@@ -13,10 +13,6 @@ calculateSummaryStatistics(simu, which.result = NULL,
 \item{which.result}{Integer or integer vector, the results (recorded generations) to use; by default (NULL), the last result; "all" uses all results.}
 
 \item{statistics}{Character, "descriptive" (the default) for all statistics listed in Details, or a vector of their names.}
-
-\item{strict}{Deprecated. Use \code{complete.cases()} on the returned data frame instead.}
-
-\item{simulation}{Deprecated name of \code{simu}.}
 }
 \value{
 A data frame with one row per result: the name of the result in \code{$Output} (\code{result}), its \code{generation}, and one column per statistic.

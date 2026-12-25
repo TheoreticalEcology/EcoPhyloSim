@@ -478,22 +478,10 @@ communities of the whole grid, `ses` and `p` those against the neutral
 simulations. The neutral simulations can be passed in `nullSimu` to reuse them,
 e.g. for other plot sizes (see `?phylogeneticDispersion`).
 
-**Deprecated functions:** `nullModel()` and
-`calculatePhylogeneticDispersion()` will be removed in version 0.4. Since
-version 0.3.3, both return the p-values of `phylogeneticDispersion()` with the
-default null model: `nullModel()` for one simulation and plot size,
-`calculatePhylogeneticDispersion()` for all simulations in an
-`EcoPhyloSimList` object and for several plot sizes, as a nested list.
-
-```{r calcphyldis, eval = FALSE}
-pValuesBatch <- calculatePhylogeneticDispersion(simuBatch, plotSize = 3,
-                                                nPlots = 20, nRep = 20)
-```
-
-The result can be visualized with `plotPhylogeneticDispersion()`, which also
-takes a list of data frames of `phylogeneticDispersion()`, one per simulation
-with the rows of all plot sizes (see `?plotPhylogeneticDispersion`). The figure
-uses example results stored in the package (`pPD.pvalues`, `pPD.positions`;
+The results of several simulations can be visualized with
+`plotPhylogeneticDispersion()`, which takes a list of data frames of
+`phylogeneticDispersion()`, one per simulation with the rows of all plot sizes
+(see `?plotPhylogeneticDispersion`). The figure uses example results stored in the package (`pPD.pvalues`, `pPD.positions`;
 see `?pPD.pvalues` for the null model with which they were computed); they
 illustrate the plot only.
 

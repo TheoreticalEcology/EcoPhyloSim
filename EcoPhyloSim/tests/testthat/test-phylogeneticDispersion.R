@@ -34,7 +34,31 @@ test_that("step 1 of phylogeneticDispersion compares the MPD of the plots with n
   expect_true(all(d$p > 0 & d$p <= 1, na.rm = TRUE))
 })
 
+test_that("p is (1 + k) / (1 + n) for k of n null communities with an MPD at most that of the plot (#204)", {
+  set.seed(3)
+  d <- phylogeneticDispersion(small, plotSize = 5, nPlots = 4, nRep = 20)
+  # the same draws: first the plots, then the null communities
+  set.seed(3)
+  com <- localPlots(small, plotSize = 5, nPlots = 4, community = TRUE)$communityTable
+  result <- small$Output[[2]]
+  dis <- stats::cophenetic(ape::drop.fossil(result$phylogeny))
+  abundance <- table(result$specMat)
+  names(abundance) <- paste0("s", names(abundance))
+  nullCom <- t(stats::rmultinom(20, size = 25, prob = abundance)) # individuals of a plot, #132
+  nullMpd <- picante::mpd(nullCom, dis, abundance.weighted = TRUE)
+  nullMpd <- nullMpd[rowSums(nullCom > 0) >= 2]
+  k <- vapply(picante::mpd(com, dis, abundance.weighted = TRUE), function(v) sum(nullMpd <= v), numeric(1))
+  expect_equal(d$p, unname(ifelse(rowSums(com > 0) < 2, NA, (1 + k) / (1 + length(nullMpd)))))
+  expect_equal(d$nullMean, rep(mean(nullMpd), 4))
+})
+
 test_that("phylogeneticDispersion gives NA for plots with a single species", {
+  # NA, not p = 0, for some plots (#186)
+  set.seed(1)
+  d <- phylogeneticDispersion(small, plotSize = 2, nPlots = 30, nRep = 20)
+  expect_true(any(d$richness == 1) && any(d$richness > 1))
+  expect_equal(is.na(d$p), d$richness == 1)
+  # all plots and null communities (#196)
   set.seed(1)
   d <- phylogeneticDispersion(small, plotSize = 1, nPlots = 3, nRep = 10, null = "metacommunity")
   expect_true(all(d$richness == 1))

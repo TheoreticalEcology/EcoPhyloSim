@@ -144,14 +144,10 @@ test_that("getSpecies() and getSpeciesTraits() use the last result by default (#
   expect_equal(unique(all$result), c("gen100", "gen200"))
   expect_equal(unique(all$generation), c(100, 200))
   expect_equal(all$species[all$generation == 200], getSpecies(s))
-  expect_warning(old <- getSpecies(sim = s), "deprecated")
-  expect_equal(old, getSpecies(s))
   sp <- getSpecies(s)[1]
   tr <- getSpeciesTraits(s, sp)
   expect_named(tr, c("envTrait", "compTrait", "neutralTrait"))
   expect_equal(tr$envTrait, s$Output[[2]]$traitMat[s$Output[[2]]$specMat == sp])
-  expect_warning(one <- getSpeciesTrait(s, sp, "environment", 2), "deprecated")
-  expect_equal(one, tr$envTrait)
 })
 
 test_that("functions for one simulation stop with a clear error for other input (#212)", {

@@ -1,12 +1,11 @@
 #' @title Plot Phylogenetic Dispersion of Several Scenarios
-#' @description Plots the p-values of \code{\link{phylogeneticDispersion}} (or of the deprecated \code{\link{calculatePhylogeneticDispersion}}) for several simulations (scenarios) in a grid of panels, e.g. to compare combinations of dispersal, environmental filtering and density dependence.
-#' @param pvalues a list with one data frame of \code{\link{phylogeneticDispersion}} per simulation, each with the rows of all plot sizes (e.g. combined with \code{rbind()}) and a single metric, in the order of \code{positions}; or the nested list of the deprecated \code{\link{calculatePhylogeneticDispersion}}: \code{pvalues[[t]][[n]]} is, for result \code{t} and simulation \code{n}, a list named by plot size with a vector of p-values (see \code{\link{pPD.pvalues}}).
+#' @description Plots the p-values of \code{\link{phylogeneticDispersion}} for several simulations (scenarios) in a grid of panels, e.g. to compare combinations of dispersal, environmental filtering and density dependence.
+#' @param pvalues a list with one data frame of \code{\link{phylogeneticDispersion}} per simulation, each with the rows of all plot sizes (e.g. combined with \code{rbind()}) and a single metric, in the order of \code{positions}; or a nested list: \code{pvalues[[t]][[n]]} is, for result \code{t} and simulation \code{n}, a list named by plot size with a vector of p-values (see \code{\link{pPD.pvalues}}).
 #' @param positions List, determines where the plots should be placed and how they should be labeled. The list needs to have the entries x, y, xname, yname and zname (see \code{\link{pPD.positions}} for an example).
 #' @param title String, determines the title of the plot
 #' @param which.result integer, determines which result should be used. By default (NULL), the last result is used; with \code{means}, also the results before it. For data frames, results are the generations in them, in increasing order.
 #' @param xmax Float, determines the plot limit (max) of the x axis.
 #' @param ymax Float, determines the plot limit (max) of the y axis.
-#' @param xmin,ymin deprecated and ignored (they had no effect before either); they will be removed in version 0.4.
 #' @param means Integer, determines the number of results which are used to average the results.
 #' @details In every subplot the x-axis represents the size of the subplots used in the null models. Hence, it is recommended to compute the p-values for several plot sizes. \cr\cr The which.result argument here is used on the input list of p-values. Hence, which.result = 1 plots the first list slice of the input here. This is not necessarily the first time step of your parameter settings in \code{\link{runSimulationBatch}}.
 #' @return No useful value; the function is called for the plot.
@@ -15,9 +14,7 @@
 #' @example /inst/examples/plotPhylogeneticDispersion-help.R
 #' @export
 #' 
-plotPhylogeneticDispersion <- function(pvalues, positions=NULL, title = "P-values", which.result = NULL, xmax = 5.5, ymax = 2.5, xmin = -0.2, ymin = 0.5, means=1){
-  if (!missing(xmin) || !missing(ymin))
-    .warnOnce("plotPhylogeneticDispersion.xmin", "plotPhylogeneticDispersion(): xmin and ymin are deprecated and ignored; they will be removed in version 0.4.")
+plotPhylogeneticDispersion <- function(pvalues, positions=NULL, title = "P-values", which.result = NULL, xmax = 5.5, ymax = 2.5, means=1){
   if (is.data.frame(pvalues)) stop("pvalues must be a list with one data frame per simulation, e.g. list(d) for a single one.", call. = FALSE)
   if (is.data.frame(pvalues[[1]])) pvalues <- .pvaluesFromFrames(pvalues) # data frames of phylogeneticDispersion()
   
@@ -117,8 +114,8 @@ plotPhylogeneticDispersion <- function(pvalues, positions=NULL, title = "P-value
   text(x = barx+0.1 , y = bary - 1.8* barl, labels = "underdispersed \n(clustered)", pos = 4) 
 }
 
-# the data frames of phylogeneticDispersion(), one per simulation, as the nested list of
-# calculatePhylogeneticDispersion(): out[[t]][[n]][[size]] for generation t and simulation n
+# the data frames of phylogeneticDispersion(), one per simulation, as a nested list
+# as pPD.pvalues: out[[t]][[n]][[size]] for generation t and simulation n
 .pvaluesFromFrames <- function(frames) {
   if (!all(vapply(frames, function(d) is.data.frame(d) && all(c("generation", "plotSize", "p") %in% names(d)), logical(1))))
     stop("pvalues must be a list of data frames of phylogeneticDispersion(), one per simulation.", call. = FALSE)

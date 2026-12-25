@@ -20,7 +20,7 @@
 #' }
 #' Results of \code{\link{NeutralMod}} contain only \code{specMat}.
 #'
-#' Before version 0.3.3, the class was called "PhyloSim"; new objects also carry this class until version 0.4, and old objects keep working with all functions of the package.
+#' Before version 0.3.3, the class was called "PhyloSim"; old objects keep working with all functions of the package.
 #' @param object,x A simulation, an object of class "EcoPhyloSim"; for \code{print.summary.EcoPhyloSim()}, an object returned by \code{summary()}.
 #' @param ... further arguments, currently not used.
 #' @return \code{print()} returns \code{x} invisibly. \code{summary()} returns an object of class "summary.EcoPhyloSim": a list with the call (\code{call}), the number of species (\code{species}), the Yule-normalized Colless index (\code{colless}, see \code{\link{collessImbalance}}), the gamma statistic (\code{gamma}, see \code{\link[ape]{gammaStat}}), both NA if the last result has no phylogeny (only one species), and the runtime in seconds (\code{runtime}); its \code{print()} method returns it invisibly.

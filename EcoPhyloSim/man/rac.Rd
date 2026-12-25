@@ -12,7 +12,7 @@ rac(simu, which.result = NULL, plot = TRUE, type = "line",
 
 \item{which.result}{Integer or integer vector, determines which results should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used. With several results, e.g. \code{c(18, 19, 20)}, or "all", these results are shown in one plot (see 'Details').}
 
-\item{plot}{Logical, whether to plot the RAC (default TRUE). Before version 0.3.3, \code{plot} gave the type of plot; \code{plot = "line"} or \code{"bar"} still works with a deprecation warning.}
+\item{plot}{Logical, whether to plot the RAC (default TRUE).}
 
 \item{type}{Type of plot, "line" (default) or "bar" (only for a single result).}
 

@@ -4,7 +4,6 @@
 #' @param type What to plot: "spatial" the spatial distribution, "phylogeny" the phylogeny, "both" (default) both of them side by side.
 #' @param plotTraits Logical, whether to plot the mean environment and the mean traits of each species in an extra panel (see \code{\link{getAverageTraits}}), as points whose size is proportional to the value.
 #' @param which.result Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.
-#' @param plot Deprecated name of \code{type}.
 #' @details The tip labels of the phylogeny are colored like the species in the spatial distribution; closely related species get similar colors.
 #' @return No useful value; the functions are called for the plot.
 #' @family plots
@@ -13,8 +12,9 @@
 #' @import ape
 #' 
 #' @export
-plotSpatialPhylo <- function (simu, type = "both", plotTraits = TRUE, which.result = NULL, plot){
-  type <- renamedArg(type, plot, missing(type), missing(plot), "type", "plot")
+plotSpatialPhylo <- function (simu, type = "both", plotTraits = TRUE, which.result = NULL){
+  # the old name plot of type matches plotTraits partially (#212)
+  if (is.character(plotTraits)) stop("plotTraits must be TRUE or FALSE; what to plot is given in 'type', not in 'plot'.", call. = FALSE)
   
   which.result <- .whichResult(simu, which.result)
   oldpar <- par(no.readonly = TRUE)

@@ -5,11 +5,10 @@
 \title{Plot Phylogenetic Dispersion of Several Scenarios}
 \usage{
 plotPhylogeneticDispersion(pvalues, positions = NULL, title = "P-values",
-  which.result = NULL, xmax = 5.5, ymax = 2.5, xmin = -0.2,
-  ymin = 0.5, means = 1)
+  which.result = NULL, xmax = 5.5, ymax = 2.5, means = 1)
 }
 \arguments{
-\item{pvalues}{a list with one data frame of \code{\link{phylogeneticDispersion}} per simulation, each with the rows of all plot sizes (e.g. combined with \code{rbind()}) and a single metric, in the order of \code{positions}; or the nested list of the deprecated \code{\link{calculatePhylogeneticDispersion}}: \code{pvalues[[t]][[n]]} is, for result \code{t} and simulation \code{n}, a list named by plot size with a vector of p-values (see \code{\link{pPD.pvalues}}).}
+\item{pvalues}{a list with one data frame of \code{\link{phylogeneticDispersion}} per simulation, each with the rows of all plot sizes (e.g. combined with \code{rbind()}) and a single metric, in the order of \code{positions}; or a nested list: \code{pvalues[[t]][[n]]} is, for result \code{t} and simulation \code{n}, a list named by plot size with a vector of p-values (see \code{\link{pPD.pvalues}}).}
 
 \item{positions}{List, determines where the plots should be placed and how they should be labeled. The list needs to have the entries x, y, xname, yname and zname (see \code{\link{pPD.positions}} for an example).}
 
@@ -21,15 +20,13 @@ plotPhylogeneticDispersion(pvalues, positions = NULL, title = "P-values",
 
 \item{ymax}{Float, determines the plot limit (max) of the y axis.}
 
-\item{xmin, ymin}{deprecated and ignored (they had no effect before either); they will be removed in version 0.4.}
-
 \item{means}{Integer, determines the number of results which are used to average the results.}
 }
 \value{
 No useful value; the function is called for the plot.
 }
 \description{
-Plots the p-values of \code{\link{phylogeneticDispersion}} (or of the deprecated \code{\link{calculatePhylogeneticDispersion}}) for several simulations (scenarios) in a grid of panels, e.g. to compare combinations of dispersal, environmental filtering and density dependence.
+Plots the p-values of \code{\link{phylogeneticDispersion}} for several simulations (scenarios) in a grid of panels, e.g. to compare combinations of dispersal, environmental filtering and density dependence.
 }
 \details{
 In every subplot the x-axis represents the size of the subplots used in the null models. Hence, it is recommended to compute the p-values for several plot sizes. \cr\cr The which.result argument here is used on the input list of p-values. Hence, which.result = 1 plots the first list slice of the input here. This is not necessarily the first time step of your parameter settings in \code{\link{runSimulationBatch}}.

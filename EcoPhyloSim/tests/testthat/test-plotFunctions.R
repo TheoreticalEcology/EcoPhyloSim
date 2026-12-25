@@ -40,7 +40,7 @@ test_that("plotSpatialPhylo() leaves an outer margin for the panel titles (#217)
     plotSpatialPhylo(simu, type = type, plotTraits = plotTraits)
     expect_true(length(oma) > 0 && all(oma >= 1), info = paste(type, plotTraits))
   }
-  expect_warning(plotSpatialPhylo(simu, plot = "spatial"), "deprecated") # #212
+  expect_error(plot(simu, plot = "spatial"), "'type', not in 'plot'") # #212
 })
 
 test_that(".imageGrid() draws x (columns) horizontally in the aspect ratio of the grid (#211)", {
@@ -73,8 +73,6 @@ test_that("plotPhylogeneticDispersion() takes the data frames of phylogeneticDis
   expect_silent(plotPhylogeneticDispersion(frames, positions = positions))
   expect_error(plotPhylogeneticDispersion(list(frames[[1]], frames[[2]][1:2, ], frames[[3]]), positions = positions), "same plot sizes")
   expect_error(EcoPhyloSim:::.pvaluesFromFrames(list(data.frame(p = 1))), "data frames of phylogeneticDispersion")
-  expect_warning(plotPhylogeneticDispersion(frames, positions = positions, xmin = 0), "xmin and ymin are deprecated")
-  expect_warning(plotPhylogeneticDispersion(frames, positions = positions, ymin = 0), "xmin and ymin are deprecated")
   expect_error(plotPhylogeneticDispersion(frames[[1]], positions = positions), "one data frame per simulation")
   expect_error(EcoPhyloSim:::.pvaluesFromFrames(list(frames[[1]], two[[2]])), "same generations")
 })

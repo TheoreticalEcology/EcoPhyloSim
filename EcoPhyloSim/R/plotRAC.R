@@ -2,7 +2,7 @@
 #' @description Plots the rank abundance curve of a simulation result and returns the ranked abundances.
 #' @param simu A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}; only the species matrices (\code{specMat}) and the recorded generations are used.
 #' @param which.result Integer or integer vector, determines which results should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used. With several results, e.g. \code{c(18, 19, 20)}, or "all", these results are shown in one plot (see 'Details').
-#' @param plot Logical, whether to plot the RAC (default TRUE). Before version 0.3.3, \code{plot} gave the type of plot; \code{plot = "line"} or \code{"bar"} still works with a deprecation warning.
+#' @param plot Logical, whether to plot the RAC (default TRUE).
 #' @param type Type of plot, "line" (default) or "bar" (only for a single result).
 #' @param title String, determining the title of the plot.
 #' @details Each species is given a rank according to their abundance (highest = rank 1). Then the species' abundance is plotted in dependency of their rank. It can be used as an indicator for the amount of equally abundant species a community can support. \cr\cr If which.result = "all" or contains several results, these results are shown in one plot. The colors of the lines are plotted as a gradient from blue (first results) to red (end result).
@@ -13,12 +13,6 @@
 #' @export
 
 rac <- function(simu, which.result = NULL, plot = TRUE, type = "line", title = "RAC"){
-  if (is.character(plot)) { # rac(plot = "line") before version 0.3.3 (#212)
-    if (!missing(type)) stop("Give the type of plot in 'type', not in 'plot'.", call. = FALSE)
-    .warnOnce("rac plot", "rac(plot = \"", plot, "\") is deprecated; use rac(type = \"", plot, "\").")
-    type <- plot
-    plot <- TRUE
-  }
   checkmate::assert_flag(plot)
   checkmate::assert_choice(type, c("line", "bar"))
   

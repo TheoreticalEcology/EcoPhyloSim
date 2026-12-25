@@ -8,7 +8,6 @@
 #' @param plot Logical determining whether to plot the SAC or not
 #' @param title String, determining the title of the plot
 #' @param nested Logical, determining whether nested subplots should be used (see \code{\link{localPlots}}).
-#' @param size,rep Deprecated names of \code{plotSize} and \code{nPlots}.
 #' @details The subplots are drawn at random positions with \code{\link{localPlots}}, so the curve depends on R's random number generator; use \code{set.seed()} for reproducible results. Spatial clustering of species, e.g. with local dispersal, lowers the number of species in small subplots compared with randomly distributed species (see Examples). \cr\cr If which.result = "all" or contains several results, these results are shown in one plot. The colors of the lines are plotted as a gradient from blue (first results) to red (end result).
 #' @return A data frame with the columns \code{result} (the name of the result in \code{simu$Output}, e.g. "gen1000"), \code{generation}, \code{size} (the plot area, plotSize^2), \code{sr.Mean} (the mean species richness) and \code{sr.UpperCI}, \code{sr.LowerCI} (the 95% and 5% quantiles of the species richness across the subplots); with several results, the rows of all results. Returned invisibly if \code{plot = TRUE}. In version 0.3.3, \code{result} was missing and \code{generation} was only added for several results.
 #' @seealso \code{\link{rac}} for the rank abundance curve.
@@ -16,9 +15,9 @@
 #' @example /inst/examples/plotSAC-help.R
 #' @export
 ## Modification of the SAC function to plot all recorded time steps
-sac <- function(simu, which.result = NULL, plotSize = NULL, nPlots = 50, plot = TRUE, title = "SAC", nested = FALSE, size, rep){
-  size <- renamedArg(plotSize, size, missing(plotSize), missing(size), "plotSize", "size")
-  n <- renamedArg(nPlots, rep, missing(nPlots), missing(rep), "nPlots", "rep")
+sac <- function(simu, which.result = NULL, plotSize = NULL, nPlots = 50, plot = TRUE, title = "SAC", nested = FALSE){
+  size <- plotSize
+  n <- nPlots
   
   meanSpeciesRichnessUpperCI <- numeric()
   meanSpeciesRichnessLowerCI <- numeric()
@@ -47,7 +46,7 @@ sac <- function(simu, which.result = NULL, plotSize = NULL, nPlots = 50, plot = 
       speciesRichness <- sapply(subPlots, SR)
       speciesRichnesslist <-list()
       
-      f <- base::rep(1:length(size), length(speciesRichness)/length(size)) # base::, as the argument rep may be missing
+      f <- rep(1:length(size), length(speciesRichness)/length(size))
       
       for(i in 1: length(speciesRichness)){
         if(i <= length(size)){

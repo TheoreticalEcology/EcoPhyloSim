@@ -1,4 +1,4 @@
-test_that("NeutralMod returns a PhyloSim object with a species matrix", {
+test_that("NeutralMod returns an EcoPhyloSim object with a species matrix", {
   simu <- NeutralMod(x = 12, y = 8, generations = c(5, 10), specRate = 2, seed = 1, progress = FALSE)
   expect_s3_class(simu, "EcoPhyloSim")
   expect_length(simu$Output, 2)
@@ -83,17 +83,7 @@ test_that("NeutralMod: positive density dependence reduces species richness", {
   expect_lt(richness(1), richness(0))
 })
 
-test_that("NeutralMod accepts the deprecated names density and densityCut", {
-  run <- function(...) NeutralMod(x = 5, y = 5, generations = 2, specRate = 1, seed = 1, progress = FALSE, ...)$Output[[1]]$specMat
-  expect_warning(old <- run(density = 0.5, densityCut = 2), "deprecated")
-  expect_identical(old, run(negativeDD = 0.5, negativeDDCut = 2))
-  expect_error(run(density = 0.5, negativeDD = 0.5), "deprecated")
-  expect_warning(old <- NeutralMod(x = 5, y = 5, runs = 2, specRate = 1, seed = 1, progress = FALSE), "deprecated")
-  expect_identical(old$Output[[1]]$specMat, run())
-})
-
-test_that("NeutralMod(progress) reports progress as messages; verbose is deprecated (#212)", {
+test_that("NeutralMod(progress) reports progress as messages (#212)", {
   expect_message(NeutralMod(x = 5, y = 5, generations = 100, specRate = 1, seed = 1), "Generation 100")
   expect_silent(NeutralMod(x = 5, y = 5, generations = 100, specRate = 1, seed = 1, progress = FALSE))
-  expect_warning(NeutralMod(x = 5, y = 5, generations = 2, specRate = 1, seed = 1, verbose = FALSE), "deprecated")
 })

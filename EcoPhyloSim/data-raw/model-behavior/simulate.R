@@ -20,5 +20,6 @@ par <- do.call(createCompletePar, readRDS(args[2]))
 set.seed(par$seed) # R-side randomness of versions before #174 (random resolution of polytomies)
 capture.output(sim <- suppressWarnings(runSimulation(par)))
 if (is.null(sim$Model$runs)) sim$Model$runs <- sim$Model$generations # renamed in #199
+if (!inherits(sim, "PhyloSim")) class(sim) <- c(class(sim), "PhyloSim") # needed by the package of indicatorCommit (#212)
 sim$packageVersion <- paste(args[1], utils::packageDescription(args[1], lib.loc = libs)$Version)
 saveRDS(sim, args[3])

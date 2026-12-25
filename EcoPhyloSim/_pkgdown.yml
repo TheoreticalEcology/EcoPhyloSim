@@ -86,11 +86,6 @@ reference:
   - pPD.pvalues
   - packageBehavior
   - modelHistory
-- title: Deprecated functions
-  contents:
-  - getSpeciesTrait
-  - nullModel
-  - calculatePhylogeneticDispersion
 
 articles:
 - title: Articles

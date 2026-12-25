@@ -12,7 +12,7 @@ a <- commandArgs(TRUE)
 
 MR <- c("mortality", "recruitment")
 settings <- list( # added to x = 50, y = 50, specRate = 2
-  local1       = list(dispersal = 1, runs = 10000), # runs: also builds before #199
+  local1       = list(dispersal = 1, runs = 10000), # runs: old name of generations (#199)
   local3       = list(dispersal = 3, runs = 9000),
   global       = list(dispersal = "global", x = 100, y = 100, runs = 4000),
   env          = list(dispersal = 1, environment = 1, runs = 4000),
@@ -28,8 +28,9 @@ settings <- list( # added to x = 50, y = 50, specRate = 2
 
 if (length(a) && a[1] == "--run") { # one simulation, called by the main part below: --run <library> <setting> <seed>
   suppressMessages(library(EcoPhyloSim, lib.loc = a[2]))
-  par <- do.call(createCompletePar, modifyList(list(x = 50, y = 50, specRate = 2, seed = as.integer(a[4])),
-                                               settings[[a[3]]]))
+  args <- modifyList(list(x = 50, y = 50, specRate = 2, seed = as.integer(a[4])), settings[[a[3]]])
+  if (!"runs" %in% names(formals(createCompletePar))) names(args)[names(args) == "runs"] <- "generations" # builds without the deprecated runs (#212)
+  par <- do.call(createCompletePar, args)
   t <- system.time(suppressWarnings(runSimulation(par)))
   cat(t[["user.self"]], "\n")
   quit(save = "no")

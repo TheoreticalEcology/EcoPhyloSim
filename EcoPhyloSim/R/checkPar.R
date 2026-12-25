@@ -54,8 +54,7 @@ checkPar <- function(par) {
   checkmate::assert_count(par[["protracted"]], .var.name = "protracted", add = coll)
   b <- par[["burnIn"]]
   if (is.list(b)) b <- par[["burnIn"]] <- Filter(Negate(is.null), b) # NULL means the target value
-  if (is.list(b) && !is.null(b$runs) && is.null(b$generations)) {
-    .warnOnce("burnIn$runs", "'burnIn$runs' is deprecated; use 'burnIn$generations' instead.")
+  if (is.list(b) && !is.null(b$runs) && is.null(b$generations)) { # lists created before runs was renamed (#92)
     names(b)[names(b) == "runs"] <- "generations"
     par[["burnIn"]] <- b
   }
@@ -181,17 +180,6 @@ renamedParams <- c(density = "negativeDD", densityCut = "negativeDDCut", runs = 
 
 # Recorded generations of a simulation; objects created before #92 have runs instead
 modelGenerations <- function(model) if (is.null(model$generations)) model$runs else model$generations
-
-# Value of a renamed argument: the old one, with a deprecation warning (once per function), if it was given
-renamedArg <- function(new, old, newMissing, oldMissing, newName, oldName, fun = sys.call(-1)[[1]]) {
-  if (oldMissing) return(new)
-  if (!newMissing) stop("Give only '", newName, "', not also the deprecated '", oldName, "'.", call. = FALSE)
-  if (is.call(fun) && identical(fun[[1]], as.name("::"))) fun <- fun[[3]]
-  fun <- if ((is.name(fun) || is.character(fun)) && !identical(fun, as.name("FUN"))) # not via do.call() or lapply()
-    paste0(" of ", as.character(fun), "()") else ""
-  .warnOnce(paste0(oldName, fun), "Argument '", oldName, "'", fun, " is deprecated; use '", newName, "' instead.")
-  old
-}
 
 # fitnessActsOn as a set of stages; "both" means mortality and reproduction
 fitnessStages <- function(fitnessActsOn) {

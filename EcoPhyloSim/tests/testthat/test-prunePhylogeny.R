@@ -92,6 +92,4 @@ test_that(".cophenetic() stops instead of crashing R above the size limit of ape
   local_mocked_bindings(.cophenetic = function(phy) cophen(phy, limit = 0), .package = "EcoPhyloSim")
   simu <- quietSimulation(x = 20, y = 20, specRate = 2, generations = 100, seed = 1)
   expect_error(phylogeneticDispersion(simu, plotSize = 3, nPlots = 2, nRep = 5, null = "metacommunity"), class = "largeTree")
-  expect_error(suppressWarnings(nullModel(simu, plotSize = 3, nPlots = 2, nRep = 5)), class = "largeTree")
-  expect_error(suppressWarnings(calculatePhylogeneticDispersion(simu, plotSize = 3, nPlots = 2, nRep = 5)), class = "largeTree")
 })

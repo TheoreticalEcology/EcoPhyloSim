@@ -15,7 +15,7 @@ createCompletePar(x = 50, y = 50, dispersal = "global",
   negativeDDWidth = 0.1, negativeDDResponse = "linear", positiveDD = 0,
   positiveDDCut = 1, positiveDDKernel = "species", positiveDDWidth = 0.1,
   traitSpeciationJump = 0, traitEvolution = 0.01, traitPull = 0.2,
-  burnIn = NULL, density, densityCut, runs, airmat)
+  burnIn = NULL)
 }
 \arguments{
 \item{x}{Integer, Dimension of the model landscape in x-direction; the grid must have at least 2 cells (x * y >= 2)}
@@ -79,11 +79,9 @@ createCompletePar(x = 50, y = 50, dispersal = "global",
 \item{traitPull}{Numeric, one value for all traits or three values, each between 0 and 1: weight of the current species mean in the trait of an offspring (see \code{traitEvolution}). With 0, there is no pull, so that the traits of the lineages within a species drift apart; with 1, the trait of the parent is ignored and the offspring gets the species mean plus the random change.}
 
 \item{burnIn}{NULL (default) or a list with \code{generations} (the generation at which the burn-in ends) and values of some of \code{traitSpeciationJump}, \code{traitEvolution} and \code{traitPull} (in the same format as these arguments), which apply up to generation \code{burnIn$generations}; afterwards, the arguments of the same names apply. The burn-in is part of the run: \code{generations} and \code{burnIn$generations} both count from the start. A burn-in with faster trait evolution or a trait jump at speciation shortens the time until trait-based density dependence acts (see \code{negativeDDKernel}): in the setting described there, \code{burnIn = list(generations = 1000, traitEvolution = c(0.01, 0.05, 0.01))} gave the final effect on mortality at generation 1,000, and from generation 10,000 on, the community did not differ detectably from long runs without burn-in. Phylogenetic statistics, e.g. gamma, still needed about 10,000 generations or more, with or without burn-in. Species that arose during the burn-in stay in the phylogeny, so the burn-in is meant for analyses of the community, not of its evolutionary history. With \code{protracted > 0}, speciation started during the burn-in completes afterwards, with the target \code{traitSpeciationJump}.}
-
-\item{density, densityCut, runs, airmat}{Deprecated names of \code{negativeDD}, \code{negativeDDCut}, \code{generations} and \code{envLayers}.}
 }
 \value{
-A list of the parameters, to be passed to \code{\link{runSimulation}}, or in a list of several parameter sets to \code{\link{runSimulationBatch}}. It contains the arguments above (deprecated names replaced by the current ones), the seed drawn if \code{seed = NULL}, and a function given as \code{negativeDDResponse} as its values. \code{\link{runSimulation}} stores it as element \code{Model} of its result.
+A list of the parameters, to be passed to \code{\link{runSimulation}}, or in a list of several parameter sets to \code{\link{runSimulationBatch}}. It contains the arguments above, the seed drawn if \code{seed = NULL}, and a function given as \code{negativeDDResponse} as its values. \code{\link{runSimulation}} stores it as element \code{Model} of its result.
 }
 \description{
 Creates the list of parameters for a simulation with \code{\link{runSimulation}} or \code{\link{runSimulationBatch}} and checks it; invalid values stop with an error.

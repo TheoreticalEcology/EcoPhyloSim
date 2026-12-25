@@ -31,7 +31,7 @@ An object of class "EcoPhyloSimList" is a list of simulation results of class \c
 \code{print()} shows the main parameters, the number of species and the last recorded generation of each simulation; \code{summary()} adds the Yule-normalized Colless index and the gamma statistic. \code{plot()} plots each simulation with \code{\link{plotSpatialPhylo}}, one after the other; in interactive sessions, the next plot is shown after a key is pressed (see \code{\link[grDevices]{devAskNewPage}}).
 }
 \details{
-Before version 0.3.3, the class was called "PhylosimList"; new objects also carry this class until version 0.4, and old objects keep working.
+Before version 0.3.3, the class was called "PhylosimList"; old objects keep working.
 }
 \examples{
 pars <- list(createCompletePar(x = 30, y = 30, dispersal = 1, generations = 1000, seed = 1),

@@ -11,6 +11,7 @@
 * `simulateReferenceTable()`, new in 0.3.3, was merged into `runSimulationBatch()`, which now also takes a data frame of parameters (with `fixed`) and with `statistics` returns a table of parameters, seeds, errors and statistics. The argument `params` is now `pars`; for a table, `statistics` must be given (`simulateReferenceTable()` used `"descriptive"` by default); and a failed simulation stops the call unless `onError = "NA"` (#206).
 * `runSimulationBatch()`: the arguments `strip` and `backup` were removed without deprecation; use `statistics` instead of `strip` (`"descriptive"` for `"summaries"`, computed for each simulation, so `calculateSummaries` need not be set in `createCompletePar()`; a function must return a named numeric vector or a data frame, e.g. `c(richness = specRich(simu))`) and `saveSimulations` instead of `backup` (a folder with one file `sim_<i>.rds` per simulation; existing files are not overwritten). New argument `keepSimulations`. `parallel` is no longer the second argument. All parameter sets are checked before the first simulation, so an invalid one stops the call also with `onError = "NA"` (#206).
 * `rac()` and `sac()` return the columns `result` and `generation` first, also for a single result, as `calculateSummaryStatistics()` does; so does `getSpecies()` for several results. Before, `result` was missing, and `rac()` and `sac()` added `generation` only for several results; code that selects columns by position must be adapted (#202).
+* The functions, arguments and argument values deprecated in 0.3.3 or earlier were removed; the table "Renamed functions and arguments" of version 0.3.3 below lists the new names. Not in the table: `density` and `densityCut` of `createCompletePar()` and `NeutralMod()` (now `negativeDD` and `negativeDDCut`), `useApTreeshape` of `collessImbalance()` (`norm` is now the third argument), `strict` of `calculateSummaryStatistics()` (use `complete.cases()` on the result) and `xmin`, `ymin` of `plotPhylogeneticDispersion()`, which had no effect or are no longer needed. New simulations and the example data sets no longer have the second class "PhyloSim", and lists of simulations no longer "PhylosimList"; use e.g. `inherits(simu, "EcoPhyloSim")`, or `inherits(simu, c("EcoPhyloSim", "PhyloSim"))` also for simulations saved before 0.3.3. Simulations and parameter lists saved with version 0.3.1 or later still work, except parameter lists with `calculateSummaries = "legacy"` and those of the removed ABC functions (see above) (#212).
 
 ## Bug fixes
 
@@ -31,7 +32,7 @@
 
 # EcoPhyloSim 0.3.3
 
-Simulation results differ from 0.3.2 with local dispersal values between multiples of 0.5 (#141), protracted speciation (#143) and fission (#208); with global dispersal and the environment acting on recruitment, results for a given seed differ, but not their distribution (#207). Other settings give the same simulation results for a given seed; the p-values of `nullModel()` and `calculatePhylogeneticDispersion()` and the legacy dispersion statistic change (#204). The vignette "Model history" compares the results of all releases. Many functions and arguments were renamed for a consistent interface (table below); the old names work with a deprecation warning until version 0.4.
+Simulation results differ from 0.3.2 with local dispersal values between multiples of 0.5 (#141), protracted speciation (#143) and fission (#208); with global dispersal and the environment acting on recruitment, results for a given seed differ, but not their distribution (#207). Other settings give the same simulation results for a given seed; the p-values of `nullModel()` and `calculatePhylogeneticDispersion()` and the legacy dispersion statistic change (#204). The vignette "Model history" compares the results of all releases. Many functions and arguments were renamed for a consistent interface (table below); the old names work with a deprecation warning in 0.3.3 and were removed afterwards.
 
 ## Renamed functions and arguments
 
@@ -44,7 +45,7 @@ Simulation results differ from 0.3.2 with local dispersal values between multipl
 | `createPhylosimList()` | `createEcoPhyloSimList()` | |
 | `getSpeciesTrait()` | `getSpeciesTraits()` | |
 | `nullModel()`, `calculatePhylogeneticDispersion()` | `phylogeneticDispersion()` | |
-| `runPhylosimAnalysis()` and the other ABC functions | `simulateReferenceTable()` with the packages abc or abcrf | |
+| `runPhylosimAnalysis()` and the other ABC functions | `runSimulationBatch()` with `statistics` and the packages abc or abcrf (in 0.3.3: `simulateReferenceTable()`) | |
 | `size`, `n` | `plotSize`, `nPlots` | `localPlots()`, `highlightLocalPhylo()` |
 | `size`, `rep` | `plotSize`, `nPlots` | `sac()` |
 | `localPlotSize`, `numberOfPlots`, `repetitions` | `plotSize`, `nPlots`, `nRep` | `nullModel()` |

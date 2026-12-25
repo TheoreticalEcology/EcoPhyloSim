@@ -21,9 +21,7 @@ test_that("rac ranks species by abundance", {
   expect_error(rac(fake, which.result = "all", type = "bar"), "single result")
   expect_error(rac(fake, which.result = 3), "which.result") # #212: checked against the number of results
   expect_error(specRich(fake, which.result = "all"), "which.result")
-  expect_warning(old <- rac(fake, plot = "bar"), "deprecated")
-  expect_equal(old, rac(fake, type = "bar"))
-  expect_error(rac(fake, plot = "bar", type = "line"), "not in 'plot'")
+  expect_error(rac(fake, plot = "bar"), "'plot'") # the type of plot before 0.3.3 (#212)
   expect_equal(rac(fake, plot = FALSE), out)
   all <- rac(fake, which.result = "all", plot = FALSE) # #212: data also for several results
   expect_equal(all$generation, c(1, 2, 2, 2, 2))
@@ -69,9 +67,9 @@ test_that("es gives one species for one individual and increases with specRate",
   expect_equal(expectedRichness(2, c(3, 3)), expectedRichness(2, 3))
 })
 
-test_that("the bundled simulations have the classes of version 0.3.3", {
+test_that("the bundled simulations have the class EcoPhyloSim and named results", {
   for (simu in list(simu.envcom.local, simu.neutral.local, simu.neutral.global)) {
-    expect_s3_class(simu, c("EcoPhyloSim", "PhyloSim"), exact = TRUE) # #128, #212
+    expect_s3_class(simu, "EcoPhyloSim", exact = TRUE) # #128, #212
     expect_named(simu$Output, "gen10000")
   }
 })

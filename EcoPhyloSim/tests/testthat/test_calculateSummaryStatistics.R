@@ -9,7 +9,6 @@ test_that("calculateSummaryStatistics returns the descriptive statistics (#212)"
   expect_equal(calculateSummaryStatistics(simu, statistics = c("shannon", "richness"))$richness, specRich(simu))
   expect_error(calculateSummaryStatistics(simu, statistics = "racAuc"), "statistics")
   expect_error(calculateSummaryStatistics(simu, statistics = "legacy"), "statistics") # removed in 0.4 (#203)
-  expect_warning(calculateSummaryStatistics(simulation = simu), "deprecated")
 })
 
 test_that("calculateSummaryStatistics uses the last result if generations has several values", {
@@ -34,12 +33,10 @@ test_that("the gamma statistic resolves polytomies (#169)", {
   expect_equal(summary(simu)$colless, collessImbalance(simu, norm = "yule")) # #139
 })
 
-test_that("strict is deprecated, and runSimulation() stores the summaries with the last result (#212)", {
+test_that("runSimulation() stores the summaries with the last result (#212)", {
   simu <- quietSimulation(x = 10, y = 10, specRate = 2, generations = c(50, 100), seed = 1, calculateSummaries = TRUE)
   expect_equal(simu$Output[[2]]$summaries$richness, specRich(simu))
   expect_true(is.na(simu$Output[[1]]$summaries))
-  expect_warning(calculateSummaryStatistics(simu, strict = TRUE), "deprecated")
   expect_warning(one <- quietSimulation(x = 10, y = 10, specRate = 0, generations = 5, seed = 1), "Only one species") # colless etc. are NA
   expect_equal(nrow(calculateSummaryStatistics(one)), 1)
-  expect_equal(nrow(suppressWarnings(calculateSummaryStatistics(one, strict = TRUE))), 0)
 })
