@@ -1,20 +1,35 @@
 # EcoPhyloSim
 
-A model, provided as an R package, for the simulation of spatially
-explicit biogeographical and phylogenetic data.
+EcoPhyloSim is an R package that simulates the ecological and
+evolutionary dynamics of a species community on a spatial grid.
+Individuals die and are replaced by the offspring of other individuals,
+which inherit their parent’s traits with random changes, and new species
+arise by speciation. By default, the model is neutral (all individuals
+are equivalent whatever their traits), with global dispersal; local
+dispersal, environmental filtering and density dependence can be
+switched on separately or combined. Each simulation returns the spatial
+distribution of the species, their traits and their phylogeny, and the
+package has functions to plot and analyze them.
+
+Help pages and vignettes of the released version:
+<https://theoreticalecology.github.io/EcoPhyloSim/>
 
 ### Installation
 
-You can install directly from gh, using the ‘remotes’ package;
-this installs the release 0.3.3; for the development version, drop
-`ref`:
+You can install the package from GitHub with the package ‘remotes’. This
+compiles C++ code, which needs
+[Rtools](https://cran.r-project.org/bin/windows/Rtools/) on Windows and
+the Command Line Tools on macOS. Building the vignettes also needs
+Pandoc, which is included in RStudio. The code below installs the release
+0.3.3; for the development version, drop `ref`:
 
     remotes::install_github(repo = "TheoreticalEcology/EcoPhyloSim", 
                              subdir = "EcoPhyloSim",  
                              ref = "v0.3.3",
-                             dependencies = T, 
-                             build_vignettes = T)
+                             dependencies = TRUE,
+                             build_vignettes = TRUE)
 
+    library(EcoPhyloSim)
     ?EcoPhyloSim
     browseVignettes("EcoPhyloSim")
 
@@ -33,8 +48,8 @@ this installs the release 0.3.3; for the development version, drop
 
 ![Phylogeny, mean traits and spatial distribution of the species of the simulation](Readme_files/figure-markdown_strict/unnamed-chunk-2-1.png)
 
-    #Look at the species area relation
-    sac(simu, nPlots = 100, plot= TRUE)
+    # Look at the species-area relation
+    sac(simu, nPlots = 100)
 
 ![Species-area curve of the simulation](Readme_files/figure-markdown_strict/unnamed-chunk-2-2.png)
 
