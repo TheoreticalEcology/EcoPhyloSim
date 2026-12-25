@@ -42,6 +42,12 @@ test_that("print() and summary() show a call that runs (#212)", {
   }
   simu.neutral.local$Model$generations <- 5
   expect_no_error(suppressWarnings(eval(parse(text = summary(simu.neutral.local)$call)))) # logical environment
+  for (dispersal in list("global", function(n) { d <- rexp(n, 1); d })) {
+    simu <- NeutralMod(x = 10, y = 10, dispersal = dispersal, generations = 5, seed = 1, progress = FALSE)
+    expect_match(summary(simu)$call, "^NeutralMod\\(")
+    invisible(capture.output(rerun <- eval(parse(text = summary(simu)$call))))
+    expect_equal(rerun$Model$dispersal, simu$Model$dispersal)
+  }
 })
 
 test_that("runSimulation() stores the summaries with the last result (#212)", {

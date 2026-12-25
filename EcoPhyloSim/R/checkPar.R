@@ -54,10 +54,6 @@ checkPar <- function(par) {
   checkmate::assert_count(par[["protracted"]], .var.name = "protracted", add = coll)
   b <- par[["burnIn"]]
   if (is.list(b)) b <- par[["burnIn"]] <- Filter(Negate(is.null), b) # NULL means the target value
-  if (is.list(b) && !is.null(b$runs) && is.null(b$generations)) { # lists created before runs was renamed (#92)
-    names(b)[names(b) == "runs"] <- "generations"
-    par[["burnIn"]] <- b
-  }
   burnInPars <- c("traitSpeciationJump", "traitEvolution", "traitPull")
   checkmate::assert_list(b, null.ok = TRUE, .var.name = "burnIn", add = coll)
   if (is.list(b)) {

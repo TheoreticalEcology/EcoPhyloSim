@@ -14,7 +14,7 @@
 #'
 #' With \code{negativeDD > 0} or \code{positiveDD > 0}, a recruit of species \code{s} is accepted with probability \code{(1 - negativeDD * S_n) * (1 - positiveDD * (1 - S_p))}, where \code{S_n} and \code{S_p} are the proportions of species \code{s} among the cells within distance \code{negativeDDCut} and \code{positiveDDCut} of the dead cell; otherwise a new parent is drawn. The parent is therefore drawn with a probability proportional to its dispersal probability times this fitness. This is the same rule as in \code{\link{runSimulation}} with \code{fitnessActsOn = "recruitment"} and the \code{"species"} kernels. With global dispersal, after as many rejections as there are possible parents (at most 1000), the parent is drawn directly from these probabilities; with a dispersal function, the last recruit is accepted. Note that \code{dispersal} is defined differently than in \code{\link{createCompletePar}}. Speciation also differs: \code{\link{runSimulation}} adds new species in a batch at the end of each generation.
 #'
-#' The model is slow and only suitable for small landscapes. The output contains the species matrix (\code{specMat}) and the parameters (\code{Model}), so that functions that only need the species matrix, such as \code{\link{specRich}}, \code{\link{rac}}, \code{\link{sac}} and \code{\link{localPlots}}, can be used. There is no phylogeny and there are no traits, so functions that need them (e.g. \code{plot()} and \code{summary()}) do not work.
+#' The model is slow and only suitable for small landscapes. The output contains the species matrix (\code{specMat}) and the parameters (\code{Model}), so that functions that only need the species matrix, such as \code{\link{specRich}}, \code{\link{rac}}, \code{\link{sac}} and \code{\link{localPlots}}, can be used. There is no phylogeny and there are no traits, so functions that need them (e.g. \code{plot()} and \code{getAverageTraits()}) do not work.
 #' @references Hubbell, Stephen P. The unified neutral theory of biodiversity and biogeography (MPB-32). Vol. 32. Princeton University Press, 2001.
 #' @return An object of class \code{EcoPhyloSim}, see \code{\link{runSimulation}}. Each element of \code{Output} contains only \code{specMat}, a matrix of species IDs with \code{y} rows and \code{x} columns.
 #' @family simulation
@@ -113,7 +113,7 @@ NeutralMod <- function(x = 50, y = 50, dispersal = "global", generations = 100, 
   if (progress) message("Finished after ", round(runtime, 1), " seconds.")
 
   model <- list(x = x, y = y,
-                dispersal = if (is.function(dispersal)) paste(deparse(dispersal), collapse = " ") else dispersal,
+                dispersal = if (is.function(dispersal)) paste(deparse(dispersal), collapse = "\n") else dispersal,
                 generations = generations, specRate = specRate, negativeDD = negativeDD, negativeDDCut = negativeDDCut,
                 positiveDD = positiveDD, positiveDDCut = positiveDDCut,
                 environment = 0, seed = seed, type = "NeutralMod", runtime = runtime)

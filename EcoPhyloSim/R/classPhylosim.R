@@ -74,10 +74,12 @@ print.EcoPhyloSim <- function(x, ...){
 .callString <- function(model) {
   gens <- modelGenerations(model)
   g <- if (length(gens) == 1) gens else paste0("c(", paste(gens, collapse = ", "), ")")
-  num <- function(v) if (is.character(v)) dQuote(v, FALSE) else as.numeric(v) # logical in old simulations
-  paste0("runSimulation(createCompletePar(x = ", model$x, ", y = ", model$y, ", dispersal = ", num(model$dispersal), ", generations = ", g,
-         ", negativeDD = ", num(c(model$negativeDD, model$density)[1]), ", environment = ", num(model$environment),
-         ", specRate = ", model$specRate, "))")
+  num <- function(v) if (identical(v, "global")) "\"global\"" else if (is.character(v)) v else as.numeric(v) # function as text; logical in old simulations
+  neutral <- identical(model$type, "NeutralMod")
+  paste0(if (neutral) "NeutralMod(" else "runSimulation(createCompletePar(",
+         "x = ", model$x, ", y = ", model$y, ", dispersal = ", num(model$dispersal), ", generations = ", g,
+         ", negativeDD = ", num(c(model$negativeDD, model$density)[1]), if (!neutral) paste0(", environment = ", num(model$environment)),
+         ", specRate = ", model$specRate, if (neutral) ")" else "))")
 }
 
 # objects created before version 0.3.3 have only the class PhyloSim (#212)

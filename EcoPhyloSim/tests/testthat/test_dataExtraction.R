@@ -125,6 +125,7 @@ test_that("getMortalityData works with lists and needs two recorded generations 
   neutral <- NeutralMod(x = 10, y = 10, generations = c(10, 11), seed = 1, progress = FALSE)
   expect_error(getMortalityData(neutral), "no birth generations and no traits")
   expect_error(getMortalityData(list(simu, neutral)), "no birth generations and no traits")
+  expect_error(getAverageTraits(neutral, orderPhylo = FALSE), "no traits") # #212
 })
 
 test_that("getAverageTraits gives one row per species for both orderings (#200)", {

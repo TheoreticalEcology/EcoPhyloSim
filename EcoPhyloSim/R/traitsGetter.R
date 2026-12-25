@@ -17,6 +17,7 @@ getAverageTraits <- function(simu,which.result =NULL,orderPhylo = TRUE){
     id <- .resultId(simu, which.result)
     simu <- simu$Output[[which.result]]
   }
+  if (is.null(simu$traitMat)) stop("The result has no traits, e.g. because it comes from NeutralMod().", call. = FALSE)
   
   if(orderPhylo == TRUE){
     extantPhylogeny <- .dropFossil(simu$phylogeny)
