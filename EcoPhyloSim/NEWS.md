@@ -25,6 +25,10 @@
 
 * User guide: the overview figures are easier to read and also show the data frame of parameters and the table of statistics of `runSimulationBatch()` and the analysis functions added in 0.3.3 (#212).
 
+## Documentation
+
+* New package title and description, also shown by `citation("EcoPhyloSim")` and in `?EcoPhyloSim` (#212).
+
 # EcoPhyloSim 0.3.3
 
 Simulation results differ from 0.3.2 with local dispersal values between multiples of 0.5 (#141), protracted speciation (#143) and fission (#208); with global dispersal and the environment acting on recruitment, results for a given seed differ, but not their distribution (#207). Other settings give the same simulation results for a given seed; the p-values of `nullModel()` and `calculatePhylogeneticDispersion()` and the legacy dispersion statistic change (#204). The vignette "Model history" compares the results of all releases. Many functions and arguments were renamed for a consistent interface (table below); the old names work with a deprecation warning until version 0.4.
