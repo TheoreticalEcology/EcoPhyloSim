@@ -17,6 +17,13 @@
 * `getMortalityData()` and `conspecificDD()` detect deaths with `birthMat` instead of trait changes, which missed deaths with `traitEvolution[1] = 0` (all of them with the default `traitSpeciationJump = 0`) and counted a trait jump at speciation as a death (#237).
 * `getMortalityData()` stops with a clear error for simulations without traits, e.g. of `NeutralMod()`, instead of an error from `data.frame()` (#241).
 * `runSimulationBatch()`: saving the simulations (before with `backup = TRUE`, now with `saveSimulations`) no longer writes all simulations without `scenario` to the same file `.rds`, a `scenario` in only some of the parameter sets no longer gives an error after all simulations have run, or the name NA to simulations without one, and the parallel workers are stopped also if a simulation fails with `onError = "stop"`. After a parallel run, `%dopar%` of the package foreach works again (sequentially) instead of using the stopped workers (#206).
+* Functions for one simulation, e.g. `specRich()`, `rac()` or `plotSpatialPhylo()`, stop with a clear error for other input, e.g. an `EcoPhyloSimList`; before, some returned meaningless values (`specRich()`: 0) or an unrelated error. `phyloReconstruct()`, `runSimulation()` and `plotPhylogeneticDispersion()` also have clearer errors for wrong input, and `createEcoPhyloSimList()` needs a list of at least two simulations; before, it also accepted a single simulation or other objects (#212).
+* `runSimulationBatch()`: errors about invalid parameters name the row or element of `pars`, and invalid values of `parallel`, e.g. `"2"`, `NA` or 1.5 (before run on one core), give a clear error, also in `phylogeneticDispersion(null = "neutral")` (#212).
+* `plotPhylogeneticDispersion()` restores the graphical parameters also after an error, and returns `NULL` invisibly (#212).
+
+## Documentation
+
+* User guide: the overview figures are easier to read and also show the data frame of parameters and the table of statistics of `runSimulationBatch()` and the analysis functions added in 0.3.3 (#212).
 
 # EcoPhyloSim 0.3.3
 

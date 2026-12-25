@@ -177,7 +177,7 @@ The single simulations can be accessed by indexing, e.g. `simuBatch[[1]]`. With
 `statistics`, `runSimulationBatch()` returns a table of summary statistics
 instead (see "A reference table of simulations" below).
 
-```{r runfig, echo = FALSE, out.width = "80%", fig.cap = "Functions (boxes) and objects (ellipses) to run simulations. A single EcoPhyloSim object is taken from an EcoPhyloSimList by indexing."}
+```{r runfig, echo = FALSE, out.width = "100%", fig.cap = "Functions (boxes) and objects (ellipses) to run simulations. A single EcoPhyloSim object is taken from an EcoPhyloSimList by indexing."}
 knitr::include_graphics("runsimulation.svg")
 ```
 
@@ -186,7 +186,8 @@ knitr::include_graphics("runsimulation.svg")
 This chapter explains the functions that plot and summarize the output of a
 simulation. All of them take an `EcoPhyloSim` object and use its last recorded
 generation unless `which.result` is given, except `getMortalityData()` and
-`conspecificDD()`, which use all recorded generations; some also accept an `EcoPhyloSimList`.
+`conspecificDD()`, which use all recorded generations; `plot()` and `getMortalityData()`
+also accept an `EcoPhyloSimList`.
 The table gives an overview; the chapter Community patterns of the vignette
 "EcoPhyloSim model" shows how these patterns respond to the processes of the
 model.
@@ -210,7 +211,7 @@ model.
 
 Table: Functions to plot and summarize a simulation, what they return and which question they answer.
 
-```{r plotsfig, echo = FALSE, out.width = "90%", fig.cap = "Functions (boxes) to plot and summarize a simulation, and the objects (ellipses) they return. Arrows within a group show which function uses the output of another or calls it internally."}
+```{r plotsfig, echo = FALSE, out.width = "100%", fig.cap = "Functions (boxes) to plot and summarize a simulation, and the objects (ellipses) they return. Arrows within a group show which function uses the output of another or calls it internally."}
 knitr::include_graphics("plots.svg")
 ```
 

@@ -15,7 +15,7 @@ plotPhylogeneticDispersion(pvalues, positions = NULL, title = "P-values",
 
 \item{title}{String, determines the title of the plot}
 
-\item{which.result}{integer, determines which result should be used. By default (NULL), the last result is used. For data frames, results are the generations in them, in increasing order.}
+\item{which.result}{integer, determines which result should be used. By default (NULL), the last result is used; with \code{means}, also the results before it. For data frames, results are the generations in them, in increasing order.}
 
 \item{xmax}{Float, determines the plot limit (max) of the x axis.}
 
@@ -26,7 +26,7 @@ plotPhylogeneticDispersion(pvalues, positions = NULL, title = "P-values",
 \item{means}{Integer, determines the number of results which are used to average the results.}
 }
 \value{
-No useful value; the function is called for the plot (invisibly, it returns graphical parameters).
+No useful value; the function is called for the plot.
 }
 \description{
 Plots the p-values of \code{\link{phylogeneticDispersion}} (or of the deprecated \code{\link{calculatePhylogeneticDispersion}}) for several simulations (scenarios) in a grid of panels, e.g. to compare combinations of dispersal, environmental filtering and density dependence.

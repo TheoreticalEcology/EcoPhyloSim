@@ -3,13 +3,13 @@
 #' @param pvalues a list with one data frame of \code{\link{phylogeneticDispersion}} per simulation, each with the rows of all plot sizes (e.g. combined with \code{rbind()}) and a single metric, in the order of \code{positions}; or the nested list of the deprecated \code{\link{calculatePhylogeneticDispersion}}: \code{pvalues[[t]][[n]]} is, for result \code{t} and simulation \code{n}, a list named by plot size with a vector of p-values (see \code{\link{pPD.pvalues}}).
 #' @param positions List, determines where the plots should be placed and how they should be labeled. The list needs to have the entries x, y, xname, yname and zname (see \code{\link{pPD.positions}} for an example).
 #' @param title String, determines the title of the plot
-#' @param which.result integer, determines which result should be used. By default (NULL), the last result is used. For data frames, results are the generations in them, in increasing order.
+#' @param which.result integer, determines which result should be used. By default (NULL), the last result is used; with \code{means}, also the results before it. For data frames, results are the generations in them, in increasing order.
 #' @param xmax Float, determines the plot limit (max) of the x axis.
 #' @param ymax Float, determines the plot limit (max) of the y axis.
 #' @param xmin,ymin deprecated and ignored (they had no effect before either); they will be removed in version 0.4.
 #' @param means Integer, determines the number of results which are used to average the results.
 #' @details In every subplot the x-axis represents the size of the subplots used in the null models. Hence, it is recommended to compute the p-values for several plot sizes. \cr\cr The which.result argument here is used on the input list of p-values. Hence, which.result = 1 plots the first list slice of the input here. This is not necessarily the first time step of your parameter settings in \code{\link{runSimulationBatch}}.
-#' @return No useful value; the function is called for the plot (invisibly, it returns graphical parameters).
+#' @return No useful value; the function is called for the plot.
 #' @family plots
 #' @family phylogeny
 #' @example /inst/examples/plotPhylogeneticDispersion-help.R
@@ -21,13 +21,10 @@ plotPhylogeneticDispersion <- function(pvalues, positions=NULL, title = "P-value
   if (is.data.frame(pvalues)) stop("pvalues must be a list with one data frame per simulation, e.g. list(d) for a single one.", call. = FALSE)
   if (is.data.frame(pvalues[[1]])) pvalues <- .pvaluesFromFrames(pvalues) # data frames of phylogeneticDispersion()
   
-  if(means > length(pvalues)){
-    stop ("Error. Argument 'means' too large for dataset.")
-  }
-  
-  if (is.null(positions)){
-    stop("Error. No positions defined.")
-  }  
+  checkmate::assert_int(means, lower = 1, upper = length(pvalues))
+  if (is.null(which.result)) which.result <- length(pvalues)
+  checkmate::assert_int(which.result, lower = means, upper = length(pvalues)) # also uses the means - 1 results before it
+  if (is.null(positions)) stop("positions is missing; see ?pPD.positions for an example.", call. = FALSE)
   
   
   xcol <- length(positions$x)
@@ -42,22 +39,7 @@ plotPhylogeneticDispersion <- function(pvalues, positions=NULL, title = "P-value
   
    for(m in 1:means){
      
-  if(m == 1){
-   if(is.null(which.result)){
-     pvaluesT<-pvalues[[length(pvalues)]]
-     } else{
-       pvaluesT <- pvalues[[which.result]]
-     }
-     }
-    
-  if(m != 1){
-    if(is.null(which.result)) {
-      pvaluesT<-pvalues[[length(pvalues)-(m-1)]]
-      } else{
-        pvaluesT <- pvalues[[which.result-(m-1)]]
-      }
-      }
-    
+  pvaluesT <- pvalues[[which.result-(m-1)]]
   z <- matrix(nrow = nlengths, ncol = length(pvaluesT), 
               dimnames = list(names(pvaluesT[[1]]), names(pvaluesT)))
   zCILOW <- z
@@ -83,9 +65,8 @@ plotPhylogeneticDispersion <- function(pvalues, positions=NULL, title = "P-value
   
   ColPalet <- colorRampPalette(c("turquoise4", "white", "palevioletred"))
   Cols <- ColPalet(100)
-  oldpar<-par()
-  
-  par(mar=c(0, 3, 0, 0), xpd=TRUE)
+  oldpar <- par(mar=c(0, 3, 0, 0), xpd=TRUE)
+  on.exit(par(oldpar), add = TRUE) # restores the user's settings also after an error
   plot(0, type = "n", xlab = "", ylab = "", axes = FALSE, asp = 1,
        xlim = c(0, xmax), ylim = c(0.5, ymax), xaxs = "i", yaxs = "i")
   text(x = median(positions$x/2), y = 1.5*ycol/2 ,  labels= title, cex=1.3)
@@ -134,8 +115,6 @@ plotPhylogeneticDispersion <- function(pvalues, positions=NULL, title = "P-value
   text(x = barx+0.1 , y = bary + 1.8* barl, labels = "overdispersed" , pos = 4) 
   text(x = barx+0.1 , y = bary, labels = "neutral" , pos = 4) 
   text(x = barx+0.1 , y = bary - 1.8* barl, labels = "underdispersed \n(clustered)", pos = 4) 
-
-  par(mar=oldpar$mar, xpd=oldpar$xpd)
 }
 
 # the data frames of phylogeneticDispersion(), one per simulation, as the nested list of

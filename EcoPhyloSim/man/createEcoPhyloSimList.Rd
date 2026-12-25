@@ -10,7 +10,7 @@ createEcoPhyloSimList(simu)
 createPhylosimList(simu)
 }
 \arguments{
-\item{simu}{List of at least two objects of class "EcoPhyloSim", e.g. created by \code{\link{runSimulation}}.}
+\item{simu}{List of at least two objects of class "EcoPhyloSim", e.g. created by \code{\link{runSimulation}}; failed simulations of \code{runSimulationBatch(onError = "NA")} are also accepted.}
 }
 \value{
 An object of class \code{\link{EcoPhyloSimList}}.

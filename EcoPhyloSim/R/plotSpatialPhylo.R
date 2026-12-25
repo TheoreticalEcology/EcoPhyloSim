@@ -16,10 +16,10 @@
 plotSpatialPhylo <- function (simu, type = "both", plotTraits = TRUE, which.result = NULL, plot){
   type <- renamedArg(type, plot, missing(type), missing(plot), "type", "plot")
   
+  which.result <- .whichResult(simu, which.result)
   oldpar <- par(no.readonly = TRUE)
   on.exit(par(oldpar), add = TRUE) # restores the user's settings also after an error
   
-  which.result <- .whichResult(simu, which.result)
   simu <- simu$Output[[which.result]]
   
   phylogeny = simu$phylogeny

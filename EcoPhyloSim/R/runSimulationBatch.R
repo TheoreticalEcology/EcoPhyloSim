@@ -6,7 +6,7 @@
 #' @param which.result the results used by \code{\link{calculateSummaryStatistics}} if \code{statistics} names statistics (ignored otherwise); with several results, the table has one row per result.
 #' @param keepSimulations logical; with \code{statistics}, if TRUE, also returns the simulations, otherwise (default) each simulation is discarded after its statistics are computed. Ignored without \code{statistics}.
 #' @param saveSimulations \code{NULL} (default), or the path of a folder (created if needed) in which each simulation is saved with \code{saveRDS()} as \emph{sim_i}.rds, where i is its position in \code{pars}, e.g. for long runs (with \code{onError = "NA"}, so that the other results are also returned if a simulation fails). The function stops before the first simulation if one of these files already exists.
-#' @param parallel FALSE (default) for sequential runs, or an integer giving the number of cores used for parallel computing. If parallel = TRUE or "auto", n-1 cores are used.
+#' @param parallel FALSE (default) for sequential runs, or an integer giving the number of cores used for parallel computing. If parallel = TRUE or "auto", n-1 cores are used (at least one).
 #' @param onError "stop" (default) to stop with an error if a simulation fails (after the remaining simulations have finished), or "NA" to keep going, with a warning that lists the failed simulations: without \code{statistics}, a failed simulation is NA with the error message as attribute "error"; with \code{statistics}, its row has the error message in the column \code{error} and NA statistics. Errors in \code{statistics} count as failures of the simulation.
 #' @param progress Logical, if TRUE (default), reports the start and the total runtime as messages and, for sequential runs in interactive sessions (not while knitting a document), shows a progress bar over the simulations.
 #' @return Without \code{statistics}, an object of class \code{\link{EcoPhyloSimList}}. With \code{statistics}, a data frame with one row per simulation (with \code{which.result}, or a function that returns a data frame, one row per row of its statistics) and the columns of \code{pars} (for a list, \code{simulation}, the position in \code{pars}), \code{scenario} (if the parameter sets have one), the \code{seed} of each simulation, \code{error} (NA, or the error message of a simulation that failed), \code{file} (with \code{saveSimulations}; NA if the simulation failed before it could be saved, while a simulation whose statistics failed is saved) and the statistics, which for named statistics start with the columns \code{result} and \code{generation}. If all simulations fail, the names returned by a function are not known, so their columns are missing. If the statistics of the simulations cannot be combined into one data frame, a list with a warning. With \code{keepSimulations = TRUE}, a list with the elements \code{table} and \code{simulations}.
@@ -25,6 +25,7 @@ runSimulationBatch <- function(pars, fixed = list(), statistics = NULL, which.re
   checkmate::assert_flag(keepSimulations)
   checkmate::assert_string(saveSimulations, min.chars = 1, null.ok = TRUE)
   checkmate::assert_flag(progress)
+  parallel <- .nCores(parallel)
   checkmate::assert_list(fixed, names = "unique")
   if (!is.null(statistics) && !is.function(statistics)) .checkStatistics(statistics)
 
@@ -35,11 +36,12 @@ runSimulationBatch <- function(pars, fixed = list(), statistics = NULL, which.re
     if (length(both)) stop("Given both in pars and in fixed: ", paste(both, collapse = ", "), call. = FALSE)
     row <- function(i) lapply(as.list(pars[i, , drop = FALSE]), function(v) if (is.list(v)) v[[1]] else v)
     id <- pars
-    pars <- lapply(seq_len(nrow(id)), function(i) do.call(createCompletePar, c(fixed, row(i))))
+    pars <- lapply(seq_len(nrow(id)), function(i)
+      .errorAt(paste0("Row ", i, " of pars", if (length(fixed)) " (with fixed)"), do.call(createCompletePar, c(fixed, row(i)))))
   } else {
     checkmate::assert_list(pars, types = "list", min.len = 1)
     if (length(fixed)) stop("fixed is only used if pars is a data frame.", call. = FALSE)
-    for (p in pars) checkPar(p)
+    for (i in seq_along(pars)) .errorAt(paste("Element", i, "of pars"), checkPar(pars[[i]]))
     id <- data.frame(simulation = seq_along(pars))
   }
   if (!is.null(statistics) && !is.function(statistics) && !is.null(which.result) && !identical(which.result, "all"))
@@ -87,6 +89,20 @@ runSimulationBatch <- function(pars, fixed = list(), statistics = NULL, which.re
   list(table = table, simulations = simulations)
 }
 
+# evaluates expr; an error starts with where, e.g. "Row 2 of pars"
+.errorAt <- function(where, expr) {
+  tryCatch(expr, error = function(e) stop(where, ": ", conditionMessage(e), call. = FALSE))
+}
+
+# number of cores for the argument parallel, 0 for sequential runs
+.nCores <- function(parallel) {
+  if (isTRUE(parallel) || identical(parallel, "auto")) return(max(1, parallel::detectCores() - 1, na.rm = TRUE))
+  if (isFALSE(parallel)) return(0)
+  if (!checkmate::test_count(parallel))
+    stop("parallel must be FALSE, TRUE, \"auto\" or the number of cores.", call. = FALSE)
+  parallel
+}
+
 # function computed where a simulation runs, for the argument statistics of runSimulationBatch():
 # its statistics as a data frame (with R's random numbers set to its seed), and the simulation if keep.
 # taken are the names of the other columns of the table.
@@ -114,44 +130,34 @@ runSimulationBatch <- function(pars, fixed = list(), statistics = NULL, which.re
 .runBatch <- function(pars, fun = NULL, files = NULL, parallel = FALSE, onError = "stop", progress = TRUE) {
   ptm <- proc.time()
   say <- function(...) if (progress) message(...)
-  errorHandling <- if (onError == "NA") "pass" else "stop" # fixes #158
+  cores <- .nCores(parallel)
+  say("running ", length(pars), " batch simulations ", if (cores) "with" else "without", " parallelization")
+  bar <- !cores && progress && interactive() && !isTRUE(getOption("knitr.in.progress"))
 
-  if (parallel != FALSE){
-    say("running ", length(pars), " batch simulations with parallelization")
-
-    if (parallel == TRUE | parallel == "auto") cores <- parallel::detectCores() - 1
-    if (is.numeric(parallel)) cores <- parallel
+  if (cores) {
     cl <- startCluster(cores)
     on.exit({ # also if a simulation or its statistics fail
       foreach::registerDoSEQ() # otherwise the next %dopar% of the user would use the stopped cluster
       parallel::stopCluster(cl)
     }, add = TRUE)
-
-    out <- foreach(i=1:length(pars), .packages = c("EcoPhyloSim"), .errorhandling = errorHandling) %dopar%{
-      OUT <- runSimulation(pars[[i]], progress = FALSE)
-      if (!is.null(files)) saveRDS(OUT, file = files[i])
-      if (!is.null(fun)) OUT <- fun(OUT)
-      OUT
-    }
-  } else {
-    say("running ", length(pars), " batch simulations without parallelization")
-    bar <- progress && interactive() && !isTRUE(getOption("knitr.in.progress"))
-    if (bar) {
-      pb <- utils::txtProgressBar(max = length(pars), style = 3)
-      on.exit(if (bar) close(pb), add = TRUE) # also after an error or interrupt
-    }
-    out <- foreach(i=1:length(pars), .packages = c("EcoPhyloSim"), .errorhandling = errorHandling) %do%{
-      if (bar) utils::setTxtProgressBar(pb, i - 1) # simulations finished, also failed ones
-      OUT <- suppressMessages(runSimulation(pars[[i]], progress = FALSE)) # given when pars was checked
-      if (!is.null(files)) saveRDS(OUT, file = files[i])
-      if (!is.null(fun)) OUT <- fun(OUT)
-      OUT
-    }
-    if (bar) {
-      utils::setTxtProgressBar(pb, length(pars))
-      close(pb)
-      bar <- FALSE
-    }
+  }
+  if (bar) {
+    pb <- utils::txtProgressBar(max = length(pars), style = 3)
+    on.exit(if (bar) close(pb), add = TRUE) # also after an error or interrupt
+  }
+  `%run%` <- if (cores) `%dopar%` else `%do%`
+  out <- foreach(i = seq_along(pars), .packages = "EcoPhyloSim",
+                 .errorhandling = if (onError == "NA") "pass" else "stop") %run% { # fixes #158
+    if (bar) utils::setTxtProgressBar(pb, i - 1) # simulations finished, also failed ones
+    OUT <- suppressMessages(runSimulation(pars[[i]], progress = FALSE)) # given when pars was checked
+    if (!is.null(files)) saveRDS(OUT, file = files[i])
+    if (!is.null(fun)) OUT <- fun(OUT)
+    OUT
+  }
+  if (bar) {
+    utils::setTxtProgressBar(pb, length(pars))
+    close(pb)
+    bar <- FALSE
   }
 
   # named after the scenarios; "" for parameter sets without one

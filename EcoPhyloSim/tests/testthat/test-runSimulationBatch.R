@@ -68,10 +68,12 @@ test_that("runSimulationBatch(saveSimulations) saves each simulation and does no
 test_that("runSimulationBatch() checks parameters and statistics before the simulations run (#203, #206)", {
   local_mocked_bindings(.runBatch = function(...) stop("simulations ran"))
   expect_error(runSimulationBatch(data.frame(x = 10), statistics = "legacy"), "subset")
-  expect_error(runSimulationBatch(data.frame(specRate = c(1, -1)), statistics = "richness"), "specRate")
+  expect_error(runSimulationBatch(data.frame(specRate = c(1, -1)), statistics = "richness"), "Row 2 of pars.*specRate")
   pars <- list(createCompletePar(x = 10, y = 10), createCompletePar(x = 10, y = 10))
   pars[[2]]$specRate <- -1
-  expect_error(runSimulationBatch(pars), "specRate")
+  expect_error(runSimulationBatch(pars), "Element 2 of pars.*specRate")
+  for (parallel in list("2", NA, NULL, -1, 1.5, 1:2))
+    expect_error(runSimulationBatch(pars[1], parallel = parallel), "parallel must be")
 })
 
 test_that("runSimulationBatch() computes the statistics with R's random numbers set to the seed (#206)", {

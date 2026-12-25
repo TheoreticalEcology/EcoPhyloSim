@@ -11,9 +11,10 @@
 
 getAverageTraits <- function(simu,which.result =NULL,orderPhylo = TRUE){
   
-  if(.isSimu(simu)){
+  if (!is.list(simu) || is.null(simu$specMat)) { # a single result is also accepted
     which.result <- .whichResult(simu, which.result)
-    simu <- simu$Output[[which.result]]}
+    simu <- simu$Output[[which.result]]
+  }
   
   if(orderPhylo == TRUE){
     extantPhylogeny <- .dropFossil(simu$phylogeny)
