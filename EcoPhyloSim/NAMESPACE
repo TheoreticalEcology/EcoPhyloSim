@@ -29,7 +29,6 @@ export(highlightLocalPhylo)
 export(localPlots)
 export(phyloReconstruct)
 export(phylogeneticDispersion)
-export(plotPhylogeneticDispersion)
 export(plotSpatialPhylo)
 export(plotTraitDistribution)
 export(rac)
@@ -65,14 +64,12 @@ importFrom(graphics,
   par,
   plot.new,
   polygon,
-  rect,
   text,
   title
 )
 importFrom(stats,
   cophenetic,
   dist,
-  median,
   quantile,
   rmultinom,
   sd,

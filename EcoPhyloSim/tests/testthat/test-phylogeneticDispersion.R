@@ -314,5 +314,4 @@ test_that("phylogeneticDispersion calibrates each metric with the neutral simula
   expect_equal(pd$ses, (pd$sesMetacommunity - mean(r)) / stats::sd(r))
   expect_true(all(pd$p > 0 & pd$p <= 1, na.rm = TRUE))
   expect_false(isTRUE(all.equal(pd$ses, pd$sesMetacommunity)))
-  expect_error(plotPhylogeneticDispersion(list(d)), "several metrics")
 })

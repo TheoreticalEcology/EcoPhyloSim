@@ -110,12 +110,11 @@ d5 <- phylogeneticDispersion(env, plotSize = 5, null = "neutral", nullSimu = nul
 Tucker, C. M., Cadotte, M. W., Carvalho, S. B., et al. (2017) A guide to phylogenetic metrics for conservation, community ecology and macroecology. Biological Reviews 92, 698-715. \doi{10.1111/brv.12252}
 }
 \seealso{
-\code{\link{localPlots}}, \code{\link{highlightLocalPhylo}} to show the species of a plot in the phylogeny, \code{\link{plotPhylogeneticDispersion}} to plot the p-values of several simulations and plot sizes
+\code{\link{localPlots}}, \code{\link{highlightLocalPhylo}} to show the species of a plot in the phylogeny
 
 Other phylogeny:
 \code{\link[=collessImbalance]{collessImbalance()}},
 \code{\link[=highlightLocalPhylo]{highlightLocalPhylo()}},
-\code{\link[=phyloReconstruct]{phyloReconstruct()}},
-\code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}}
+\code{\link[=phyloReconstruct]{phyloReconstruct()}}
 }
 \concept{phylogeny}

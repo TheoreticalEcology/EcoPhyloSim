@@ -39,8 +39,7 @@ Colless, D. H. "Review of phylogenetics: the theory and practice of phylogenetic
 Other phylogeny:
 \code{\link[=highlightLocalPhylo]{highlightLocalPhylo()}},
 \code{\link[=phyloReconstruct]{phyloReconstruct()}},
-\code{\link[=phylogeneticDispersion]{phylogeneticDispersion()}},
-\code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}}
+\code{\link[=phylogeneticDispersion]{phylogeneticDispersion()}}
 
 Other summary statistics:
 \code{\link[=calculateSummaryStatistics]{calculateSummaryStatistics()}},

@@ -48,7 +48,6 @@ sapply(nested$subPlots, function(m) length(unique(as.vector(m)))) # species per 
 \seealso{
 Other plots:
 \code{\link[=highlightLocalPhylo]{highlightLocalPhylo()}},
-\code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}},
 \code{\link[=plotSpatialPhylo]{plotSpatialPhylo()}},
 \code{\link[=plotTraitDistribution]{plotTraitDistribution()}},
 \code{\link[=rac]{rac()}},

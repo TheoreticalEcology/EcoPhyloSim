@@ -59,7 +59,6 @@ sac(local, plotSize = c(5, 10, 20), plot = FALSE)
 Other plots:
 \code{\link[=highlightLocalPhylo]{highlightLocalPhylo()}},
 \code{\link[=localPlots]{localPlots()}},
-\code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}},
 \code{\link[=plotSpatialPhylo]{plotSpatialPhylo()}},
 \code{\link[=plotTraitDistribution]{plotTraitDistribution()}},
 \code{\link[=rac]{rac()}}

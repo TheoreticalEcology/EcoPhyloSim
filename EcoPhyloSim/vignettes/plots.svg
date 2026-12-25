@@ -83,9 +83,6 @@
   <path class="edge" d="M631,334 V398"/>
   <ellipse class="obj" cx="631" cy="420" rx="60" ry="20"/>
   <text x="631" y="424" text-anchor="middle">data frame</text>
-  <path class="edge" d="M631,440 V484"/>
-  <rect class="fun" x="514" y="486" width="235" height="34" rx="15"/>
-  <text class="code" x="631" y="507" text-anchor="middle">plotPhylogeneticDispersion()</text>
 
   <!-- legend -->
   <rect class="fun" x="20" y="558" width="70" height="22" rx="10"/>

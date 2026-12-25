@@ -28,38 +28,6 @@ NULL
 #' @family example simulations
 NULL
 
-#' Example P-Values of Phylogenetic Dispersion
-#'
-#' P-values of the phylogenetic dispersion of local plots for 28 scenarios, used in the examples of \code{\link{plotPhylogeneticDispersion}}.
-#'
-#' @name pPD.pvalues
-#' @format A list of length 1, wrapping a list of 28 scenarios (one for each combination of the 7 x-axis and 4 y-axis positions in \code{\link{pPD.positions}}). Each scenario is itself a list of 9 elements, named "2" to "10", corresponding to the sample plot sizes. Each of these holds a numeric vector of p-values, one for each of the 200 sample plots drawn for that scenario/plot-size combination.
-#' @source created with the script \code{EcoPhyloSim/data-raw/model-behavior/pPD.R} in the package
-#' repository at each release: one run of 50,000 generations per scenario on a 50 x 50
-#' grid, with 500 null communities drawn from the abundances in the whole grid (the
-#' "PhylMeta" null model of \code{calculatePhylogeneticDispersion()} up to version 0.3.2,
-#' \code{\link{phylogeneticDispersion}} with \code{null = "metacommunity"} from version 0.3.3 on;
-#' \code{attr(pPD.pvalues, "provenance")} records the run). The data only illustrate the plot.
-NULL
-
-
-#' Example Plot Positions for plotPhylogeneticDispersion()
-#'
-#' Positions and axis labels of the scenarios in \code{\link{pPD.pvalues}} for \code{\link{plotPhylogeneticDispersion}}.
-#'
-#' @name pPD.positions
-#' @format A list with 5 entries, determining where the scenarios in \code{\link{pPD.pvalues}} should be plotted and how the axes should be labeled
-#' \describe{
-#'   \item{x}{integer vector of length 7, the positions along the x-axis}
-#'   \item{y}{numeric vector of length 4, the positions along the y-axis}
-#'   \item{xname}{character vector of length 7, the labels for the lower x-axis (density dependence strength)}
-#'   \item{zname}{character vector of length 7, the labels for the upper x-axis (environmental trait strength)}
-#'   \item{yname}{character vector of length 4, the labels for the y-axis (dispersal mode)}
-#'    }
-#' @source created together with \code{\link{pPD.pvalues}}
-NULL
-
-
 #' Summaries of Simulations on How the Model Outputs Depend on the Parameters
 #'
 #' Used in the vignette "EcoPhyloSim model: processes and community patterns" (chapters "Overview", "Processes" and "Community patterns") to show

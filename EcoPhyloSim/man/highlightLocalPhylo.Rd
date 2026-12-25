@@ -49,7 +49,6 @@ par(op)
 \seealso{
 Other plots:
 \code{\link[=localPlots]{localPlots()}},
-\code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}},
 \code{\link[=plotSpatialPhylo]{plotSpatialPhylo()}},
 \code{\link[=plotTraitDistribution]{plotTraitDistribution()}},
 \code{\link[=rac]{rac()}},
@@ -58,8 +57,7 @@ Other plots:
 Other phylogeny:
 \code{\link[=collessImbalance]{collessImbalance()}},
 \code{\link[=phyloReconstruct]{phyloReconstruct()}},
-\code{\link[=phylogeneticDispersion]{phylogeneticDispersion()}},
-\code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}}
+\code{\link[=phylogeneticDispersion]{phylogeneticDispersion()}}
 }
 \concept{phylogeny}
 \concept{plots}
