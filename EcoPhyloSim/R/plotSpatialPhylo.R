@@ -31,7 +31,7 @@ plotSpatialPhylo <- function (simu, type = "both", plotTraits = TRUE, which.resu
   
   landscape = simu$specMat
   
-  if (plotTraits == T){
+  if (plotTraits == TRUE){
     traits = as.matrix(getAverageTraits(simu)[c("env", "envTrait", "compTrait", "neutralTrait")])
     colnames(traits) <- c("environment", "env trait", "comp trait", "neutral trait")  
   }
@@ -44,31 +44,31 @@ plotSpatialPhylo <- function (simu, type = "both", plotTraits = TRUE, which.resu
   
   if(type!="both"){
     at <- 0.5
-    if(plotTraits==T){
-      layout(mat = matrix(1:4, nrow = 2, byrow = T), widths = c(0.5,1), heights = c(0.15,0.8))
+    if(plotTraits==TRUE){
+      layout(mat = matrix(1:4, nrow = 2, byrow = TRUE), widths = c(0.5,1), heights = c(0.15,0.8))
       par(mar = c(0,0,0,0), oma = c(2,2,2,2))
-      graphics::plot(NULL,frame = F, yaxt='n', xaxt='n', ann=FALSE, xlim = c(0,7), ylim = c(0,3))
+      graphics::plot(NULL,frame = FALSE, yaxt='n', xaxt='n', ann=FALSE, xlim = c(0,7), ylim = c(0,3))
       text(1:4 - 0.5, 0, colnames(traits), srt = 60, pos = 4, cex = 0.8)
       plot.new()
       size = dev.size()[2]/3
-      graphics::plot(rep(1:4, each = nSpecies), rep(1:nSpecies, 4), cex = size*traits, pch = 16, frame = F, yaxt='n', xaxt='n', ann=FALSE, xlim = c(0,7))
-      mtext("Traits", at=0.1, outer=T, cex=1.5)
+      graphics::plot(rep(1:4, each = nSpecies), rep(1:nSpecies, 4), cex = size*traits, pch = 16, frame = FALSE, yaxt='n', xaxt='n', ann=FALSE, xlim = c(0,7))
+      mtext("Traits", at=0.1, outer=TRUE, cex=1.5)
       at <- 0.6
       
     }
     
-    if(plotTraits==F){
+    if(plotTraits==FALSE){
       par(mfrow=c(1,1),mar = c(1,1,1,1), oma = c(0,0,2,0))
     }
     if(type=="spatial"){
       .imageGrid(landscape, col = cols, yaxt='n', xaxt='n', bty="n")
-      mtext(outer =T ,"Spatial distribution", cex=1.2, at =at)
+      mtext(outer =TRUE ,"Spatial distribution", cex=1.2, at =at)
       
     }
     else{
       if(type=="phylogeny"){
         graphics::plot(extantPhylogeny, tip.color = cols, cex = tipCex)
-        mtext(outer =T ,"Phylogeny", cex=1.2, at = at)
+        mtext(outer =TRUE ,"Phylogeny", cex=1.2, at = at)
         
         
       }
@@ -76,28 +76,28 @@ plotSpatialPhylo <- function (simu, type = "both", plotTraits = TRUE, which.resu
     }
   }
   else{
-    if(plotTraits==T){
-      layout(mat = matrix(1:6, nrow = 2, byrow = T), widths = c(1,0.5,1), heights = c(0.15,0.8))
+    if(plotTraits==TRUE){
+      layout(mat = matrix(1:6, nrow = 2, byrow = TRUE), widths = c(1,0.5,1), heights = c(0.15,0.8))
       par(mar = c(0,0,0,0), oma = c(2,2,2,2))
       plot.new()
-      graphics::plot(NULL,frame = F, yaxt='n', xaxt='n', ann=FALSE, xlim = c(0,7), ylim = c(0,3))
+      graphics::plot(NULL,frame = FALSE, yaxt='n', xaxt='n', ann=FALSE, xlim = c(0,7), ylim = c(0,3))
       text(1:4 - 0.5, 0, colnames(traits), srt = 60, pos = 4, cex = 0.8)
       plot.new()
       graphics::plot(extantPhylogeny, tip.color = cols, cex = tipCex)
       size = dev.size()[2]/3
-      graphics::plot(rep(1:4, each = nSpecies), rep(1:nSpecies, 4), cex = size*traits, pch = 16, frame = F, yaxt='n', xaxt='n', ann=FALSE, xlim = c(0,7))
+      graphics::plot(rep(1:4, each = nSpecies), rep(1:nSpecies, 4), cex = size*traits, pch = 16, frame = FALSE, yaxt='n', xaxt='n', ann=FALSE, xlim = c(0,7))
       par(mar = c(1,1,1,1))
       .imageGrid(landscape, col = cols, yaxt='n', xaxt='n', bty="n")
-      mtext("Traits", at=0.48, outer=T, cex=1.2)
-      mtext(outer =T ,"Spatial distribution",at =0.8, cex=1.2)
-      mtext(outer =T ,"Phylogeny",at =0.2, cex=1.2)
+      mtext("Traits", at=0.48, outer=TRUE, cex=1.2)
+      mtext(outer =TRUE ,"Spatial distribution",at =0.8, cex=1.2)
+      mtext(outer =TRUE ,"Phylogeny",at =0.2, cex=1.2)
     }
     else{
       par(mfrow=c(1,2), oma = c(0,0,2,0))
       graphics::plot(extantPhylogeny, tip.color = cols, cex = tipCex)
       .imageGrid(landscape, col = cols, yaxt='n', xaxt='n', bty="n")
-      mtext(outer =T ,"Spatial distribution",at =0.75, cex=1.2)
-      mtext(outer =T ,"Phylogeny",at =0.25, cex=1.2)
+      mtext(outer =TRUE ,"Spatial distribution",at =0.75, cex=1.2)
+      mtext(outer =TRUE ,"Phylogeny",at =0.25, cex=1.2)
     }
   }
 }

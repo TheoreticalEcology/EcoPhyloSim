@@ -549,7 +549,7 @@ training data can be produced with `runSimulationBatch()`, whose
 `statistics` can also be a function that returns raw outputs (as list columns
 of a data frame), and exported from R.
 
-# Acknowledgements
+# Acknowledgments
 
 Stefan Paul, Betim Musa, Tankred Ott, Christian Buschbeck, Melina de Souza
 Leite and Andrea Ingrosso contributed code and documentation to the package;

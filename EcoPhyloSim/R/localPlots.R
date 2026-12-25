@@ -17,7 +17,7 @@ localPlots <- function(simu, which.result=NULL, plotSize, nPlots, community = FA
   size <- plotSize
   n <- nPlots
   checkmate::assert_count(n, positive = TRUE, .var.name = "nPlots")
-  if(community == T && length(size) != 1) stop("Community table only possible for same plot sizes")
+  if(community == TRUE && length(size) != 1) stop("Community table only possible for same plot sizes")
   
   which.result <- .whichResult(simu, which.result)
   simu <- simu$Output[[which.result]]
@@ -28,7 +28,7 @@ localPlots <- function(simu, which.result=NULL, plotSize, nPlots, community = FA
   env <- simu$envMat
   comp <- simu$compMat
   
-  if(plot == T) plotmat <-matrix(0, nrow(matrix), ncol(matrix))
+  if(plot == TRUE) plotmat <-matrix(0, nrow(matrix), ncol(matrix))
   
   
   subPlots <- list()
@@ -83,7 +83,7 @@ localPlots <- function(simu, which.result=NULL, plotSize, nPlots, community = FA
                               wrap_coordinates(position[2], limit=length(matrix[,1])))
       
       
-      if(plot == T){
+      if(plot == TRUE){
         plotmat[csel, rsel] <- 1
         
       }
@@ -91,7 +91,7 @@ localPlots <- function(simu, which.result=NULL, plotSize, nPlots, community = FA
   }
   
   
-  if(community == T)
+  if(community == TRUE)
   {
     plotID <- rep(seq_along(subPlots), times = lengths(subPlots))
     communityTable <- as.data.frame.matrix(table(
@@ -100,11 +100,11 @@ localPlots <- function(simu, which.result=NULL, plotSize, nPlots, community = FA
     names(communityTable) <- paste0("s", names(communityTable))
   }
   
-  if(plot == T){
+  if(plot == TRUE){
     oldpar <- par(mar=c(1,1,1,1))
     on.exit(par(oldpar), add = TRUE)
     .imageGrid(matrix, yaxt='n', xaxt='n', bty="n")
-    .imageGrid(plotmat, col=c(rgb(0,0,0,0),rgb(0,0,1,0.7)), add=T)
+    .imageGrid(plotmat, col=c(rgb(0,0,0,0),rgb(0,0,1,0.7)), add=TRUE)
   } 
   
   out <- if (community) list(subPlots=subPlots, communityTable=communityTable, envPlots=envPlots, compPlots=compPlots, positions=positions)

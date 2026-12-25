@@ -19,7 +19,7 @@ highlightLocalPhylo <- function(simu,which.result=NULL, plotSize, nPlots, subplo
   
   
   if(is.null(subplot)){
-  lp <- localPlots(simu = simu, plotSize = size, nPlots = n, community = T, which.result = which.result)
+  lp <- localPlots(simu = simu, plotSize = size, nPlots = n, community = TRUE, which.result = which.result)
   community <- lp$communityTable} else community <- subplot
   
   if(is.null(phylogeny)){
@@ -43,7 +43,7 @@ highlightLocalPhylo <- function(simu,which.result=NULL, plotSize, nPlots, subplo
     cladewidth[group]<-2
     
     main <- if (is.null(title)) paste("Local Plots (size =",size,")","Within Metacommunity \n Local Community", i,"/",n) else title
-    plot(phylo,  direction="downwards", show.tip.label=F, show.node.label=F, edge.color=cladecolor, edge.width=cladewidth, main = main)
+    plot(phylo,  direction="downwards", show.tip.label=FALSE, show.node.label=FALSE, edge.color=cladecolor, edge.width=cladewidth, main = main)
     
     place<- numeric(length(x))
     for(k in 1:length(x)){

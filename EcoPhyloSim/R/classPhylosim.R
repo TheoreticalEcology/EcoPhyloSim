@@ -74,9 +74,10 @@ print.EcoPhyloSim <- function(x, ...){
 .callString <- function(model) {
   gens <- modelGenerations(model)
   g <- if (length(gens) == 1) gens else paste0("c(", paste(gens, collapse = ", "), ")")
-  paste0("runSimulation(x = ", model$x, ", y = ", model$y, ", dispersal = '", model$dispersal, "', generations = ", g,
-         ", negativeDD = ", c(model$negativeDD, model$density)[1], ", environment = ", model$environment,
-         ", specRate = ", model$specRate, ")")
+  num <- function(v) if (is.character(v)) dQuote(v, FALSE) else as.numeric(v) # logical in old simulations
+  paste0("runSimulation(createCompletePar(x = ", model$x, ", y = ", model$y, ", dispersal = ", num(model$dispersal), ", generations = ", g,
+         ", negativeDD = ", num(c(model$negativeDD, model$density)[1]), ", environment = ", num(model$environment),
+         ", specRate = ", model$specRate, "))")
 }
 
 # objects created before version 0.3.3 have only the class PhyloSim (#212)

@@ -60,14 +60,14 @@ sac <- function(simu, which.result = NULL, plotSize = NULL, nPlots = 50, plot = 
       
       
       if(t == 1){
-        meanSpeciesRichnessUpperCI[i] <- quantile(speciesRichnesslist[[i]], probs = 0.95, na.rm = T)
-        meanSpeciesRichnessLowerCI[i] <- quantile(speciesRichnesslist[[i]], probs = 0.05, na.rm = T)
+        meanSpeciesRichnessUpperCI[i] <- quantile(speciesRichnesslist[[i]], probs = 0.95, na.rm = TRUE)
+        meanSpeciesRichnessLowerCI[i] <- quantile(speciesRichnesslist[[i]], probs = 0.05, na.rm = TRUE)
       } else{
-        if(meanSpeciesRichnessUpperCI[i]< quantile(speciesRichnesslist[[i]], probs = 0.95, na.rm = T)){
-           meanSpeciesRichnessUpperCI[i] <- quantile(speciesRichnesslist[[i]], probs = 0.95, na.rm = T)
+        if(meanSpeciesRichnessUpperCI[i]< quantile(speciesRichnesslist[[i]], probs = 0.95, na.rm = TRUE)){
+           meanSpeciesRichnessUpperCI[i] <- quantile(speciesRichnesslist[[i]], probs = 0.95, na.rm = TRUE)
         }
-        if(meanSpeciesRichnessLowerCI[i] > quantile(speciesRichnesslist[[i]], probs = 0.05, na.rm = T)){
-           meanSpeciesRichnessLowerCI[i] <- quantile(speciesRichnesslist[[i]], probs = 0.05, na.rm = T)
+        if(meanSpeciesRichnessLowerCI[i] > quantile(speciesRichnesslist[[i]], probs = 0.05, na.rm = TRUE)){
+           meanSpeciesRichnessLowerCI[i] <- quantile(speciesRichnesslist[[i]], probs = 0.05, na.rm = TRUE)
         }
       }}
     
@@ -75,7 +75,7 @@ sac <- function(simu, which.result = NULL, plotSize = NULL, nPlots = 50, plot = 
                         q95 = sapply(speciesRichnesslist, stats::quantile, probs = 0.95, na.rm = TRUE, names = FALSE),
                         q05 = sapply(speciesRichnesslist, stats::quantile, probs = 0.05, na.rm = TRUE, names = FALSE))
     tables[[t]] <- res_t
-    if(plot == T){
+    if(plot == TRUE){
       if(t == 1){
         if(length(simulations)==1){
           plot(size^2, meanSpeciesRichness, log="xy", xlab="Area (n cells)",

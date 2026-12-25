@@ -33,6 +33,17 @@ test_that("the gamma statistic resolves polytomies (#169)", {
   expect_equal(summary(simu)$colless, collessImbalance(simu, norm = "yule")) # #139
 })
 
+test_that("print() and summary() show a call that runs (#212)", {
+  for (dispersal in list(1, "global")) {
+    simu <- quietSimulation(x = 10, y = 12, dispersal = dispersal, generations = c(5, 10), seed = 1)
+    rerun <- suppressWarnings(eval(parse(text = summary(simu)$call)))
+    shown <- c("x", "y", "dispersal", "generations", "negativeDD", "environment", "specRate")
+    expect_equal(rerun$Model[shown], simu$Model[shown])
+  }
+  simu.neutral.local$Model$generations <- 5
+  expect_no_error(suppressWarnings(eval(parse(text = summary(simu.neutral.local)$call)))) # logical environment
+})
+
 test_that("runSimulation() stores the summaries with the last result (#212)", {
   simu <- quietSimulation(x = 10, y = 10, specRate = 2, generations = c(50, 100), seed = 1, calculateSummaries = TRUE)
   expect_equal(simu$Output[[2]]$summaries$richness, specRich(simu))

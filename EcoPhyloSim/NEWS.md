@@ -24,6 +24,7 @@
 * Functions for one simulation, e.g. `specRich()`, `rac()` or `plotSpatialPhylo()`, stop with a clear error for other input, e.g. an `EcoPhyloSimList`; before, some returned meaningless values (`specRich()`: 0) or an unrelated error. `phyloReconstruct()` and `runSimulation()` also have clearer errors for wrong input, and `createEcoPhyloSimList()` needs a list of at least two simulations; before, it also accepted a single simulation or other objects (#212).
 * `runSimulationBatch()`: errors about invalid parameters name the row or element of `pars`, and invalid values of `parallel`, e.g. `"2"`, `NA` or 1.5 (before run on one core), give a clear error, also in `phylogeneticDispersion(null = "neutral")` (#212).
 * `plotTraitDistribution()`: the histograms showed log(frequency), which is 0 for a bin with a single individual, so that such bins were missing in the plot; they now show log(1 + frequency), with the same bins for all species (#212).
+* `print()` and `summary()` of a simulation with `runSimulation()` show a call that runs, `runSimulation(createCompletePar(...))`; before, it was `runSimulation(x = ...)`, which gives an error, and local dispersal was in quotes (#212).
 
 ## Documentation
 
@@ -78,7 +79,7 @@ Simulation results differ from 0.3.2 with local dispersal values between multipl
 * `runSimulation()`: new argument `progress` (default `TRUE`) shows a progress bar with the estimated remaining time in interactive sessions; runs can be interrupted with Esc or Ctrl+C or stopped by a time limit set with `setTimeLimit()`, and the end messages are no longer printed. `NeutralMod()` and `runSimulationBatch()` have the same argument for their messages; `runSimulationBatch()` reports through `message()` instead of `cat()` and, for sequential runs in interactive sessions, shows one progress bar over the simulations instead of a message per simulation (#212, #221).
 * `expectedRichness()`: `dimensions` also accepts the grid dimensions `c(x, y)` of a non-square grid (#124).
 
-## Changed behaviour
+## Changed behavior
 
 * `runSimulation()` is faster: about 5 to 60 times with local dispersal (more with larger `dispersal`; less with fitness acting on reproduction), 5 to 25 times with density dependence, about 2 times in global neutral runs and up to 7 times with global dispersal and fitness on recruitment. Results for a given seed are unchanged, except with global dispersal and the environment acting on recruitment, where parents are now proposed from bins of their environmental trait: each parent is drawn with the same probability as before, but with other random numbers (#207).
 * `calculateSummaryStatistics()` returns a data frame with one row per result instead of a list (`which.result` also takes several results or "all") and has a new argument `statistics`. The default set "descriptive" contains the indicators of the vignette "EcoPhyloSim model" (`richness`, `shannon`, `conspecificNeighbors`, `corTraitEnv`, `colless`, `gamma`, `meanSpeciesAge`); the statistics of earlier versions are available as `statistics = "legacy"` until version 0.4. `strict` is deprecated and no longer the second argument (#139, #203, #212).

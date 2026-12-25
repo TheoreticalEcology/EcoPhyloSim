@@ -1,4 +1,4 @@
-# Behaviour of the fitness combination, density kernels, density response and fitness on
+# Behavior of the fitness combination, density kernels, density response and fitness on
 # recruitment (#144, #165). Small runs; thresholds are far from the values observed with
 # several seeds (e.g. CNDD slope about 0.45 with the species kernel, about 0 without).
 

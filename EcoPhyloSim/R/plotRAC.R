@@ -31,7 +31,7 @@ rac <- function(simu, which.result = NULL, plot = TRUE, type = "line", title = "
     matrix <- simu_t$specMat
     
     Abundances <- as.data.frame(table(matrix))
-    sel <- order(Abundances$Freq, decreasing=T)
+    sel <- order(Abundances$Freq, decreasing=TRUE)
     RAC[[i]] <- data.frame(rank = seq(1,length(Abundances$Freq),1), 
                   abundance = Abundances$Freq[sel], species = Abundances$matrix[sel])
 
