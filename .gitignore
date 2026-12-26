@@ -30,4 +30,5 @@ EcoPhyloSim/data-raw/cache/
 
 # pkgdown site (built by .github/workflows/pkgdown.yaml, not committed)
 EcoPhyloSim/docs/
-EcoPhyloSim/pkgdown/
+EcoPhyloSim/pkgdown/index.md
+EcoPhyloSim/pkgdown/assets/

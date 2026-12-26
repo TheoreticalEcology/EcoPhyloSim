@@ -6,6 +6,7 @@ Scripts and material that are not part of the package. Except for the tools mark
 |---|---|
 | `Development/` | tools for changes of the package, see the [README](Development/README.md) there |
 | `Issues/` | reprexes and simulations for GitHub issues |
+| `Logo/` | scripts that draw the logo of the package and the favicons of the website, see the [README](Logo/README.md) there |
 | `Performance/` | tools to measure the runtime of the simulation model and options for speed-ups, see the [README](Performance/README.md) there |
 | `Tests/` | technical tests of the package run by hand, see the [README](Tests/README.md) there |
 
