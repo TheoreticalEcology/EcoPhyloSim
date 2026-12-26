@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 866 1000" width="433" height="500">
+<title>EcoPhyloSim</title>
+<clipPath id="inside"><polygon points="433,25 844.4,262.5 844.4,737.5 433,975 21.7,737.5 21.7,262.5" fill="#2F2A57"/></clipPath>
+<polygon points="433,0 866,250 866,750 433,1000 0,750 0,250" fill="#C9BAF7"/>
+<polygon points="433,25 844.4,262.5 844.4,737.5 433,975 21.7,737.5 21.7,262.5" fill="#2F2A57"/>
+<g clip-path="url(#inside)">
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#4A4588"/>
+<stop offset="0.3" stop-color="#8478C4"/>
+<stop offset="0.7" stop-color="#E3A6CB"/>
+<stop offset="1" stop-color="#FFCFB8"/>
+</linearGradient>
+<path d="M0,0H866V1000H0Z" fill="url(#sky)"/>
+<path d="M-10,824.1L10.1,826.3L30.3,828.1L50.4,829.3L70.5,829.9L90.7,829.9L110.8,829.4L131,828.2L151.1,826.6L171.2,824.3L191.4,821.6L211.5,818.5L231.6,815L251.8,811.2L271.9,807.2L292.1,803.1L312.2,798.9L332.3,794.7L352.5,790.6L372.6,786.7L392.7,783.1L412.9,779.8L433,776.9L453.1,774.4L473.3,772.5L493.4,771.1L513.6,770.2L533.7,770L553.8,770.4L574,771.3L594.1,772.8L614.2,774.8L634.4,777.4L654.5,780.4L674.7,783.7L694.8,787.4L714.9,791.4L735.1,795.5L755.2,799.7L775.3,803.9L795.5,808L815.6,812L835.8,815.7L855.9,819.1L876,822.2V1000H-10Z" fill="#2F2A57"/>
+<path d="M433,430V900" fill="none" stroke="#FFF6E6" stroke-width="79.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M348.1,345.1C302.2,299.2 362.2,259.1 337.3,199M348.1,345.1C302.2,299.2 262.1,359.2 202,334.3M348.1,514.9C302.2,560.8 262.1,500.8 202,525.7M348.1,514.9C302.2,560.8 362.2,600.9 337.3,661M517.9,514.9C563.8,560.8 503.8,600.9 528.7,661M517.9,514.9C563.8,560.8 603.9,500.8 664,525.7M517.9,345.1C563.8,299.2 603.9,359.2 664,334.3M517.9,345.1C563.8,299.2 503.8,259.1 528.7,199M433,430L348.1,345.1M433,430L348.1,514.9M433,430L517.9,514.9M433,430L517.9,345.1" fill="none" stroke="#FFF6E6" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="433" cy="430" r="63" fill="#FFF6E6"/>
+<circle cx="337.3" cy="199" r="58" fill="#FFADA3" stroke="#FFF6E6" stroke-width="27.3"/>
+<circle cx="202" cy="334.3" r="58" fill="#FFD0A6" stroke="#FFF6E6" stroke-width="27.3"/>
+<circle cx="202" cy="525.7" r="58" fill="#FFEDB0" stroke="#FFF6E6" stroke-width="27.3"/>
+<circle cx="337.3" cy="661" r="58" fill="#B4E8D3" stroke="#FFF6E6" stroke-width="27.3"/>
+<circle cx="528.7" cy="661" r="58" fill="#A9D8F5" stroke="#FFF6E6" stroke-width="27.3"/>
+<circle cx="664" cy="525.7" r="58" fill="#C9BAF7" stroke="#FFF6E6" stroke-width="27.3"/>
+<circle cx="664" cy="334.3" r="58" fill="#F8C0DF" stroke="#FFF6E6" stroke-width="27.3"/>
+<circle cx="528.7" cy="199" r="58" fill="#F8C0DF" stroke="#FFF6E6" stroke-width="27.3"/>
+</g>
+</svg>

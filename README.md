@@ -1,4 +1,4 @@
-# EcoPhyloSim
+# EcoPhyloSim <img src="EcoPhyloSim/man/figures/logo.svg" align="right" height="200" alt="EcoPhyloSim logo" />
 
 EcoPhyloSim is an R package that simulates the ecological and
 evolutionary dynamics of a species community on a spatial grid.
