@@ -7,7 +7,7 @@ fakeTraitResult <- function(envTrait = c(1, 2, 3, 4, 5), compTrait = c(5, 3, 1, 
 }
 fakeTraitSimulation <- function(results) {
   structure(list(Model = list(x = 5, y = 5, generations = seq_along(results) * 10), Output = results),
-            class = c("EcoPhyloSim", "PhyloSim"))
+            class = "EcoPhyloSim")
 }
 
 test_that("traitSignal() returns K and p of picante::phylosignal()", {

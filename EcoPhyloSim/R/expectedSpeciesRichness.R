@@ -1,5 +1,5 @@
 #' @title Expected Species Richness of the Neutral Model
-#' @description Calculates the expected species richness of the neutral model with global dispersal in equilibrium, from the Ewens sampling formula. \code{es()} is deprecated; use \code{expectedRichness()}.
+#' @description Calculates the expected species richness of the neutral model with global dispersal in equilibrium, from the Ewens sampling formula.
 #' @param specRate the speciation rate in speciations per generation, at most the number of cells
 #' @param dimensions the length of the grid edge of a square grid, or the grid dimensions \code{c(x, y)}
 #' @details The function is only valid for neutral models with global dispersal and without protracted speciation. In the Moran model with \eqn{J} cells, each death-birth event replaces one individual, and the offspring founds a new species with probability \eqn{\nu}{nu}; with \code{specRate} new species per generation of \eqn{J} events, \eqn{\nu = specRate / J}{nu = specRate / J}. The expected number of species is \deqn{E(S) = \sum_{i=0}^{J-1} \frac{\theta}{\theta + i}, \quad \theta = \frac{(J - 1) \nu}{1 - \nu} = \frac{specRate (J - 1)}{J - specRate}}{E(S) = sum_{i = 0}^{J - 1} theta / (theta + i), theta = (J - 1) nu / (1 - nu) = specRate (J - 1) / (J - specRate)} (Vallade and Houchmandzadeh 2003, eqns 6 and 7). \eqn{\theta}{theta} is about \code{specRate}, half of the fundamental biodiversity number \eqn{2 J \nu}{2 J nu} of Hubbell (2001).
@@ -19,11 +19,4 @@ expectedRichness <- function(specRate, dimensions){
   if (specRate == J) return(J) # every birth is a new species
   theta <- specRate * (J - 1) / (J - specRate) # Moran model, not 2 * specRate (fixes #124)
   1 + sum(theta / (theta + seq_len(J - 1)))
-}
-
-#' @rdname expectedRichness
-#' @export
-es <- function(specRate, dimensions){
-  if (.firstWarning("es")) .Deprecated("expectedRichness", old = "es")
-  expectedRichness(specRate, dimensions)
 }

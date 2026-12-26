@@ -64,7 +64,7 @@ runSimulationBatch <- function(pars, fixed = list(), statistics = NULL, which.re
   out <- .runBatch(pars, fun = fun, files = paths, parallel = parallel, onError = onError, progress = progress)
 
   if (is.null(statistics)) {
-    class(out) <- c("EcoPhyloSimList", "PhylosimList")
+    class(out) <- "EcoPhyloSimList"
     return(out)
   }
 
@@ -85,7 +85,7 @@ runSimulationBatch <- function(pars, fixed = list(), statistics = NULL, which.re
   if (!keepSimulations) return(table)
   simulations <- lapply(seq_along(out), function(i) if (ok[i]) out[[i]]$simu else out[[i]])
   names(simulations) <- names(out)
-  class(simulations) <- c("EcoPhyloSimList", "PhylosimList")
+  class(simulations) <- "EcoPhyloSimList"
   list(table = table, simulations = simulations)
 }
 

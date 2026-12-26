@@ -4,15 +4,13 @@
 \alias{collessImbalance}
 \title{Colless' Imbalance of the Phylogeny}
 \usage{
-collessImbalance(simu, which.result = NULL, useApTreeshape = FALSE,
-  norm = NULL, dropFossils = TRUE)
+collessImbalance(simu, which.result = NULL, norm = NULL,
+  dropFossils = TRUE)
 }
 \arguments{
 \item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}}
 
 \item{which.result}{Integer, determines which result should be used. This argument is only useful if your 'generations' argument in \code{\link{createCompletePar}} contains more than one element. By default (NULL), the last result is used.}
-
-\item{useApTreeshape}{Deprecated and ignored. The Colless index is now computed internally; the (archived) apTreeshape package is no longer required. Kept only for backward compatibility. Note that \code{useApTreeshape = FALSE} previously returned the normalized index \code{2 * sum / ((n - 1) * (n - 2))}; this normalization is no longer available.}
 
 \item{norm}{Normalization: Either NULL (raw Colless index), "yule" or "pda".}
 
@@ -41,8 +39,7 @@ Colless, D. H. "Review of phylogenetics: the theory and practice of phylogenetic
 Other phylogeny:
 \code{\link[=highlightLocalPhylo]{highlightLocalPhylo()}},
 \code{\link[=phyloReconstruct]{phyloReconstruct()}},
-\code{\link[=phylogeneticDispersion]{phylogeneticDispersion()}},
-\code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}}
+\code{\link[=phylogeneticDispersion]{phylogeneticDispersion()}}
 
 Other summary statistics:
 \code{\link[=calculateSummaryStatistics]{calculateSummaryStatistics()}},

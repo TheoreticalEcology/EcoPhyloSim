@@ -7,7 +7,7 @@ test_that("output has one result per recorded generation and grids with y rows a
   for (out in simu$Output) {
     for (mat in out[c("specMat", "traitMat", "envMat", "compMat")]) expect_equal(dim(mat), c(20, 30))
   }
-  expect_equal(sum(rac(simu, plot = FALSE)$Abundance), 30 * 20)
+  expect_equal(sum(rac(simu, plot = FALSE)$abundance), 30 * 20)
 })
 
 test_that("the seed controls the species matrix", {

@@ -19,10 +19,8 @@ test_that("the default environment stays in [0, 1] for odd and even x (#142)", {
   }
 })
 
-test_that("airmat still works, and lists and arrays of layers are rejected (#111, #185)", {
+test_that("lists and arrays of layers are rejected, and older parameter lists still work (#111, #185)", {
   air <- matrix(0.3, 10, 10)
-  expect_warning(p <- createCompletePar(x = 10, y = 10, airmat = air), "deprecated")
-  expect_equal(p$envLayers, air)
   expect_error(createCompletePar(x = 10, y = 10, envLayers = list(air, air)), "issues/185")
   expect_error(createCompletePar(x = 10, y = 10, envLayers = array(0.3, c(10, 10, 2))), "issues/185")
   # parameter lists created before version 0.3.3

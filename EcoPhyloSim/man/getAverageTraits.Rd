@@ -14,7 +14,7 @@ getAverageTraits(simu, which.result = NULL, orderPhylo = TRUE)
 \item{orderPhylo}{Logical, determines whether species in the output are ordered according to the tips of the phylogeny (useful for aligning trait values with a phylogeny plot), rather than in the order returned by the species matrix. Default is TRUE.}
 }
 \value{
-A data frame with one row per species: \code{species}, the mean environment of the cells of the species (\code{env}) and the means of its traits (\code{envTrait}, \code{compTrait}, \code{neutralTrait}); the row names are the species IDs.
+A data frame with one row per species: \code{result} (the name of the result in \code{simu$Output}, e.g. "gen1000") and \code{generation}, both NA if \code{simu} is an element of \code{simu$Output}, which contains neither; \code{species}, the mean environment of the cells of the species (\code{env}) and the means of its traits (\code{envTrait}, \code{compTrait}, \code{neutralTrait}); the row names are the species IDs.
 }
 \description{
 Calculates the mean of each trait over the individuals of each species, and the mean environment of the cells they occupy.

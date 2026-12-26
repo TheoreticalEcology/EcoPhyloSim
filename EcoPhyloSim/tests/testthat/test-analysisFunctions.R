@@ -14,24 +14,21 @@ test_that("rac ranks species by abundance", {
   pdf(NULL)
   on.exit(dev.off())
   out <- rac(fake)
-  expect_equal(out$Rank, 1:4)
-  expect_equal(out$Abundance, c(7, 3, 1, 1))
-  expect_equal(as.character(out$Species[1:2]), c("1", "2"))
-  expect_equal(rac(fake, which.result = 1)$Abundance, 12)
+  expect_named(out, c("result", "generation", "rank", "abundance", "species")) # #202, #212
+  expect_equal(out$rank, 1:4)
+  expect_equal(out$abundance, c(7, 3, 1, 1))
+  expect_equal(as.character(out$species[1:2]), c("1", "2"))
+  expect_equal(rac(fake, which.result = 1)$abundance, 12)
   expect_error(rac(fake, which.result = "all", type = "bar"), "single result")
   expect_error(rac(fake, which.result = 3), "which.result") # #212: checked against the number of results
   expect_error(specRich(fake, which.result = "all"), "which.result")
-  expect_warning(old <- rac(fake, plot = "bar"), "deprecated")
-  expect_equal(old, rac(fake, type = "bar"))
-  expect_error(rac(fake, plot = "bar", type = "line"), "not in 'plot'")
+  expect_error(rac(fake, plot = "bar"), "'plot'") # the type of plot before 0.3.3 (#212)
   expect_equal(rac(fake, plot = FALSE), out)
   all <- rac(fake, which.result = "all", plot = FALSE) # #212: data also for several results
   expect_equal(all$generation, c(1, 2, 2, 2, 2))
   last <- all[all$generation == 2, ]
   rownames(last) <- NULL
   expect_equal(last, out)
-  # #202: result and generation are the first columns, also for a single result
-  expect_equal(names(out)[1:2], c("result", "generation"))
   expect_equal(unique(out$result), "gen2")
   expect_equal(unique(out$generation), 2)
 })
@@ -39,13 +36,13 @@ test_that("rac ranks species by abundance", {
 test_that("sac counts every cell as a new species if all cells differ", {
   sq <- fakeSimulation(matrix(1:16, 4, 4)) # every cell a different species
   out <- sac(sq, plotSize = 1:4, plot = FALSE)
-  expect_equal(names(out), c("result", "generation", "size", "sr.Mean", "sr.UpperCI", "sr.LowerCI")) # #202
+  expect_equal(names(out), c("result", "generation", "area", "richness", "q95", "q05")) # #202, #212
   expect_equal(out$generation, rep(1, 4))
-  expect_equal(out$size, (1:4)^2)
-  expect_equal(out$sr.Mean, (1:4)^2)
+  expect_equal(out$area, (1:4)^2)
+  expect_equal(out$richness, (1:4)^2)
   out <- sac(fakeSimulation(matrix(1:24, 4, 6)), plot = FALSE) # default sizes up to the shorter side (#151)
-  expect_equal(out$size, (2:4)^2)
-  expect_equal(out$sr.Mean, out$size)
+  expect_equal(out$area, (2:4)^2)
+  expect_equal(out$richness, out$area)
 })
 
 test_that("sac plots several results that do not start with the first", {
@@ -55,7 +52,7 @@ test_that("sac plots several results that do not start with the first", {
   out <- sac(multi, which.result = 2:3, plotSize = 1:2) # data also for several results (#212)
   expect_equal(out$generation, c(2, 2, 3, 3))
   expect_equal(out$result, c("gen2", "gen2", "gen3", "gen3"))
-  expect_equal(out$sr.Mean, c(1, 4, 1, 4))
+  expect_equal(out$richness, c(1, 4, 1, 4))
 })
 
 test_that("es gives one species for one individual and increases with specRate", {
@@ -69,9 +66,9 @@ test_that("es gives one species for one individual and increases with specRate",
   expect_equal(expectedRichness(2, c(3, 3)), expectedRichness(2, 3))
 })
 
-test_that("the bundled simulations have the classes of version 0.3.3", {
+test_that("the bundled simulations have the class EcoPhyloSim and named results", {
   for (simu in list(simu.envcom.local, simu.neutral.local, simu.neutral.global)) {
-    expect_s3_class(simu, c("EcoPhyloSim", "PhyloSim"), exact = TRUE) # #128, #212
+    expect_s3_class(simu, "EcoPhyloSim", exact = TRUE) # #128, #212
     expect_named(simu$Output, "gen10000")
   }
 })

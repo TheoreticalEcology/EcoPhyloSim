@@ -5,7 +5,7 @@
 \title{Sample Local Plots from a Simulation}
 \usage{
 localPlots(simu, which.result = NULL, plotSize, nPlots, community = FALSE,
-  plot = FALSE, nested = FALSE, size, n)
+  plot = FALSE, nested = FALSE)
 }
 \arguments{
 \item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}. It needs the species matrix (\code{specMat}).}
@@ -21,8 +21,6 @@ localPlots(simu, which.result = NULL, plotSize, nPlots, community = FALSE,
 \item{plot}{Logical, determining whether the results should be shown graphically. Default is FALSE.}
 
 \item{nested}{Logical, determining whether the subplots should be nested (see Details).}
-
-\item{size, n}{Deprecated names of \code{plotSize} and \code{nPlots}.}
 }
 \value{
 A list with the species matrices of the subplots (subPlots), the corresponding environment (envPlots) and competition trait (compPlots) matrices, the subplot centers (positions) and, if community = TRUE, a community table (communityTable) with plots in rows and species in columns. Returned invisibly if \code{plot = TRUE}.
@@ -50,7 +48,6 @@ sapply(nested$subPlots, function(m) length(unique(as.vector(m)))) # species per 
 \seealso{
 Other plots:
 \code{\link[=highlightLocalPhylo]{highlightLocalPhylo()}},
-\code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}},
 \code{\link[=plotSpatialPhylo]{plotSpatialPhylo()}},
 \code{\link[=plotTraitDistribution]{plotTraitDistribution()}},
 \code{\link[=rac]{rac()}},

@@ -4,7 +4,7 @@
 \alias{getSpeciesTraits}
 \title{Traits of the Individuals of a Species}
 \usage{
-getSpeciesTraits(simu, speciesID, which.result = NULL, sim, whichRun)
+getSpeciesTraits(simu, speciesID, which.result = NULL)
 }
 \arguments{
 \item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}.}
@@ -12,11 +12,9 @@ getSpeciesTraits(simu, speciesID, which.result = NULL, sim, whichRun)
 \item{speciesID}{Integer, species ID}
 
 \item{which.result}{Integer, the result (recorded generation) to use; by default (NULL), the last result.}
-
-\item{sim, whichRun}{Deprecated names of \code{simu} and \code{which.result}.}
 }
 \value{
-A data frame with one row per individual of the species and the columns \code{envTrait}, \code{compTrait} and \code{neutralTrait}.
+A data frame with one row per individual of the species and the columns \code{result} (the name of the result in \code{simu$Output}, e.g. "gen1000"), \code{generation}, \code{envTrait}, \code{compTrait} and \code{neutralTrait}.
 }
 \description{
 Extracts the traits of the individuals of a species from a result of a simulation.

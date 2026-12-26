@@ -5,7 +5,7 @@
 \title{Plot Local Communities in the Phylogeny}
 \usage{
 highlightLocalPhylo(simu, which.result = NULL, plotSize, nPlots,
-  subplot = NULL, phylogeny = NULL, title = NULL, size, n)
+  subplot = NULL, phylogeny = NULL, title = NULL)
 }
 \arguments{
 \item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}. It needs the phylogeny (\code{phylogeny}) and the species matrix (\code{specMat}), the metacommunity from which the local plots are drawn.}
@@ -21,8 +21,6 @@ highlightLocalPhylo(simu, which.result = NULL, plotSize, nPlots,
 \item{phylogeny}{If no \code{simu} is given, the phylogeny of the metacommunity, an object of class "phylo".}
 
 \item{title}{string, the title of each plot; by default (NULL), the size and number of the local community.}
-
-\item{size, n}{Deprecated names of \code{plotSize} and \code{nPlots}.}
 }
 \value{
 None (invisible NULL); the function is called for its plots.
@@ -51,7 +49,6 @@ par(op)
 \seealso{
 Other plots:
 \code{\link[=localPlots]{localPlots()}},
-\code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}},
 \code{\link[=plotSpatialPhylo]{plotSpatialPhylo()}},
 \code{\link[=plotTraitDistribution]{plotTraitDistribution()}},
 \code{\link[=rac]{rac()}},
@@ -60,8 +57,7 @@ Other plots:
 Other phylogeny:
 \code{\link[=collessImbalance]{collessImbalance()}},
 \code{\link[=phyloReconstruct]{phyloReconstruct()}},
-\code{\link[=phylogeneticDispersion]{phylogeneticDispersion()}},
-\code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}}
+\code{\link[=phylogeneticDispersion]{phylogeneticDispersion()}}
 }
 \concept{phylogeny}
 \concept{plots}

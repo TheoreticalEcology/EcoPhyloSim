@@ -1,9 +1,6 @@
-#' @title EcoPhyloSim: Analysis of Phylogenetic and Biogeographic Patterns, Inferring Species Community Assembly
 #' @name EcoPhyloSim
 #' @aliases PhyloSim
 #' @useDynLib EcoPhyloSim, .registration = TRUE
-#' @description
-#' This package simulates and analyzes species community assembly processes. It allows the user to implement different mechanisms of community assembly such as environmental filtering, competitive exclusion or dispersal limitation. These mechanisms can be combined or activated separately, which allows the user to identify biogeographic or phylogenetic patterns exclusively correlated with a certain mechanism or combination of mechanisms.
 #' @details
 #' A typical workflow has four steps:
 #' \enumerate{
@@ -16,9 +13,9 @@
 #' Main functions by group:
 #' \describe{
 #'   \item{Simulation}{\code{\link{createCompletePar}}, \code{\link{runSimulation}}, \code{\link{runSimulationBatch}}, \code{\link{NeutralMod}} (a simple neutral model in R)}
-#'   \item{Plots}{\code{\link{plotSpatialPhylo}} (the same as \code{plot()} of a simulation), \code{\link{plotTraitDistribution}}, \code{\link{highlightLocalPhylo}}, \code{\link{rac}}, \code{\link{sac}}, \code{\link{plotPhylogeneticDispersion}}}
+#'   \item{Plots}{\code{\link{plotSpatialPhylo}} (the same as \code{plot()} of a simulation), \code{\link{plotTraitDistribution}}, \code{\link{highlightLocalPhylo}}, \code{\link{rac}} and \code{\link{sac}}}
 #'   \item{Species and traits}{\code{\link{getSpecies}}, \code{\link{specRich}}, \code{\link{getSpeciesTraits}}, \code{\link{getAverageTraits}}, \code{\link{traitSignal}}, \code{\link{traitDispersion}}, \code{\link{localPlots}}, \code{\link{getMortalityData}}, \code{\link{conspecificDD}}, \code{\link{expectedRichness}}}
-#'   \item{Phylogeny}{\code{\link{collessImbalance}}, \code{\link{phyloReconstruct}}, \code{\link{phylogeneticDispersion}}, \code{\link{nullModel}} and \code{\link{calculatePhylogeneticDispersion}} (deprecated)}
+#'   \item{Phylogeny}{\code{\link{collessImbalance}}, \code{\link{phyloReconstruct}} and \code{\link{phylogeneticDispersion}}}
 #'   \item{Summary statistics}{\code{\link{calculateSummaryStatistics}}, \code{\link{spatialAggregation}}, \code{\link{sadFit}}, \code{summary()} of a simulation (see \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}})}
 #' }
 #'
@@ -26,8 +23,8 @@
 #'
 #' @author Florian Hartig, Paul Bauche, Bingxue Wu
 #' @importFrom grDevices colorRampPalette dev.size grey hcl.colors rgb
-#' @importFrom graphics barplot hist image layout lines mtext par plot.new polygon rect text title
-#' @importFrom stats cophenetic dist median quantile rmultinom sd setNames
+#' @importFrom graphics barplot hist image layout lines mtext par plot.new polygon text title
+#' @importFrom stats cophenetic dist quantile rmultinom sd setNames
 #'
 #' @example /inst/examples/phylosim-help.R
 #'

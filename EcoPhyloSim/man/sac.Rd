@@ -5,7 +5,7 @@
 \title{Species Area Curve}
 \usage{
 sac(simu, which.result = NULL, plotSize = NULL, nPlots = 50,
-  plot = TRUE, title = "SAC", nested = FALSE, size, rep)
+  plot = TRUE, title = "SAC", nested = FALSE)
 }
 \arguments{
 \item{simu}{A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}; only the species matrices (\code{specMat}) and the recorded generations are used.}
@@ -21,11 +21,9 @@ sac(simu, which.result = NULL, plotSize = NULL, nPlots = 50,
 \item{title}{String, determining the title of the plot}
 
 \item{nested}{Logical, determining whether nested subplots should be used (see \code{\link{localPlots}}).}
-
-\item{size, rep}{Deprecated names of \code{plotSize} and \code{nPlots}.}
 }
 \value{
-A data frame with the columns \code{result} (the name of the result in \code{simu$Output}, e.g. "gen1000"), \code{generation}, \code{size} (the plot area, plotSize^2), \code{sr.Mean} (the mean species richness) and \code{sr.UpperCI}, \code{sr.LowerCI} (the 95\% and 5\% quantiles of the species richness across the subplots); with several results, the rows of all results. Returned invisibly if \code{plot = TRUE}. In version 0.3.3, \code{result} was missing and \code{generation} was only added for several results.
+A data frame with the columns \code{result} (the name of the result in \code{simu$Output}, e.g. "gen1000"), \code{generation}, \code{area} (the plot area in grid cells, plotSize^2), \code{richness} (the mean species richness) and \code{q95}, \code{q05} (the 95\% and 5\% quantiles of the species richness across the subplots); with several results, the rows of all results. Returned invisibly if \code{plot = TRUE}. In version 0.3.3, \code{result} was missing, \code{generation} was only added for several results, and the other columns were called \code{size}, \code{sr.Mean}, \code{sr.UpperCI} and \code{sr.LowerCI}.
 }
 \description{
 Plots the species area curve of a simulation result, the mean number of species in square subplots as a function of their area, and returns its values.
@@ -61,7 +59,6 @@ sac(local, plotSize = c(5, 10, 20), plot = FALSE)
 Other plots:
 \code{\link[=highlightLocalPhylo]{highlightLocalPhylo()}},
 \code{\link[=localPlots]{localPlots()}},
-\code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}},
 \code{\link[=plotSpatialPhylo]{plotSpatialPhylo()}},
 \code{\link[=plotTraitDistribution]{plotTraitDistribution()}},
 \code{\link[=rac]{rac()}}

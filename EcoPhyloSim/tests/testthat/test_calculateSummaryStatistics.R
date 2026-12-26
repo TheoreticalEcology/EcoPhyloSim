@@ -9,7 +9,6 @@ test_that("calculateSummaryStatistics returns the descriptive statistics (#212)"
   expect_equal(calculateSummaryStatistics(simu, statistics = c("shannon", "richness"))$richness, specRich(simu))
   expect_error(calculateSummaryStatistics(simu, statistics = "racAuc"), "statistics")
   expect_error(calculateSummaryStatistics(simu, statistics = "legacy"), "statistics") # removed in 0.4 (#203)
-  expect_warning(calculateSummaryStatistics(simulation = simu), "deprecated")
 })
 
 test_that("calculateSummaryStatistics uses the last result if generations has several values", {
@@ -34,12 +33,27 @@ test_that("the gamma statistic resolves polytomies (#169)", {
   expect_equal(summary(simu)$colless, collessImbalance(simu, norm = "yule")) # #139
 })
 
-test_that("strict is deprecated, and runSimulation() stores the summaries with the last result (#212)", {
+test_that("print() and summary() show a call that runs (#212)", {
+  for (dispersal in list(1, "global")) {
+    simu <- quietSimulation(x = 10, y = 12, dispersal = dispersal, generations = c(5, 10), seed = 1)
+    rerun <- suppressWarnings(eval(parse(text = summary(simu)$call)))
+    shown <- c("x", "y", "dispersal", "generations", "negativeDD", "environment", "specRate")
+    expect_equal(rerun$Model[shown], simu$Model[shown])
+  }
+  simu.neutral.local$Model$generations <- 5
+  expect_no_error(suppressWarnings(eval(parse(text = summary(simu.neutral.local)$call)))) # logical environment
+  for (dispersal in list("global", function(n) { d <- rexp(n, 1); d })) {
+    simu <- NeutralMod(x = 10, y = 10, dispersal = dispersal, generations = 5, seed = 1, progress = FALSE)
+    expect_match(summary(simu)$call, "^NeutralMod\\(")
+    invisible(capture.output(rerun <- eval(parse(text = summary(simu)$call))))
+    expect_equal(rerun$Model$dispersal, simu$Model$dispersal)
+  }
+})
+
+test_that("runSimulation() stores the summaries with the last result (#212)", {
   simu <- quietSimulation(x = 10, y = 10, specRate = 2, generations = c(50, 100), seed = 1, calculateSummaries = TRUE)
   expect_equal(simu$Output[[2]]$summaries$richness, specRich(simu))
   expect_true(is.na(simu$Output[[1]]$summaries))
-  expect_warning(calculateSummaryStatistics(simu, strict = TRUE), "deprecated")
   expect_warning(one <- quietSimulation(x = 10, y = 10, specRate = 0, generations = 5, seed = 1), "Only one species") # colless etc. are NA
   expect_equal(nrow(calculateSummaryStatistics(one)), 1)
-  expect_equal(nrow(suppressWarnings(calculateSummaryStatistics(one, strict = TRUE))), 0)
 })

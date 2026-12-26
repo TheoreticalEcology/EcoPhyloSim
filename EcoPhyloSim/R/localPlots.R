@@ -7,18 +7,17 @@
 #' @param community Logical, determining whether to generate a community table or not. default is FALSE
 #' @param plot Logical, determining whether the results should be shown graphically. Default is FALSE.
 #' @param nested Logical, determining whether the subplots should be nested (see Details).
-#' @param size,n Deprecated names of \code{plotSize} and \code{nPlots}.
 #' @return A list with the species matrices of the subplots (subPlots), the corresponding environment (envPlots) and competition trait (compPlots) matrices, the subplot centers (positions) and, if community = TRUE, a community table (communityTable) with plots in rows and species in columns. Returned invisibly if \code{plot = TRUE}.
 #' @details If nested == TRUE, the subplots of all sizes in a group start at the same random cell, so that smaller subplots lie within larger ones. If your 'plotSize' argument has the length 5 and your 'nPlots' argument is 2, you get ten subplots: the first five form one group of nested plots and the last five the second group. \cr\cr The positions are drawn with R's random number generator; use \code{set.seed()} for reproducible results.
 #' @family plots
 #' @family species and traits
 #' @example inst/examples/localPlots-help.R
 #' @export
-localPlots <- function(simu, which.result=NULL, plotSize, nPlots, community = FALSE, plot = FALSE, nested = FALSE, size, n){
-  size <- renamedArg(plotSize, size, missing(plotSize), missing(size), "plotSize", "size")
-  n <- renamedArg(nPlots, n, missing(nPlots), missing(n), "nPlots", "n")
+localPlots <- function(simu, which.result=NULL, plotSize, nPlots, community = FALSE, plot = FALSE, nested = FALSE){
+  size <- plotSize
+  n <- nPlots
   checkmate::assert_count(n, positive = TRUE, .var.name = "nPlots")
-  if(community == T && length(size) != 1) stop("Community table only possible for same plot sizes")
+  if(community == TRUE && length(size) != 1) stop("Community table only possible for same plot sizes")
   
   which.result <- .whichResult(simu, which.result)
   simu <- simu$Output[[which.result]]
@@ -29,7 +28,7 @@ localPlots <- function(simu, which.result=NULL, plotSize, nPlots, community = FA
   env <- simu$envMat
   comp <- simu$compMat
   
-  if(plot == T) plotmat <-matrix(0, nrow(matrix), ncol(matrix))
+  if(plot == TRUE) plotmat <-matrix(0, nrow(matrix), ncol(matrix))
   
   
   subPlots <- list()
@@ -84,7 +83,7 @@ localPlots <- function(simu, which.result=NULL, plotSize, nPlots, community = FA
                               wrap_coordinates(position[2], limit=length(matrix[,1])))
       
       
-      if(plot == T){
+      if(plot == TRUE){
         plotmat[csel, rsel] <- 1
         
       }
@@ -92,7 +91,7 @@ localPlots <- function(simu, which.result=NULL, plotSize, nPlots, community = FA
   }
   
   
-  if(community == T)
+  if(community == TRUE)
   {
     plotID <- rep(seq_along(subPlots), times = lengths(subPlots))
     communityTable <- as.data.frame.matrix(table(
@@ -101,11 +100,11 @@ localPlots <- function(simu, which.result=NULL, plotSize, nPlots, community = FA
     names(communityTable) <- paste0("s", names(communityTable))
   }
   
-  if(plot == T){
+  if(plot == TRUE){
     oldpar <- par(mar=c(1,1,1,1))
     on.exit(par(oldpar), add = TRUE)
     .imageGrid(matrix, yaxt='n', xaxt='n', bty="n")
-    .imageGrid(plotmat, col=c(rgb(0,0,0,0),rgb(0,0,1,0.7)), add=T)
+    .imageGrid(plotmat, col=c(rgb(0,0,0,0),rgb(0,0,1,0.7)), add=TRUE)
   } 
   
   out <- if (community) list(subPlots=subPlots, communityTable=communityTable, envPlots=envPlots, compPlots=compPlots, positions=positions)

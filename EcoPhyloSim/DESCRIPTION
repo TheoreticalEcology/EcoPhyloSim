@@ -1,7 +1,6 @@
 Package: EcoPhyloSim
 Type: Package
-Title: Analysis of Phylogenetic and Biogeographic Patterns, Inferring Species
-    Community Assembly
+Title: Spatial Simulation of Community Assembly and Phylogenies
 Version: 0.3.3.9000
 Date: 2026-12-20
 Authors@R: c(person("Florian", "Hartig", email = "florian.hartig@biologie.uni-regensburg.de", role = c("aut", "cre"), comment=c(ORCID="0000-0002-6255-9059")),
@@ -13,12 +12,18 @@ Authors@R: c(person("Florian", "Hartig", email = "florian.hartig@biologie.uni-re
     person("Christian", "Buschbeck", role = "ctb"),
     person("Melina", "de Souza Leite", role = "ctb"),
     person("Andrea", "Ingrosso", role = "ctb"))
-Description: Simulates and analyzes species community
-    assembly processes. It allows the user to implement different mechanisms of
-    community assembly such as environmental filtering, competitive exclusion or
-    dispersal limitation. These mechanisms can be combined or activated separately,
-    which allows the user to identify biogeographic or phylogenetic patterns
-    exclusively correlated with a certain mechanism or combination of mechanisms.
+Description: Simulates the ecological and evolutionary dynamics of a species
+    community on a spatial grid. Individuals die and are replaced by the
+    offspring of other individuals, which inherit their parent's traits with
+    random changes, and new species arise by speciation. By default, the model
+    is neutral, i.e. all individuals are equivalent whatever their traits, with
+    global dispersal. Local dispersal, environmental filtering and density
+    dependence, such as competition between similar neighbors, can be switched
+    on separately or combined. Each simulation returns the spatial distribution
+    of the species, their traits and their phylogeny. Further functions plot and
+    analyze these results, for example with species-area curves and measures of
+    phylogenetic and trait dispersion. Many simulations can be run in one call,
+    optionally in parallel.
 License: GPL (>= 3)
 Copyright: See the file COPYRIGHTS for code adapted from R.
 URL: https://github.com/TheoreticalEcology/EcoPhyloSim, https://theoreticalecology.github.io/EcoPhyloSim/

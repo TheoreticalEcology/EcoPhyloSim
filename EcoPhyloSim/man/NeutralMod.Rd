@@ -6,8 +6,7 @@
 \usage{
 NeutralMod(x = 50, y = 50, dispersal = "global", generations = 100,
   specRate = 1, negativeDD = 0, negativeDDCut = 1, seed = NULL,
-  progress = TRUE, positiveDD = 0, positiveDDCut = 1, density,
-  densityCut, runs, verbose)
+  progress = TRUE, positiveDD = 0, positiveDDCut = 1)
 }
 \arguments{
 \item{x}{Integer, dimension of the landscape in x-direction; the grid must have at least 2 cells (x * y >= 2)}
@@ -29,8 +28,6 @@ NeutralMod(x = 50, y = 50, dispersal = "global", generations = 100,
 \item{progress}{Logical, if TRUE (default), reports progress every 100 generations and the runtime as messages; FALSE prints nothing.}
 
 \item{positiveDD, positiveDDCut}{Experimental. Strength (between 0 and 1) and radius of conspecific positive density dependence, as \code{negativeDD} and \code{negativeDDCut}.}
-
-\item{density, densityCut, runs, verbose}{Deprecated names of \code{negativeDD}, \code{negativeDDCut}, \code{generations} and \code{progress}.}
 }
 \value{
 An object of class \code{EcoPhyloSim}, see \code{\link{runSimulation}}. Each element of \code{Output} contains only \code{specMat}, a matrix of species IDs with \code{y} rows and \code{x} columns.
@@ -43,7 +40,7 @@ The landscape is a torus of \code{x} times \code{y} cells, initially occupied by
 
 With \code{negativeDD > 0} or \code{positiveDD > 0}, a recruit of species \code{s} is accepted with probability \code{(1 - negativeDD * S_n) * (1 - positiveDD * (1 - S_p))}, where \code{S_n} and \code{S_p} are the proportions of species \code{s} among the cells within distance \code{negativeDDCut} and \code{positiveDDCut} of the dead cell; otherwise a new parent is drawn. The parent is therefore drawn with a probability proportional to its dispersal probability times this fitness. This is the same rule as in \code{\link{runSimulation}} with \code{fitnessActsOn = "recruitment"} and the \code{"species"} kernels. With global dispersal, after as many rejections as there are possible parents (at most 1000), the parent is drawn directly from these probabilities; with a dispersal function, the last recruit is accepted. Note that \code{dispersal} is defined differently than in \code{\link{createCompletePar}}. Speciation also differs: \code{\link{runSimulation}} adds new species in a batch at the end of each generation.
 
-The model is slow and only suitable for small landscapes. The output contains the species matrix (\code{specMat}) and the parameters (\code{Model}), so that functions that only need the species matrix, such as \code{\link{specRich}}, \code{\link{rac}}, \code{\link{sac}} and \code{\link{localPlots}}, can be used. There is no phylogeny and there are no traits, so functions that need them (e.g. \code{plot()} and \code{summary()}) do not work.
+The model is slow and only suitable for small landscapes. The output contains the species matrix (\code{specMat}) and the parameters (\code{Model}), so that functions that only need the species matrix, such as \code{\link{specRich}}, \code{\link{rac}}, \code{\link{sac}} and \code{\link{localPlots}}, can be used. There is no phylogeny and there are no traits, so functions that need them (e.g. \code{plot()} and \code{getAverageTraits()}) do not work.
 }
 \examples{
 ## Neutral model with global dispersal

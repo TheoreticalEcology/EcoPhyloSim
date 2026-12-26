@@ -12,7 +12,6 @@ included in the package that users install (it is excluded in
 |---|---|---|
 | `modelHistory` | behavior of all versions of the model and the changes between them (vignette "Model history") | `EcoPhyloSim/data-raw/model-behavior/makeData.R` |
 | `packageBehavior` | patterns that emerge in the current version (vignette "EcoPhyloSim model") | `EcoPhyloSim/data-raw/model-behavior/makeData.R` |
-| `pPD.pvalues`, `pPD.positions` | example data of `plotPhylogeneticDispersion()` | `EcoPhyloSim/data-raw/model-behavior/pPD.R` |
 | `simu.envcom.local`, `simu.neutral.local`, `simu.neutral.global` | example simulations | simulated with `runSimulation()` of an early version (no script in the repository); names updated to version 0.3.3 with `EcoPhyloSim/data-raw/exampleSimulations.R` |
 
 ## Folders

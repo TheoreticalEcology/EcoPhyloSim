@@ -198,7 +198,7 @@ measured <- function(v) {
 }
 # what a release means for users, in short, written after its run (first element: overview at the top)
 inShort <- list(
-  "0.3.3" = "Protracted speciation was corrected (#143): richness no longer collapses with long incipient stages; fission changes slightly (#208), and local dispersal values between multiples of 0.5 now act as set (#141); the other settings of the design give the same results per seed. Arguments and functions were renamed (#199, #212); old names work with a deprecation warning.",
+  "0.3.3" = "Protracted speciation was corrected (#143): richness no longer collapses with long incipient stages; fission changes slightly (#208), and local dispersal values between multiples of 0.5 now act as set (#141); the other settings of the design give the same results per seed. Arguments and functions were renamed (#199, #212); the old names still worked, with a deprecation warning.",
   "0.3.2" = "Density dependence was redefined (#172): results with `negativeDD > 0` change, most strongly in combination with environmental filtering; the other results keep their distributions, apart from two borderline differences.",
   "0.3.1" = "Fixes of fission, of the environment (user-defined matrices, default gradient on odd grid widths) and of global dispersal, and a smaller phylogeny in the output; the other patterns of the design are unchanged (fission could not be compared).",
   "0.3" = "New speciation options (fission, protracted speciation, Red Queen) and user-defined environments; with the default options, simulations give the same communities as 0.2. Simulations with the Red Queen advantage often fail.")

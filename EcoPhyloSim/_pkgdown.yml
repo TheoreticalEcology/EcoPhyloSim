@@ -75,22 +75,14 @@ reference:
   contents:
   - plotSpatialPhylo
   - plotTraitDistribution
-  - plotPhylogeneticDispersion
   - highlightLocalPhylo
 - title: Data sets
   contents:
   - simu.envcom.local
   - simu.neutral.local
   - simu.neutral.global
-  - pPD.positions
-  - pPD.pvalues
   - packageBehavior
   - modelHistory
-- title: Deprecated functions
-  contents:
-  - getSpeciesTrait
-  - nullModel
-  - calculatePhylogeneticDispersion
 
 articles:
 - title: Articles

@@ -2,32 +2,15 @@
 #' @description Extracts the IDs of the species present in a result of a simulation.
 #' @param simu A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}.
 #' @param which.result Integer or integer vector, the results (recorded generations) to use; by default (NULL), the last result; "all" uses all results.
-#' @param sim Deprecated name of \code{simu}.
 #' @return For one result, a vector of the species IDs; for several results, a data frame with the columns \code{result} (the name of the result in \code{simu$Output}, e.g. "gen1000"), \code{generation} and \code{species}. In version 0.3.3, \code{result} was missing.
 #' @family species and traits
 #' @example inst/examples/utils-getSpecies-help.R
 #' @export
-getSpecies <- function (simu, which.result = NULL, sim) {
-  simu <- renamedArg(simu, sim, missing(simu), missing(sim), "simu", "sim")
+getSpecies <- function (simu, which.result = NULL) {
   which.result <- .whichResults(simu, which.result)
   ids <- function(o) unique(as.vector(o$specMat))
   if (length(which.result) == 1) return(ids(simu$Output[[which.result]]))
   .perResult(simu, which.result, function(o) data.frame(species = ids(o)))
-}
-
-#' @title Deprecated: Traits of the Individuals of a Species
-#' @description Deprecated; use \code{\link{getSpeciesTraits}}, which returns all three traits. Extracts one trait of the individuals of a species.
-#' @param sim EcoPhyloSim object
-#' @param speciesID Integer, species ID
-#' @param trait String, determining which trait should be returned ("environment", "competition", "neutral"). Default is "neutral".
-#' @param whichRun Integer, specifying from which result the data should be collected (default: the first).
-#' @return Vector, containing the trait values
-#' @export
-getSpeciesTrait <- function (sim, speciesID, trait="neutral", whichRun = 1) {
-  if (.firstWarning("getSpeciesTrait")) .Deprecated("getSpeciesTraits", old = "getSpeciesTrait")
-  col <- c(neutral = "neutralTrait", competition = "compTrait", environment = "envTrait")[trait]
-  if (is.na(col)) stop("Trait must be 'neutral', 'competition' or 'environment'")
-  getSpeciesTraits(sim, speciesID, which.result = whichRun)[[col]]
 }
 
 #' @title Traits of the Individuals of a Species
@@ -35,19 +18,18 @@ getSpeciesTrait <- function (sim, speciesID, trait="neutral", whichRun = 1) {
 #' @param simu A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}.
 #' @param speciesID Integer, species ID
 #' @param which.result Integer, the result (recorded generation) to use; by default (NULL), the last result.
-#' @param sim,whichRun Deprecated names of \code{simu} and \code{which.result}.
-#' @return A data frame with one row per individual of the species and the columns \code{envTrait}, \code{compTrait} and \code{neutralTrait}.
+#' @return A data frame with one row per individual of the species and the columns \code{result} (the name of the result in \code{simu$Output}, e.g. "gen1000"), \code{generation}, \code{envTrait}, \code{compTrait} and \code{neutralTrait}.
 #' @seealso \code{\link{getAverageTraits}} for the mean traits of each species.
 #' @family species and traits
 #' @example inst/examples/utils-getSpeciesTraits-help.R
 #' @export
-getSpeciesTraits <- function (simu, speciesID, which.result = NULL, sim, whichRun) {
-  simu <- renamedArg(simu, sim, missing(simu), missing(sim), "simu", "sim")
-  which.result <- renamedArg(which.result, whichRun, missing(which.result), missing(whichRun), "which.result", "whichRun")
+getSpeciesTraits <- function (simu, speciesID, which.result = NULL) {
   which.result <- .whichResult(simu, which.result)
   o <- simu$Output[[which.result]]
+  if (is.null(o$traitMat)) stop("The result has no traits, e.g. because it comes from NeutralMod().", call. = FALSE)
   sel <- which(o$specMat == speciesID)
-  data.frame(envTrait = o$traitMat[sel], compTrait = o$compMat[sel], neutralTrait = o$neutMat[sel])
+  data.frame(.resultId(simu, which.result)[rep(1, length(sel)), ], envTrait = o$traitMat[sel],
+             compTrait = o$compMat[sel], neutralTrait = o$neutMat[sel], row.names = NULL)
 }
 
 # one selected result: NULL gives the last
@@ -150,13 +132,3 @@ getSpeciesTraits <- function (simu, speciesID, which.result = NULL, sim, whichRu
   rownames(out) <- NULL
   out
 }
-
-# Deprecation warnings are given once per session, as scripts call the same functions for many
-# simulations; option EcoPhyloSim.warnOnce = FALSE gives them at every call (used in the tests)
-.warned <- new.env()
-.firstWarning <- function(key) {
-  if (!isFALSE(getOption("EcoPhyloSim.warnOnce")) && isTRUE(.warned[[key]])) return(FALSE)
-  .warned[[key]] <- TRUE
-  TRUE
-}
-.warnOnce <- function(key, ...) if (.firstWarning(key)) warning(..., call. = FALSE)

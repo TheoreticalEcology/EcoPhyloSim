@@ -34,9 +34,7 @@ Scripts that document how the behavior of EcoPhyloSim changes between versions
   4. The vignettes only read these data sets; they run none of these simulations.
 
   Separate from these: `attribution.R` tests single changes against their parent
-  commit (evidence in `changes.csv`), and `pPD.R` creates the example data sets
-  `pPD.pvalues` and `pPD.positions` of `plotPhylogeneticDispersion()` (one run
-  per scenario, provenance in an attribute). `common.R` holds helpers of all scripts.
+  commit (evidence in `changes.csv`). `common.R` holds helpers of all scripts.
 - **Runtime**: a run of mode `main` of one version takes days; mode `test` a few
   minutes. Check every edited script with a run of mode `test`.
 
@@ -44,7 +42,7 @@ Scripts that document how the behavior of EcoPhyloSim changes between versions
 |---|---|---|
 | `changes.csv`: releases and the changes of the model code that change results (type N: results per seed change, but no change of their distributions was detected; B: patterns change; S: parameters renamed or redefined; S+B: both), with their effects, the evidence and the settings for `attribution.R` | by hand | yes |
 | `runs/<version>_<commit>.csv`: summary of a run (mean, sd and n per setting and indicator at the last census, runtime, share of failed simulations) | `archive.R` | releases only (`*.9000_*.csv` ignored) |
-| `EcoPhyloSim/data/`: `modelHistory.rda`, `packageBehavior.rda`; `pPD.pvalues.rda`, `pPD.positions.rda` | `makeData.R`; `pPD.R` | yes |
+| `EcoPhyloSim/data/`: `modelHistory.rda`, `packageBehavior.rda` | `makeData.R` | yes |
 | `archives/<version>_<commit>/`: per-replicate tables, copies of the scripts, provenance and raw outputs (`raw/`: all maps of the last six censuses and the last phylogeny of each simulation, enough to recompute the indicators at the end) | `archive.R` | no; release archives are attached to the GitHub release without `raw/` (about 10 MB, see Release), other runs stay local; `raw/` (about 0.9 GB per run) is kept only in the main checkout of the maintainer, without a backup |
 | `cache/<mode>_<adapter>_<commit>/`: cache of a run | `run.R` | no; can be deleted once archived |
 | `lib/<commit>/`, `lib/olddeps/`: libraries of the installed versions and of the archived dependencies | `installVersion.R`, `installOldDeps.R` | no |
@@ -127,7 +125,6 @@ automatically; `archive.R` names their archive `test-<version>_<commit>`.
     Rscript EcoPhyloSim/data-raw/model-behavior/run.R main <cores> 0.3.1 v0.3.1
     Rscript EcoPhyloSim/data-raw/model-behavior/run.R main <cores> 0.3.2 v0.3.2
     Rscript EcoPhyloSim/data-raw/model-behavior/run.R main <cores> 0.3.3 v0.3.3
-    Rscript EcoPhyloSim/data-raw/model-behavior/pPD.R <cores>
     Rscript EcoPhyloSim/data-raw/model-behavior/makeData.R packageBehavior 0.3.3_<commit of v0.3.3>
 
 Runs with failed simulations (0.2, 0.3) are not archived automatically, hence
@@ -137,23 +134,19 @@ the `archive.R` lines. The run of record of
 `0.3.2_dbdf3fc`); these commits are not on `master` (`git fetch origin
 pull/209/head`). The run of record of 0.3.3 used commit ec5c337, whose
 model code equals that of the tag v0.3.3 (archive `0.3.3_ec5c337`). `archive.R` does not overwrite archives, so move existing ones
-away first and delete the old files in `runs/`; run `pPD.R` with the release
-commit checked out.
+away first and delete the old files in `runs/`.
 
 `makeData.R` reads every file in `runs/` and accepts one run per version, all
 with `indicatorCommit` (see Release, step 3). `makeData.R packageBehavior
-<archive>` also builds `packageBehavior`. `pPD.R` does not resume; it reruns failed scenarios once
-with another seed, and if some still fail, it writes no data sets and keeps the
-results of the others in `cache/pPD-partial.rds`.
+<archive>` also builds `packageBehavior`.
 
 ## What to rerun after a change
 
 | Changed | Rerun |
 |---|---|
 | model code (C++ or R code that `runSimulation()` uses) | none in the pull request; attribution and the run of the next release (see When a pull request changes the model, Release) |
-| `indicators.R`, or a package function it uses (`collessImbalance()`, `getMortalityData()`, `phylogeneticDispersion()` (`nullModel()` before #204), `sac()`, `spatialAggregation()` and `conspecificDD()` (since #205); then set a new `indicatorCommit`) | all versions (`makeData.R` detects only a new `indicatorCommit`; the raw outputs in the archives would allow recomputing the final indicators, but no script does this yet) |
+| `indicators.R`, or a package function it uses (`collessImbalance()`, `getMortalityData()`, `phylogeneticDispersion()` (`nullModel()` before #204), `sac()`, `spatialAggregation()` and `conspecificDD()` (since #205); then set a new `indicatorCommit`; if it includes #212, first adapt the call of `sac()` in `indicators.R` to the new names of its arguments and columns) | all versions (`makeData.R` detects only a new `indicatorCommit`; the raw outputs in the archives would allow recomputing the final indicators, but no script does this yet) |
 | `design.R` (blocks, settings, replicates) | all versions (a run uses the scripts of its first start, and archives are not overwritten) |
-| `phylogeneticDispersion()` | `pPD.R` (also run at each release) |
 
 ## Release
 
@@ -162,8 +155,7 @@ results of the others in `cache/pPD-partial.rds`.
    release version in `EcoPhyloSim/DESCRIPTION`, after which the archive is named
    (e.g. `0.3.2_<commit>`); commit. The run is made with this commit; the tag
    follows in step 5, on a commit with the same model code.
-2. Run the design with this commit (`run.R main <cores> current HEAD`), and
-   `pPD.R` (`Rscript EcoPhyloSim/data-raw/model-behavior/pPD.R <cores>`).
+2. Run the design with this commit (`run.R main <cores> current HEAD`).
 3. Delete the summaries of development runs from `runs/` (`makeData.R` reads all
    files there). Fill in `date` (release date) and `commit` (the commit of step
    1) of the release row in `changes.csv`, so that the vignette does not show

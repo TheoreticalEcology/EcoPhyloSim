@@ -4,8 +4,6 @@
 #' @param simu A simulation, an object of class \code{\link[=EcoPhyloSim-class]{EcoPhyloSim}}.
 #' @param which.result Integer or integer vector, the results (recorded generations) to use; by default (NULL), the last result; "all" uses all results.
 #' @param statistics Character, "descriptive" (the default) for all statistics listed in Details, or a vector of their names.
-#' @param strict Deprecated. Use \code{complete.cases()} on the returned data frame instead.
-#' @param simulation Deprecated name of \code{simu}.
 #' @details The descriptive set contains the following statistics, which describe the community and use no random numbers:
 #' \describe{
 #'   \item{richness}{Number of species.}
@@ -24,8 +22,7 @@
 #' @family summary statistics
 #' @example /inst/examples/summaryStatistics-help.R
 #' @export
-calculateSummaryStatistics <- function(simu, which.result = NULL, statistics = "descriptive", strict, simulation) {
-  simu <- renamedArg(simu, simulation, missing(simu), missing(simulation), "simu", "simulation")
+calculateSummaryStatistics <- function(simu, which.result = NULL, statistics = "descriptive") {
   which.result <- .whichResults(simu, which.result)
   statistics <- .checkStatistics(statistics)
   gens <- modelGenerations(simu$Model)
@@ -35,10 +32,6 @@ calculateSummaryStatistics <- function(simu, which.result = NULL, statistics = "
                generation = gens[i], stats, check.names = FALSE)
   })
   out <- do.call(rbind, rows)
-  if (!missing(strict)) {
-    .warnOnce("strict", "Argument 'strict' is deprecated; use complete.cases() on the result instead.")
-    if (isTRUE(strict)) out <- out[stats::complete.cases(out), , drop = FALSE]
-  }
   rownames(out) <- NULL
   out
 }

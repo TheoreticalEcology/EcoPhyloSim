@@ -15,26 +15,20 @@ S3method(summary, PhylosimList, summary.EcoPhyloSimList)
 S3method(summary,EcoPhyloSim)
 S3method(summary,EcoPhyloSimList)
 export(NeutralMod)
-export(calculatePhylogeneticDispersion)
 export(calculateSummaryStatistics)
 export(collessImbalance)
 export(conspecificDD)
 export(createCompletePar)
 export(createEcoPhyloSimList)
-export(createPhylosimList)
-export(es)
 export(expectedRichness)
 export(getAverageTraits)
 export(getMortalityData)
 export(getSpecies)
-export(getSpeciesTrait)
 export(getSpeciesTraits)
 export(highlightLocalPhylo)
 export(localPlots)
-export(nullModel)
 export(phyloReconstruct)
 export(phylogeneticDispersion)
-export(plotPhylogeneticDispersion)
 export(plotSpatialPhylo)
 export(plotTraitDistribution)
 export(rac)
@@ -70,14 +64,12 @@ importFrom(graphics,
   par,
   plot.new,
   polygon,
-  rect,
   text,
   title
 )
 importFrom(stats,
   cophenetic,
   dist,
-  median,
   quantile,
   rmultinom,
   sd,

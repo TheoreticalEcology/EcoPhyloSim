@@ -36,7 +36,6 @@ par(op)
 Other phylogeny:
 \code{\link[=collessImbalance]{collessImbalance()}},
 \code{\link[=highlightLocalPhylo]{highlightLocalPhylo()}},
-\code{\link[=phylogeneticDispersion]{phylogeneticDispersion()}},
-\code{\link[=plotPhylogeneticDispersion]{plotPhylogeneticDispersion()}}
+\code{\link[=phylogeneticDispersion]{phylogeneticDispersion()}}
 }
 \concept{phylogeny}

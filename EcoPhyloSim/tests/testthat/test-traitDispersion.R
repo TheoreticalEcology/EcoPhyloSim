@@ -3,7 +3,7 @@ traitSimulation <- function(envTrait, compTrait, neutralTrait) {
   structure(list(Model = list(x = 10, y = 10, generations = 100),
                  Output = list(gen100 = list(specMat = matrix(rep(1:4, 25), 10), traitMat = envTrait,
                                              compMat = compTrait, neutMat = neutralTrait))),
-            class = c("EcoPhyloSim", "PhyloSim"))
+            class = "EcoPhyloSim")
 }
 gradient <- matrix(rep(1:10, 10), 10)          # changes along the columns: similar values within plots
 checkerboard <- (row(gradient) + col(gradient)) %% 2 # alternating 0 and 1: different values within plots
