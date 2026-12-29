@@ -2,7 +2,7 @@
  * StringConversion.h
  *
  *  Created on: 30.07.2015
- *      Author: Betim Musa <musab@informatik.uni-freiburg.de>
+ *      Author: Betim Musa
  */
 
 #include <sstream>

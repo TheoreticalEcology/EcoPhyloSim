@@ -3,7 +3,7 @@
  *
  *  Created on: 10.07.2014
  *      Author: Paul
- *              Betim Musa <musab@informatik.uni-freiburg.de>
+ *              Betim Musa
  */
 
 #ifndef RANDOMGEN_H_

@@ -3,7 +3,7 @@
  *
  *  Created on: 20.06.2014
  *      Author: Paul
- *              Betim Musa <musab@informatik.uni-freiburg.de>
+ *              Betim Musa
  */
 
 #ifndef GRID_H_

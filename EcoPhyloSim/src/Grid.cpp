@@ -3,7 +3,7 @@
  *
  *  Created on: 12.01.2015
  *      Author: Paul
- *              Betim Musa <musab@informatik.uni-freiburg.de>
+ *              Betim Musa
  */
 
 #include <Rcpp.h>

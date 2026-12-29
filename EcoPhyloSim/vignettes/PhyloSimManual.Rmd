@@ -492,6 +492,11 @@ decides what can be learned; the patterns in the vignette "EcoPhyloSim model"
 show which outputs respond to which parameters, and how long runs must be to
 reach equilibrium.
 
+Metrics of the phylogeny alone may not be enough: in a comparison of eight
+eco-evolutionary models, among them an earlier version of EcoPhyloSim, no metric
+of tree shape was uniquely linked to one process, and inferring the processes
+was not consistent across the models [@hurlbert2026].
+
 ## A reference table of simulations
 
 `runSimulationBatch()` with a data frame of parameters runs one simulation for
