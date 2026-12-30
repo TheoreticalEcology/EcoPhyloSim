@@ -177,3 +177,18 @@ Other fixes:
 
 * Improved the vignette, now in HTML and with a quick start and a chapter that compares the behavior of the model with theory (#77, #99, #136), and corrected and extended the help pages (#85, #87, #92, #96, #113, #118, #122, #141).
 
+# EcoPhyloSim 0.3
+
+Code from October 2017, released on GitHub in January 2024. This version was used for the simulations in Hurlbert et al. (2026, <https://doi.org/10.1093/sysbio/syag050>). The entries for 0.3 and 0.2 were added later from the release notes and the commit history, and list only the main changes.
+
+* More ways of speciation in `createCompletePar()`: fission (`fission`), protracted speciation (`protracted`) and a fitness advantage of young species (`redQueen`, `redQueenStrength`).
+* Simulations can use a user-defined environment (`airmat`).
+* Easier comparison of simulations with the new function `calculateSummaryStatistics()`.
+* Improved `localPlots()` and `sac()`, which can use nested plots. Plot sizes are now edge lengths instead of areas, also in `nullModel()` and `highlightLocalPhylo()`, and the argument `area` of `sac()` was renamed to `size`.
+* More options for phylogenies: they are bifurcating by default (`convertToBinaryTree`), and `prunePhylogeny = FALSE` returns them unpruned. `collessImbalance()` can drop extinct species, and its index is no longer normalized by default (`norm`).
+* Fixed an error in `localPlots(community = TRUE)`, which also stopped `nullModel()`, `calculatePhylogeneticDispersion()` and `highlightLocalPhylo()`.
+* Fixed memory leaks.
+
+# EcoPhyloSim 0.2
+
+First version released on GitHub (January 2016), under the former name PhyloSim. It simulates community assembly with environmental filtering, competition and dispersal limitation, and analyzes the results, e.g. with species-area and rank-abundance curves and tree imbalance.
