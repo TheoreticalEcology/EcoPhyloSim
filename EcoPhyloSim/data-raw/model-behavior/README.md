@@ -161,10 +161,13 @@ with `indicatorCommit` (see Release, step 3). `makeData.R packageBehavior
    1) of the release row in `changes.csv`, so that the vignette does not show
    the release as planned, and the same date in `Date` of
    `EcoPhyloSim/DESCRIPTION`. Commit, then run `makeData.R packageBehavior <archive>`.
+   Install the package from this commit, run `EcoPhyloSim/data-raw/nicheConservatism.R`
+   and update the versions in its header.
 4. Update `notes` and `inShort` per release in `EcoPhyloSim/vignettes/ModelHistory.Rmd` and the
    description of the runs in the section Simulation design of
-   `EcoPhyloSim/vignettes/ModelDescription.Rmd`.
-5. Commit `runs/` and the data sets, tag the release, add the release to
+   `EcoPhyloSim/vignettes/ModelDescription.Rmd`; check the text of its section
+   "Trait evolution and niche conservatism" against the new results.
+5. Commit `runs/`, the data sets and `nicheConservatism.csv`, tag the release, add the release to
    `versions` in `adapters.R` (a copy of `current`) and a row for the next
    release to `changes.csv`, and attach the archive to the GitHub release (in
    `archives/`: `tar -czf modelBehavior-<archive>.tar.gz --exclude=raw <archive>`).

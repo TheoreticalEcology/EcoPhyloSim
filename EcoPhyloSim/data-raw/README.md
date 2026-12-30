@@ -14,6 +14,12 @@ included in the package that users install (it is excluded in
 | `packageBehavior` | patterns that emerge in the current version (vignette "EcoPhyloSim model") | `EcoPhyloSim/data-raw/model-behavior/makeData.R` |
 | `simu.envcom.local`, `simu.neutral.local`, `simu.neutral.global` | example simulations | simulated with `runSimulation()` of an early version (no script in the repository); names updated to version 0.3.3 with `EcoPhyloSim/data-raw/exampleSimulations.R` |
 
+`nicheConservatism.R` creates a table that is not a data set of the package but
+is read directly by the vignette "EcoPhyloSim model" (section "Trait evolution
+and niche conservatism"), `EcoPhyloSim/vignettes/nicheConservatism.csv`. It is
+run again for each release (see Release in
+[model-behavior/README.md](model-behavior/README.md#release)).
+
 ## Folders
 
 - [`model-behavior/`](model-behavior/README.md): simulations that document how
