@@ -1,17 +1,17 @@
 # EcoPhyloSim (development version)
 
-This version simplifies the package before its CRAN release. Simulation results for a given seed are the same as in 0.3.3, and simulations saved with 0.3.1 or later still work.
+This version simplifies the package before its CRAN release. Simulation results for a given seed are the same as in 0.3.3, and simulations saved with 0.3.1 or later still work, as do saved parameter lists that do not use removed options.
 
 ## Changes
 
 * Simplified the interface by removing everything deprecated in 0.3.3 or earlier, including the ABC functions and the summary statistics "legacy". New names are in the table "Renamed functions and arguments" of version 0.3.3 below; `density` and `densityCut` are now `negativeDD` and `negativeDDCut`, and `useApTreeshape` of `collessImbalance()` and `strict` of `calculateSummaryStatistics()` were dropped (#203, #206, #212).
 * Simplified running many simulations: `runSimulationBatch()` replaces `simulateReferenceTable()`, with the default `onError = "stop"` (#206):
   * Easier parameter studies: `pars` can be a data frame with one row per simulation, with the other parameters in `fixed`.
-  * Clearer arguments: `statistics` (formerly `strip`) returns a table of statistics, and `saveSimulations` (formerly `backup`) saves each simulation to a folder.
+  * Clearer arguments: `statistics` (formerly `strip`) returns a table of statistics, and `saveSimulations` (formerly `backup`) saves each simulation to a folder. The new `keepSimulations = TRUE` also returns the simulations.
   * Errors are noticed earlier: all parameters are checked before the first simulation. `parallel` is no longer the second argument.
-* Made the results of the analysis functions easier to combine: most data frames start with `result` and `generation`, and `rac()` and `sac()` have clearer column names, e.g. `abundance` and `richness` (formerly `Abundance` and `sr.Mean`). Code that selects columns by position or old name must be adapted (#202, #212).
+* Made the results of the analysis functions easier to combine: most data frames start with `result` and `generation`, and `rac()` and `sac()` have clearer column names (`rank`, `abundance`, `species`, and `area`, `richness`, `q95`, `q05`). Code that selects columns by position or old name must be adapted (#202, #212).
 * Removed `plotPhylogeneticDispersion()` and its example data, because the result of `phylogeneticDispersion()` can be plotted directly, e.g. `boxplot(p ~ plotSize, data = d)` (#212).
-* Completed the renaming of the classes: new simulations no longer have the second class "PhyloSim" or "PhylosimList"; use `inherits(simu, "EcoPhyloSim")` (#212).
+* Completed the renaming of the classes: new simulations no longer have the second class "PhyloSim" or "PhylosimList"; use `inherits(simu, "EcoPhyloSim")`, or `inherits(simu, c("EcoPhyloSim", "PhyloSim"))` to include simulations saved before 0.3.3 (#212).
 * Easier installation: spatstat is no longer needed, and fewer packages are suggested (#203, #206).
 
 ## Bug fixes
