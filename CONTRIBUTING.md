@@ -112,7 +112,7 @@ EcoPhyloSim is an R package with a simulation model in C++ (via Rcpp); the packa
 
 ### NEWS
 
-- `EcoPhyloSim/NEWS.md` must always be updated: every pull request or commit with a user-visible change to the package adds, in the same pull request or commit, a short (ideally one-line) entry under the matching subheading (New features, Changes, Bug fixes, Documentation) of the topmost version heading (no entry for bugs introduced after the last release), ending with the issue or pull request number(s) if there are any, e.g., ``* Default plot sizes in `sac()` are log-spaced, as documented (#115).`` For substantial contributions from outside the EcoPhyloSim team (see [Attribution and authorship](#attribution-and-authorship)), add the author's GitHub username first, e.g., `(@user, #115)`.
+- `EcoPhyloSim/NEWS.md` must always be updated: every pull request or commit with a user-visible change to the package adds, in the same pull request or commit, a short (ideally one-line) entry under the matching subheading (New features, Changes, Bug fixes, Documentation) of the topmost version heading (no entry for bugs introduced after the last release), ending with the issue or pull request number(s) if there are any, e.g., ``* Default plot sizes in `sac()` are log-spaced, as documented (#115).`` For substantial contributions from outside the EcoPhyloSim team (see [Attribution and authorship](#attribution-and-authorship)), add the author's GitHub username first, e.g., `(@user, #115)`. Entries say what was improved or fixed and why, not only what the state is now; breaking changes name what users must adapt.
 
 ## Attribution and authorship
 
