@@ -1812,8 +1812,10 @@ combined).
 
 ### Trait evolution and niche conservatism
 
-Unlike the other sections of this chapter, this one is simulated when the
-vignette is built: environmental filtering at recruitment with global dispersal
+Unlike the other sections of this chapter, this one does not use the data set
+`packageBehavior`, but separate simulations (script
+`EcoPhyloSim/data-raw/nicheConservatism.R` in the package repository):
+environmental filtering at recruitment with global dispersal
 (`environment = 1`, `fitnessActsOn = "recruitment"`, 50 × 50 cells,
 `specRate = 2`, 3,000 generations, 3 seeds per setting), with three values of
 `traitEvolution` and of `traitSpeciationJump` (on all traits). Filtering at
@@ -1839,21 +1841,7 @@ phylogenetically clustered; with labile traits, this clustering should weaken
 :::
 
 ```{r nicheConservatism, echo = FALSE, fig.width = 7, fig.height = 3, fig.cap = "Blomberg's K of the environmental trait (log scale) and share of phylogenetically clustered plots against traitEvolution, for three values of traitSpeciationJump, with environmental filtering at recruitment and global dispersal (50 × 50 cells, 3,000 generations). Points: means of 3 runs; bars: range; dashed line: share expected without phylogenetic structure."}
-nicheRun <- function(evo, jump, seed) {
-  par <- createCompletePar(x = 50, y = 50, generations = 3000, specRate = 2, environment = 1,
-                           fitnessActsOn = "recruitment", traitEvolution = evo,
-                           traitSpeciationJump = jump, seed = seed)
-  invisible(capture.output(simu <- runSimulation(par)))
-  phy <- simu$Output[[1]]$phylogeny
-  traits <- getAverageTraits(simu)
-  envTrait <- setNames(traits$envTrait, paste0("s", traits$species))
-  set.seed(seed)
-  comm <- localPlots(simu, plotSize = 5, nPlots = 30, community = TRUE)$communityTable
-  p <- picante::ses.mpd(comm, ape::cophenetic.phylo(phy), null.model = "taxa.labels", runs = 99)$mpd.obs.p
-  c(K = picante::Kcalc(envTrait[phy$tip.label], phy), clustered = mean(p <= 0.05, na.rm = TRUE))
-}
-niche <- expand.grid(seed = 1:3, evo = c(0.01, 0.03, 0.1), jump = c(0, 0.3, 1))
-niche <- cbind(niche, t(mapply(nicheRun, niche$evo, niche$jump, niche$seed)))
+niche <- read.csv("nicheConservatism.csv") # from EcoPhyloSim/data-raw/nicheConservatism.R
 nicheMean <- aggregate(cbind(K, clustered) ~ evo + jump, niche, mean)
 nicheVal <- function(v, evo, jump) nicheMean[nicheMean$evo == evo & nicheMean$jump == jump, v]
 jumpCols <- groupCols(niche$jump)

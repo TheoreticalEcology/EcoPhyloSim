@@ -146,6 +146,7 @@ with `indicatorCommit` (see Release, step 3). `makeData.R packageBehavior
 |---|---|
 | model code (C++ or R code that `runSimulation()` uses) | none in the pull request; attribution and the run of the next release (see When a pull request changes the model, Release) |
 | `indicators.R`, or a package function it uses (`collessImbalance()`, `getMortalityData()`, `phylogeneticDispersion()` (`nullModel()` before #204), `sac()`, `spatialAggregation()` and `conspecificDD()` (since #205); then set a new `indicatorCommit`; if it includes #212, first adapt the call of `sac()` in `indicators.R` to the new names of its arguments and columns) | all versions (`makeData.R` detects only a new `indicatorCommit`; the raw outputs in the archives would allow recomputing the final indicators, but no script does this yet) |
+| `localPlots()` or `getAverageTraits()` | `EcoPhyloSim/data-raw/nicheConservatism.R` |
 | `design.R` (blocks, settings, replicates) | all versions (a run uses the scripts of its first start, and archives are not overwritten) |
 
 ## Release
@@ -161,10 +162,13 @@ with `indicatorCommit` (see Release, step 3). `makeData.R packageBehavior
    1) of the release row in `changes.csv`, so that the vignette does not show
    the release as planned, and the same date in `Date` of
    `EcoPhyloSim/DESCRIPTION`. Commit, then run `makeData.R packageBehavior <archive>`.
+   Install the package from this commit, run `EcoPhyloSim/data-raw/nicheConservatism.R`
+   and update the versions in its header.
 4. Update `notes` and `inShort` per release in `EcoPhyloSim/vignettes/ModelHistory.Rmd` and the
    description of the runs in the section Simulation design of
-   `EcoPhyloSim/vignettes/ModelDescription.Rmd`.
-5. Commit `runs/` and the data sets, tag the release, add the release to
+   `EcoPhyloSim/vignettes/ModelDescription.Rmd`; check the text of its section
+   "Trait evolution and niche conservatism" against the new results.
+5. Commit `runs/`, the data sets and `nicheConservatism.csv`, tag the release, add the release to
    `versions` in `adapters.R` (a copy of `current`) and a row for the next
    release to `changes.csv`, and attach the archive to the GitHub release (in
    `archives/`: `tar -czf modelBehavior-<archive>.tar.gz --exclude=raw <archive>`).
