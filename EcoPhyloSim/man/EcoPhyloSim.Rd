@@ -7,6 +7,8 @@
 \alias{PhyloSim}
 \title{EcoPhyloSim: Spatial Simulation of Community Assembly and Phylogenies}
 \description{
+\if{html}{\figure{logo.svg}{options: style='float: right' alt='logo' width='120'}}
+
 Simulates the ecological and evolutionary dynamics of a species community on a spatial grid. Individuals die and are replaced by the offspring of other individuals, which inherit their parent's traits with random changes, and new species arise by speciation. By default, the model is neutral, i.e. all individuals are equivalent whatever their traits, with global dispersal. Local dispersal, environmental filtering and density dependence, such as competition between similar neighbors, can be switched on separately or combined. Each simulation returns the spatial distribution of the species, their traits and their phylogeny. Further functions plot and analyze these results, for example with species-area curves and measures of phylogenetic and trait dispersion. Many simulations can be run in one call, optionally in parallel.
 }
 \details{

@@ -26,6 +26,7 @@ This version simplifies the package before its CRAN release. Simulation results 
 
 * Improved the overview figures of the user guide, which are easier to read and include the analysis functions added in 0.3.3 (#212).
 * New package title and description, also shown by `citation("EcoPhyloSim")` and in `?EcoPhyloSim` (#212).
+* The package has a logo, shown in the README, on the website and in `?EcoPhyloSim` (#246).
 
 # EcoPhyloSim 0.3.3
 

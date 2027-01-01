@@ -1,0 +1,8 @@
+{
+  "name": "EcoPhyloSim",
+  "short_name": "EcoPhyloSim",
+  "icons": [{ "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }],
+  "theme_color": "#2F2A57",
+  "background_color": "#2F2A57",
+  "display": "browser"
+}
